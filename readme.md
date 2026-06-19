@@ -8,11 +8,11 @@ SISTEMA_ORA_TESIS/
 │	├── tesis.bib                	# Bibliografía (BibTeX)
 │	├── capitulos/               	# Carpeta exclusiva para el contenido de texto
 │	│	├── 00_resumen.tex
-│	│   	├── 01_introduccion.tex
+│	│	├── 01_introduccion.tex
 │	│	├── 02_marco_teorico.tex
-│	│   	├── 03_metodologia.tex
+│	│	├── 03_metodologia.tex
 │	│	├── 04_resultados.tex
-│	│   	└── 05_conclusiones.tex
+│	│	└── 05_conclusiones.tex
 │	└── imagenes/                	 # fotos, diagramas y mapas conceptuales
 │    		├── diagrama_flujo.pdf  
 │    		└── foto_experimento.png
