@@ -13,7 +13,7 @@ SISTEMA_ORA_TESIS/
 │	│		├── 03_metodologia.tex
 │	│		├── 04_resultados.tex
 │	│		└── 05_conclusiones.tex
-│	└── imagenes/                	 # fotos, diagramas y mapas conceptuales
+│	└── diagramas/                	 # fotos, diagramas y mapas conceptuales
 │    		├── diagrama_flujo.pdf  
 │    		└── foto_experimento.png
 ├── sistema/
