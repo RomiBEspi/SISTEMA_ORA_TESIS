@@ -1,0 +1,46 @@
+\documentclass[12pt, letterpaper, oneside]{book}
+
+% --- PAQUETES DE FORMATO ---
+\usepackage[utf8]{inputenc}    
+\usepackage[spanish, es-tabla]{babel} 
+\usepackage{graphicx}          
+\usepackage{geometry}          
+\usepackage{setspace}          
+\usepackage{titlesec}          
+\usepackage[style=apa, backend=biber]{biblatex} 
+
+% --- CONFIGURACIÓN DE PÁGINA (Ajustable a tus especificaciones) ---
+\geometry{top=3cm, bottom=3cm, left=3.5cm, right=2.5cm} 
+\onehalfspacing 
+
+\addbibresource{tesis.bib}
+
+% --- DISEÑO DE LOS TÍTULOS (Estilo numérico directo) ---
+% Elimina el formato gigante por defecto de "Chapter X" y lo hace limpio
+\titleformat{\chapter}[hang]{\normalfont\huge\bfseries}{\thechapter. }{0pt}{\huge}
+\titlespacing*{\chapter}{0pt}{-20pt}{20pt}
+
+% --- CUERPO DEL DOCUMENTO ---
+\begin{document}
+	
+	% --- PÁGINAS PRELIMINARES (Números Romanos: I, II, III) ---
+	\frontmatter
+	\include{portada} % <--- Aquí llamamos al archivo de la portada nueva
+	
+	\tableofcontents  
+	\listoffigures    
+	\listoftables     
+	
+	% --- TEXTO PRINCIPAL (Números Arábigos: 1, 2, 3) ---
+	\mainmatter
+	
+	% Tus capítulos modulares
+	%\include{capitulos/01_identificacion}
+	%\include{capitulos/02_descripcion}
+	%\include{capitulos/03_plan_trabajo}
+	
+	% --- PÁGINAS FINALES ---
+	\backmatter
+	\printbibliography[title={4. Referencias Bibliográficas}]
+	
+\end{document}
