@@ -1,0 +1,55 @@
+% --- PAQUETES ESENCIALES ---
+\usepackage[utf8]{inputenc}    			% Soporte para eñes y acentos
+\usepackage[spanish, es-tabla]{babel} 	% Configuración del idioma español
+\usepackage{graphicx}          			% Gestión de imágenes y gráficos
+\usepackage{geometry}          			% Configuración de márgenes de página
+\usepackage{setspace}          			% Control del interlineado
+\usepackage{titlesec}          			% Personalización avanzada de títulos
+\usepackage{alphalph} 					% Para manejar letras si los niveles se extienden
+\usepackage[style=apa, backend=biber]{biblatex} % Motor de citas APA 7
+
+% --- CONFIGURACIÓN DE FUENTE GLOBAL ---
+\usepackage{times} % Configura Times New Roman como la fuente del documento
+
+% --- CONFIGURACIÓN DE FORMATO ESTÁNDAR ---
+% Márgen: arriba	abajo		izquier		derecha
+\geometry{top=3cm, bottom=3cm, left=3cm, right=3cm}  
+\doublespacing 					% Interlineado doble
+\setlength{\parindent}{0.27in} 	% sangría del párrafo (0.27 pulgadas o ~0.68 cm)
+\setlength{\parskip}{0pt} 		% Evita espacios extras entre párrafos
+
+% --- CONFIGURACIÓN DE TÍTULOS (Estilo) ---
+
+% Nivel 1: Capítulo (\chapter) -> Centrado, Negrita, TNR 12
+% Nota: \chapter ya rompe la hoja por defecto.
+\titleformat{\chapter}[display]
+{\normalfont\fontsize{12}{14}\bfseries\centering} %Negrita (\bfseries)
+{\chaptertitlename\ \thechapter}{10pt}{\fontsize{12}{14}\bfseries}
+\titlespacing*{\chapter}{0pt}{-20pt}{20pt}
+
+% Nivel 2: Sección (\section) -> Izquierda, Negrita, TNR 12, texto abajo
+\titleformat{\section}
+{\normalfont\fontsize{12}{14}\bfseries\RaggedRight}
+{\thesection}{1em}{}
+\titlespacing*{\section}{0pt}{12pt}{6pt}
+
+% Nivel 3: Subsección (\subsection) -> Izquierda, Negrita + Cursiva, TNR 12, con dos puntos y texto al lado
+\titleformat{\subsection}[runin]
+{\normalfont\fontsize{12}{14}\bfseries\itshape\RaggedRight}
+{\thesubsection.}{0.5em}{}[\bfseries\itshape{:}\hspace{0.5em}]
+\titlespacing*{\subsection}{\parindent}{6pt}{0.5em}
+
+% Nivel 4: Subsubsección (\subsubsection) -> Izquierda, Cursiva, TNR 12, con dos puntos y texto al lado
+\titleformat{\subsubsection}[runin]
+{\normalfont\fontsize{12}{14}\itshape\RaggedRight}
+{\thesubsubsection.}{0.5em}{}[\itshape{:}\hspace{0.5em}]
+\titlespacing*{\subsubsection}{\parindent}{6pt}{0.5em}
+
+% --- 5. Profundidad del Índice (ToC) ---
+\setcounter{tocdepth}{3} % El índice contempla hasta \subsubsection (Nivel 4)
+\setcounter{secnumdepth}{3} % Numera también hasta el nivel 4 (X.X.X.X.)
+
+% --- 6. Formato de viñetas alfanuméricas automáticas para los niveles bajos ---
+% Cambia la numeración de los niveles 3 y 4 a caracteres alfabéticos ordenados (a., b., c.)
+\renewcommand{\thesubsection}{\alph{subsection}}
+\renewcommand{\thesubsubsection}{\alph{subsubsection}}

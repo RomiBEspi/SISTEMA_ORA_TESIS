@@ -1,40 +1,29 @@
 \documentclass[12pt, letterpaper, oneside]{book}
 
-% --- PAQUETES DE FORMATO ---
-\usepackage[utf8]{inputenc}    
-\usepackage[spanish, es-tabla]{babel} 
-\usepackage{graphicx}          
-\usepackage{geometry}          
-\usepackage{setspace}          
-\usepackage{titlesec}          
-\usepackage[style=apa, backend=biber]{biblatex} 
+% 1. IMPORTAR CONFIGURACIONES DE FORMATO
+\input{config}
 
-% --- CONFIGURACIÓN DE PÁGINA (Ajustable a tus especificaciones) ---
-\geometry{top=3cm, bottom=3cm, left=3.5cm, right=2.5cm} 
-\onehalfspacing 
-
+% 2. VINCULAR BIBLIOGRAFÍA 
 \addbibresource{tesis.bib}
 
-% --- DISEÑO DE LOS TÍTULOS (Estilo numérico directo) ---
-% Elimina el formato gigante por defecto de "Chapter X" y lo hace limpio
-\titleformat{\chapter}[hang]{\normalfont\huge\bfseries}{\thechapter. }{0pt}{\huge}
-\titlespacing*{\chapter}{0pt}{-20pt}{20pt}
-
-% --- CUERPO DEL DOCUMENTO ---
 \begin{document}
 	
-	% --- PÁGINAS PRELIMINARES (Números Romanos: I, II, III) ---
+	% --- PÁGINAS PRELIMINARES (Números Romanos) ---
 	\frontmatter
-	\include{portada} % <--- Aquí llamamos al archivo de la portada nueva
+	\pagenumbering{roman} % Cambia la numeración a i, ii, iii, iv...
 	
-	\tableofcontents  
-	\listoffigures    
-	\listoftables     
+	\include{Capitulos/portada}
 	
-	% --- TEXTO PRINCIPAL (Números Arábigos: 1, 2, 3) ---
+	\tableofcontents  % Índice General automático
+	\listoffigures    % Índice de Figuras automático
+	\listoftables     % Índice de Tablas automático
+	
+	% --- TEXTO PRINCIPAL (Números Arábigos: 1, 2, 3...) ---
 	\mainmatter
+	\pagenumbering{arabic} % Reinicia el contador a 1, 2, 3... y en formato arábigo desde acá
 	
-	% Tus capítulos modulares
+	\include{Capitulos/introduccion}
+	
 	%\include{capitulos/01_identificacion}
 	%\include{capitulos/02_descripcion}
 	%\include{capitulos/03_plan_trabajo}
