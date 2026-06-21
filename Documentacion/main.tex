@@ -1,9 +1,9 @@
 \documentclass[12pt, letterpaper, oneside]{book}
 
-% 1. IMPORTAR CONFIGURACIONES DE FORMATO
+% --- IMPORTAR CONFIGURACIONES DE FORMATO ---
 \input{config}
 
-% 2. VINCULAR BIBLIOGRAFÍA 
+% --- VINCULAR BIBLIOGRAFÍA ---
 \addbibresource{tesis.bib}
 
 \begin{document}
@@ -13,18 +13,20 @@
 	\pagenumbering{roman} % Cambia la numeración a i, ii, iii, iv...
 	
 	\include{Capitulos/portada}
+	\include{Capitulos/caratula_tutores_mesa}
 	
 	\tableofcontents  % Índice General automático
 	\listoffigures    % Índice de Figuras automático
 	\listoftables     % Índice de Tablas automático
+	
+	\include{Capitulos/resumen_abstract}
 	
 	% --- TEXTO PRINCIPAL (Números Arábigos: 1, 2, 3...) ---
 	\mainmatter
 	\pagenumbering{arabic} % Reinicia el contador a 1, 2, 3... y en formato arábigo desde acá
 	
 	\include{Capitulos/introduccion}
-	
-	%\include{capitulos/01_identificacion}
+	%\include{capitulos/justificacion}
 	%\include{capitulos/02_descripcion}
 	%\include{capitulos/03_plan_trabajo}
 	
