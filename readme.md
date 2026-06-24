@@ -4,7 +4,8 @@ Estructura general pensada:
 ```bash
 SISTEMA_ORA_TESIS/
 ├── documentacion/
-│	├── main.tex                 	# El archivo raíz (el que compila todo)
+│	├── config.tex
+│       ├── main.tex                 	# El archivo raíz (el que compila todo)
 │	├── tesis.bib                	# Bibliografía (BibTeX)
 │	├── capitulos/               	# Carpeta exclusiva para el contenido de texto
 │	│		├── 00_resumen.tex

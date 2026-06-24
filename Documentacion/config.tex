@@ -6,10 +6,11 @@
 \usepackage{setspace}          			% Control del interlineado
 \usepackage{titlesec}          			% Personalización avanzada de títulos
 \usepackage{alphalph} 					% Para manejar letras si los niveles se extienden
+\usepackage{ragged2e}
 \usepackage[style=apa, backend=biber]{biblatex} % Motor de citas APA 7
 
 % --- CONFIGURACIÓN DE FUENTE GLOBAL ---
-\usepackage{times} % Configura Times New Roman como la fuente del documento
+\usepackage{newtxtext,newtxmath} % Configura Times New Roman como la fuente del documento
 
 % --- CONFIGURACIÓN DE FORMATO ESTÁNDAR ---
 % Márgen: arriba	abajo		izquier		derecha
@@ -51,5 +52,5 @@
 
 % --- 6. Formato de viñetas alfanuméricas automáticas para los niveles bajos ---
 % Cambia la numeración de los niveles 3 y 4 a caracteres alfabéticos ordenados (a., b., c.)
-\renewcommand{\thesubsection}{\alph{subsection}}
-\renewcommand{\thesubsubsection}{\alph{subsubsection}}
+%\renewcommand{\thesubsection}{\alph{subsection}}
+%\renewcommand{\thesubsubsection}{\alph{subsubsection}}
