@@ -8,12 +8,15 @@ SISTEMA_ORA_TESIS/
 │	├── main.tex                 	# El archivo raíz (el que compila todo)
 │	├── tesis.bib                	# Bibliografía (BibTeX)
 │	├── capitulos/               	# Carpeta exclusiva para el contenido de texto
-│	│		├── 00_resumen.tex
-│	│		├── 01_introduccion.tex
-│	│		├── 02_marco_teorico.tex
-│	│		├── 03_metodologia.tex
-│	│		├── 04_resultados.tex
-│	│		└── 05_conclusiones.tex
+│	│		├── 00_portada.tex
+│	│		├── 01_caratula.tex
+│	│		├── 02_dedicatoria_agradecimientos.tex
+│	│		├── 03_resumen.tex
+│	│		├── 04_introducción.tex
+│	│		├── 05_problema.tex		# Capitulo 1
+│	│		├── 06_marco_teorico.tex	# Capitulo 2
+│	│		├── 07_ .tex
+│	│		└── 08_ .tex
 │	└── diagramas/                	 # fotos, diagramas y mapas conceptuales
 │    		├── diagrama_flujo.pdf  
 │    		└── foto_experimento.png
