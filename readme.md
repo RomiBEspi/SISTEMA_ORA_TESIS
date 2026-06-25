@@ -5,7 +5,7 @@ Estructura general pensada:
 SISTEMA_ORA_TESIS/
 ├── documentacion/
 │	├── config.tex
-│       ├── main.tex                 	# El archivo raíz (el que compila todo)
+│	├── main.tex                 	# El archivo raíz (el que compila todo)
 │	├── tesis.bib                	# Bibliografía (BibTeX)
 │	├── capitulos/               	# Carpeta exclusiva para el contenido de texto
 │	│		├── 00_resumen.tex
