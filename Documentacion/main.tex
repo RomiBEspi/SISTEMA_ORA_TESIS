@@ -16,15 +16,19 @@
 	\include{Capitulos/01_caratula_tutores_mesa}
 	\include{Capitulos/02_dedicatoria_agradecimientos_frase}
 	
-	\tableofcontents  % Índice General automático
+	\cleardoublepage
+	\addcontentsline{toc}{chapter}{Tabla de Contenido}
+	\tableofcontents  % Índice General automátic
+	\addcontentsline{toc}{chapter}{Lista de Figuras}
 	\listoffigures    % Índice de Figuras automático
+	\addcontentsline{toc}{chapter}{Lista de Tablas}
 	\listoftables     % Índice de Tablas automático
 	
 	\include{Capitulos/03_resumen_abstract}
 	
 	% --- TEXTO PRINCIPAL (Números Arábigos: 1, 2, 3...) ---
 	\mainmatter
-	\pagenumbering{arabic} % Reinicia el contador a 1, 2, 3... y en formato arábigo desde acá
+	\pagenumbering{arabic} % Reinicia el contador a 1, 2, 3...
 	
 	\include{Capitulos/04_introduccion}
 	\include{Capitulos/05_problema}
@@ -33,6 +37,6 @@
 	
 	% --- PÁGINAS FINALES ---
 	\backmatter
-	\printbibliography[title={4. Referencias Bibliográficas}]
+	\printbibliography[title={Referencias Bibliográficas}]
 	
 \end{document}
