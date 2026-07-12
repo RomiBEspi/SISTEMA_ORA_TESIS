@@ -9,6 +9,11 @@
 \usepackage{ragged2e}
 \usepackage[style=apa, backend=biber]{biblatex} % Motor de citas APA 7
 \usepackage{fancyhdr}					% Modificar encabezado y pie de página
+\usepackage[acronym]{glossaries}		% Activa el módulo de acrónimos.
+\usepackage{enumitem}					% manipulación de viñetas e itemsde listas
+\usepackage{booktabs}					% manejo de tablas para normativas APA7
+\usepackage{tabularx}					% manejo diseño de tablas
+\usepackage{caption}					% manejo diseño de título y descripcion correspondiente a la tabla
 
 % --- CONFIGURACIÓN DE FUENTE GLOBAL ---
 \usepackage{newtxtext,newtxmath} % Configura Times New Roman como la fuente del documento
@@ -26,7 +31,7 @@
 \renewcommand{\headrulewidth}{0pt}	% quita la linea por defecto de encabezado y pie de pag.
 
 % Redefinir el estilo 'plain' de la clase book
-%ya que hace que el estilo de la primera pag de cada nuevo adjunto caambie
+%ya que hace que el estilo de la primera pag de cada nuevo adjunto cambie
 \fancypagestyle{plain}{
 	\fancyhf{}
 	\fancyhead[R]{\thepage}
@@ -38,6 +43,26 @@
 
 % construcción de pie de pagina -> \fancyfoot[posición]{contenido}
 
+% --- GLOSARIOS Y ABREVIATURAS ---
+\makeglossaries					% prepara el llamado a la lista de abreviaturas
+\input{acronimos}
+
+% --- DISEÑO DEL TITULO Y DESCRIPCIÓN DE LAS TABLAS Y FIGURAS ---
+\captionsetup{
+	font={stretch=2},			% interlineado doble para descripcion de tablas y figuras
+	justification=raggedright,	% se alinea a la izq
+	singlelinecheck=false
+}
+\captionsetup[table]{
+	labelsep=newline,			% pone la descripcion en la siguiente línea
+	labelfont=bf,				% pone "Tabla 1.1" en negrita
+	textfont=it					% cursiva "Nota."
+}
+\captionsetup[figure]{
+	labelsep=newline,			% pone la descripcion en la siguiente línea
+	labelfont=bf,				% pone "Tabla 1.1" en negrita
+	textfont=it					% cursiva "Nota."
+}
 
 % --- CONFIGURACIÓN DE TÍTULOS (Estilo) ---
 

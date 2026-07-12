@@ -16,13 +16,19 @@
 	\include{Capitulos/01_caratula_tutores_mesa}
 	\include{Capitulos/02_dedicatoria_agradecimientos_frase}
 	
+	% --- INDICES ----
 	\cleardoublepage
-	\addcontentsline{toc}{chapter}{Tabla de Contenido}
+	%\addcontentsline{toc}{chapter}{Tabla de Contenido}
 	\tableofcontents  % Índice General automátic
-	\addcontentsline{toc}{chapter}{Lista de Figuras}
-	\listoffigures    % Índice de Figuras automático
 	\addcontentsline{toc}{chapter}{Lista de Tablas}
 	\listoftables     % Índice de Tablas automático
+	\addcontentsline{toc}{chapter}{Lista de Figuras}
+	\listoffigures    % Índice de Figuras automático
+	\addcontentsline{toc}{chapter}{Lista de Abreviaturas}
+	\printglossary[				% llama e inserta los acronimos en el main
+		type=\acronymtype,		% y se visualiza después de los indices 
+		title={Lista de Abreviaturas}
+	]
 	
 	\include{Capitulos/03_resumen_abstract}
 	

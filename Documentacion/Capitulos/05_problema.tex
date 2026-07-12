@@ -1,37 +1,30 @@
 \chapter{El Problema} % <-- Usa el diseño de nivel 1 de config.tex
-\addcontentsline{toc}{chapter}{El Problema} % <-- indice
+\addcontentsline{toc}{chapter}{El Problema} % <-- agrega al indice
 
-La creciente demanda de agua potable en los barrios periféricos de Paraguay ha impulsado a diversas comunidades a conformar comisiones locales para la gestión del suministro, con el fin de garantizar el acceso equitativo al servicio y evitar conflictos derivados de su distribución. En respuesta a esta realidad, el Estado paraguayo creó el Ente Regulador de Servicios Sanitarios [ERSSAN], entidad gubernamental responsable de regular, controlar y supervisar los servicios de agua potable y alcantarillado sanitario a nivel nacional, cuya actuación se enmarca en la Ley N° 1614/2000. Actualmente, la [ERSSAN]supervisa un total de 666 sistemas de gestión de suministro de agua potable, los cuales comprenden 679.307 conexiones de cañería distribuidas en el Departamento Central y la capital del país.
+
+\section{Antecedentes y formulación del problema}
+La creciente demanda de agua potable en los barrios periféricos de Paraguay ha impulsado a diversas comunidades a conformar comisiones locales para la gestión del suministro, con el fin de garantizar el acceso equitativo al servicio y evitar conflictos derivados de su distribución. En respuesta a esta realidad, el estado paraguayo creó el \gls{erssan}, entidad gubernamental responsable de regular, controlar y supervisar los servicios de agua potable y alcantarillado sanitario a nivel nacional, cuya actuación se enmarca en la Ley N° 1614/2000. Actualmente, la \gls{erssan} supervisa un total de 666 sistemas de gestión de suministro de agua potable, los cuales comprenden 679.307 conexiones de cañería distribuidas en el departamento central y la capital del país.
 
 En este contexto, el presente proyecto toma como caso de estudio a la Junta de Saneamiento Pytyvora, situada en el barrio San Cayetano de la compañía San Rafael, ciudad de Luque. Fundada en 2011 con motivo del asentamiento de las primeras 100 familias en lotes gubernamentales destinados a personas de escasos recursos, la junta asumió desde sus inicios la administración del servicio de agua potable en la zona. A lo largo de sus 15 años de funcionamiento, la gestión ha evidenciado deficiencias administrativas recurrentes, entre las que destacan el acumulamiento de deudas por impago de servicios como la ANDE y el endeudamiento derivado de la expansión progresiva de la red de distribución hacia una comunidad en constante crecimiento.
 
-Desde el punto de vista operativo, el servicio funciona mediante la firma de un contrato privado en el que el usuario se compromete a respetar las normativas de uso, abonar cuotas mensuales fijas y realizar un pago inicial destinado a cubrir los costos de conexión domiciliaria. El monto mensual no está vinculado al volumen de consumo individual, sino que es fijado por los miembros administrativos de la junta con aprobación previa de la ERSSAN. En cuanto al registro de pagos, el tesorero o encargado de caja utiliza planillas impresas actualizadas una sola vez al año, lo que genera inconsistencias visibles al cierre de cada periodo: correcciones manuales, incorporación de nuevos usuarios sobre hojas existentes y registros ilegibles que dificultan la trazabilidad de la información.
+Desde el punto de vista operativo, el servicio funciona mediante la firma de un contrato privado en el que el usuario se compromete a respetar las normativas de uso, abonar cuotas mensuales fijas y realizar un pago inicial destinado a cubrir los costos de conexión domiciliaria. El monto mensual no está vinculado al volumen de consumo individual, sino que es fijado por los miembros administrativos de la junta con aprobación previa de la \gls{erssan}. En cuanto al registro de pagos, el tesorero o encargado de caja utiliza planillas impresas actualizadas una sola vez al año, lo que genera inconsistencias visibles al cierre de cada periodo: correcciones manuales, incorporación de nuevos usuarios sobre hojas existentes y registros ilegibles que dificultan la trazabilidad de la información.
 
 Esta situación administrativa ha derivado en una serie de consecuencias que afectan tanto a la organización como a los usuarios del servicio:
+\begin{itemize}
+	\item Mora acumulada por parte de usuarios que han perdido confianza en la transparencia de la gestión.
+	\item Interrupciones en el suministro de agua potable debido a problemas operativos no controlados.
+	\item Deudas con la \gls{ande} por incumplimiento en los pagos del servicio eléctrico asociado al bombeo.
+	\item Proliferación de conexiones clandestinas ante la ausencia de mecanismos de control efectivos.
+\end{itemize}
+En un contexto de creciente expansión tecnológica, Paraguay registra avances concretos en la adopción de soluciones digitales para la gestión de servicios públicos. No obstante, persisten zonas y organizaciones que no han incorporado estas herramientas, lo que agrava las deficiencias operativas y limita la capacidad de respuesta ante las exigencias regulatorias y ciudadanas. La \gls{erssan}, en su rol de ente regulador, enfrenta desafíos significativos vinculados a la falta de compromiso de algunas juntas de saneamiento y a la creciente demanda de transparencia por parte de las comunidades afectadas.
 
-Mora acumulada por parte de usuarios que han perdido confianza en la transparencia
-de la gestión.
-
-Interrupciones en el suministro de agua potable debido a problemas operativos no
-controlados.
-
-Deudas con la ANDE por incumplimiento en los pagos del servicio eléctrico asociado
-al bombeo.
-
-Proliferación de conexiones clandestinas ante la ausencia de mecanismos de control
-efectivos.
-
-En un contexto de creciente expansión tecnológica, Paraguay registra avances concretos en la adopción de soluciones digitales para la gestión de servicios públicos. No obstante, persisten zonas y organizaciones que no han incorporado estas herramientas, lo que agrava las deficiencias operativas y limita la capacidad de respuesta ante las exigencias regulatorias y ciudadanas. La ERSSAN, en su rol de ente regulador, enfrenta desafíos significativos vinculados a la falta de compromiso de algunas juntas de saneamiento y a la creciente demanda de transparencia por parte de las comunidades afectadas.
-
-Frente a esta realidad, se identifica la necesidad de desarrollar un sistema informático capaz de digitalizar y centralizar los procesos de control de consumo, registro de pagos y generación de reportes administrativos. Dicha solución busca responder a los requerimientos de la ERSSAN en materia de fiscalización, al tiempo que provee a los usuarios del servicio de información oportuna y verificable sobre su situación contractual, contribuyendo a una gestión más transparente, eficiente y alineada con los estándares regulatorios vigentes.
-
-\section{Antecedentes y formulación del problema}
-
+Frente a esta realidad, se identifica la necesidad de desarrollar un sistema informático capaz de digitalizar y centralizar los procesos de control de consumo, registro de pagos y generación de reportes administrativos. Dicha solución busca responder a los requerimientos de la  en materia de fiscalización, al tiempo que provee a los usuarios del servicio de información oportuna y verificable sobre su situación contractual, contribuyendo a una gestión más transparente, eficiente y alineada con los estándares regulatorios vigentes.
 
 	\subsection{Resultados de otras investigaciones}
 	tesis del compa anterior sobre el mismo tema 
 	
 	\subsection{Situación Actual / Planteamiento del problema}
+	
 	
 	\subsection{Pregunta de Investigación o Pregunta Tecnológica}
 	¿Cómo puede la integración de tecnologías IoT y la plataforma Oracle Apex mejorar la gestión del consumo de agua, el control de pagos y la eficiencia operativa en las aguaterías de la ciudad de Luque en el año 2026?
@@ -45,7 +38,7 @@ Frente a esta realidad, se identifica la necesidad de desarrollar un sistema inf
 	enfoca en el conjunto de medios técnicos que permiten la comunicación a distancia entre equipos autónomos.
 	
 		\subsubsection{Diseño y desarrollo de una aplicación móvil y web responsive}
-		Esta sublínea de investigación es adecuada para el proyecto porque la misma estará diseñada y desarrollada en entorno web, así mismo, se complementa al entorno móvil al ser responsive, por tanto la visualización del contenido del sistema gerencial será práctico y fácil de utilizar en cualquier dispositivo por los usuarios.
+		Esta sublínea de investigación es adecuada para el proyecto porque la misma estará diseñada y desarrollada en entorno web, así mismo, se complementa al entorno móvil al ser responsiva, por tanto la visualización del contenido del sistema gerencial será práctico y fácil de utilizar en cualquier dispositivo por los usuarios.
 	
 		\subsubsection{Sistemas empresariales}
 		El proyecto parte del análisis del gerenciamiento de una organización y los procesos que la involucran para el correcto manejo, control y dirección del negocio. En base a estos puntos gerenciales, el proyecto se respalda en esta sublínea de investigación porque el mismo tiene como objetivo implementar un sistema de medición de consumo, control de pagos y gestión del suministro, los tres bloques principales que un sistema empresarial debe contemplar mínimamente para el correcto gerenciamiento del negocio.
@@ -65,21 +58,16 @@ Frente a esta realidad, se identifica la necesidad de desarrollar un sistema inf
 	Analizar, modelar, diseñar e implementar un sistema automatizado de medición de consumo, control de pagos y gestión del suministro, orientado a optimizar los procesos administrativos y operativos de las aguateras en la ciudad de Luque durante el año 2026.
 	
 	\subsection{Objetivos específicos}
-	
-	Levantar y analizar los requerimientos funcionales y no funcionales del sistema.
-	
-	Modelar los procesos actuales (AS-IS) de control de consumo y gestión de pagos.
-	
-	Diseñar el modelo optimizado (TO-BE) integrando medición automatizada y control administrativo.
-	
-	Diseñar la arquitectura del sistema y el modelo de datos correspondiente.
-	Implementar el módulo de medición automatizada del consumo de agua potable, permitiendo el registro periódico de lecturas por usuario.
-	
-	Implementar el registro de consumo, incorporando el procesamiento y seguimiento de pagos reales por usuario, con generación automática de comprobantes y control de mora.
-	
-	Integrar el módulo de control de suministro con la lógica de comprobantes, habilitando la gestión de cortes y reconexiones del servicio de forma automatizada.
-	
-	Validar el sistema mediante pruebas funcionales y evaluación de desempeño en el entorno real.
+	\begin{itemize}
+		\item Levantar y analizar los requerimientos funcionales y no funcionales del sistema.
+		\item Modelar los procesos actuales (AS-IS) de control de consumo y gestión de pagos.
+		\item Diseñar el modelo optimizado (TO-BE) integrando medición automatizada y control administrativo.
+		\item Diseñar la arquitectura del sistema y el modelo de datos correspondiente.
+		Implementar el módulo de medición automatizada del consumo de agua potable, permitiendo el registro periódico de lecturas por usuario.
+		\item Implementar el registro de consumo, incorporando el procesamiento y seguimiento de pagos reales por usuario, con generación automática de comprobantes y control de mora.
+		\item Integrar el módulo de control de suministro con la lógica de comprobantes, habilitando la gestión de cortes y reconexiones del servicio de forma automatizada.
+		\item Validar el sistema mediante pruebas funcionales y evaluación de desempeño en el entorno real. 
+	\end{itemize}
 
 \section{Justificación y aportes}
 El desarrollo del presente sistema informático se justifica ante la necesidad de modernizar los procesos de gestión administrativa y control operativo de las aguateras en la ciudad de Luque, sector que actualmente opera con procedimientos manuales que generan ineficiencias medibles en tiempo, precisión y trazabilidad de la información.
@@ -96,8 +84,153 @@ servicio.
 
 \section{Delimitación y alcance}
 	
+	\subsection{El sistema no incluirá}
+	\begin{itemize}
+		\item Desarrollo de aplicación móvil nativa.
+		\item Infraestructura física.
+		\item Mantenimiento y soporte continuos posterior a la entrega académica.
+		\item Implementación productiva a gran escala.
+		\item Pasarela de pagos de forma nativa en el sistema.
+		\item El sistema no implica el control de la calidad del agua, puesto que el mismo es de exclusiva responsabilidad de la \gls{erssan}.
+	\end{itemize}
+	
+	\subsection{El sistema incluirá}
+	\begin{itemize}
+		\item Modelado de los procesos que involucran a la gestión actual de la aguatera y los procesos de la solución planteada.
+		\item Diseño de la base de datos relacional.
+		\item Gestión de usuarios y roles.
+		\item Generación de reportes básicos en torno a los datos necesarios para la administración.
+		\item Validación de datos.
+		\item Interfaz web responsiva.
+		\item Pruebas funcionales del sistema.
+		\item El sistema estará preparado para integrarse con un servicio de pago tercerizado y el registro de los mismos para el control de ingresos y egresos, así mismo, no contempla el proceso de pago, sino el estado final del mismo.
+		\item Control de suministro para el usuario o consumidor final.
+	\end{itemize}
+	
+	\subsection{Seguridad}
+	El sistema incorporará mecanismos de seguridad, incluyendo autenticación mediante credenciales, gestión de roles y permisos, cifrado de contraseñas mediante algoritmos de hash, validación de entradas para prevenir ataques de inyección SQL, control de sesiones y protección de rutas de acceso. La verificación de estos mecanismos se realizará mediante pruebas funcionales de seguridad, inspección de la base de datos y simulación de escenarios de acceso no autorizado.
+	\begin{itemize}
+		\item Diseño de la base de datos relacional.
+		
+		Métrica: el diseño debe contemplar tablas de auditoría, permisos y roles para el control de modificaciones en el sistema.
+		
+		Método de validación: diagrama DER
+		\begin{itemize}
+			\item Realizar cambio de registros.
+			\item Verificar los registros de auditoría en base a los cambios hechos.
+		\end{itemize}
+		
+		\item Gestión de usuarios y roles.
+		
+		Métrica: El sistema debe requerir autenticación para acceder a funcionalidades protegidas.
+		
+		Método de validación: pruebas funcionales.
+		\begin{itemize}
+			\item Intentar acceder a módulos protegidos sin permisos asignados.
+			\item Validar el direccionamiento de logins y acceso a items.
+		\end{itemize}
+		
+		\item Validación de datos.
+		
+		Métrica: El sistema debe permitir validar los datos ingresados.
+		
+		Método de validación: pruebas funcionales.
+		\begin{itemize}
+			\item Ingresar datos inexistentes y recibir las notificaciones pertinentes.
+			\item Advertir sobre el ingreso de datos incompatibles con el tipo aceptado.
+		\end{itemize}
+	\end{itemize}
+	
+	\subsection{Tiempo de respuesta}
+	Se plantea un tiempo de respuesta de 3 a 5 segundos con una conexión media de internet de 200mbps para el sistema en un promedio general en base a los rendimientos expresados más abajo.
+	
+	\subsection{Disponibilidad}
+	Se busca que el sistema esté disponible el 90 porciento del tiempo, presentando retrasos significativos en horario nocturno y en los primeros días del mes, por el tiempo de captación del consumo desde las raspberry pi, el cálculo de litros a guaraníes, la creación de comprobantes digitales, cambio de estado de los usuarios en caso de mora y el envío de las notificaciones pertinentes.
+	
+	\subsection{Rendimiento}
+	Se plantea un rendimiento estable con varios usuarios conectados al mismo tiempo, generando tráfico de transferencias y cambio de estado de los registros.
+	\begin{itemize}
+		\item Inicio de sesión.
+		\item Consulta de registros.
+		\item Registro de datos.
+	\end{itemize}
+	Simulación prevista de usuarios concurrentes para los puntos citados:
+	\begin{itemize}
+		\item Usuarios simultáneos: 80
+		\item Tiempo máximo de espera: 3 seg.
+		\item Transacciones por segundo: 5
+	\end{itemize}
+	
+	\subsection{Usabilidad}
+	
+	El sistema se planifica con el objetivo de facilitar la usabilidad por parte del usuario, reduciendo aspectos como el scroll infinito al momento de llenar formularios, colores neutros para evitar la fatiga visual, fuentes fácilmente legibles y opciones con íconos que permitan la fácil identificación de los datos.
+	\begin{itemize}
+		\item Generación de reportes básicos en torno a los datos necesarios para la administración.
+		
+		Métrica: El sistema debe permitir generar reportes en base a los datos filtrados por el usuario.
+		
+		Método de validación: pruebas funcionales.
+		\begin{itemize}
+			\item Obtención de registros mediante filtro de datos.
+		\end{itemize}
+		
+		\item Interfaz web responsiva.
+		
+		Métrica: El sistema debe poder adaptarse a diferentes resoluciones de pantalla.
+		
+		Método de validación: pruebas funcionales.
+		\begin{itemize}
+			\item Hacer pruebas en pantallas de diferentes resoluciones.
+		\end{itemize}
+	\end{itemize}
+	
 	Tabla 1
 	Delimitación del alcance del sistema
 	Tabla 1 
 	Delimitación
 	
+	\begin{table}[ht]
+		\caption{Resultados esperados en relación a los indicadores preliminares.}
+		
+		\begin{tabularx}{\textwidth}{XXXX}
+			% ----- ENCABEZADO DE TABLA ----
+			\toprule
+			Indicador Preliminar & Resultado Esperado & Método de medición & Fuente de datos \\		% titulos de la tabla 
+			
+			% ----- REGISTROS DE TABLA ----
+			\midrule %f1
+			Porcentaje de usuarios con consumo registrado automáticamente. &	
+			Automatización de la medición de consumo. & 
+			Comparación entre usuarios totales vs usuarios con datos \gls{iot} registrados &
+			Lectura de la electroválvula.\\
+			\midrule %f2
+			Porcentaje de disminución de usuarios morosos. &	
+			Reducción de morosidad. & 
+			Comparación de morosidad previa y posterior a la implementación del sistema. &
+			Reportes de comprobantes digitales pagados.\\
+			\midrule %f3
+			Tiempo de generación de comprobantes digitales. &	
+			Mejora en el tiempo de procesamiento. & 
+			Medición de tiempo desde la generación hasta el almacenamiento. &
+			Logs del sistema.\\
+			\midrule %f4
+			Porcentaje de reducción de errores en comparación con registros manuales. &	
+			Reducción de errores en registros. & 
+			Comparativa con registros históricos manuales y digitales. &
+			Plantillas manuales históricas en comparación con el sistema.\\
+			\midrule %f5
+			Número concurrente de usuarios soportados. &	
+			Rendimiento del sistema. & 
+			Pruebas de carga simultanea. &
+			Pruebas funcionales.\\
+			\midrule %f6
+			Porcentaje de cortes ejecutados automáticamente. &	
+			Eficiencia en el corte del sistema. & 
+			Comparación entre cortes programados y ejecutados. &
+			Logs del sistema.\\
+			
+			\bottomrule
+		\end{tabularx}
+		\textit{Nota.} Esta tabla indica los resultados esperados a raíz de los indicadores preliminares contemplados en los alcances del proyecto a fin de alinearlos con los entregables mencionados.
+		\textit{Fuente.} Elaboración propia.
+	\end{table}
