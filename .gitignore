@@ -1,12 +1,38 @@
-# Ignorar archivos auxiliares de LaTeX
+# Archivos auxiliares
 *.aux
-*.log
-*.toc
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
 *.lof
+*.log
 *.lot
 *.out
+*.run.xml
 *.synctex.gz
-*.bcf
-*.xml
-*.blg
-*.bbl
+*.toc
+
+# Glosarios
+*.acn
+*.acr
+*.alg
+*.glg
+*.glo
+*.gls
+*.ist
+
+# Índices
+*.idx
+*.ilg
+*.ind
+
+# Latexmk
+*.xdv
+*.nav
+*.snm
+*.vrb
+
+# Archivos temporales
+*.tmp
+*.bak
