@@ -63,6 +63,7 @@
 	labelfont=bf,				% pone "Tabla 1.1" en negrita
 	textfont=it					% cursiva "Nota."
 }
+\newcommand{\thead}[1]{\textbf{#1}}
 
 % --- CONFIGURACIÓN DE TÍTULOS (Estilo) ---
 
@@ -79,23 +80,33 @@
 {\thesection}{1em}{}
 \titlespacing*{\section}{0pt}{12pt}{6pt}
 
-% Nivel 3: Subsección (\subsection) -> Izquierda, Negrita + Cursiva, TNR 12, con dos puntos y texto al lado
-\titleformat{\subsection}[runin]
+% Nivel 3: Subsección (\subsection) -> Izquierda, Negrita, TNR 12, con dos puntos y texto abajo
+\titleformat{\subsection}
 {\normalfont\fontsize{12}{14}\bfseries\itshape\RaggedRight}
-{\thesubsection.}{0.5em}{}[\bfseries\itshape{:}\hspace{0.5em}]
-\titlespacing*{\subsection}{\parindent}{6pt}{0.5em}
+{\thesubsection}{1em}{}
+\titlespacing*{\subsection}{0pt}{12pt}{6pt}
 
-% Nivel 4: Subsubsección (\subsubsection) -> Izquierda, Cursiva, TNR 12, con dos puntos y texto al lado
+% --------------------------------------------------------------------------------
+% NOTA:
+% APA 7 establece una sangría de 0.5 pulgadas para los encabezados de nivel 4 y 5.
+% Sin embargo, esta plantilla utiliza numeración jerárquica (1.2.3.4), 
+% requisito del reglamento de la universidad. El paquete titlesec no
+% permite combinar de forma estable títulos "runin" numerados con dicha sangría, 
+% por lo que se prioriza la numeración automática y el resto del formato APA.
+% --------------------------------------------------------------------------------
+
+% Nivel 4: Subsubsección (\subsubsection) -> Izquierda, Negrita, con sangría, con dos puntos y texto al lado
 \titleformat{\subsubsection}[runin]
-{\normalfont\fontsize{12}{14}\itshape\RaggedRight}
+{\normalfont\fontsize{12}{14}\bfseries\RaggedRight}
 {\thesubsubsection.}{0.5em}{}[\itshape{:}\hspace{0.5em}]
 \titlespacing*{\subsubsection}{\parindent}{6pt}{0.5em}
 
-% --- 5. Profundidad del Índice (ToC) ---
+% Nivel 5: Paragraph (\paragraph) -> Izquierda, Negrita + Cursiva, con sangría, con dos puntos y texto en la misma línea
+\titleformat{\paragraph}[runin]
+{\normalfont\fontsize{12}{14}\bfseries\itshape}
+{\theparagraph.}{0.5em}{}[\bfseries\itshape{:}\hspace{0.5em}]
+\titlespacing*{\paragraph}{\parindent}{6pt}{0.5em}
+
+% --- Profundidad del Índice (ToC) ---
 \setcounter{tocdepth}{3} % El índice contempla hasta \subsubsection (Nivel 4)
 \setcounter{secnumdepth}{3} % Numera también hasta el nivel 4 (X.X.X.X.)
-
-% --- 6. Formato de viñetas alfanuméricas automáticas para los niveles bajos ---
-% Cambia la numeración de los niveles 3 y 4 a caracteres alfabéticos ordenados (a., b., c.)
-%\renewcommand{\thesubsection}{\alph{subsection}}
-%\renewcommand{\thesubsubsection}{\alph{subsubsection}}
