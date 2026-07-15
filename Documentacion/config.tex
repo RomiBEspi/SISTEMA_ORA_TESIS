@@ -69,9 +69,9 @@
 
 % Nivel 1: Capítulo (\chapter) -> Centrado, Negrita, TNR 12
 % Nota: \chapter ya rompe la hoja por defecto.
-\titleformat{\chapter}[display]
+\titleformat{\chapter}
 {\normalfont\fontsize{12}{14}\bfseries\centering} %Negrita (\bfseries)
-{\chaptertitlename\ \thechapter}{10pt}{\fontsize{12}{14}\bfseries}
+{\chaptertitlename\ \Roman{chapter}\ --}{0.5em}{}
 \titlespacing*{\chapter}{0pt}{-20pt}{20pt}
 
 % Nivel 2: Sección (\section) -> Izquierda, Negrita, TNR 12, texto abajo

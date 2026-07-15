@@ -7,6 +7,7 @@ SISTEMA_ORA_TESIS/
 │	├── config.tex
 │	├── main.tex                 	# El archivo raíz (el que compila todo)
 │	├── tesis.bib                	# Bibliografía (BibTeX)
+│	├── acronimos.tex		# Acronimos, abreviaturas
 │	├── capitulos/               	# Carpeta exclusiva para el contenido de texto
 │	│		├── 00_portada.tex
 │	│		├── 01_caratula.tex
@@ -17,6 +18,7 @@ SISTEMA_ORA_TESIS/
 │	│		├── 06_marco_teorico.tex	# Capitulo 2
 │	│		├── 07_ .tex
 │	│		└── 08_ .tex
+│	├── Logos_UNIDA/
 │	└── diagramas/                	 # fotos, diagramas y mapas conceptuales
 │    		├── diagrama_flujo.pdf  
 │    		└── foto_experimento.png
