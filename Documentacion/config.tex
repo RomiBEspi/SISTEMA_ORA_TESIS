@@ -14,6 +14,7 @@
 \usepackage{booktabs}					% manejo de tablas para normativas APA7
 \usepackage{tabularx}					% manejo diseño de tablas
 \usepackage{caption}					% manejo diseño de título y descripcion correspondiente a la tabla
+\usepackage{float}						% manejo de imagenes en posiciones H
 
 % --- CONFIGURACIÓN DE FUENTE GLOBAL ---
 \usepackage{newtxtext,newtxmath} % Configura Times New Roman como la fuente del documento
@@ -24,6 +25,13 @@
 \doublespacing 					% Interlineado doble
 \setlength{\parindent}{0.27in} 	% sangría del párrafo (0.27 pulgadas o ~0.68 cm)
 \setlength{\parskip}{0pt} 		% Evita espacios extras entre párrafos
+
+% APA 7 - Sin separación automática
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\pretolerance=10000
+\tolerance=2000
+\emergencystretch=3em
 
 % --- CONFIGURACIÓN DE ENCABEZADO Y PIE DE PÁGINA ---
 \pagestyle{fancy} 				% Activar el nuevo estilo ignorando {book}
@@ -59,6 +67,9 @@
 	textfont=it					% cursiva "Nota."
 }
 \captionsetup[figure]{
+	position=above,
+	justification=raggedright,
+	singlelinecheck=false,		% Evita que una leyenda de una sola línea aparezca centrada
 	labelsep=newline,			% pone la descripcion en la siguiente línea
 	labelfont=bf,				% pone "Tabla 1.1" en negrita
 	textfont=it					% cursiva "Nota."

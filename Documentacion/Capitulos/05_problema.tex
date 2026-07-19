@@ -3,9 +3,21 @@
 
 
 \section{Antecedentes y formulación del problema}
-La creciente demanda de agua potable en los barrios periféricos de Paraguay ha impulsado a diversas comunidades a conformar comisiones locales para la gestión del suministro, con el fin de garantizar el acceso equitativo al servicio y evitar conflictos derivados de su distribución. En respuesta a esta realidad, el estado paraguayo creó el \gls{erssan}, entidad gubernamental responsable de regular, controlar y supervisar los servicios de agua potable y alcantarillado sanitario a nivel nacional, cuya actuación se enmarca en la Ley N° 1614/2000. Actualmente, la \gls{erssan} supervisa un total de 666 sistemas de gestión de suministro de agua potable, los cuales comprenden 679.307 conexiones de cañería distribuidas en el departamento central y la capital del país.
+La creciente demanda de agua potable en los barrios periféricos de Paraguay ha impulsado a diversas comunidades a conformar comisiones locales para la gestión del suministro, con el fin de garantizar el acceso equitativo al servicio y evitar conflictos derivados de su distribución. En respuesta a esta realidad, el estado paraguayo creó el \gls{erssan}, entidad gubernamental responsable de regular, controlar y supervisar los servicios de agua potable y alcantarillado sanitario a nivel nacional, cuya actuación se enmarca en la Ley N° 1614/2000. Actualmente, la \gls{erssan} supervisa un total de 666 sistemas de gestión de suministro de agua potable, los cuales comprenden 679.307 conexiones de cañería distribuidas en el departamento central y la capital del país como se observa en la figura \ref{fig:prestadores}.
 
-En este contexto, el presente proyecto toma como caso de estudio a la Junta de Saneamiento Pytyvora, situada en el barrio San Cayetano de la compañía San Rafael, ciudad de Luque. Fundada en 2011 con motivo del asentamiento de las primeras 100 familias en lotes gubernamentales destinados a personas de escasos recursos, la junta asumió desde sus inicios la administración del servicio de agua potable en la zona. A lo largo de sus 15 años de funcionamiento, la gestión ha evidenciado deficiencias administrativas recurrentes, entre las que destacan el acumulamiento de deudas por impago de servicios como la ANDE y el endeudamiento derivado de la expansión progresiva de la red de distribución hacia una comunidad en constante crecimiento.
+\begin{figure}[H]
+	\centering
+	\caption{Mapa de prestadores del servicio de agua potable}
+	\includegraphics[width=0.45\textwidth]{Diagramas/mapa_cant_prestadores_2025.png}
+	\begin{flushleft}
+		\footnotesize
+		\textit{Nota.} Esta figura presenta la composición de la cantidad de prestadores del servicio de agua potable y alcantarillado sanitario del departamento Central y la Capital durante el año 2025.
+		\textit{Fuente.} \parencite{erssan2025}.
+	\end{flushleft}
+	\label{fig:prestadores}
+\end{figure}	
+
+En este contexto, el presente proyecto toma como caso de estudio a la Junta de Saneamiento Pytyvora, situada en el barrio San Cayetano de la compañía San Rafael, ciudad de Luque. Fundada en 2011 con motivo del asentamiento de las primeras 100 familias en lotes gubernamentales destinados a personas de escasos recursos, la junta asumió desde sus inicios la administración del servicio de agua potable en la zona. A lo largo de sus 15 años de funcionamiento, la gestión ha evidenciado deficiencias administrativas recurrentes, entre las que destacan el acumulamiento de deudas por impago de servicios como la \gls{ande} y el endeudamiento derivado de la expansión progresiva de la red de distribución hacia una comunidad en constante crecimiento.
 
 Desde el punto de vista operativo, el servicio funciona mediante la firma de un contrato privado en el que el usuario se compromete a respetar las normativas de uso, abonar cuotas mensuales fijas y realizar un pago inicial destinado a cubrir los costos de conexión domiciliaria. El monto mensual no está vinculado al volumen de consumo individual, sino que es fijado por los miembros administrativos de la junta con aprobación previa de la \gls{erssan}. En cuanto al registro de pagos, el tesorero o encargado de caja utiliza planillas impresas actualizadas una sola vez al año, lo que genera inconsistencias visibles al cierre de cada periodo: correcciones manuales, incorporación de nuevos usuarios sobre hojas existentes y registros ilegibles que dificultan la trazabilidad de la información.
 
@@ -16,6 +28,7 @@ Esta situación administrativa ha derivado en una serie de consecuencias que afe
 	\item Deudas con la \gls{ande} por incumplimiento en los pagos del servicio eléctrico asociado al bombeo.
 	\item Proliferación de conexiones clandestinas ante la ausencia de mecanismos de control efectivos.
 \end{itemize}
+
 En un contexto de creciente expansión tecnológica, Paraguay registra avances concretos en la adopción de soluciones digitales para la gestión de servicios públicos. No obstante, persisten zonas y organizaciones que no han incorporado estas herramientas, lo que agrava las deficiencias operativas y limita la capacidad de respuesta ante las exigencias regulatorias y ciudadanas. La \gls{erssan}, en su rol de ente regulador, enfrenta desafíos significativos vinculados a la falta de compromiso de algunas juntas de saneamiento y a la creciente demanda de transparencia por parte de las comunidades afectadas.
 
 Frente a esta realidad, se identifica la necesidad de desarrollar un sistema informático capaz de digitalizar y centralizar los procesos de control de consumo, registro de pagos y generación de reportes administrativos. Dicha solución busca responder a los requerimientos de la  en materia de fiscalización, al tiempo que provee a los usuarios del servicio de información oportuna y verificable sobre su situación contractual, contribuyendo a una gestión más transparente, eficiente y alineada con los estándares regulatorios vigentes.
@@ -234,6 +247,10 @@ servicio.
 			
 			\bottomrule
 		\end{tabularx}
-		\textit{Nota.} Esta tabla indica los resultados esperados a raíz de los indicadores preliminares contemplados en los alcances del proyecto a fin de alinearlos con los entregables mencionados.
-		\textit{Fuente.} Elaboración propia.
+		\begin{flushleft}
+			\footnotesize
+			\textit{Nota.} Esta tabla indica los resultados esperados a raíz de los indicadores preliminares contemplados en los alcances del proyecto a fin de alinearlos con los entregables mencionados.
+			\textit{Fuente.} Elaboración propia.
+		\end{flushleft}
+		\label{tab:resultados_segun_indi_preliminares}
 	\end{table}
