@@ -17,9 +17,9 @@ SISTEMA_ORA_TESIS/
 │	│		├── 05_problema.tex				# Capitulo 1
 │	│		├── 06_marco_teorico.tex			# Capitulo 2
 │	│		├── 07_marco_metodologico.tex			# Capitulo 3
-│       │               ├── 07_modelado_del_sistema.tex			# Capitulo 4
-│       │               ├── 07_resultados.tex				# Capitulo 5
-│	│		└── 08_conclusiones_recomendaciones.tex		# Capitulo 6
+│	│		├── 08_modelado_del_sistema.tex			# Capitulo 4
+│	│		├── 09_resultados.tex				# Capitulo 5
+│	│		└── 10_conclusiones_recomendaciones.tex		# Capitulo 6
 │	├── Logos_UNIDA/
 │	└── diagramas/                	 # fotos, diagramas y mapas conceptuales
 │    		├── diagrama_flujo.pdf  
