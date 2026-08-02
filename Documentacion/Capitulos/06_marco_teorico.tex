@@ -1,24 +1,48 @@
-\chapter{Marco Teórico} % <-- Usa el diseño de nivel 1 de config.tex
-%\addcontentsline{toc}{chapter}{Marco Teórico} % <-- indice
+\chapter{Marco Teórico} % Capitulo 2
+%\addcontentsline{toc}{chapter}{Marco Teórico} % <-- indice adicional
 
-breve teoria de introduccion a los antecedentes y su segmentacion en internacioneles y nacionales 
+Una vez definida la problemática referida a la falta de automatización e imprecisión en el control del suministro de agua y establecidos los objetivos que enmarca el proyecto, a continuación se estipulan los conceptos teóricos, conceptuales y tecnológicos que fundamentan la propuesta de solución desarrollada. 
+
+Para ello, es de fundamental importancia abordar el estado del arte a través de la revisión de antecedentes nacionales e internacionales. El análisis de estas investigaciones y proyectos previos permite ubicar el proyecto en el contexto actual e identificar observaciones previas, lecciones aprendidas, metodologías y brechas en el conocimiento debido al avance tecnológico que ayudan a justificar la solución planteada en la actualidad. 
+
+Posteriormente, se desarrollan los fundamentos teóricos y tecnológicos necesarios para la concepción del sistema. Dado que el proyecto abarca una solución integral, el marco teórico se divide en dos secciones, los conceptos de hardware, que comprenden la arquitectura física, los componentes electrónicos, sensores y dispositivos de adquisición de datos; y los conceptos de software, enfocados en la lógica de programación, el tratamiento de datos, los protocolos de comunicación y las interfases de usuario. 
+
+Finalmente, la integración de los fundamentos teóricos, conceptuales y con la delimitación de los antecedentes con lecciones previamente aprendidas, se obtiene la base conceptual requerida para el posterior diseño, desarrollo y evaluación del prototipo en los capítulos subsiguientes. 
 
 \section{Antecedentes nacionales} 
+Como punto de partida, se toma como referencia el trabajo de grado realizado por \parencite{RiverosOrtiz2019}. Esta investigación abordó [describir brevemente el problema que abordó, ej.: la gestión y control del consumo de agua en la zona central]. En dicho trabajo, los autores propusieron [resumir el enfoque o solución, ej.: un sistema de monitoreo basado en microcontroladores X y lectura manual/cableada]. Entre sus principales hallazgos, se destacó [mencionar un resultado clave o conclusión].
 
-Git es un sistema de control de versiones distribuido \parencite{git2024}.
+Si bien este antecedente sienta una base fundamental en la institución para el estudio de [tema principal], presenta un enfoque orientado hacia sistemas centralizados sin comunicación inalámbrica o sin procesamiento en la nube con un alto nivel de seguridad de datos. Es precisamente en este punto donde la presente tesis se diferencia y complementa el marco existente, al proponer una solución IoT con transmisión en tiempo real e integración de software/hardware moderno orientado a las prestadoras de agua potable.
 
-GitHub proporciona servicios de alojamiento de repositorios \parencite{github2024}.
+En Paraguay existen más de 2,500 Juntas de Saneamiento (asociaciones vecinales rurales que autogestionan su agua) \parencite{comunidadesWBG2012}. Al ser organizaciones independientes, muchas empresas de software locales les proveen sistemas privados de facturación y cobranza. Estos programas ayudan a los administradores locales a cargar lecturas de medidores de forma manual, emitir avisos y llevar la contabilidad del bombeo. Entre los más destacados se encuentran:
+\begin{itemize}
+	\item Sistema para aguaterías Ñamandú: "Un sistema de facturación ágil y sencillo para pequeñas y medianas empresas. Muy personalizable, multi-empresa y rápido. Apto para cualquier nivel de usuario, ajustable a su medida y a las necesidades que requiera. Soporte técnico constante. Multiplataforma, capaz de adaptarse a cualquier dispositivo." \parencite{ñamandu2026}.
+	\item Sistema ERP para Juntas de Saneamiento y Aguaterías: "está diseñado para ofrecer una solución integral que facilita el control de medidores, el catastro de usuarios, y la gestión de morosidad y estados de cuentas de clientes. Con una interfaz intuitiva, este software permite a las organizaciones del sector gestionar de manera eficiente sus operaciones, asegurando un servicio de calidad y una administración efectiva de los recursos." \parencite{sisERP}
+	\item Sis-Yua: "es un sistema de gestión y facturación pensado exclusivamente para Juntas de Saneamiento y Aguaterías Privadas. Reduce el trabajo manual, ordena tus procesos y te da el control total de tu aguatería desde un solo lugar." \parencite{sisYkua}
+\end{itemize}
 
+
+%Transición a investigaciones de empresas / sector industrial
+A la par de los aportes académicos universitarios, el sector empresarial e industrial del país ha mostrado avances significativos en la adopción de tecnologías aplicadas a la gestión de servicios públicos. En este contexto, destacan las investigaciones e informes técnicos desarrollados por empresas como la \gls{essap}, u organismos nacionales como el \gls{senasa}.
+
+La \gls{essap} utiliza la excavación sin zanjas, \gls{phd}, tecnología moderna para instalar y renovar tuberías subterráneas en zonas urbanas congestionadas sin romper veredas ni pavimentos, reduciendo drásticamente el impacto urbano \parencite{RenovaciónTuberiasESSAP2025}, combinado con una aplicación móvil oficial disponible para el usuario que permite consultar estados de cuenta, visualizar facturas, simular montos de facturación según el consumo \parencite{PagoFacturasAppESSAP2019}, y hacer un seguimiento en tiempo real del avance de sus reclamos \parencite{ReclamosAppESSAP2025}.
+
+Así mismo, y en contraste con la \gls{essap}, cuya gestiones son privadas y dedicadas a sus usuarios, la \gls{senasa} cumple un papel más amplio, al centrarse en las labores de las prestadoras de agua potable de zonas alejadas, cuya gestión le resulta a la \gls{essap} imposible de cubrir por su lejanía del casco urbano, como las comisiones vecinales y las juntas de saneamiento de las diferentes compañías del país. Por ello, surgen proyectos como la \gls{unifam}, el cual es un sistema compacto y autónomo creado por Tigre Paraguay y apoyado por la \gls{senasa}, para purificar aguas residuales domésticas hasta en un 95 porciento, diseñado para hogares, escuelas y negocios sin acceso a redes de alcantarillado, entre sus mayores ventajas operativas resalta que no produce olores molestos, tiene bajo consumo de energía y no genera lodos excedentes que requieran constante atención \parencite{RevistaPLUS2026}. Aunque es una iniciativa conjunta bastante favorable para la complicada o nula infraestructura que se mantiene en zonas rurales del país, sigue siendo una solución que apoya el tratamiento del agua como bien hídrico, pero que no facilita la gestión de las prestadoras de servicio que deben brindar un servicio constante y mantener una administración transparente. 
+
+Por ello, para la gestión del recurso o las redes de distribución, se han creado sistemas que transforman los datos operativos en herramientas de toma de decisiones, como el \gls{sia} de Paraguay, lanzado de forma conjunta por el \gls{ine}, \gls{senasa} y el ente regulador \gls{erssan}. La cual es una gran base de datos centralizada que unifica estadísticas de calidad de agua, cobertura, brechas de saneamiento y necesidades críticas por región, permite a administradores públicos visualizar mapas de calor para priorizar dónde financiar nuevos pozos o redes de tuberías \parencite{iniciativaINE2022}, lo cual es posible gracias a los \gls{scada}, una herramienta de software y hardware usada para controlar procesos industriales a distancia, cuyo componentes principales son la \gls{hmi}, \gls{plc} y las redes de comunicación. Así también se menciona al Sistema de Gestión de Ordenes de Ejecución de Obras de Abastecimiento de Agua Potable, bajo la modalidad de contratos abiertos, este sistema permitirá, a partir de una evaluación técnica de las localidades, obtener un diagnóstico preciso de las necesidades \parencite{nuevoSistemaSENASA2026}.
+
+Como conclusión se observa que el país cuenta con organismos e instituciones decididas a implementar soluciones tecnológicas que permita a la ciudadanía tener datos de consumo hídrico a su consideración, buscando una administración más transparente con cada nueva iniciativa abordada. Si bien, cada esfuerzo los acerca a sistemas de información cada vez más fidedignos, los resultados obtenidos siguen manteniendo los procesos aislados.
 
 \section{Antecedentes internacionales}
-Al 
+En contraste con los modelos existentes actualmente en Paraguay, los sistemas de medición de agua potable en otros países del mundo mantienen una gestión mucho más estricta y con implementaciones tecnológicas más sofisticadas y de mayor aporte para el sistema de información nacional e internacional. 
+
 
 kamstrup
 add group
 
 \section{Bases teóricas y conceptuales}
 
-	\subsection{Título}
+	\subsection{Marco conceptual}
 	
 	\subsection{Tecnologías y lenguajes utilizados}
 	

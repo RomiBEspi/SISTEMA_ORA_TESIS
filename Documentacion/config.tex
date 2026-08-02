@@ -15,6 +15,7 @@
 \usepackage{tabularx}					% manejo diseño de tablas
 \usepackage{caption}					% manejo diseño de título y descripcion correspondiente a la tabla
 \usepackage{float}						% manejo de imagenes en posiciones H
+\usepackage{microtype}					% manejo de parrafos por la separación de silabas en palabras al borde
 
 % --- CONFIGURACIÓN DE FUENTE GLOBAL ---
 \usepackage{newtxtext,newtxmath} % Configura Times New Roman como la fuente del documento
@@ -27,11 +28,10 @@
 \setlength{\parskip}{0pt} 		% Evita espacios extras entre párrafos
 
 % APA 7 - Sin separación automática
-\hyphenpenalty=10000
-\exhyphenpenalty=10000
-\pretolerance=10000
-\tolerance=2000
-\emergencystretch=3em
+\hyphenpenalty=7000
+\exhyphenpenalty=7000
+\tolerance=1500
+\emergencystretch=2em
 
 % --- CONFIGURACIÓN DE ENCABEZADO Y PIE DE PÁGINA ---
 \pagestyle{fancy} 				% Activar el nuevo estilo ignorando {book}
