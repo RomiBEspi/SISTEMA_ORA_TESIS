@@ -10,15 +10,15 @@ Posteriormente, se desarrollan los fundamentos teóricos y tecnológicos necesar
 Finalmente, la integración de los fundamentos teóricos, conceptuales y con la delimitación de los antecedentes con lecciones previamente aprendidas, se obtiene la base conceptual requerida para el posterior diseño, desarrollo y evaluación del prototipo en los capítulos subsiguientes. 
 
 \section{Antecedentes nacionales} 
-Como punto de partida, se toma como referencia el trabajo de grado realizado por \parencite{RiverosOrtiz2019}. Esta investigación abordó [describir brevemente el problema que abordó, ej.: la gestión y control del consumo de agua en la zona central]. En dicho trabajo, los autores propusieron [resumir el enfoque o solución, ej.: un sistema de monitoreo basado en microcontroladores X y lectura manual/cableada]. Entre sus principales hallazgos, se destacó [mencionar un resultado clave o conclusión].
+Como punto de partida, se toma como referencia el trabajo de grado realizado por \textcite{RiverosOrtiz2019}. Esta investigación abordó la gestión y control del consumo de agua a nivel país, tomando como principal fuente de información a funcionarios de la \gls{essap}. En dicho trabajo, los autores propusieron ''\emph{un prototipo para medición del consumo de los clientes de empresas suministradoras de agua, así como también el manejo de apertura o cierre de dicho suministro}'' \parencite{RiverosOrtiz2019} . Entre sus principales hallazgos, se destacó la importancia de la automatización de procesos repetitivos y manuales que a día de hoy se siguen implementando en el país, la captura de consumo de medidores de agua, situación que genera errores humanos y provoca insatisfacción de los usuarios por posibles alteraciones en la tarifa aplicada a sus facturas.
 
-Si bien este antecedente sienta una base fundamental en la institución para el estudio de [tema principal], presenta un enfoque orientado hacia sistemas centralizados sin comunicación inalámbrica o sin procesamiento en la nube con un alto nivel de seguridad de datos. Es precisamente en este punto donde la presente tesis se diferencia y complementa el marco existente, al proponer una solución IoT con transmisión en tiempo real e integración de software/hardware moderno orientado a las prestadoras de agua potable.
+Si bien este antecedente sienta una base fundamental en la institución para el estudio de sistemas automatizados mediante componentes \gls{iot}, presenta un enfoque orientado hacia sistemas centralizados sin comunicación inalámbrica o sin procesamiento en la nube con un alto nivel de seguridad de datos. Es precisamente en este punto donde la presente tesis se diferencia y complementa el marco existente, al proponer una solución IoT con transmisión en tiempo real e integración de software/hardware moderno orientado a las prestadoras de agua potable con limitantes espaciales.
 
 En Paraguay existen más de 2,500 Juntas de Saneamiento (asociaciones vecinales rurales que autogestionan su agua) \parencite{comunidadesWBG2012}. Al ser organizaciones independientes, muchas empresas de software locales les proveen sistemas privados de facturación y cobranza. Estos programas ayudan a los administradores locales a cargar lecturas de medidores de forma manual, emitir avisos y llevar la contabilidad del bombeo. Entre los más destacados se encuentran:
 \begin{itemize}
-	\item Sistema para aguaterías Ñamandú: "Un sistema de facturación ágil y sencillo para pequeñas y medianas empresas. Muy personalizable, multi-empresa y rápido. Apto para cualquier nivel de usuario, ajustable a su medida y a las necesidades que requiera. Soporte técnico constante. Multiplataforma, capaz de adaptarse a cualquier dispositivo." \parencite{ñamandu2026}.
-	\item Sistema ERP para Juntas de Saneamiento y Aguaterías: "está diseñado para ofrecer una solución integral que facilita el control de medidores, el catastro de usuarios, y la gestión de morosidad y estados de cuentas de clientes. Con una interfaz intuitiva, este software permite a las organizaciones del sector gestionar de manera eficiente sus operaciones, asegurando un servicio de calidad y una administración efectiva de los recursos." \parencite{sisERP}
-	\item Sis-Yua: "es un sistema de gestión y facturación pensado exclusivamente para Juntas de Saneamiento y Aguaterías Privadas. Reduce el trabajo manual, ordena tus procesos y te da el control total de tu aguatería desde un solo lugar." \parencite{sisYkua}
+	\item Sistema para aguaterías Ñamandú: ''\emph{Un sistema de facturación ágil y sencillo para pequeñas y medianas empresas. Muy personalizable, multi-empresa y rápido. Apto para cualquier nivel de usuario, ajustable a su medida y a las necesidades que requiera. Soporte técnico constante. Multiplataforma, capaz de adaptarse a cualquier dispositivo.}'' \parencite{ñamandu2026}.
+	\item Sistema ERP para Juntas de Saneamiento y Aguaterías: ''\emph{está diseñado para ofrecer una solución integral que facilita el control de medidores, el catastro de usuarios, y la gestión de morosidad y estados de cuentas de clientes. Con una interfaz intuitiva, este software permite a las organizaciones del sector gestionar de manera eficiente sus operaciones, asegurando un servicio de calidad y una administración efectiva de los recursos}'' \parencite{sisERP}.
+	\item Sis-Yua: ''\emph{es un sistema de gestión y facturación pensado exclusivamente para Juntas de Saneamiento y Aguaterías Privadas. Reduce el trabajo manual, ordena tus procesos y te da el control total de tu aguatería desde un solo lugar}'' \parencite{sisYkua}.
 \end{itemize}
 
 
@@ -34,27 +34,74 @@ Por ello, para la gestión del recurso o las redes de distribución, se han crea
 Como conclusión se observa que el país cuenta con organismos e instituciones decididas a implementar soluciones tecnológicas que permita a la ciudadanía tener datos de consumo hídrico a su consideración, buscando una administración más transparente con cada nueva iniciativa abordada. Si bien, cada esfuerzo los acerca a sistemas de información cada vez más fidedignos, los resultados obtenidos siguen manteniendo los procesos aislados.
 
 \section{Antecedentes internacionales}
-En contraste con los modelos existentes actualmente en Paraguay, los sistemas de medición de agua potable en otros países del mundo mantienen una gestión mucho más estricta y con implementaciones tecnológicas más sofisticadas y de mayor aporte para el sistema de información nacional e internacional. 
+En contraste con los modelos existentes actualmente en Paraguay, los sistemas de medición de agua potable en otros países del mundo mantienen una gestión mucho más estricta y con implementaciones tecnológicas más sofisticadas y de mayor aporte para el sistema de información global, como las mencionadas a continuación en países europeos.
 
+Una de las empresas más destacadas de este rubro es kamstrup, empresa danesa líder en medición de agua y energía con más de 75 años de experiencia en el sector de ingeniería de medición y análisis de resultados con el objetivo de optimizar los recursos naturales existentes \parencite{kamstrupQuienesSon}. Su portafolio abarca contadores ultrasónicos y sistemas IoT que integran lectura remota, analítica y servicios de soporte, contribuyendo a la eficiencia operativa frente a la escasez de agua potable \parencite{kamstrupResultados}. Kamstrup se posiciona como uno de los referentes más importantes para el presente proyecto, puesto que sus soluciones se basan en ingeniería de precisión con la incorporación de tecnologías \gls{iot}, con el fin de equilibrar las necesidades actuales con un recurso cada vez más escaso como el agua potable \parencite{kamstrupMedicionAgua}.
 
-kamstrup
-add group
+ADD Group es una empresa de nacionalidad Moldava, la cuál inició sus operaciones en 1992 y cuyo objetivo es la gestión eficiente de los recursos hídricos y eléctricos, a partir del Portafolio Corporativo de ADD Grup, se evidencia que la empresa se ha consolidado como un actor disruptivo en el sector de la gestión hídrica mediante el desarrollo de su tecnología de medición ultrasónica de alta precisión. La relevancia de la compañía radica en su capacidad para mitigar el problema del agua no facturada (Non-Revenue Water), un desafío crítico para las empresas de servicios públicos a nivel global. Al integrar sensores ultrasónicos avanzados sin partes móviles que sufren desgaste, sus dispositivos garantizan una precisión metrológica sostenida durante un ciclo de vida de hasta 16 años. Asimismo, su diferenciación competitiva se profundiza gracias a la incorporación de sistemas inteligentes de corte automatizado mediante válvulas integradas y conectividad robusta (como LoRaWAN y NB-IoT). Esto no solo optimiza la facturación y la detección en tiempo real de fugas o fraudes, sino que transforma los medidores tradicionales en nodos activos de una infraestructura de medición avanzada (AMI) orientada a la sostenibilidad y el consumo responsable \parencite{addgrup2026portfolio}.
+
+...
 
 \section{Bases teóricas y conceptuales}
+El avance tecnológico se ha convertido en parte indiscutible de la cotidianidad de los servicios utilizados a nivel global, los procesos manuales se vuelven obsoletos y se estipulan nuevos estándares para la gestión de los mismos.
+
+La tecnología seleccionada para este proyecto garantiza la integridad de los datos y la respuesta de los actuadores, permite dividir el proyecto en dos principios fundamentales, el software, representado por el sistema centralizado para el procesamiento de consumo y gestión del histórico de pagos, y el hardware, que involucra a los actuadores para la captación de los datos. 
 
 	\subsection{Marco conceptual}
+	...
+	
+	A continuación, se citan y conceptualizan las tecnologías contempladas.
 	
 	\subsection{Tecnologías y lenguajes utilizados}
+		\subsubsection{Oracle Database}
+		''\emph{Los servicios y productos de base de datos de Oracle ofrecen a los clientes versiones de Oracle Database optimizadas en costo y de alto rendimiento, el sistema de gestión de base de datos convergente y multimodelo líder en el mundo, así como bases de datos en memoria, NoSQL y MySQL. Oracle Autonomous Database, disponible de forma local a través de Oracle Cloud@Customer o en Oracle Cloud Infrastructure, permite a los clientes simplificar los entornos de bases de datos relacionales y reducir las cargas de trabajo de gestión}'' \parencite{OracleDB}.
 	
+		\subsubsection{Oracle Application Express}
+		''\emph{Oracle APEX es una plataforma de aplicaciones de inteligencia artificial empresarial para crear aplicaciones web y móviles seguras y escalables, con la confianza de miles de organizaciones, APEX impulsa sistemas que ejecutan operaciones comerciales principales todos los días. Con Oracle AI Database y Oracle Cloud Infrastructure, cada aplicación hereda confiabilidad, gobernanza y seguridad integradas. APEX ayuda a los desarrolladores a convertir ideas en aplicaciones listas para producción rápidamente, sin sacrificar el control ni el rendimiento}'' \parencite{OracleAPEX}.
+		
+		\subsubsection{API Rest}
+		\textcite{RedHatAPIRest} explica que una API es un conjunto de definiciones y protocolos que se utiliza para desarrollar e integrar los sistemas de software de las aplicaciones. Suele considerarse como el contrato entre el usuario y el proveedor de información, en el cual se establece el contenido que se necesita por parte del consumidor (la llamada) y el que requiere el productor (la respuesta). Por ejemplo, el diseño de una API de servicio meteorológico podría requerir que el usuario escribiera un código postal y que el productor diera una respuesta en dos partes: la primera sería la temperatura máxima y la segunda sería la mínima. En otras palabras, las API te permiten interactuar con una computadora o un sistema para obtener datos o ejecutar una función, de manera que el sistema comprenda la solicitud y la cumpla. 
+		
+		''\emph{Una API de REST es una interfaz de programación de aplicaciones (API) que sigue los principios de diseño del estilo de la arquitectura REST. REST significa transferencia de estado representacional y consiste en un conjunto de reglas y recomendaciones para diseñar una API web}'' \parencite{RedHatAPIRest}.
+		
+		\subsubsection{subtitulo}
+		''\emph{texto enfatizado}'' \parencite{bibid}.
+		
+		\subsubsection{subtitulo}
+		''\emph{texto enfatizado}'' \parencite{bibid}.
+		
+		\subsubsection{subtitulo}
+		''\emph{texto enfatizado}'' \parencite{bibid}.
+		
+		\subsubsection{subtitulo}
+		''\emph{texto enfatizado}'' \parencite{bibid}.
+		
+		\subsubsection{subtitulo}
+		''\emph{texto enfatizado}'' \parencite{bibid}.
+		
+		\subsubsection{subtitulo}
+		''\emph{texto enfatizado}'' \parencite{bibid}.
+		
 	\subsection{Hardware}
+		\subsubsection{subtitulo}
+		''\emph{texto enfatizado}'' \parencite{bibid}.
+		
+		\subsubsection{subtitulo}
+		''\emph{texto enfatizado}'' \parencite{bibid}.
+		
+		\subsubsection{subtitulo}
+		''\emph{texto enfatizado}'' \parencite{bibid}.
+		
+		\subsubsection{subtitulo}
+		''\emph{texto enfatizado}'' \parencite{bibid}.
 
-\section{Bases legales, Normativas y Éticas}
+\section{Bases legales, normativas y éticas}
 
-	\subsection{Normativas Nacionales}
+	\subsection{Normativas nacionales}
 
-	\subsection{Normativas Internacionales}
+	\subsection{Normativas internacionales}
 
-\section{Análisis de Factibilidad}
+\section{Análisis de factibilidad}
 
 
 \section{Matriz de riesgos TI / Seguridad}
