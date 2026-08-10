@@ -29,7 +29,7 @@ La \gls{essap} utiliza la excavación sin zanjas, \gls{phd}, tecnología moderna
 
 Así mismo, y en contraste con la \gls{essap}, cuya gestiones son privadas y dedicadas a sus usuarios, la \gls{senasa} cumple un papel más amplio, al centrarse en las labores de las prestadoras de agua potable de zonas alejadas, cuya gestión le resulta a la \gls{essap} imposible de cubrir por su lejanía del casco urbano, como las comisiones vecinales y las juntas de saneamiento de las diferentes compañías del país. Por ello, surgen proyectos como la \gls{unifam}, el cual es un sistema compacto y autónomo creado por Tigre Paraguay y apoyado por la \gls{senasa}, para purificar aguas residuales domésticas hasta en un 95 porciento, diseñado para hogares, escuelas y negocios sin acceso a redes de alcantarillado, entre sus mayores ventajas operativas resalta que no produce olores molestos, tiene bajo consumo de energía y no genera lodos excedentes que requieran constante atención \parencite{RevistaPLUS2026}. Aunque es una iniciativa conjunta bastante favorable para la complicada o nula infraestructura que se mantiene en zonas rurales del país, sigue siendo una solución que apoya el tratamiento del agua como bien hídrico, pero que no facilita la gestión de las prestadoras de servicio que deben brindar un servicio constante y mantener una administración transparente. 
 
-Por ello, para la gestión del recurso o las redes de distribución, se han creado sistemas que transforman los datos operativos en herramientas de toma de decisiones, como el \gls{sia} de Paraguay, lanzado de forma conjunta por el \gls{ine}, \gls{senasa} y el ente regulador \gls{erssan}. La cual es una gran base de datos centralizada que unifica estadísticas de calidad de agua, cobertura, brechas de saneamiento y necesidades críticas por región, permite a administradores públicos visualizar mapas de calor para priorizar dónde financiar nuevos pozos o redes de tuberías \parencite{iniciativaINE2022}, lo cual es posible gracias a los \gls{scada}, una herramienta de software y hardware usada para controlar procesos industriales a distancia, cuyo componentes principales son la \gls{hmi}, \gls{plc} y las redes de comunicación. Así también se menciona al Sistema de Gestión de Ordenes de Ejecución de Obras de Abastecimiento de Agua Potable, bajo la modalidad de contratos abiertos, este sistema permitirá, a partir de una evaluación técnica de las localidades, obtener un diagnóstico preciso de las necesidades \parencite{nuevoSistemaSENASA2026}.
+Por ello, para la gestión del recurso o las redes de distribución, se han creado sistemas que transforman los datos operativos en herramientas de toma de decisiones, como el \gls{sia} de Paraguay, lanzado de forma conjunta por el \gls{ine}, \gls{senasa} y el ente regulador \gls{erssan}. La cual es una gran base de datos centralizada que unifica estadísticas de calidad de agua, cobertura, brechas de saneamiento y necesidades críticas por región, permite a administradores públicos visualizar mapas de calor para priorizar dónde financiar nuevos pozos o redes de tuberías \parencite{iniciativaINE2022}, lo cual es posible gracias a los \gls{scada}, herramientas de software y hardware usadas para controlar procesos industriales a distancia, cuyo componentes principales son la \gls{hmi}, \gls{plc} y las redes de comunicación. Así también se menciona al Sistema de Gestión de Ordenes de Ejecución de Obras de Abastecimiento de Agua Potable, bajo la modalidad de contratos abiertos, este sistema permitirá, a partir de una evaluación técnica de las localidades, obtener un diagnóstico preciso de las necesidades \parencite{nuevoSistemaSENASA2026}.
 
 Como conclusión se observa que el país cuenta con organismos e instituciones decididas a implementar soluciones tecnológicas que permita a la ciudadanía tener datos de consumo hídrico a su consideración, buscando una administración más transparente con cada nueva iniciativa abordada. Si bien, cada esfuerzo los acerca a sistemas de información cada vez más fidedignos, los resultados obtenidos siguen manteniendo los procesos aislados.
 
@@ -40,67 +40,147 @@ Una de las empresas más destacadas de este rubro es kamstrup, empresa danesa l�
 
 ADD Group es una empresa de nacionalidad Moldava, la cuál inició sus operaciones en 1992 y cuyo objetivo es la gestión eficiente de los recursos hídricos y eléctricos, a partir del Portafolio Corporativo de ADD Grup, se evidencia que la empresa se ha consolidado como un actor disruptivo en el sector de la gestión hídrica mediante el desarrollo de su tecnología de medición ultrasónica de alta precisión. La relevancia de la compañía radica en su capacidad para mitigar el problema del agua no facturada (Non-Revenue Water), un desafío crítico para las empresas de servicios públicos a nivel global. Al integrar sensores ultrasónicos avanzados sin partes móviles que sufren desgaste, sus dispositivos garantizan una precisión metrológica sostenida durante un ciclo de vida de hasta 16 años. Asimismo, su diferenciación competitiva se profundiza gracias a la incorporación de sistemas inteligentes de corte automatizado mediante válvulas integradas y conectividad robusta (como LoRaWAN y NB-IoT). Esto no solo optimiza la facturación y la detección en tiempo real de fugas o fraudes, sino que transforma los medidores tradicionales en nodos activos de una infraestructura de medición avanzada (AMI) orientada a la sostenibilidad y el consumo responsable \parencite{addgrup2026portfolio}.
 
-...
+Ambas empresas cuentan con presencia en latinoamérica, sin embargo, Kamstrup no cuenta con una sede física propia en Paraguay, su presencia comercial y técnica en el país se realiza a través de su red de distribuidores autorizados, los cuales atienden los mercados de agua, electricidad y submetering en países vecinos \parencite{kamstrupDistribuidores}. Por otra parte, la introducción y el despliegue de los productos de ADD Grup (especialmente sus tecnologías de medición inteligente ADDRA) se manejan principalmente a nivel de proyectos de software, con su aplicación de monitoreo disponible para su descarga en la Play Store, si bien su infraestructura esta dedicada al sector público a través de distribuidores corporativos de tecnología, orientados a las empresas estatales de servicios y al sector industrial, no hay ninguna noticia existente que mencione que entes como \gls{ande} o \gls{essap} utilicen sus medidores.
 
 \section{Bases teóricas y conceptuales}
-El avance tecnológico se ha convertido en parte indiscutible de la cotidianidad de los servicios utilizados a nivel global, los procesos manuales se vuelven obsoletos y se estipulan nuevos estándares para la gestión de los mismos.
-
-La tecnología seleccionada para este proyecto garantiza la integridad de los datos y la respuesta de los actuadores, permite dividir el proyecto en dos principios fundamentales, el software, representado por el sistema centralizado para el procesamiento de consumo y gestión del histórico de pagos, y el hardware, que involucra a los actuadores para la captación de los datos. 
+El avance tecnológico se ha convertido en parte indiscutible de la cotidianidad de los servicios utilizados a nivel global, los procesos manuales se vuelven obsoletos y se estipulan nuevos estándares para la gestión de los mismos. 
 
 	\subsection{Marco conceptual}
-	...
+	La tecnología seleccionada para este proyecto garantiza la integridad de los datos y la respuesta de los actuadores, permite dividir el proyecto en dos principios fundamentales, el software, representado por el sistema centralizado para el procesamiento de consumo y gestión del histórico de pagos, y el hardware, que involucra a los actuadores para la captación de los datos.
 	
 	A continuación, se citan y conceptualizan las tecnologías contempladas.
 	
-	\subsection{Tecnologías y lenguajes utilizados}
+	%\subsection{Tecnologías y lenguajes utilizados}
+	\subsection{Software}
 		\subsubsection{Oracle Database}
 		''\emph{Los servicios y productos de base de datos de Oracle ofrecen a los clientes versiones de Oracle Database optimizadas en costo y de alto rendimiento, el sistema de gestión de base de datos convergente y multimodelo líder en el mundo, así como bases de datos en memoria, NoSQL y MySQL. Oracle Autonomous Database, disponible de forma local a través de Oracle Cloud@Customer o en Oracle Cloud Infrastructure, permite a los clientes simplificar los entornos de bases de datos relacionales y reducir las cargas de trabajo de gestión}'' \parencite{OracleDB}.
 	
 		\subsubsection{Oracle Application Express}
 		''\emph{Oracle APEX es una plataforma de aplicaciones de inteligencia artificial empresarial para crear aplicaciones web y móviles seguras y escalables, con la confianza de miles de organizaciones, APEX impulsa sistemas que ejecutan operaciones comerciales principales todos los días. Con Oracle AI Database y Oracle Cloud Infrastructure, cada aplicación hereda confiabilidad, gobernanza y seguridad integradas. APEX ayuda a los desarrolladores a convertir ideas en aplicaciones listas para producción rápidamente, sin sacrificar el control ni el rendimiento}'' \parencite{OracleAPEX}.
 		
+		\subsubsection{Oracle Cloud Free Tier}
+		''\emph{permite registrarse en una cuenta de Oracle Cloud que ofrece una serie de servicios Always Free y una prueba gratuita con US\$300 de crédito gratuito para usar en todos los servicios elegibles de Oracle Cloud Infrastructure por hasta 30 días. Los servicios Always Free están disponibles por un período de tiempo ilimitado. Los servicios de prueba gratuita se pueden utilizar hasta que se consuman sus US\$300 de créditos gratuitos o hayan expirado los 30 días, lo que ocurra primero.}'' \parencite{OracleCloudFreeTier}.
+		
 		\subsubsection{API Rest}
 		\textcite{RedHatAPIRest} explica que una API es un conjunto de definiciones y protocolos que se utiliza para desarrollar e integrar los sistemas de software de las aplicaciones. Suele considerarse como el contrato entre el usuario y el proveedor de información, en el cual se establece el contenido que se necesita por parte del consumidor (la llamada) y el que requiere el productor (la respuesta). Por ejemplo, el diseño de una API de servicio meteorológico podría requerir que el usuario escribiera un código postal y que el productor diera una respuesta en dos partes: la primera sería la temperatura máxima y la segunda sería la mínima. En otras palabras, las API te permiten interactuar con una computadora o un sistema para obtener datos o ejecutar una función, de manera que el sistema comprenda la solicitud y la cumpla. 
 		
 		''\emph{Una API de REST es una interfaz de programación de aplicaciones (API) que sigue los principios de diseño del estilo de la arquitectura REST. REST significa transferencia de estado representacional y consiste en un conjunto de reglas y recomendaciones para diseñar una API web}'' \parencite{RedHatAPIRest}.
 		
-		\subsubsection{subtitulo}
-		''\emph{texto enfatizado}'' \parencite{bibid}.
+		%\subsubsection{subtitulo}
+		%''\emph{texto enfatizado}'' \parencite{bibid}.
 		
-		\subsubsection{subtitulo}
-		''\emph{texto enfatizado}'' \parencite{bibid}.
+		%\subsubsection{subtitulo}
+		%''\emph{texto enfatizado}'' \parencite{bibid}.
 		
-		\subsubsection{subtitulo}
-		''\emph{texto enfatizado}'' \parencite{bibid}.
+		%\subsubsection{subtitulo}
+		%''\emph{texto enfatizado}'' \parencite{bibid}.
 		
-		\subsubsection{subtitulo}
-		''\emph{texto enfatizado}'' \parencite{bibid}.
+		%\subsubsection{subtitulo}
+		%''\emph{texto enfatizado}'' \parencite{bibid}.
 		
-		\subsubsection{subtitulo}
-		''\emph{texto enfatizado}'' \parencite{bibid}.
-		
-		\subsubsection{subtitulo}
-		''\emph{texto enfatizado}'' \parencite{bibid}.
+		%\subsubsection{subtitulo}
+		%''\emph{texto enfatizado}'' \parencite{bibid}.
 		
 	\subsection{Hardware}
-		\subsubsection{subtitulo}
-		''\emph{texto enfatizado}'' \parencite{bibid}.
+		\subsubsection{Raspberry Pi}
+		Raspberry Pi es el nombre de una serie de computadoras de placa única fabricadas por la Fundación Raspberry Pi, una organización benéfica del Reino Unido que tiene como objetivo educar a las personas en informática y crear un acceso más fácil a la educación informática. ''\emph{Raspberry Pi es una computadora muy barata que ejecuta Linux, pero también proporciona un conjunto de pines GPIO (entrada/salida de propósito general), lo que le permite controlar componentes electrónicos para computación física y explorar tecnología \gls{iot}}'' \parencite{RedHatRaspberryPi}.
 		
-		\subsubsection{subtitulo}
-		''\emph{texto enfatizado}'' \parencite{bibid}.
+		\subsubsection{Electroválvula}
+		''\emph{Una electroválvula es un dispositivo que controla el flujo de agua mediante una señal eléctrica, permitiendo abrir o cerrar automáticamente el paso del fluido en sistemas de riego y distribución}'' \parencite{electrovalvula}.
 		
-		\subsubsection{subtitulo}
-		''\emph{texto enfatizado}'' \parencite{bibid}.
+		\subsubsection{Caudalimetro}
+		''\emph{Un caudalímetro es un instrumento de medida para la medición de caudal o gasto volumétrico de un fluido o para la medición del gasto másico y suele colocarse en línea con la tubería que transporta el fluido}'' \parencite{iAguaCaudalimetro}.
 		
-		\subsubsection{subtitulo}
-		''\emph{texto enfatizado}'' \parencite{bibid}.
+		%\subsubsection{subtitulo}
+		%''\emph{texto enfatizado}'' \parencite{bibid}.
 
 \section{Bases legales, normativas y éticas}
+A continuación, se presenta el sustento legal y normativo que regula la implementación del sistema propuesto. Esta sección aborda, en primer lugar, el marco jurídico nacional que establece las directrices locales para la gestión del servicio y la protección del usuario; y, en segundo lugar, las normativas y estándares internacionales que fijan los parámetros técnicos, de telecomunicaciones y de calidad del hardware y software utilizados.
 
 	\subsection{Normativas nacionales}
-
+		\subsubsection{Constitución Nacional}
+		En el ápice del marco jurídico nacional, la \textcite{constitucion1992} fundamenta la necesidad de contar con sistemas eficientes de agua potable a través de una triple dimensión:
+		\begin{itemize}
+			\item Como derecho humano y de salud pública, al establecer en sus Arts. 6°, 7° y 68° el deber del Estado de garantizar la calidad de vida, un ambiente saludable y la salud comunitaria a través de servicios básicos.
+			\item Como recurso estratégico estatal, mediante el Art. 112°, que determina el dominio del Estado sobre los recursos hídricos naturales.
+			\item Como competencia de gestión territorial, en sus Arts. 163° y 168°, los cuales atribuyen a los gobiernos departamentales y municipales la responsabilidad de organizar, regular y fiscalizar la provisión y distribución de agua potable local y regional.
+		\end{itemize}
+		
+		Dichos artículos son citados a continuación:
+		
+		''\emph{El Estado también fomentará la investigación sobre los factores de población y sus vínculos con el desarrollo económico social, con la preservación del ambiente y con la calidad de vida de los habitantes.}'' \parencite[Art. 6]{constitucion1992}
+		
+		''\emph{Constituyen objetivos prioritarios de interés social la preservación, la conservación, la recomposición y el mejoramiento del ambiente, así como su conciliación con el desarrollo humano integral.}'' \parencite[Art. 7]{constitucion1992}
+		
+		''\emph{Las actividades susceptibles de producir alteración ambiental serán reguladas por la ley. Asimismo, ésta podrá restringir o prohibir aquellas que califique peligrosas.}'' \parencite[Art. 8]{constitucion1992}
+		
+		''\emph{Toda persona está obligada a someterse a las medidas sanitarias que establezca la ley, dentro del respeto a la dignidad humana. }''	\parencite[Art. 68]{constitucion1992}
+		
+		''\emph{Corresponde al Estado el dominio de los hidrocarburos, minerales sólidos, líquidos y gaseosos que se encuentre en estado natural en el territorio de la República, con excepción de las sustancias pétreas, terrosas y calcáreas.
+		El Estado podrá otorgar concesiones a personas o empresas públicas o privadas, mixtas, nacionales o extranjeras, para la prospección, la exploración, la investigación, el cateo o la explotación de yacimientos, por tiempo limitado.}'' \parencite[Art. 112]{constitucion1992}
+		
+		''\emph{Es de competencia del gobierno departamental: 1. coordinar sus actividades con las de las distintas municipalidades del departamento; organizar los servicios departamentales comunes, tales como obras públicas, provisión de energía, de agua potable y los demás que afecten conjuntamente a más de un Municipio, así como promover las asociaciones de cooperación entre ellos}'' \parencite[Art. 163]{constitucion1992}
+		
+		''\emph{Serán atribuciones de las municipalidades, en su jurisdicción territorial y con arreglo a la ley: 2. la administración y la disposición de sus bienes}'' \parencite[Art. 168]{constitucion1992}
+		
+		Así mismo la \textcite{constitucion1992} establece derechos fundamentales, la privacidad, intimidad y el acceso a información como garantías constitucionales, las cuales se enmarcan en los siguientes artículos: 
+		
+		''\emph{text}'' \parencite[Art. ]{constitucion1992}
+		
+		''\emph{text}'' \parencite[Art. ]{constitucion1992}
+		
+		''\emph{text}'' \parencite[Art. ]{constitucion1992}
+		
+		\subsubsection{Leyes Sectoriales}
+			\begin{itemize}
+				\item Sector de recursos hídricos y agua potable:
+				
+					''\emph{La presente Ley tiene por objeto regular la gestión sustentable e integral de todas las aguas y los territorios que la producen, cualquiera sea su ubicación, estado físico o su ocurrencia natural dentro del territorio paraguayo, con el fin de hacerla social, económica y ambientalmente sustentable para las personas que habitan el territorio de la República del Paraguay.}'' \parencite[Cap. I. Art. 1]{ley3239}
+					
+					''\emph{El uso y el aprovechamiento de los recursos hídricos serán regulados por el Estado, dentro del marco de la Ley, en función de la soberanía de la Nación y atendiendo los intereses sanitarios, sociales, ambientales y económicos del país, privilegiando la sustentabilidad de los recursos y respetando la prelación de usos de los mismos.}'' \parencite[Cap. IV. Art. 7]{ley3239}
+					
+					''\emph{La autoridad de los recursos hídricos establecerá el Registro Nacional de Recursos Hídricos a fin de conocer y administrar la demanda de recursos hídricos en el territorio nacional. En el Registro deberán inscribirse todas las personas físicas y jurídicas, de derecho público y privado, que se encuentren en posesión de recursos hídricos, o con derechos de uso y aprovechamiento o que realicen actividades conexas a los recursos hídricos.}'' \parencite[Cap. V. Art. 11]{ley3239}
+					
+					''\emph{El uso de los recursos hídricos o sus cauces sólo podrá otorgarse mediante un permiso o una concesión. El permiso y la concesión serán los únicos títulos idóneos para el uso de los recursos hídricos regulados por esta Ley, así como sus cauces. Por lo tanto, queda prohibida la utilización de los cauces hídricos y/o el vertido a estos sin contar con permiso o concesión. La utilización de los recursos hídricos para la prestación de los servicios de agua potable y alcantarillado sanitario se regirá por las normas de la Ley Nº 1614/00 “GENERAL DEL MARCO REGULATORIO Y TARIFARIO DEL SERVICIO PUBLICO DE PROVISION DE AGUA POTABLE Y ALCANTARILLADO SANITARIO PARA LA REPUBLICA DEL PARAGUAY”. Sólo podrá otorgarse concesiones y permisos para la prestación de los servicios de agua potable y alcantarillado sanitario en función de la disponibilidad del recurso determinado por el Balance Hídrico Nacional y el cupo que le asigne la autoridad de los recursos hídricos. La utilización de las aguas para los fines previstos en el Artículo 15 de la presente Ley no estará sujeta a ningún permiso o concesión.}'' \parencite[Cap. X. Art. 32]{ley3239}
+					
+					''\emph{La Provisión de Agua Potable: implica la captación y tratamiento de agua cruda, almacenaje, transporte, conducción, distribución y comercialización de agua potable y la disposición  de los residuos de tratamiento.
+					Alcantarillado Sanitario: implica la recolección, conducción, tratamiento, disposición final y comercialización de las aguas residuales, y la disposición  de los residuos  del tratamiento.}'' \parencite[Cap. I. Art. 2]{ley1614}
+					
+					''\emph{Creación. Créase el Ente Regulador de Servicios Sanitarios (ERSSAN), que es una entidad autárquica, con personería jurídica, dependiente jerárquicamente del Poder Ejecutivo, cuya competencia, facultades y conformación se determinan en la presente ley. Tendrá su domicilio en la ciudad de Asunción y podrá establecer delegaciones en los lugares donde las circunstancias lo requieran.}'' \parencite[Cap. II. Art. 8]{ley1614}
+						
+					''\emph{Facultades y obligaciones. El ERSSAN tiene como finalidad regular la prestación del servicio,  supervisar el nivel de calidad y de eficiencia del servicio,  proteger los intereses de la comunidad y de los usuarios, controlar y verificar la correcta aplicación de las disposiciones vigentes en lo que corresponda a su competencia. A tal efecto, tiene las facultades y obligaciones que se desarrollan a continuación y puede dictar normas de carácter general o particular destinadas a ordenar, orientar, controlar y sancionar las conductas de los prestadores, usuarios o terceros comprendidos y del titular delegado afectados al servicio.}'' \parencite[Cap. II. Art. 10]{ley1614}
+					
+					''\emph{Tasa retributiva. Créase una tasa retributiva del servicio que establecerá anualmente el ERSSAN, cuyo importe será abonado por los usuarios y percibida a través de los prestadores. Esta tasa será incluida en la facturación individual que se efectúe a los usuarios y deberá ser discriminada de acuerdo con las especificaciones que establezca el ERSSAN. La tasa, no podrá superar en ningún caso el 2\% (dos por ciento) de cada facturación por el importe retributivo del servicio, excluidos impuestos, tasas, y contribuciones que afecten la prestación del servicio.}'' \parencite[Cap. II. Art. 22]{ley1614}
+					
+					''\emph{Exclusividad en la prestación. a) la prestación del servicio en cada zona concesionada o permisionada sólo podrá ser realizada por los prestadores expresamente autorizados según las previsiones de esta ley. El ERSSAN o el titular del servicio, de oficio  o a pedido del prestador autorizado, podrá impedir la construcción por terceros de obras relativas al servicio en la zona concesionada o permisionada, y disponer el cese inmediato de la prestación del servicio en los casos no autorizados, salvo aquellos relacionados estrictamente para el consumo no humano en inmuebles privados; y, b) los prestadores privados realizarán exclusivamente las actividades directamente vinculadas con la prestación del servicio, y las demás que expresamente se admitan en el Marco Regulatorio. Los prestadores públicos que realizaren simultáneamente otras actividades, además del servicio, deberán llevar los registros contables y sistemas específicos de información integrados que permitan gestionar y controlar la prestación del servicio.}'' \parencite[Cap. III. Art. 33]{ley1614}
+					
+				\item Sector de Telecomunicaciones y Hardware:
+					
+					''\emph{Los prestadores de servicios básicos tienen derecho a efectuar las instalaciones correspondientes en o a través de inmuebles pertenecientes a particulares.}'' \parencite[Cap. I. Art. 24]{ley642}
+					
+					''\emph{La emisión y la propagación de señales de comunicación radioeléctrica son de dominio público del Estado. Se asegurará, en igualdad de oportunidades, el libre acceso al aprovechamiento del espectro radioeléctrico, sin más límites que los impuestos por los convenios internacionales ratificados por la República del Paraguay, y las normas técnicas vigentes en la materia. }'' \parencite[Cap. I. Art. 27]{ley642}
+					
+					''\emph{Se consideran servicios privados de telecomunicaciones aquellos servicios establecidos por una persona física o jurídica para satisfacer sus propias necesidades de comunicación dentro del territorio nacional.}'' \parencite[Cap. II. Art. 52]{ley642}
+					
+				\item Sector de Tecnología, Datos y Software
+				
+					
+				
+				\item Metrología y Calidad de Medidores
+				
+						
+				
+			\end{itemize}
+		\subsubsection{Resoluciones/Decretos}
+		
+		
 	\subsection{Normativas internacionales}
-
+		\subsubsection{Normas ISO/IEC}
+		
+		
+		\subsubsection{Estándares}
+		
+		
 \section{Análisis de factibilidad}
 
 
