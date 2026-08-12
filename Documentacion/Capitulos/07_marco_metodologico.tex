@@ -1,30 +1,44 @@
 \chapter{Marco Metodológico} % Capitulo 3
 %\addcontentsline{toc}{chapter}{Marco Metodológico} % <-- indice
 
-breve teoria de introduccion a los antecedentes y su segmentacion en internacioneles y nacionales 
+El presente capítulo describe el enfoque metodológico utilizado para el desarrollo de la investigación y del sistema propuesto. En este apartado se establecen el tipo, nivel y diseño de la investigación, así como la población, muestra, técnicas de muestreo, técnicas e instrumentos de recolección de datos, métodos de procesamiento y análisis de la información, y fuentes utilizadas. 
 
 \section{Tipo de investigación} 
+La investigación de la presente tesis corresponde a una aplicada, ya que busca resolver un problema concreto mediante el análisis, diseño, desarrollo, implementación y validación de una solución tecnológica aplicada en un entorno delimitado y en determinada condiciones.
 
-Git es un sistema de control de versiones distribuido \parencite{git2024}.
+La investigación tendrá enfoque mixto, debido a que contempla la combinación del enfoque cuantitativo y cualitativo. El enfoque cuantitativo se utiliza cuando se recolectan y analizan datos numéricos, por ejemplo, encuestas, métricas de uso, tiempos de proceso o indicadores de eficiencia. El enfoque cualitativo se aplica cuando se analizan percepciones, necesidades, opiniones o procesos mediante entrevistas, observación o análisis documental. El enfoque mixto combina ambos tipos de información, en determinadas circunstancias que permiten definir la metodología aplicada para la realización del proyecto. 
 
-GitHub proporciona servicios de alojamiento de repositorios \parencite{github2024}.
+Es así que, la captación de datos se define en tres Grupos:
 
+\begin{itemize}
+	\item Grupo 1: Entrevista con un representante del \gls{erssan}, en su efecto, el Abg. Juan Leiva Bozzo.
+	\item Grupo 2: Entrevista con los representantes administrativos de las diferentes prestadoras de agua potable de la ciudad de Luque.
+	\item Grupo 3: Encuesta a los usuarios finales de las diferentes comunidades asociadas a las mencionadas prestadoras de servicio de agua potable.
+\end{itemize}
+
+De esta forma, los grupos 1 y 2 de la investigación se enmarcan como cualitativos, al implicar un análisis de las perspectivas de los entrevistados  y su enfoque en cuanto sus experiencias en la gestión de prestadoras de servicio de agua potable. El Grupo 3 es de tipo cuantitativo, debido a que se busca cuantificar porcentualmente la inclinación de la muestra hacia determinados comportamientos en la adquisición de servicios relacionados a su consumo de agua potable.
 
 \section{Nivel de conocimiento}
-kamstrup
-add group
+El nivel de conocimiento de la investigación es descriptivo y propositivo. Es descriptivo porque permite caracterizar la situación actual, identificar los procesos involucrados, las necesidades de los usuarios, las limitaciones existentes y los requerimientos del sistema. Es propositivo porque, a partir del diagnóstico realizado, se plantea el diseño y desarrollo de una solución tecnológica orientada a mejorar la gestión, automatización, trazabilidad o disponibilidad de la información.
 
 \section{Diseño de la investigación}
-
+El diseño de la investigación es no experimental, transversal, de campo y documental, complementado con un enfoque de desarrollo tecnológico. Es no experimental porque no se manipulan variables, sino que se analiza la situación actual tal como ocurre en su contexto natural. Es transversal porque la recolección de datos se realiza en un periodo específico. Es de campo porque se obtiene información directa de los usuarios y clientes involucrados. Es documental porque se analizan fuentes bibliográficas, normativas, técnicas y antecedentes relacionados con el problema. Finalmente, se considera de desarrollo tecnológico porque la investigación incluye el diseño, construcción, implementación y validación de una solución informática.
 
 \section{Población}
+La población de la investigación está conformada por los usuarios finales y organizaciones administrativas relacionadas directa o indirectamente al problema objeto de estudio. Estos grupos son relevantes porque permiten identificar necesidades, validar requerimientos, analizar procesos actuales y evaluar la pertinencia de la solución tecnológica propuesta.
 
 	\subsection{Población B2B}
 
+	\subsection{Población B2C}
 
 \section{Muestra}
+La muestra esta conformada por un grupo seleccionado de usuarios y representantes administrativos, actores vinculados directamente al problema de investigación. La selección se realizó considerando criterios de acceso, experiencia, participación en el proceso, conocimiento del problema y capacidad para aportar información relevante al diseño y validación de la solución tecnológica.
+
+El primer representante administrativo es el Abg. Juan Leiva Bozzo, Director de Gabinete del Comité de Administración del \gls{erssan}. En entrevista evidenciada por el anexo \ref{fig:cons_infor_abg_juan_leiva}
 
 	\subsection{Muestra B2B}
+
+	\subsection{Muestra B2C}
 
 \section{Técnicas de muestreo}
 
@@ -42,10 +56,159 @@ add group
 \section{Requerimientos funcionales y no funcionales}
 
 	\subsection{Requerimientos funcionales}
+		\subsubsection{Gestión de usuarios}
+		\begin{itemize}
+			\item RF-01: El sistema debe permitir registrar usuarios del sistema.
+			\item RF-02: El sistema debe permitir autenticación mediante usuario y contraseña.
+			\item RF-03: El sistema debe permitir asignar roles de acceso a los usuarios (administrador,
+			operador, consulta).
+			\item RF-04: El sistema debe permitir modificar los datos de los usuarios.
+			\item RF-05: El sistema debe permitir desactivar usuarios del sistema.
+			\item RF-06: El sistema debe permitir asociar usuarios a medidores.
+		\end{itemize}
+		
+		\subsubsection{Gestión de personas}
+		\begin{itemize}
+			\item RF-07: El sistema debe permitir registrar personas en una tabla centralizada.
+			\item RF-08: El sistema debe permitir asignar uno o varios roles a una persona.
+			\item RF-09: El sistema debe permitir actualizar los datos de las personas.
+			\item RF-10: El sistema debe permitir consultar la lista de personas registradas.
+			\item RF-11: El sistema debe permitir cambiar el rol de una persona sin duplicar su registro.
+		\end{itemize}
+		
+		\subsubsection{Monitoreo de consumo de agua}
+		\begin{itemize}
+			\item RF-12: El sistema debe permitir recepcionar datos de consumo.
+			\item RF-13: El sistema debe permitir almacenar los datos de consumo.
+			\item RF-14: El sistema debe permitir visualizar los datos de consumo por usuario.
+			\item RF-15: El sistema debe permitir actualizar el consumo por fecha de consumo.
+		\end{itemize}
+		
+		\subsubsection{Comprobante Digital}
+		\begin{itemize}
+			\item RF-16: El sistema debe calcular automáticamente el consumo en base a una tarifa estipulada.
+			\item RF-17: El sistema debe generar automáticamente el comprobante pendiente de pago mensual para cada usuario.
+			\item RF-18: El sistema debe permitir consultar el histórico de comprobantes a cada usuario.
+		\end{itemize}
+		
+		\subsubsection{Gestión de pagos}
+		\begin{itemize}
+			\item RF-19: El sistema debe integrarse con una pasarela de pagos.
+			\item RF-20: El sistema debe registrar los pagos hechos.
+			\item RF-21: El sistema debe permitir consultar el histórico de pagos a cada usuario.
+		\end{itemize}
+		
+		\subsubsection{Corte automático del servicio}
+		\begin{itemize}
+			\item RF-22: El sistema debe calcular los plazos de mora.
+			\item RF-23: El sistema debe activar el corte en base a los plazos de mora.
+			\item RF-24: El sistema debe permitir reactivar el servicio tras la detección de pago de deuda.
+		\end{itemize}
+		
+		\subsubsection{Notificaciones}
+		\begin{itemize}
+			\item RF-25: El sistema debe notificar los pagos hechos a los usuarios.
+			\item RF-26: El sistema debe notificar las deudas acumuladas a los usuarios.
+			\item RF-27: El sistema debe notificar el corte de suministro por impago a los usuarios.
+			\item RF-28: El sistema debe notificar la activación del servicio tras pago a los usuarios.
+		\end{itemize}
 
 	\subsection{Requerimientos no funcionales}
+		\subsubsection{Rendimiento}
+		\begin{itemize}
+			\item RNF-01 El sistema debe responder a las consultas en menos de 5 segundos.
+			\item RNF-02 El sistema debe soportar al menos 80 usuarios concurrentes.
+			\item RNF-03 El sistema debe poder gestionar más de 500 usuarios registrados.
+		\end{itemize}
+		
+		\subsubsection{Seguridad}
+		\begin{itemize}
+			\item RNF-04 El sistema debe autenticar a los usuarios antes de permitir el acceso.
+			\item RNF-05 El sistema debe aplicar control de acceso basado en roles.
+			\item RNF-06 Los datos de cada empresa deben estar aislados mediante un identificador de empresa.
+		\end{itemize}
+		
+		\subsubsection{Usabilidad}
+		\begin{itemize}
+			\item RNF-07 El sistema debe ser accesible desde navegadores web modernos.
+			\item RNF-08 La interfaz debe minimizar el uso de scroll mediante el uso de tarjetas, pestañas y ventanas modales.
+			\item RNF-09 Las pantallas deben ser intuitivas para usuarios sin conocimientos técnicos.
+		\end{itemize}
+		
+		\subsubsection{Disponibilidad}
+		\begin{itemize}
+			\item RNF-10 El sistema debe estar disponible al menos el 90\% del tiempo.
+			\item RNF-11 El sistema debe permitir realizar copias de seguridad periódicas de la base de datos.
+		\end{itemize}
+		
+		\subsubsection{Escalabilidad}
+		\begin{itemize}
+			\item RNF-12 El sistema debe permitir agregar nuevas empresas sin afectar el rendimiento.
+			\item RNF-13 El sistema debe soportar el crecimiento del número de usuarios y conexiones.
+		\end{itemize}
+		
+		\subsubsection{Mantenibilidad}
+		\begin{itemize}
+			\item RNF-14 El sistema debe permitir realizar actualizaciones sin afectar la integridad de los datos.
+			\item RNF-15 El sistema debe seguir una arquitectura modular que facilite futuras mejoras.
+		\end{itemize}
+		
+		\subsubsection{Compatibilidad}
+		\begin{itemize}
+			\item RNF-16 El sistema debe ser compatible con Oracle Database.
+			\item RNF-17 El sistema debe ser implementado utilizando Oracle APEX.
+		\end{itemize}
 	
 \section{Plan de actividades}
+El proyecto estará dividido en fases de desarrollo, buscando una meta determinada en
+cada uno de ellos:
+
+	\subsection{Fase 1: Prototipo local}
+	Meta: Poder convertir la lectura de la electroválvula en litros reales, medibles
+	almacenados en la base de datos.
+	Involucra:
+	\begin{itemize}
+		\item RaspberryPi + electroválvula + caudalímetro.
+		\item Envío de datos a API local.
+		\item Guardar lectura en oracle.
+		\item Dashboard básico en apex.
+	\end{itemize}
+	
+	\subsection{Fase 2: Comprobante Digital}
+	Meta: poder convertir los litros en guaraníes expresados en un comprobante.
+	Involucra:
+	\begin{itemize}
+		\item Cálculo automático de consumo.
+		\item Generación de comprobante digital.
+	\end{itemize}
+	
+	\subsection{Fase 3: Corte automático del suministro}
+	Meta: controlar la electroválvula en base a la lógica de corte del negocio.
+	Involucra:
+	\begin{itemize}
+		\item Lógica de suspensión del suministro.
+		\item Control de electroválvula.
+		\item Logs de eventos.
+	\end{itemize}
+	
+	\subsection{Fase 4: Pagos Reales}
+	Meta: integrar una red de pagos con el sistema y poder realizar pagos reales.
+	Involucra:
+	\begin{itemize}
+		\item Integración de red de pagos.	
+		\item Webhook.
+		\item Confirmaciones de pago.
+	\end{itemize}
+	
+	\subsection{Fase 5: Puesta en producción}
+	Meta: Demostrar el funcionamiento completo de todo el sistema.
+	Involucra:
+	\begin{itemize}
+		\item Seguridad.
+		\item Monitoreo.
+		\item Redundancias.
+		\item Backups.
+	\end{itemize}
 
 \section{Cronograma o diagrama de gantt}
 
