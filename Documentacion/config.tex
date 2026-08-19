@@ -27,7 +27,7 @@
 \setlength{\parindent}{0.27in} 	% sangría del párrafo (0.27 pulgadas o ~0.68 cm)
 \setlength{\parskip}{0pt} 		% Evita espacios extras entre párrafos
 
-% APA 7 - Sin separación automática
+% ---- APA 7 - Sin separación automática -------
 \hyphenpenalty=7000
 \exhyphenpenalty=7000
 \tolerance=1500
@@ -75,6 +75,15 @@
 	textfont=it					% cursiva "Nota."
 }
 \newcommand{\thead}[1]{\textbf{#1}}
+
+% --- NUMERACIÓN SIMPLE DE FIGURAS Y TABLAS ---
+\usepackage{chngcntr}
+
+\counterwithout{figure}{chapter}
+\counterwithout{table}{chapter}
+
+\renewcommand{\thefigure}{\arabic{figure}}
+\renewcommand{\thetable}{\arabic{table}}
 
 % --- CONFIGURACIÓN DE TÍTULOS (Estilo) ---
 
