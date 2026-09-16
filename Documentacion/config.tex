@@ -85,6 +85,34 @@
 \renewcommand{\thefigure}{\arabic{figure}}
 \renewcommand{\thetable}{\arabic{table}}
 
+% --- NOMBRES DE LOS ÍNDICES Y LISTAS ---
+
+\addto\captionsspanish{%
+	\renewcommand{\contentsname}{Lista de Contenido}
+}
+\addto\captionsspanish{%
+	\renewcommand{\listtablename}{Lista de Tablas}
+}
+\addto\captionsspanish{%
+	\renewcommand{\listfigurename}{Lista de Figuras}
+}
+
+% --- NUMERACIÓN DE ANEXOS ---
+\newcounter{anexo}
+\renewcommand{\theanexo}{\Alph{anexo}}
+
+\newcommand{\anexo}[1]{%
+	\ifnum\value{anexo}>0
+	\clearpage
+	\fi
+	\refstepcounter{anexo}
+	
+	\noindent\textbf{Anexo \theanexo .}\par
+	\noindent\textit{#1}\par
+	
+	\addcontentsline{toc}{section}{Anexo \theanexo: #1}
+}
+
 % --- CONFIGURACIÓN DE TÍTULOS (Estilo) ---
 
 % Nivel 1: Capítulo (\chapter) -> Centrado, Negrita, TNR 12
