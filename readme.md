@@ -1,5 +1,8 @@
 # Diseño e implementación de un sistema automatizado de medición de consumo, control de pagos y corte del servicio automatizado para aguaterías en la Ciudad de Luque, 2026.
-Primeros pasos para el proyecto. 
+
+## documentación 
+Overleaf + LaTeX + TeXstudio + git/github, para poder tener versionado la documentación.
+ 
 Estructura general pensada: 
 ```bash
 SISTEMA_ORA_TESIS/
@@ -8,7 +11,7 @@ SISTEMA_ORA_TESIS/
 │	├── main.tex                 	# El archivo raíz (el que compila todo)
 │	├── tesis.bib                	# Bibliografía (BibTeX)
 │	├── acronimos.tex		# Acronimos, abreviaturas
-│	├── capitulos/               	# Carpeta exclusiva para el contenido de texto
+│	├── capitulos/			# Carpeta exclusiva para el contenido de texto
 │	│		├── 00_portada.tex
 │	│		├── 01_caratula.tex
 │	│		├── 02_dedicatoria_agradecimientos.tex
@@ -28,15 +31,14 @@ SISTEMA_ORA_TESIS/
 └── README.md
 ```
 
-## documentación 
-Tengo pensado usar las herraientas: overleaf + LaTeX + TeXstudio + git/github, para poder tener versionado incluso la documentación.
 
 ## sistema
 1. Hardware:
 Raspberry Pi
+Heltec ESP32 LoRa32 V3
 Caudalimetro
 Electrovalvula
 
 2. Software:
-Oracle DB
-Oracle Apex
+Oracle Free Tier: DB + Apex
+Arduino IDE (placas programables)
