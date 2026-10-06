@@ -1,9 +1,11 @@
 \chapter{El Problema} % <-- Usa el diseño de nivel 1 de config.tex
 %\addcontentsline{toc}{chapter}{El Problema} % <-- agrega al indice
 
+El \gls{sia} es una web creada en coordinación con las instituciones claves del sector agua vinculadas al \gls{sisen}, en colaboración con Global Partnership for Sustainable Development Data. \parencite{ine_sia_paraguay}. Mediante la misma es posible obtener datos estadístico referentes a la distribución del agua potable en paraguay y su segmentación en diferentes categorías que permiten comprender la importancia de los números que representan a las diferentes ciudades, comunidades y entidades prestadoras del servicio de agua potable. 
+
+El \gls{sia} informa que 
 
 \section{Antecedentes y formulación del problema}
-
 
 La creciente demanda de agua potable en los barrios periféricos de Paraguay ha impulsado a diversas comunidades a conformar comisiones locales para la gestión del suministro, con el fin de garantizar el acceso equitativo al servicio y evitar conflictos derivados de su distribución. En respuesta a esta realidad, el estado paraguayo creó el \gls{erssan}, entidad gubernamental responsable de regular, controlar y supervisar los servicios de agua potable y alcantarillado sanitario a nivel nacional \parencite{erssan}, cuya actuación se enmarca en la ''\emph{Ley N.º 1614. General del marco regulatorio y tarifario del servicio público de provisión de agua potable y alcantarillado sanitario para la República del Paraguay.}''\parencite{ley1614}. Actualmente, el \gls{erssan} supervisa un total de 666 sistemas de gestión de suministro de agua potable, los cuales comprenden 679.307 conexiones de cañería distribuidas en el departamento central y la capital del país como se observa en la figura \ref{fig:prestadores}.
 
@@ -95,7 +97,7 @@ La creciente demanda de agua potable en los barrios periféricos de Paraguay ha 
 		\item Modelar los procesos actuales (AS-IS) de control de consumo y gestión de pagos.
 		\item Diseñar el modelo optimizado (TO-BE) integrando medición automatizada y control administrativo.
 		\item Diseñar la arquitectura del sistema y el modelo de datos correspondiente.
-		Implementar el módulo de medición automatizada del consumo de agua potable, permitiendo el registro periódico de lecturas por usuario.
+		\item Implementar el módulo de medición automatizada del consumo de agua potable, permitiendo el registro periódico de lecturas por usuario.
 		\item Implementar el registro de consumo, incorporando el procesamiento y seguimiento de pagos reales por usuario, con generación automática de comprobantes y control de mora.
 		\item Integrar el módulo de control de suministro con la lógica de comprobantes, habilitando la gestión de cortes y reconexiones del servicio de forma automatizada.
 		\item Validar el sistema mediante pruebas funcionales y evaluación de desempeño en el entorno real. 
@@ -177,7 +179,7 @@ servicio.
 	Se plantea un tiempo de respuesta de 3 a 5 segundos con una conexión media de internet de 200mbps para el sistema en un promedio general en base a los rendimientos expresados más abajo.
 	
 	\subsection{Disponibilidad}
-	Se busca que el sistema esté disponible el 90 porciento del tiempo, presentando retrasos significativos en horario nocturno y en los primeros días del mes, por el tiempo de captación del consumo desde las raspberry pi, el cálculo de litros a guaraníes, la creación de comprobantes digitales, cambio de estado de los usuarios en caso de mora y el envío de las notificaciones pertinentes.
+	Se busca que el sistema esté disponible el 90 \% del tiempo, presentando retrasos significativos en horario nocturno y en los primeros días del mes, por el tiempo de captación del consumo desde la raspberry pi, el cálculo de litros a guaraníes, la creación de comprobantes digitales, cambio de estado de los usuarios en caso de mora y el envío de las notificaciones pertinentes.
 	
 	\subsection{Rendimiento}
 	Se plantea un rendimiento estable con varios usuarios conectados al mismo tiempo, generando tráfico de transferencias y cambio de estado de los registros.
@@ -188,14 +190,14 @@ servicio.
 	\end{itemize}
 	Simulación prevista de usuarios concurrentes para los puntos citados:
 	\begin{itemize}
-		\item Usuarios simultáneos: 80
+		\item Usuarios simultáneos: 50
 		\item Tiempo máximo de espera: 3 seg.
 		\item Transacciones por segundo: 5
 	\end{itemize}
 	
 	\subsection{Usabilidad}
 	
-	El sistema se planifica con el objetivo de facilitar la usabilidad por parte del usuario, reduciendo aspectos como el scroll infinito al momento de llenar formularios, colores neutros para evitar la fatiga visual, fuentes fácilmente legibles y opciones con íconos que permitan la fácil identificación de los datos.
+	El sistema se planifica con el objetivo de facilitar la usabilidad, reduciendo aspectos como el scroll infinito al momento de llenar formularios, colores neutros para evitar la fatiga visual, fuentes fácilmente legibles y opciones con íconos que permitan la fácil identificación de los datos.
 	\begin{itemize}
 		\item Generación de reportes básicos en torno a los datos necesarios para la administración.
 		
