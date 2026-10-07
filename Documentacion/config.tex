@@ -102,10 +102,10 @@
 \newcounter{anexo}
 \renewcommand{\theanexo}{\Alph{anexo}}
 
-\newcommand{\anexo}[1]{%
-	\ifnum\value{anexo}>0
-	\clearpage
-	\fi
+\newcommand{\anexo}[1]{
+	%\ifnum\value{anexo}>0   % para evitar que cada img tome una nueva página 
+	%	\clearpage			 % limpia la página y envia la sig img a la sig pág
+	%\fi
 	\refstepcounter{anexo}
 	
 	\noindent\textbf{Anexo \theanexo .}\par
