@@ -3,7 +3,20 @@
 
 El \gls{sia} es una web creada en coordinación con las instituciones claves del sector agua vinculadas al \gls{sisen}, en colaboración con Global Partnership for Sustainable Development Data. \parencite{ine_sia_paraguay}. Mediante la misma es posible obtener datos estadístico referentes a la distribución del agua potable en paraguay y su segmentación en diferentes categorías que permiten comprender la importancia de los números que representan a las diferentes ciudades, comunidades y entidades prestadoras del servicio de agua potable. 
 
-El \gls{sia} informa que 
+La disponibilidad de información estadística sobre las conexiones de agua potable permite analizar la evolución de la infraestructura de distribución y dimensionar la cobertura del servicio en distintas ciudades del Paraguay. El \gls{sia}, administrado por el \gls{ine}, publica un indicador anual de conexiones por ciudad cuya fuente corresponde a la \gls{essap}, Figura \ref{fig:crecimiento_ciudad}.
+\begin{figure}[H]
+	\centering
+	\caption{Número de conexiones de agua potable por año, según ciudad.}
+	\includegraphics[width=0.73\textwidth]{Img/crecimiento_conexiones_luque.png}
+	\begin{flushleft}
+		\footnotesize
+		\textit{Nota.} Figura que presenta el número de conexiones discriminado por ciudad que se ha registrado en el territorio Paraguayo, evidencia el crecimiento poblacional y el acceso al agua potable de cientos de hogares.
+		\textit{Fuente.} \parencite{ine_sia_conexiones_agua_ciudad}.
+	\end{flushleft}
+	\label{fig:crecimiento_ciudad}
+\end{figure}
+
+Si bien, los datos evidenciados por el \gls{sia} muestran el aumento de conexiones hasta el año 2021, mediante el mismo es posible observar que la ciudad de Luque conserva un crecimiento anual promedio del 1.02\% en nuevas conexiones a la red de distribución de agua potable desde el año 2015, porcentaje que permite dimensionar la expansión de las diferentes comunidades y de la inevitable necesidad de sistemas administrativos más robustos.
 
 \section{Antecedentes y formulación del problema}
 
@@ -12,16 +25,16 @@ La creciente demanda de agua potable en los barrios periféricos de Paraguay ha 
 \begin{figure}[H]
 	\centering
 	\caption{Mapa de prestadores del servicio de agua potable.}
-	\includegraphics[width=0.40\textwidth]{Img/mapa_cant_prestadores_2025.png}
+	\includegraphics[width=0.33\textwidth]{Img/mapa_cant_prestadores_2025.png}
 	\begin{flushleft}
 		\footnotesize
-		\textit{Nota.} Esta figura presenta la composición de la cantidad de prestadores del servicio de agua potable y alcantarillado sanitario del departamento Central y la Capital durante el año 2025.
+		\textit{Nota.} Composición de la cantidad de prestadores del servicio de agua potable y alcantarillado sanitario del departamento Central y la Capital durante el año 2025.
 		\textit{Fuente.} \parencite{erssan2025}.
 	\end{flushleft}
 	\label{fig:prestadores}
 \end{figure}	
 
-...
+Según el anexo \ref{fig:prestadores_dashboard}, obtenido de la entrevista con el Abg. Juan Leiva, la ciudad de luque representa el 10,06\% del total de sistemas de prestadoras del servicio de agua potable y el 8,42\% del total de conexiones existentes. Si bien, el porcentaje parece ser pequeño en comparación con los números totales, este número permite hacer una proyección del impacto del proyecto en relación a un escenario real.  
 
 	\subsection{Resultados de otras investigaciones}
 	El trabajo de grado realizado por \textcite{RiverosOrtiz2019} abordó la gestión y control del consumo de agua a nivel país, tomando como principal fuente de información a funcionarios de la \gls{essap}. En dicha investigación, los autores propusieron ''\emph{un prototipo para medición del consumo de los clientes de empresas suministradoras de agua, así como también el manejo de apertura o cierre de dicho suministro}'' \parencite{RiverosOrtiz2019}. Entre sus principales hallazgos, se destacó la importancia de la automatización de procesos repetitivos y manuales que a día de hoy se siguen implementando en el país, la captura de consumo de medidores de agua, situación que genera errores humanos y provoca insatisfacción de los usuarios por posibles alteraciones en la tarifa aplicada a sus facturas. 
@@ -113,8 +126,7 @@ En el ámbito académico, el proyecto contribuirá con el estudio y análisis de
 
 En términos prácticos, los beneficiados directos serán las prestadoras de servicio de agua potable y sus administradores. A través del sistema, podrán gestionar el servicio con mayor eficiencia operativa, acceder a reportes precisos sobre usuarios, pagos y gastos, y reducir los tiempos de generación de informes requeridos por entes reguladores como el \gls{erssan}. Como indicadores de validación se contempla medir la reducción en el tiempo de elaboración de reportes administrativos, la disminución de inconsistencias en los registros de facturación y el grado de cumplimiento normativo alcanzado tras la implementación.
 
-De manera indirecta, los usuarios del servicio de agua potable se beneficiarán con una administración más transparente y eficiente. Se espera que el acceso oportuno a información sobre su consumo y estado de cuenta contribuya a reducir la cantidad de reclamos y consultas presenciales, permitiéndoles participar activamente en el proceso de modernización del
-servicio.
+De manera indirecta, los usuarios del servicio de agua potable se beneficiarán con una administración más transparente y eficiente. Se espera que el acceso oportuno a información sobre su consumo y estado de cuenta contribuya a reducir la cantidad de reclamos y consultas presenciales, permitiéndoles participar activamente en el proceso de modernización del servicio.
 
 \section{Delimitación y alcance}
 	

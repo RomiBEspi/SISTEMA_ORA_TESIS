@@ -54,11 +54,14 @@ El primer representante administrativo es el Abg. Juan Leiva Bozzo, Director de 
 	\subsection{Actores / Interesados}
 
 \section{Técnicas de muestreo}
+
+
 \section{Técnicas e instrumentos de recolección de datos}
+
 \section{Técnicas de procesamiento y análisis de datos}
 
-\section{Fuente de datos}
 
+\section{Fuente de datos}
 	\subsection{Fuentes primarias}
 	Las fuentes primarias estarán conformadas por la información obtenida directamente de los usuarios finales, actores institucionales y administrativos de las prestadoras de agua potable. Esta información será recolectada mediante encuestas, entrevistas, observación directa, reuniones de validación, pruebas funcionales y revisión de necesidades del sistema.
 	
@@ -72,8 +75,7 @@ El primer representante administrativo es el Abg. Juan Leiva Bozzo, Director de 
 		\begin{itemize}
 			\item RF-01: El sistema debe permitir registrar usuarios del sistema.
 			\item RF-02: El sistema debe permitir autenticación mediante usuario y contraseña.
-			\item RF-03: El sistema debe permitir asignar roles de acceso a los usuarios (administrador,
-			operador, consulta).
+			\item RF-03: El sistema debe permitir asignar roles de acceso a los usuarios.
 			\item RF-04: El sistema debe permitir modificar los datos de los usuarios.
 			\item RF-05: El sistema debe permitir desactivar usuarios del sistema.
 			\item RF-06: El sistema debe permitir asociar usuarios a medidores.
@@ -82,7 +84,7 @@ El primer representante administrativo es el Abg. Juan Leiva Bozzo, Director de 
 		\subsubsection{Gestión de personas}
 		\begin{itemize}
 			\item RF-07: El sistema debe permitir registrar personas en una tabla centralizada.
-			\item RF-08: El sistema debe permitir asignar uno o varios roles a una persona.
+			\item RF-08: El sistema debe permitir asignar un usuario a una persona.
 			\item RF-09: El sistema debe permitir actualizar los datos de las personas.
 			\item RF-10: El sistema debe permitir consultar la lista de personas registradas.
 			\item RF-11: El sistema debe permitir cambiar el rol de una persona sin duplicar su registro.
@@ -129,7 +131,7 @@ El primer representante administrativo es el Abg. Juan Leiva Bozzo, Director de 
 		\subsubsection{Rendimiento}
 		\begin{itemize}
 			\item RNF-01 El sistema debe responder a las consultas en menos de 5 segundos.
-			\item RNF-02 El sistema debe soportar al menos 80 usuarios concurrentes.
+			\item RNF-02 El sistema debe soportar al menos 50 usuarios concurrentes.
 			\item RNF-03 El sistema debe poder gestionar más de 500 usuarios registrados.
 		\end{itemize}
 		
@@ -187,7 +189,7 @@ cada uno de ellos:
 	\end{itemize}
 	
 	\subsection{Fase 2: Comprobante Digital}
-	Meta: poder convertir los litros en guaraníes expresados en un comprobante.
+	Meta: Poder convertir los litros en guaraníes expresados en un comprobante.
 	Involucra:
 	\begin{itemize}
 		\item Cálculo automático de consumo.
@@ -195,7 +197,7 @@ cada uno de ellos:
 	\end{itemize}
 	
 	\subsection{Fase 3: Corte automático del suministro}
-	Meta: controlar la electroválvula en base a la lógica de corte del negocio.
+	Meta: Controlar la electroválvula en base a la lógica de corte del negocio.
 	Involucra:
 	\begin{itemize}
 		\item Lógica de suspensión del suministro.
@@ -203,8 +205,8 @@ cada uno de ellos:
 		\item Logs de eventos.
 	\end{itemize}
 	
-	\subsection{Fase 4: Pagos Reales}
-	Meta: integrar una red de pagos con el sistema y poder realizar pagos reales.
+	\subsection{Fase 4: Pagos}
+	Meta: Integrar una red de pagos con el sistema y poder realizar pagos.
 	Involucra:
 	\begin{itemize}
 		\item Integración de red de pagos.	
