@@ -21,7 +21,6 @@ En Paraguay existen más de 2,500 Juntas de Saneamiento (asociaciones vecinales 
 	\item Sis-Ykua: ''\emph{es un sistema de gestión y facturación pensado exclusivamente para Juntas de Saneamiento y Aguaterías Privadas. Reduce el trabajo manual, ordena tus procesos y te da el control total de tu aguatería desde un solo lugar}'' \parencite{sisYkua}.
 \end{itemize}
 
-
 %Transición a investigaciones de empresas / sector industrial
 A la par de los aportes académicos universitarios, el sector empresarial e industrial del país ha mostrado avances significativos en la adopción de tecnologías aplicadas a la gestión de servicios públicos. En este contexto, destacan las investigaciones e informes técnicos desarrollados por empresas como la \gls{essap}, u organismos nacionales como el \gls{senasa}.
 
@@ -85,8 +84,59 @@ El avance tecnológico se ha convertido en parte indiscutible de la cotidianidad
 		\subsubsection{Raspberry Pi 5}
 		Raspberry Pi es el nombre de una serie de computadoras de placa única fabricadas por la Fundación Raspberry Pi, una organización benéfica del Reino Unido que tiene como objetivo educar a las personas en informática y crear un acceso más fácil a la educación informática. ''\emph{Raspberry Pi es una computadora muy barata que ejecuta Linux, pero también proporciona un conjunto de pines GPIO (entrada/salida de propósito general), lo que le permite controlar componentes electrónicos para computación física y explorar tecnología \gls{iot}}'' \parencite{RedHatRaspberryPi}. Anexo \ref{fig:raspberry_pi}
 		
-		\subsubsection{Heltec ESP32 LoRa32 V3}
-		''\emph{LoRa 32 V3, también llamado Heltec V3, es un kit de IoT duradero impulsado por los chips ESP32S3 MCU y SX1262 LoRa Node. Integra tres formas de comunicación inalámbrica: LoRa, BLE y Wi-Fi, junto con una pantalla OLED integrada, presenta una solución sólida todo en uno. Su diseño de RF superior y su diseño de sistema mínimo y estable garantizan que el producto esté listo para usar (out of the box) y el soporte para métodos de desarrollo como Arduino, Platform IO, ESP-IDF y MicroPython lo hacen apto para principiantes. Actualmente se utiliza ampliamente en conocidos proyectos inalámbricos de código abierto de largo alcance, como Meshtastic y Meshcore, y ofrece aplicaciones en ciudades inteligentes, granjas inteligentes, control industrial y sistemas de seguridad.}'' \parencite{heltec_wifi_lora_32_v3}. Anexo \ref{fig:lora32_caracteristicas}.
+		\subsubsection{Heltec LoRa32 V3}
+		''\emph{LoRa 32 V3, también llamado Heltec V3, es un kit de IoT duradero impulsado por los chips ESP32S3 MCU y SX1262 LoRa Node. Integra tres formas de comunicación inalámbrica: LoRa, BLE y Wi-Fi, junto con una pantalla OLED integrada, presenta una solución sólida todo en uno. Su diseño de RF superior y su diseño de sistema mínimo y estable garantizan que el producto esté listo para usar (out of the box) y el soporte para métodos de desarrollo como Arduino, Platform IO, ESP-IDF y MicroPython lo hacen apto para principiantes. Actualmente se utiliza ampliamente en conocidos proyectos inalámbricos de código abierto de largo alcance, como Meshtastic y Meshcore, y ofrece aplicaciones en ciudades inteligentes, granjas inteligentes, control industrial y sistemas de seguridad.}'' \parencite{heltec_wifi_lora_32_v3}. Anexo \ref{fig:lora32_caracteristicas}. Los detalles del kit se detallan en la tabla \ref{tab:especificaciones_heltec_v3}.
+		\begin{longtable}{
+				@{}
+				>{\RaggedRight\arraybackslash}p{0.30\textwidth}
+				>{\RaggedRight\arraybackslash}p{0.70\textwidth}
+				@{}
+			}
+			\caption{Especificaciones técnicas de la placa Heltec WiFi LoRa 32 (V3)}
+			\label{tab:especificaciones_heltec_v3} \\
+			
+			\hline
+			\textbf{Parámetro} &
+			\textbf{Descripción} \\
+			\hline
+			\endfirsthead
+			
+			\multicolumn{2}{c}{
+				\tablename\ \thetable\ (continuación)
+			} \\[0.3em]
+			\hline
+			\textbf{Parámetro} &
+			\textbf{Descripción} \\
+			\hline
+			\endhead
+			
+			\hline
+			\multicolumn{2}{r}{Continúa en la siguiente página}
+			\endfoot
+			
+			\hline
+			\endlastfoot
+			
+			Procesador principal	& ESP32-S3FN8 (Xtensa de 32 bits LX7, doble núcleo) \\
+			Chip LoRa 				& SX1262 \\
+			Chip USB a serie 		& CP2102 \\
+			Frecuencia de operación & 863--928 MHz \\
+			Potencia máxima de transmisión & 21 pm 1 dBm \\
+			Sensibilidad máxima de recepción & -134 dBm a SF12 y BW = 125 kHz \\
+			Wi-Fi 					& IEEE 802.11 b/g/n, hasta 150 Mbps \\
+			Bluetooth 				& Bluetooth 5 (Low Energy, LE) \\
+			Recursos de hardware 	& 7 ADC1 + 2 ADC2; 7 entradas táctiles; 3 UART; 2 I\textsuperscript{2}C; 2 SPI, entre otros \\
+			Memoria 				& 384 KB ROM; 512 KB SRAM; 16 KB RTC SRAM; 8 MB SiP Flash \\
+			Interfaces 				& USB tipo C; 2 conectores p/ batería de 1,25 mm; antena LoRa IPEX 1.0; x2 filas de 18 pines con separación de 2,54 mm \\
+			Batería 				& Alimentación y carga mediante batería de litio de 3,7 V \\
+			Temperatura de operación & -20 a 70 °C \\
+			Dimensiones 			& 50,2 x 25,5 x 10,2 mm \\ \hline
+			
+		\end{longtable}
+		\begin{flushleft}
+			\textit{Nota.} En esta tabla se citan las especificaciones técnicas de la placa Heltec WiFi LoRa 32 (V3) utilizadas para la elaboración del prototipo del proyecto. 
+			\textit{Fuente.}Elaboración propia a partir de las especificaciones técnicas publicadas por Heltec Automation (\citeyear{heltec_wifi_lora_32_v3}).
+		\end{flushleft}
 		
 		\subsubsection{Electroválvula}
 		''\emph{Una electroválvula es un dispositivo que controla el flujo de agua mediante una señal eléctrica, permitiendo abrir o cerrar automáticamente el paso del fluido en sistemas de riego y distribución}'' \parencite{electrovalvula}.
@@ -131,7 +181,7 @@ A continuación, se presenta el sustento legal y normativo que regula la impleme
 		
 		\subsubsection{Leyes Sectoriales}
 			\begin{itemize}
-				\item Sector de recursos hídricos y agua potable:
+				\item \textbf{Sector de recursos hídricos y agua potable:}
 				
 					''\emph{La presente Ley tiene por objeto regular la gestión sustentable e integral de todas las aguas y los territorios que la producen, cualquiera sea su ubicación, estado físico o su ocurrencia natural dentro del territorio paraguayo, con el fin de hacerla social, económica y ambientalmente sustentable para las personas que habitan el territorio de la República del Paraguay.}'' \parencite[Cap. I. Art. 1]{ley3239}
 					
@@ -152,7 +202,7 @@ A continuación, se presenta el sustento legal y normativo que regula la impleme
 					
 					''\emph{Exclusividad en la prestación. a) la prestación del servicio en cada zona concesionada o permisionada sólo podrá ser realizada por los prestadores expresamente autorizados según las previsiones de esta ley. El ERSSAN o el titular del servicio, de oficio  o a pedido del prestador autorizado, podrá impedir la construcción por terceros de obras relativas al servicio en la zona concesionada o permisionada, y disponer el cese inmediato de la prestación del servicio en los casos no autorizados, salvo aquellos relacionados estrictamente para el consumo no humano en inmuebles privados; y, b) los prestadores privados realizarán exclusivamente las actividades directamente vinculadas con la prestación del servicio, y las demás que expresamente se admitan en el Marco Regulatorio. Los prestadores públicos que realizaren simultáneamente otras actividades, además del servicio, deberán llevar los registros contables y sistemas específicos de información integrados que permitan gestionar y controlar la prestación del servicio.}'' \parencite[Cap. III. Art. 33]{ley1614}
 					
-				\item Sector de Telecomunicaciones y Hardware:
+				\item \textbf{Sector de Telecomunicaciones y Hardware:}
 					
 					''\emph{Los prestadores de servicios básicos tienen derecho a efectuar las instalaciones correspondientes en o a través de inmuebles pertenecientes a particulares.}'' \parencite[Cap. I. Art. 24]{ley642}
 					
@@ -160,7 +210,7 @@ A continuación, se presenta el sustento legal y normativo que regula la impleme
 					
 					''\emph{Se consideran servicios privados de telecomunicaciones aquellos servicios establecidos por una persona física o jurídica para satisfacer sus propias necesidades de comunicación dentro del territorio nacional.}'' \parencite[Cap. II. Art. 52]{ley642}
 					
-				\item Sector de Tecnología, Datos y Software
+				\item \textbf{Sector de Tecnología, Datos y Software:}
 				
 					''\emph{OBJETO. La presente Ley tiene por objeto garantizar la protección de datos crediticios de toda persona, cualquiera sea su nacionalidad, residencia o domicilio. También se busca regular la actividad de recolección y el acceso a datos de información crediticia, así como la constitución, organización, funcionamiento, derechos, obligaciones y extinción de las personas jurídicas que se dediquen a la obtención y provisión de información crediticia, con el fin de preservar los derechos fundamentales, la intimidad, la autodeterminación informativa, la libertad, la seguridad y el trato justo de las personas, de conformidad con lo establecido en la Constitución Nacional, la presente Ley y los Tratados suscritos y ratificados por la República del Paraguay.}'' \parencite[Cap. I. Art. 1]{ley6534}
 					
@@ -172,7 +222,7 @@ A continuación, se presenta el sustento legal y normativo que regula la impleme
 				
 					''\emph{Constituyen derechos básicos del consumidor: a) la libre elección del bien que se va a adquirir o del servicio que se va a contratar; b) la protección de la vida, la salud y la seguridad contra los riesgos provocados por la provisión de productos y la prestación de servicios considerados nocivos o peligrosos; c) la adecuada educación y divulgación sobre las características de los productos y servicios ofertados en el mercado, asegurando a los consumidores la libertad de decidir y la equidad en las contrataciones; d) la información clara sobre los diferentes productos y servicios con las correspondientes especificaciones sobre la composición, calidad, precio y riesgos que eventualmente presenten; e) la adecuada protección contra la publicidad engañosa, los métodos comerciales coercitivos o desleales, y las cláusulas contractuales abusivas en la provisión de productos y la prestación de servicios; f) la efectiva prevención y reparación de los daños patrimoniales y morales o de los intereses difusos ocasionados a los consumidores, ya sean individuales o colectivos; g) la constitución de asociaciones de consumidores con el objeto de la defensa y representación de los mismos; h) la adecuada y eficaz prestación de los servicios públicos por sus proveedores, sean éstos públicos o privados; e, i) recibir el producto o servicio publicitado en el tiempo, cantidad, calidad y precio prometidos.}''\parencite[Cap II. Art. 6]{ley1334}
 					
-				\item Sector de Comercio Electrónico
+				\item \textbf{Sector de Comercio Electrónico:}
 					
 					''\emph{Definiciones. A los efectos de la presente Ley se definen los siguientes términos: a) Comercio Electrónico: es toda transacción comercial realizada por Proveedores de Bienes y Servicios por vía electrónica y a distancia. Se entenderá por:,- A distancia: es aquella transacción de un producto o un servicio sin que las partes estén presentes simultáneamente. - Vía electrónica: es aquella que utiliza equipos electrónicos de tratamiento (incluida la compresión de la información) y de almacenamiento de datos y que se transmite, canaliza y recibe enteramente por cables, radio, medios ópticos, electromagnéticos, conocido o por conocerse que sea técnicamente equivalente. b) Proveedor de Bienes y Servicios por vía electrónica: es toda persona física o jurídica, nacional o extranjera, pública o privada que desarrolle actividades de comercialización, venta o arrendamiento de bienes o de prestación de servicios a distancia a consumidores o usuarios, por vía electrónica o tecnológicamente equivalente a distancia, por los que cobre un precio o tarifa. c) Proveedor de Enlace: es toda persona física o jurídica que facilita enlaces a otros contenidos, incluye en los suyos, directorios o instrumentos de búsqueda de contenidos. d) Proveedor de Servicios de Copia Temporal: es toda persona física o jurídica que presta un servicio de intermediación, consistente en la transmisión por vía electrónica de datos facilitados por un destinatario del servicio y, con la única finalidad de hacer más eficaz su transmisión ulterior a otros destinatarios que los soliciten, y el almacenamiento en sus sistemas de forma automática, provisional y temporal. e) Proveedor de Servicio de Alojamiento de datos: es toda persona física o jurídica que presta el servicio de almacenamiento de datos facilitados por el destinatario del servicio. f) Proveedor de Servicio de Intermediación: es toda persona física o jurídica que presta el servicio de acceso a Internet. Están incluidos en estos servicios el almacenamiento automático, provisional y temporal de esta información, realizado con la única finalidad de permitir o hacer más eficaz la transmisión. g) Consumidor o Usuario: es toda persona física o jurídica, nacional o extranjera que adquiera, utilice o disfrute como destinatario final de bienes o servicios de cualquier naturaleza. h) Comunicación Comercial: todas las formas de comunicación destinadas a promover, directa o indirectamente, mercaderías, servicios o la imagen de una empresa, organización o persona que ejerza una profesión reglamentada o una actividad en el ámbito del comercio, la industria o el artesanado. i) Sistema de Información: se refiere a todo sistema utilizado para generar, enviar, recibir, archivar o procesar de alguna forma mensajes de datos. j) Servicios: cualquier actividad onerosa suministrada en el mercado, prestada por medios electrónicos o tecnológicamente equivalentes a distancia, con excepción de las que resultan de las relaciones laborales de dependencia.}''\parencite[Cap. I. Art. 2]{ley4868}
 					
@@ -186,9 +236,12 @@ A continuación, se presenta el sustento legal y normativo que regula la impleme
 					
 					''\emph{Comprobantes de pago de las transacciones con el Estado. Son comprobantes de pago de las transacciones realizadas entre los administrados y el Estado paraguayo, aquellos mensajes de datos que demuestren la realización de un pago a alguna entidad pública y su validez surtirá efectos, tanto contables como tributarios. Todas las entidades de la Administración Pública Central, Entes Descentralizados, Autónomos y Autárquicos, así como las Municipalidades, Gobernaciones y todas las demás Instituciones del Poder Ejecutivo, Legislativo y Judicial, deberán promover la vigencia de los comprobantes de pago electrónico, en las transacciones que se realicen por vía electrónica con los administrados; adecuándose a las disposiciones reglamentarias para que los mismos tengan validez contable y fiscal.}''\parencite[Cap. V. Art. 34]{ley4868}
 				
-				\item Metrología y Calidad de Medidores
+				\item \textbf{Metrología y Calidad de Medidores:}
+				El marco metrológico del prototipo se fundamenta en la Ley N° 937/1982 (De Metrología). En su Art. 1°, la ley adopta el Sistema Internacional de Unidades (SI) como el Sistema Legal de Unidades de Medida de uso obligatorio en el Paraguay. Asimismo, en sus Arts. 17°, 35° y 49°, fija la obligatoriedad de que todo instrumento de medición destinado a servicios públicos o transacciones comerciales (como los medidores de agua) cuente con la debida aprobación de modelo, calibración y contrastación periódico bajo la tutela y verificación técnica del INTN. Asimismo, se citan a continuación: 
 				
 					''\emph{El Sistema Legal de Unidades de Medida, de uso obligatorio en todo el territorio de la República, está constituido por: a) las Unidades del Sistema Internacional de Unidades, adoptada por la Conferencia General de Pesas y Medidas, en adelante el SI, está constituido por las Unidades de base o fundamentales definidas por el Art. 2º de la presente Ley, las Unidades Suplementarias definidas en el Art. 3º, y las Unidades Derivadas a que se refiere el Art. 4º; b) Los múltiplos y submúltiplos de las Unidades del SI, conforme al Cuadro IV del Anexo de la presente Ley; y c) Las Unidades fuera del SI, de carácter accesorio a que se refiere el Art. 5º, así como magnitudes o coeficientes sin dimensiones físicas.}'' \parencite[Cap. I.Art. 1--5]{ley937}
+					
+					''\emph{el Grupo de Trabajo concluye que la banda 918 - 928 MHz puede ser destinada a la operación de equipos de identificación por radio frecuencia (RFID), dispositivos de radiocomunicaciones de corto alcance (SRD) y redes de área amplia de baja potencia (LPWAN); el uso de la banda 918 - 928 MHz será compartido y a título secundario, por lo cual no se podrá reclamar ni causar interferencias perjudiciales a otros sistemas que operen bajo las mismas condiciones...}'' \parencite{conatel_rd1269_2020}
 				
 			\end{itemize}
 		\subsubsection{Reglamentos/Decretos}
@@ -201,8 +254,10 @@ A continuación, se presenta el sustento legal y normativo que regula la impleme
 			''\emph{Principios Generales de las Prestaciones.- Los servicios de provisión de agua potable y alcantarillado sanitario deben prestarse conforme a los principios de continuidad, sustentabilidad, regularidad, calidad, generalidad e igualdad, en las condiciones establecidas en la Ley N° 1.614/2000, la Reglamentación emergente y el acto de Permiso, respectivamente. Los Prestadores utilizarán eficientemente los recursos naturales, humanos, técnicos y financieros, a fin de asegurar el desenvolvimiento sustentable de la expansión de los servicios, respectivamente.}''\parencite{erssanReglamentoCalidadPermisionarios}
 			
 
-	\subsection{Normativas internacionales}
-	ISO 4064 y OIML R 49 proporcionan referencias internacionales relacionadas con la medición del volumen de agua, sus requisitos metrológicos, técnicos, métodos de ensayo e instalación, mientras que las Directrices de la OMS proporcionan un marco internacional para la gestión de los riesgos asociados a la calidad y seguridad del agua potable.
+	\subsection{Normativas internacionales}	
+	La gestión de riesgos de seguridad de la información constituye un aspecto relevante en el desarrollo de sistemas IoT, debido a que estos integran dispositivos físicos, redes de comunicación y aplicaciones que intercambian y procesan datos. La norma ISO/IEC 27005:2022 proporciona orientación para identificar, evaluar y tratar los riesgos de seguridad de la información, en apoyo a los sistemas de gestión de seguridad de la información basados en ISO/IEC 27001 \parencite{iso27005_2022}. En el contexto del sistema propuesto, esta orientación puede aplicarse al análisis de amenazas que afecten la integridad de las lecturas de consumo, la confidencialidad de los datos de los usuarios, la disponibilidad de la plataforma y la confiabilidad de los registros de pagos.
+	
+	Por otra parte, ISO 4064 y OIML R 49 proporcionan referencias relacionadas con la medición del volumen de agua, sus requisitos metrológicos, técnicos, métodos de ensayo e instalación, mientras que las Directrices de la OMS proporcionan un marco internacional para la gestión de los riesgos asociados a la calidad y seguridad del agua potable.
 	
 		\subsubsection{Normas ISO}
 		La medición del consumo de agua potable requiere considerar referencias técnicas internacionales relacionadas con las características metrológicas, técnicas y de instalación de los medidores de agua. En este contexto, las normas ISO 4064 establecen requisitos aplicables a los medidores de agua potable. \cite{iso4064_1_2024,iso4064_5_2025}.
@@ -216,27 +271,208 @@ A continuación, se presenta el sustento legal y normativo que regula la impleme
 		% Aquí irían las citas textuales.
 		
 		\subsubsection{Directrices de la OMS}
-		La calidad y seguridad del agua destinada al consumo humano constituye otro aspecto relevante dentro del contexto de los servicios de agua potable. Las Directrices de la OMS proporcionan un marco para la gestión de los riesgos relacionados con la calidad del agua desde la captación hasta el consumidor.
+		La calidad y seguridad del agua destinada al consumo humano constituye otro aspecto relevante dentro del contexto de los servicios de agua potable. Las Directrices de la OMS proporcionan un marco para la gestión de los riesgos relacionados con la calidad del agua desde la captación hasta el consumidor. 
 		\cite{who_gdwq_2026}.
 		
 		\subsubsection{Estándares IEC}
-		
+		Para garantizar la protección física de los componentes electrónicos, microcontroladores y fuentes de alimentación del sistema frente a factores ambientales externos como polvo y humedad en entornos de campo, se consideran los estándares de la Comisión Electrotécnica Internacional (IEC). En particular, la norma \textbf{IEC 60529} establece el sistema de clasificación de grados de protección mediante códigos IP (\textit{Ingress Protection}) \cite{iec_60529_1989}:
+		\begin{itemize}
+			\item \textbf{IP65:} Define gabinetes totalmente protegidos contra el ingreso de polvo (a prueba de polvo) y protegidos contra chorros de agua a baja presión provenientes de cualquier dirección.
+			\item \textbf{IP67:} Garantiza la protección contra el polvo y la inmersión temporal en agua a profundidades y tiempos normalizados, asegurando la estanqueidad del hardware instalado a la intemperie.
+		\end{itemize}
 		
 	\subsection{Bases Éticas}
 	Para la base ética se tiene en cuenta los aspectos de investigación y del sistema citados a continuación: 
 	\begin{itemize}
-		\item Consentimiento informado (Anexo \ref{fig:cons_infor_abg_juan_leiva}).
+		\item Consentimiento informado (Anexos \ref{fig:cons_infor_abg_juan_leiva} y \ref{fig:consentimiento_informado_encuesta_usuarios}).
 		\item Las políticas y avisos de privacidad.
-		\item Términos y condiciones de uso.
+		\item Términos y condiciones de uso. 
 		\item Tratamiento de datos personales y sensibles.
 	\end{itemize}
 	Para cada ítem citado se tiene en cuenta su finalidad, tiempo de conservación, responsables del acceso y las medidas de protección aplicadas.
 	
 \section{Análisis de factibilidad}
-
-
+La viabilidad general de la propuesta se evalúa a través de una matriz multidimensional de factibilidad, el procedimiento constituye una salvaguarda que valida si los procesos manuales de administración y la captura de datos de medidores de consumo de agua planteados es sostenible técnica, económica, operativa y legalmente antes de iniciar el ciclo formal de modelado y construcción de software y hardware.
+	\subsection{Factibilidad Técnica}
+	La solución se apoya en componentes de hardware y software disponibles en el mercado y con documentación oficial accesible.
+	
+	En el hardware, la Raspberry Pi 5 de 8 GB cuenta con un procesador Broadcom BCM2712 de cuatro núcleos a 2,4 GHz, memoria LPDDR4X, conectividad Wi-Fi y Ethernet Gigabit, y un conector estándar de 40 pines GPIO para controlar componentes electrónicos \parencite{raspberrypi5}. Esto le permite actuar como pasarela local entre los nodos de medición y la base de datos. Por su parte, el Heltec WiFi LoRa 32 V3 integra un microcontrolador ESP32-S3 y un transceptor LoRa SX1262 con frecuencias de 863 a 928 MHz, e incluye soporte para Arduino, PlatformIO, ESP-IDF y MicroPython (Heltec Automation, 2026). Este rango de frecuencias abarca la banda de 918 a 928 MHz que la Comisión Nacional de Telecomunicaciones (2020) destina a redes de área amplia de baja potencia (LPWAN), lo que respalda su uso en el país.
+	
+	En el software, Oracle APEX y Oracle Database permiten desarrollar la capa de gestión (usuarios, consumo, comprobantes y pagos) con control de acceso y seguridad integrados, y Oracle Cloud Free Tier ofrece servicios Always Free para el entorno de prototipado \parencite{OracleCloudFreeTier}.
+	
+	Como limitaciones técnicas se reconocen: el Heltec V3 no cuenta con PSRAM externa, por lo que el uso simultáneo de Bluetooth y Wi-Fi debe evitarse o evaluarse; y el rendimiento esperado (50 usuarios concurrentes, 5 transacciones por segundo y 90\% de disponibilidad) se validará mediante las pruebas funcionales del capítulo 4.
+	
+	Se concluye que el proyecto es técnicamente factible para el alcance de un prototipo.
+	
+	\subsection{Factibilidad Económica}
+	
+	
+	\subsection{Factibilidad Operativa}
+	Esta dimensión evalúa si los actores involucrados pueden adoptar el sistema sin cambios drásticos en su forma de trabajo. Las entrevistas con el representante del ERSSAN y con los administradores de la comisión vecinal Pytyvora evidenciaron que la gestión actual depende de procesos manuales (ver Capítulo I). El sistema responde a esa necesidad mediante una interfaz web responsiva, pensada para usuarios sin conocimientos técnicos (RNF-07 y RNF-09), que automatiza la captura del consumo, el cálculo en guaraníes y la generación de comprobantes, y que mantiene al administrador en control de las decisiones de corte. El volumen previsto (más de 500 usuarios registrados) es compatible con la capacidad de las prestadoras de Luque. 
+	%[Agregar el resultado de la encuesta a usuarios (Grupo 3) sobre aceptación de comprobantes digitales, cuando esté disponible.]
+	
+	\subsection{Factibilidad Legal y Ética}
+	El sistema se enmarca en la normativa descrita en la sección 2.4: la Ley N° 1614/2000 y su reglamento para la prestación del servicio, la Ley de comercio electrónico y de factura electrónica para los comprobantes digitales, y la normativa de protección de datos personales para el tratamiento de la información de los usuarios. Para la comunicación inalámbrica se opera dentro de la banda de 918 a 928 MHz, de uso compartido y secundario. Existen dos condicionantes que se declaran de forma transparente:
+	\begin{itemize}
+		\item Los medidores destinados a transacciones comerciales requieren aprobación de modelo y contrastación bajo la tutela del INTN, por lo que el caudalímetro del prototipo no sustituye a un medidor homologado.
+		\item La integración con una pasarela de pagos de terceros queda sujeta a los requisitos del proveedor elegido.
+	\end{itemize}
+	
 \section{Matriz de riesgos TI / Seguridad}
+La matriz de riesgos identifica las amenazas que podrían afectar el funcionamiento, la seguridad y la continuidad del sistema, estima su criticidad y define las medidas de control correspondientes. Se utiliza un enfoque cualitativo de probabilidad por impacto, con escalas de 1 a 5. Como referencia metodológica puede considerarse la norma ISO/IEC 27005 sobre gestión de riesgos de seguridad de la información mencionada anteriormente.
 
+	\subsection{Criterios de valoración}
+	\begin{itemize}
+		\item Escala de probabilidad: 1 = muy baja, 2 = baja, 3 = media, 4 = alta, 5 = muy alta.
+		\item Escala de impacto: 1 = insignificante, 2 = menor, 3 = moderado, 4 = mayor, 5 = crítico.
+		\item El nivel de riesgo resulta del producto de ambos valores:
+			\begin{table}[ht]
+				\centering
+				\caption{Nivel de riesgo definido}
+				\label{tab:nivel_riesgo}
+				\begin{tabular}{lcl}
+					\hline
+					\textbf{Nivel} 	& \textbf{Puntaje} & \textbf{Tratamiento}\\
+					\hline
+					Bajo		&	1 - 4		&	Se acepta y se monitorea \\
+					Medio 		&	5 - 9		&	Se mitiga cuando sea viable \\
+					Alto 		&	10 - 16		&	Mitigación obligatoria antes de producción \\
+					Crítico 	&	17 - 25		&	Requiere acción inmediata \\
+					\hline
+				\end{tabular}
+				\vspace{0.3cm}
+				\begin{flushleft}
+					\textit{Nota.} 
+					\textit{Fuente.} Elaboración propia.
+				\end{flushleft}
+			\end{table}
+	\end{itemize}
+	
+Con los criterios definidos es posible establecer los principales riesgos que enfrenta el proyecto: 
+\begin{longtable}{
+		@{}
+		>{\centering\arraybackslash}p{0.07\textwidth}
+		>{\RaggedRight\arraybackslash}p{0.23\textwidth}
+		>{\centering\arraybackslash}p{0.040\textwidth}
+		>{\centering\arraybackslash}p{0.040\textwidth}
+		>{\centering\arraybackslash}p{0.09\textwidth}
+		>{\RaggedRight\arraybackslash}p{0.33\textwidth}
+		>{\centering\arraybackslash}p{0.06\textwidth}
+		@{}
+	}
+	\caption{Matriz de identificación y mitigación de riesgos}
+	\label{tab:matriz_riesgos} \\
+	
+	\hline
+	\textbf{ID} &
+	\textbf{Riesgo} &
+	\textbf{P} &
+	\textbf{I} &
+	\textbf{Nivel} &
+	\textbf{Medida de mitigación} &
+	\textbf{Fase} \\
+	\hline
+	\endfirsthead
+	
+	\multicolumn{7}{c}{
+		\tablename\ \thetable\ (continuación)
+	} \\[0.3em]
+	\hline
+	\textbf{ID} &
+	\textbf{Riesgo} &
+	\textbf{P} &
+	\textbf{I} &
+	\textbf{Nivel} &
+	\textbf{Medida de mitigación} &
+	\textbf{Fase} \\
+	\hline
+	\endhead
+	
+	\hline
+	\multicolumn{7}{r}{Continúa en la siguiente página}
+	\endfoot
+	
+	\hline
+	\endlastfoot
+	
+	R01 &
+	Corte indebido del suministro por dato erróneo o falla en la lógica de mora &
+	3 & 5 & 15 (Alto) &
+	Plazo de gracia, notificación previa al usuario (RF-26, RF-27), registro de eventos, reactivación inmediata al detectar el pago (RF-24) y anulación manual por el administrador &
+	3 \\ \hline
+	
+	R02 &
+	Pérdida de conexión LoRa o de internet &
+	4 & 3 & 12 (Alto) &
+	Almacenar lecturas en el nodo y reenviarlas al recuperar el enlace; confirmación de recepción; alertas por ausencia de datos &
+	1 \\ \hline
+	
+	R03 &
+	Interferencia en la banda 918--928 MHz, de uso compartido y secundario &
+	3 & 3 & 9 (Medio) &
+	Pruebas de cobertura, reintentos de envío y ubicación adecuada de la pasarela &
+	1 \\ \hline
+	
+	R04 &
+	Suplantación o repetición de paquetes LoRa &
+	2 & 4 & 8 (Medio) &
+	Cifrado de la comunicación, contador de mensajes, identificadores y claves únicas por dispositivo &
+	1, 5 \\ \hline
+	
+	R05 &
+	Acceso no autorizado a la plataforma o a la API &
+	3 & 5 & 15 (Alto) &
+	Autenticación, control de acceso por roles, cifrado de contraseñas con hash, validación de entradas contra inyección SQL y HTTPS (véase la sección 1.5.3) &
+	1, 5 \\ \hline
+	
+	R06 &
+	Fuga o uso indebido de datos personales &
+	2 & 5 & 10 (Alto) &
+	Aislamiento de datos por empresa (RNF-06), mínimo de datos necesarios, definición de plazos de conservación y responsables de acceso (véase la sección 2.4.3) &
+	5 \\ \hline
+	
+	R07 &
+	Falla de hardware por energía, calor o humedad &
+	3 & 4 & 12 (Alto) &
+	Gabinete con protección IP65/IP67 (IEC 60529), fuente de calidad con respaldo y refrigeración adecuada de la Raspberry Pi &
+	1, 5 \\ \hline
+	
+	R08 &
+	Lecturas imprecisas del caudalímetro &
+	3 & 4 & 12 (Alto) &
+	Calibración contra un volumen patrón, verificación periódica y declaración de que el prototipo no es un medidor homologado &
+	1 \\ \hline
+	
+	R09 &
+	Pagos duplicados, perdidos o no conciliados por falla del webhook &
+	3 & 4 & 12 (Alto) &
+	Verificación de firma del webhook, procesamiento idempotente y conciliación periódica de pagos &
+	4 \\ \hline
+	
+	R10 &
+	Dependencia de un plan gratuito de nube y sus condiciones &
+	2 & 4 & 8 (Medio) &
+	Revisar condiciones del proveedor, realizar exportaciones periódicas y definir un plan de migración &
+	5 \\ \hline
+	
+	R11 &
+	Manipulación física del medidor o de la electroválvula &
+	2 & 3 & 6 (Medio) &
+	Gabinete con sello y alerta ante consumo cero anormal o desconexión del sensor &
+	5 \\ \hline
+	
+	R12 &
+	Pérdida de datos por ausencia de respaldo &
+	2 & 5 & 10 (Alto) &
+	Copias de seguridad periódicas de la base de datos (RNF-11) y prueba de restauración &
+	5 \\
+	
+\end{longtable}
+\begin{flushleft}
+	\textit{Nota.} P = probabilidad, I = impacto. Fase corresponde al plan de actividades de la sección 3.11.
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+De los doce riesgos identificados, ninguno alcanza el nivel crítico, ocho se ubican en nivel alto y cuatro en nivel medio. Los más relevantes son el corte indebido del suministro (R01) y el acceso no autorizado (R05). El primero es especialmente sensible porque el servicio de agua potable debe prestarse bajo los principios de continuidad y regularidad establecidos en el reglamento de la Ley N° 1614/2000 (ver 2.4.1.3); por ello el sistema prioriza la notificación previa y la posibilidad de intervención manual antes de ejecutar cualquier corte. Los riesgos de nivel alto deberán mitigarse antes de la puesta en producción (Fase 5), y su efectividad se verificará en las pruebas y validación del capítulo 4.
 
 \section{Modelo toma de decisiones}
 

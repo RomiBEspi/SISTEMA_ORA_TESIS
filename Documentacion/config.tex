@@ -18,6 +18,10 @@
 \usepackage{microtype}					% manejo de parrafos por la separación de silabas en palabras al borde
 \usepackage{tcolorbox}					% manejo de bordes de cuadros
 
+\usepackage{longtable}					% para manejo de tabla larga que toma varias paginas
+\usepackage{array}
+\usepackage{makecell}
+
 % --- CONFIGURACIÓN DE FUENTE GLOBAL ---
 \usepackage{newtxtext,newtxmath} % Configura Times New Roman como la fuente del documento
 
@@ -75,7 +79,7 @@
 	labelfont=bf,				% pone "Tabla 1.1" en negrita
 	textfont=it					% cursiva "Nota."
 }
-\newcommand{\thead}[1]{\textbf{#1}}
+\renewcommand{\thead}[1]{\textbf{#1}}
 
 % --- NUMERACIÓN SIMPLE DE FIGURAS Y TABLAS ---
 \usepackage{chngcntr}

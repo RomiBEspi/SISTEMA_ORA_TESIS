@@ -230,55 +230,84 @@ De manera indirecta, los usuarios del servicio de agua potable se beneficiarán 
 		\end{itemize}
 	\end{itemize}
 	
-	\begin{table}[ht]
+	\begin{longtable}{
+			@{}
+			>{\RaggedRight\arraybackslash}p{0.23\textwidth}
+			>{\RaggedRight\arraybackslash}p{0.23\textwidth}
+			>{\RaggedRight\arraybackslash}p{0.23\textwidth}
+			>{\RaggedRight\arraybackslash}p{0.23\textwidth}
+			@{}
+		}
 		\caption{Resultados esperados en relación a los indicadores preliminares.}
+		\label{tab:resultados_segun_indi_preliminares} \\
 		
-		\begin{tabularx}{\textwidth}{XXXX}
-			% ----- ENCABEZADO DE TABLA ----
-			\toprule
-			\thead{Indicador Preliminar} &
-			\thead{Resultado Esperado} &
-			\thead{Método de medición} &
-			\thead{Fuente de datos} \\		% titulos de la tabla 
-			
-			% ----- REGISTROS DE TABLA ----
-			\midrule %f1
-			Porcentaje de usuarios con consumo registrado automáticamente.	
-			& Automatización de la medición de consumo.
-			& Comparación entre usuarios totales vs usuarios con datos \gls{iot} registrados
-			& Lectura de la electroválvula.\\
-			\midrule %f2
-			Porcentaje de disminución de usuarios morosos.	
-			& Reducción de morosidad.
-			& Comparación de morosidad previa y posterior a la implementación del sistema.
-			& Reportes de comprobantes digitales pagados.\\
-			\midrule %f3
-			Tiempo de generación de comprobantes digitales.	
-			& Mejora en el tiempo de procesamiento.
-			& Medición de tiempo desde la generación hasta el almacenamiento.
-			& Logs del sistema.\\
-			\midrule %f4
-			Porcentaje de reducción de errores en comparación con registros manuales.	
-			& Reducción de errores en registros. 
-			& Comparativa con registros históricos manuales y digitales.
-			& Plantillas manuales históricas en comparación con el sistema.\\
-			\midrule %f5
-			Número concurrente de usuarios soportados.	
-			& Rendimiento del sistema.
-			& Pruebas de carga simultanea.
-			& Pruebas funcionales.\\
-			\midrule %f6
-			Porcentaje de cortes ejecutados automáticamente.
-			& Eficiencia en el corte del sistema.
-			& Comparación entre cortes programados y ejecutados.
-			& Logs del sistema.\\
-			
-			\bottomrule
-		\end{tabularx}
-		\begin{flushleft}
-			\footnotesize
-			\textit{Nota.} Esta tabla indica los resultados esperados a raíz de los indicadores preliminares contemplados en los alcances del proyecto a fin de alinearlos con los entregables mencionados.
-			\textit{Fuente.} Elaboración propia.
-		\end{flushleft}
-		\label{tab:resultados_segun_indi_preliminares}
-	\end{table}
+		\hline
+		\textbf{Indicador Preliminar} &
+		\textbf{Resultado Esperado} &
+		\textbf{Método de medición} &
+		\textbf{Fuente de datos} \\
+		\hline
+		\endfirsthead
+		
+		\multicolumn{4}{c}{
+			\tablename\ \thetable\ (continuación)
+		} \\[0.3em]
+		\hline
+		\textbf{Indicador Preliminar} &
+		\textbf{Resultado Esperado} &
+		\textbf{Método de medición} &
+		\textbf{Fuente de datos} \\
+		\hline
+		\endhead
+		
+		\hline
+		\multicolumn{4}{r}{Continúa en la siguiente página}
+		\endfoot
+		
+		\hline
+		\endlastfoot
+		
+		%f1
+		Porcentaje de usuarios con consumo registrado automáticamente. 
+		& Automatización de la medición de consumo.
+		& Comparación entre usuarios totales vs usuarios con datos \gls{iot} registrados
+		& Lectura de la electroválvula. \\ \hline
+		
+		%2
+		Porcentaje de disminución de usuarios morosos.	
+		& Reducción de morosidad.
+		& Comparación de morosidad previa y posterior a la implementación del sistema.
+		& Reportes de comprobantes digitales pagados. \\ \hline
+		
+		%f3
+		Tiempo de generación de comprobantes digitales.	
+		& Mejora en el tiempo de procesamiento.
+		& Medición de tiempo desde la generación hasta el almacenamiento.
+		& Logs del sistema. \\ \hline
+		
+		%f4
+		Porcentaje de reducción de errores en comparación con registros manuales.	
+		& Reducción de errores en registros. 
+		& Comparativa con registros históricos manuales y digitales.
+		& Plantillas manuales históricas en comparación con el sistema. \\ \hline
+		
+		%f5
+		Número concurrente de usuarios soportados.	
+		& Rendimiento del sistema.
+		& Pruebas de carga simultanea.
+		& Pruebas funcionales. \\ \hline
+		
+		%f6
+		Porcentaje de cortes ejecutados automáticamente.
+		& Eficiencia en el corte del sistema.
+		& Comparación entre cortes programados y ejecutados.
+		& Logs del sistema. \\ \hline
+		
+	\end{longtable}
+	\begin{flushleft}
+		\footnotesize
+		\textit{Nota.} Esta tabla indica los resultados esperados a raíz de los indicadores preliminares contemplados en los alcances del proyecto a fin de alinearlos con los entregables mencionados.
+		\textit{Fuente.} Elaboración propia.
+	\end{flushleft}
+	
+	
