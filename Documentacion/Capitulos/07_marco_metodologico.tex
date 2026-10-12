@@ -43,23 +43,349 @@ La población de la investigación está conformada por los usuarios finales y o
 \section{Muestra}
 La muestra esta conformada por un grupo seleccionado de usuarios y representantes administrativos, actores vinculados directamente al problema de investigación. La selección se realizó considerando criterios de acceso, experiencia, participación en el proceso, conocimiento del problema y capacidad para aportar información relevante al diseño y validación de la solución tecnológica.
 
-El primer representante administrativo es el Abg. Juan Leiva Bozzo, Director de Gabinete del Comité de Administración del \gls{erssan}. En entrevista evidenciada por el anexo \ref{fig:cons_infor_abg_juan_leiva}
+El primer representante administrativo es el Abg. Juan Leiva Bozzo, Director de Gabinete del Comité de Administración del \gls{erssan}. En entrevista evidenciada por el anexo \ref{fig:foto_con_abg_juan_leiva}, el abogado menciona que la gestión del agua potable en las diferentes comunidades, cuya zona de intervención es ajena a la \gls{essap} y a administradoras privadas, recae principalmente en las juntas de saneamiento y comisiones vecinales conformadas por miembros de la comunidad que luchan por conseguir un mejor servicio para sus pares. En la ciudad de luque, las juntas de saneamiento y comisiones vecinales representan el 58,21\% más vulnerable en cuanto a gestiones administrativas de servicio de agua potable, (ver tabla \ref{tab:porcentaje_prestadores_luque}), esto debido a diversas dificultades explayadas por el Abg. Juan Leiva Bozzo, quien expresa: ''\emph{Las principales dificultades son la cantidad y heterogeneidad de prestadores, las limitaciones técnicas y administrativas de algunos sistemas, la falta de información actualizada, la informalidad de ciertos registros y la necesidad de realizar verificaciones presenciales en distintos puntos del país.}''.
+
+\begin{table}[ht]
+	\centering
+	\caption{Porcentaje representativo de la cantidad de prestadores por tipo en la ciudad de Luque}
+	\label{tab:porcentaje_prestadores_luque}
+	\begin{tabular}{lcc}
+		\hline
+		\textbf{Tipo Prestadora} 	& \textbf{Cantidad} & \textbf{\% Representativo}\\
+		\hline
+		Comisión Vecinal		&	21		&	31,34 \% \\
+		Aguatería Privada 		&	26		&	38,81 \% \\
+		Junta de Saneamiento 	&	18		&	26,87 \% \\
+		ESSAP 					&	1		&	1,49 \% \\
+		OTROS					&	1		&	1,49 \% \\
+		\hline
+		\textbf{Totales} 	& \textbf{67} & \textbf{100,00 \%}\\
+		\hline
+	\end{tabular}
+	\vspace{0.3cm}
+	\begin{flushleft}
+		%\textit{Nota.} 
+		\textit{Fuente.} Elaborado a partir del listado de prestadoras activas en la ciudad de Luque facilitado por el Abg. Juan Leiva Bozo (ver Anexos \ref{fig:page-0002}, \ref{fig:page-0003}, \ref{fig:page-0004}).
+	\end{flushleft}
+\end{table}
 
 	\subsection{Muestra B2B}
-	
+	Se toma como principal muestra a la comisión vecinal Pytyvora, la cual cuanta con más de diez años de gestión tradicional, ubicada en el barrio Kurusu Ñuatí, cuarta compañía San Rafael de la ciudad de Luque. La misma cuenta con 100 usuarios activos a septiembre del año 2026 y su gestión se centra en el registro de ingresos y egresos a mano alzada por parte de la tesorera de la comisión. 
 	
 	\subsection{Muestra B2C}
+	El estudio metodológico toma como muestra a los 100 usuarios activos a septiembre del corriente año de la comisión vecinal Pytyvora para la obtención de datos respaldatorios para la presente investigación.
 	
+	\subsection{Actores / Interesados (stakeholders)}
+	Los actores o interesados son todas aquellas personas, grupos, áreas o instituciones que tienen interés, influencia o participación en el desarrollo, implementación, uso o mantenimiento del sistema. En esta sección se identifican los roles principales y su relación con el proyecto. Por ello a continuación de detallan los actores para el sistema desarrollado: 
 	
-	\subsection{Actores / Interesados}
+	\begin{longtable}{
+			@{}
+			>{\RaggedRight\arraybackslash}p{0.15\textwidth}
+			>{\RaggedRight\arraybackslash}p{0.20\textwidth}
+			>{\RaggedRight\arraybackslash}p{0.20\textwidth}
+			>{\RaggedRight\arraybackslash}p{0.15\textwidth}
+			>{\RaggedRight\arraybackslash}p{0.20\textwidth}
+			@{}
+		}
+		\caption{Actores o interesados involucrados en el desarrollo del sistema}
+		\label{tab:stakeholders} \\
+		
+		\hline
+		\textbf{Actor / interesado} &
+		\textbf{Rol en el proyecto} &
+		\textbf{Interés o necesidad} &
+		\textbf{Nivel de influencia} &
+		\textbf{Información que aporta} \\
+		\hline
+		\endfirsthead
+		
+		\multicolumn{5}{c}{
+			\tablename\ \thetable\ (continuación)
+		} \\[0.3em]
+		\hline
+		\textbf{Actor / interesado} &
+		\textbf{Rol en el proyecto} &
+		\textbf{Interés o necesidad} &
+		\textbf{Nivel de influencia} &
+		\textbf{Información que aporta} \\
+		\hline
+		\endhead
+		
+		\hline
+		\multicolumn{5}{r}{Continúa en la siguiente página}
+		\endfoot
+		
+		\hline
+		\endlastfoot
+		
+		Usuario final & Utiliza el sistema & Facilidad de uso y acceso a información & Medio & Necesidades funcionales \\ \hline
+		Administrador & Gestiona usuarios y datos & Control, seguridad y mantenimiento & Alto & Reglas de administración \\ \hline
+		Responsable institucional & Autoriza o valida el sistema & Mejora del proceso y reportes & Alto & Requerimientos organizacionales \\ \hline
+		Área técnica & Da soporte o despliega el sistema & Seguridad, infraestructura y continuidad & Alto & Requerimientos técnicos \\ \hline
+		
+	\end{longtable}
+	\begin{flushleft}
+		\textit{Nota.} En esta tabla se citan los actores involucrados, sus intereses y/o necesidades y la influencia que tienen en el desarrollo del sistema.
+		\textit{Fuente.}Elaboración propia.
+	\end{flushleft}
 
 \section{Técnicas de muestreo}
-
+La técnica de muestreo utilizada será no probabilística, de tipo intencional o por conveniencia, debido a que los participantes serán seleccionados en función de su relación directa con el problema de investigación, su disponibilidad para participar y su capacidad para aportar información relevante sobre los procesos, necesidades, requerimientos y validación del sistema propuesto.
 
 \section{Técnicas e instrumentos de recolección de datos}
+Las metodologías empleadas son la entrevista y la encuesta; se utiliza la entrevista para entender el contexto actual y real que implica la administración de una prestadora de servicio de agua potable, debido a que es ampliamente reconocida como método de investigación. La encuesta es utilizada debido a que facilita la recolección y procesamiento de datos de manera rápida y eficiente. 
+
+Las herramientas aplicadas son el guión de entrevista, grabadora y cuaderno de campo que permitieron orientar la recopilación de información de forma sistemática y ordenada con los representantes de las diferentes entidades. 
+
+	\subsection{Preguntas planteadas al representante del ERSSAN}
+	Las preguntas planteadas en la tabla \ref{tab:preguntas_representante_erssan} fueron abordadas en entrevista con el Abg. Juan Leiva Bozzo, Director de Gabinete del Comité de Administración del \gls{erssan}.
+	\begin{longtable}{
+			@{}
+			>{\RaggedRight\arraybackslash}p{0.39\textwidth}
+			>{\RaggedRight\arraybackslash}p{0.59\textwidth}
+			@{}
+		}
+		\caption{Desglose de preguntas y objetivos para entrevista con representante de \gls{erssan}}
+		\label{tab:preguntas_representante_erssan} \\
+		
+		\hline
+		\textbf{Pregunta} &
+		\textbf{Objetivo} \\
+		\hline
+		\endfirsthead
+		
+		\multicolumn{2}{c}{
+			\tablename\ \thetable\ (continuación)
+		} \\[0.3em]
+		\hline
+		\textbf{Pregunta} &
+		\textbf{Objetivo} \\
+		\hline
+		\endhead
+		
+		\hline
+		\multicolumn{2}{r}{Continúa en la siguiente página}
+		\endfoot
+		
+		\hline
+		\endlastfoot
+		
+		%f1
+		¿Cómo administra el ERSSAN las diferentes aguaterias existentes en la ciudad de Luque? 
+		& Conocer la estructura administrativa de responsabilidad del ERSSAN para con las diferentes administradoras de agua potable en la ciudad de Luque. Con el fin de identificar a los profesionales/departamentos involucrados en la gestión del departamento central, en la ciudad de luque. \\ \hline
+		%f2
+		¿Qué tanta influencia tiene el ERSSAN sobre los suministros de agua potable en la ciudad de Luque?
+		& Conocer la capacidad de control que ejerce el ERSSAN sobre las administradoras de agua potable, con el fin de definir las responsabilidades administrativas de cada parte. \\ \hline
+		%f3
+		¿La gestión cambia entre las administradoras privadas y públicas? 
+		& Conocer si existen excepciones entre gestiones privadas y públicas y cómo se manejan. \\ \hline
+		%f4
+		¿El ERSSAN influye en los precios de servicio de las diferentes prestadoras de agua potable de la ciudad de Luque?
+		& Conocer cuales son las regulaciones pertinentes en cuanto a los montos establecidos y si existe una clasificación particular. \\ \hline
+		%f5
+		¿Cuál ha sido el mayor detractor al momento de interactuar con la gestión de las prestadoras de agua potable en la ciudad de Luque?
+		& Conocer los inconvenientes que ha tenido el ERSSAN al gestionar los datos proporcionados por las administradoras y cómo subsanan las diferencias entre las mismas. \\ \hline
+		%f6
+		¿Cómo maneja el ERSSAN los casos de mora?, tanto por parte de las administradoras como de los usuarios.
+		& Conocer los procedimientos que lleva a cabo el ERSSAN para respaldar a las administradoras ante casos extraordinarios. \\ \hline
+		%f7
+		De cara a los usuarios finales, ¿de qué manera la ERSSAN asegura su bienestar en cuanto a la distribución de agua potable para su consumo en la ciudad de Luque? 
+		& Conocer los procesos que lleva a cabo el ERSSAN para asegurar la calidad del agua y del servicio, y de qué manera impactaría esa intervención con el proyecto que se tiene previsto. \\ \hline
+		%f8
+		En base a las leyes y normativas existentes, ¿qué dificultad tiene la ERSSAN para el cumplimiento y seguimiento de éstas por parte de las prestadoras y los usuarios finales?
+		& Conocer las principales dificultades que enfrenta el ERSSAN como ente regulador al momento de hacer cumplir las normativas existentes.  \\ \hline
+		%f9
+		¿Existe un marco regulatorio sobre las tecnologías que las prestadoras pueden o no utilizar para la gestión de sus servicios?
+		& Conocer el respaldo legal existente y previsto para la gestión de las administradoras de agua potable, y de qué manera éstas las protegen de abusos, tanto del ERSSAN y de los consumidores abusivos. \\ \hline
+		%f10
+		¿El ERSSAN recopila informes de las diferentes administradoras de agua potable en la ciudad de Luque? ¿Qué tipo de informes?
+		& Saber si existe un formato establecido para la entrega de informes cuando la ERSSAN realiza visitas para auditoría a las prestadoras de agua potable. \\ \hline
+		%f11
+		¿Existen plataformas tecnológicas que faciliten a las administradoras de agua potable gestionar sus servicios avaladas por el ERSSAN? ¿Cuáles son?
+		& Saber si existen potenciales competencias y si los sistemas de gestión requieren algún permiso necesario para que una prestadora la utilice. \\ \hline
+		%f12
+		¿Cuáles son las tecnologías que utiliza la ERSSAN para la recepción de datos e informes de las diferentes prestadoras de agua potable en la ciudad de Luque? 
+		& Conocer la preferencia del ERSSAN por tecnologías particulares con el fin de establecer compatibilidades. \\ \hline
+		
+	\end{longtable}
+	\begin{flushleft}
+		\textit{Nota.} Cada pregunta fue abordada en entrevista con el Abg. Juan Leiva Bozzo con el fin de delimitar el sistema y fijar requisitos de diseño.
+		\textit{Fuente.}Elaboración propia.
+	\end{flushleft}
+	
+	\subsection{Preguntas planteadas a administradores de la prestadora}
+	Las preguntas planteadas en la tabla \ref{tab:preguntas_representantes_prestadora} fueron abordadas en entrevista con el Lic. Marciano Flecha y la Sra. Eugenia Espinola, administradores del servicio de agua potable que la comisión vecinal Pytyvora gestiona.
+	\begin{longtable}{
+			@{}
+			>{\RaggedRight\arraybackslash}p{0.39\textwidth}
+			>{\RaggedRight\arraybackslash}p{0.59\textwidth}
+			@{}
+		}
+		\caption{Desglose de preguntas y objetivos para entrevista con administradores de la prestadora}
+		\label{tab:preguntas_representantes_prestadora} \\
+		
+		\hline
+		\textbf{Pregunta} &
+		\textbf{Objetivo} \\
+		\hline
+		\endfirsthead
+		
+		\multicolumn{2}{c}{
+			\tablename\ \thetable\ (continuación)
+		} \\[0.3em]
+		\hline
+		\textbf{Pregunta} &
+		\textbf{Objetivo} \\
+		\hline
+		\endhead
+		
+		\hline
+		\multicolumn{2}{r}{Continúa en la siguiente página}
+		\endfoot
+		
+		\hline
+		\endlastfoot
+		
+		%f1
+		¿Cuál es la división de responsabilidades de la administradora?  
+		& Conocer la estructura administrativa con el fin de establecer roles para el sistema previsto en el proyecto. \\ \hline
+		%f2
+		¿Cómo gestiona la administradora los diferentes recursos con los que cuenta?
+		& Conocer la gestión administrativa y la forma en la que almacenan los datos de sus usuarios y los diferentes registros correspondientes a los mismos. \\ \hline
+		%f3
+		¿Cuál es el proceso para adquirir sus servicios y cómo se mantiene en el tiempo? 
+		& Conocer el proceso de conexión del servicio de agua potable y los lineamientos que se tienen en cuenta para darle seguimiento al usuario. \\ \hline
+		%f4
+		¿Utilizan herramientas tecnológicas para la gestión de sus actividades?
+		& Saber si la administradora utiliza herramientas tecnológicas y la razón por la que las utilizan o no. \\ \hline
+		%f5
+		¿De qué manera el ERSSAN interfiere en la gestión de la administradora?
+		& Saber el impacto que genera el ERSSAN en la gestión de la administradora y de qué manera afecta en el servicio proporcionado (contrato, montos mensuales, pago inicial de conexión, desconexión). \\ \hline
+		%f6
+		¿Se presentan informes mensuales o anuales al ERSSAN o de forma interna en la administradora?
+		& Conocer qué informes se presentan a la ERSSAN y cuál es el periodo en el que se presentan. Saber si la administradora maneja reportes/informes de forma interna y cuál es su finalidad. \\ \hline
+		%f7
+		¿Cómo gestionan a los usuarios morosos?
+		& Saber la gestión en cuanto al corte del servicio y el cobro de impagos. \\ \hline
+		
+	\end{longtable}
+	\begin{flushleft}
+		\textit{Nota.} Cada pregunta fue abordada en entrevista con el Lic. Marciano Flecha y la Sra. Eugenia Espinola con el fin de delimitar el sistema y fijar requisitos de diseño en base a las experiencias de una gestión real.
+		\textit{Fuente.}Elaboración propia.
+	\end{flushleft}
+
+Las preguntas planteadas para la recopilación de datos cuantitativos expresados en la tabla \ref{tab:preguntas_encuesta} tienen la finalidad de identificar las necesidades y percepciones de los usuarios sobre los servicios que ofrece la administradora en la encuesta fueron las siguientes:
+\begin{longtable}{
+		@{}
+		>{\RaggedRight\arraybackslash}p{0.33\textwidth}
+		>{\RaggedRight\arraybackslash}p{0.37\textwidth}
+		>{\RaggedRight\arraybackslash}p{0.25\textwidth}
+		@{}
+	}
+	\caption{Desglose de preguntas para encuesta realizada a usuarios}
+	\label{tab:preguntas_encuesta} \\
+	
+	\hline
+	\textbf{Pregunta} &
+	\textbf{Posibles Respuestas} &
+	\textbf{Objetivo} \\
+	\hline
+	\endfirsthead
+	
+	\multicolumn{3}{c}{
+		\tablename\ \thetable\ (continuación)
+	} \\[0.3em]
+	\hline
+	\textbf{Pregunta} &
+	\textbf{Posibles Respuestas} &
+	\textbf{Objetivo} \\
+	\hline
+	\endhead
+	
+	\hline
+	\multicolumn{3}{r}{Continúa en la siguiente página}
+	\endfoot
+	
+	\hline
+	\endlastfoot
+	%f2
+	¿Con qué frecuencia paga sus servicios de agua?
+	&	- Mensualmente \newline
+	- Trimestral \newline
+	- Semestral \newline
+	- Anual \newline
+	- Hago pagos irregulares 
+	& Conocer la frecuencia de pago de los usuarios. \\ \hline
+	
+	%f1
+	¿Cuál de los siguientes aspectos le gustaría mejorar en la administración del servicio de agua potable que recibe? (puede marcar varias opciones)
+	&	- Pago desde el celular. \newline
+		- Acceder al historial de mis pagos. \newline
+		- Conocer mi consumo mensual. \newline
+		- Recibir notificaciones de mi consumo. \newline
+		- Acceder a las documentaciones de mi conexión (contrato, reglamentaciones, bases y condiciones). \newline
+		- Todas las anteriores.
+	& Conocer las posibles inquietudes de los usuarios de la administradora \\ \hline
+	
+	%f3
+	¿Tiene dificultades al momento de pagar su servicio de agua potable?
+	&	- Sí \newline
+		- Tal Vez \newline
+		- No
+	& Conocer la facilidad que tiene el usuario para pagar su servicio de agua. \\ \hline
+	
+	%f4
+	¿Cuáles son las dificultades al momento de pagar su servicio de agua potable? (Puede marcar varias opciones)
+	&	- Las bocas de cobranza están alejadas de mi domicilio. \newline
+		- No se cuenta con un medio de pago digital. \newline
+		- Inseguridad en cuanto a los montos asociados a mi consumo. \newline
+		- Problemas económicos. \newline
+		- Ninguno.
+	& Saber las dificultades de los usuarios al momento de pagar el servicio. \\ \hline
+	
+	%f5
+	¿Le gustaría poder acceder a su historial de pagos de servicios de agua en cualquier momento del día?
+	&	- Sí \newline
+		- Tal Vez \newline
+		- No
+	& Conocer las preferencias del usuario para visualizar y acceder a sus registros. \\ \hline
+	
+	%f6
+	¿Le gustaría poder acceder a las próximas fechas de pago de su servicio de agua?
+	&	- Sí \newline
+		- Tal Vez \newline
+		- No
+	& Conocer las preferencias del usuario para visualizar y acceder a sus registros. \\ \hline
+	
+	%f7
+	¿Le gustaría recibir notificaciones del estado de su servicio de agua?
+	&	- Sí \newline
+		- Tal Vez \newline
+		- No
+	& Conocer las preferencias del usuario para recibir información relacionada a su servicio de agua. \\ \hline
+	
+	%f8
+	¿Le gustaría tener un sistema para acceder a los registros relacionados a su servicio de agua?
+	&	- Sí \newline
+		- Tal Vez \newline
+		- No
+	& Respaldar la creación de un sistema para facilitar la gestión del usuario. \\ \hline
+	
+	%f9
+	¿Considera que si tuviera un sistema, al que pudiera acceder en cualquier momento para gestionar su servicio de agua, sería más fácil mantenerse al corriente con los pagos?
+	&	- Sí \newline
+		- Tal Vez \newline
+		- No
+	& Reforzar la validación del sistema por parte del usuario. \\ \hline
+	
+\end{longtable}
+\begin{flushleft}
+	\textit{Nota.} Preguntas planteadas con sus posibles respuestas y objetivos para la obtención de datos cuantitativos en la encuesta realizada a los usuarios de la prestadora de servicio de agua potable Pytyvora.
+	\textit{Fuente.}Elaboración propia.
+\end{flushleft}
 
 \section{Técnicas de procesamiento y análisis de datos}
-
+Para abordar la investigación es necesario utilizar técnicas de procesamiento y análisis de datos, para el proyecto se utilizó la herramienta de procesamiento de texto y cálculo LibreOffice, Hojas de calculo, Documentos y Formularios de Google, estos para realizar cuadros, tablas de frecuencia, porcentajes, gráficos y estadísticas. Es clave para organizar, analizar y visualizar datos de manera eficiente, estas herramientas permiten extraer conclusiones significativas de los datos y presentarlas de manera clara y precisa para su posterior interpretación y toma de decisiones.
 
 \section{Fuente de datos}
 	\subsection{Fuentes primarias}
@@ -229,4 +555,6 @@ cada uno de ellos:
 \section{Presupuesto}
 
 \section{Modelo de negocios y lógica operativa}
+Se expresa según Lean Canvas, la cual es una forma de presentar el modelo de negocios en una sola página y de forma práctica, rápida y fácil, permitiendo identificar rápidamente los problemas del proyecto, destacar la propuesta de valor y medir métricas clave para el mismo (Esic University).
+
 

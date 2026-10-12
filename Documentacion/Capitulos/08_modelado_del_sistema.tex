@@ -3,15 +3,73 @@
 
 \section{Diseño de base de datos}
 
+	\subsection{Diccionario de datos}
+	
+
 \section{Diseño UML}
 
 	\subsection{Mapa de procesos AS-IS}
+	\begin{figure}[H]
+		\centering
+		\caption{Flujo actual de procesos.}
+		\includegraphics[width=1.03\textwidth]{Diagramas/AS-IS_Anteproyecto_Romina_Benitez.png}
+		\begin{flushleft}
+			\footnotesize
+			\textit{Nota.} Este diagrama muestra el proceso actual que se maneja en la aguatería Pytyvora del barrio San Cayetano de la Compañía San Rafael de Luque. En el mismo se pueden observar las falencias expuestas anteriormente en cuanto a la gestión administrativos. 
+			\textit{Fuente.} Elaboración propia.
+		\end{flushleft}
+		\label{fig:as-is}
+	\end{figure}
+	
 	
 	\subsection{Mapa de procesos TO-BE}
+	\begin{figure}[H]
+		\centering
+		\caption{Flujo deseado de procesos.}
+		\includegraphics[width=1.03\textwidth]{Diagramas/TO-BE_Anteproyecto_Romina_Benitez.png}
+		\begin{flushleft}
+			\footnotesize
+			\textit{Nota.} Este diagrama muestra el proceso deseado que se pretende conseguir en la aguatería Pytyvora del barrio San Cayetano de la Compañía San Rafael de Luque. En el mismo se pueden observar las mejoras operacionales, la automatización y digitalización de los procesos en cuanto a la gestión administrativa.
+			\textit{Fuente.} Elaboración propia.
+		\end{flushleft}
+		\label{fig:to-be}
+	\end{figure}
 	
 	\subsection{Situación actual y situación deseada}
+		\subsection{Situación actual}
+		Actualmente el servicio se proporciona mediante la firma inicial de un contrato privado de suministro de agua potable entre la prestadora del servicio, la comisión vecinal Pytyvora del barrio San Cayetano de la Compañía San Rafael de Luque, y el usuario interesado, este último se compromete a realizar el pago inicial por conexión de la cañería a su residencia y posteriores pagos mensuales estipulados en el contrato de forma indefinida en tanto use el servicio. 
+		
+		Una vez firmado el contrato, todos los documentos pertinentes se hayan presentado y aceptado y se haya realizado el pago inicial por conexión, la prestadora del servicio envía a un plomero a la residencia del usuario para realizar la conexión del caño principal por el que se suministrará el agua potable, sin contemplar ningún medidor u forma de medición de consumo, una vez terminada la instalación principal, el usuario es el principal responsable de distribuir el agua dentro de su residencia como él lo vea pertinente. 
+		
+		Posterior a la conexión del caño que suministra el servicio, una persona designada por la prestadora se encarga de recorrer las casas de los usuarios, una por una, para el cobro mensual del servicio, encargándose de anotar los pagos en una hoja auxiliar y guardar el dinero, en caso de abonarse en efectivo. Al final del día, dicho encargado se presente con la tesorera de la prestadora para entregar los registros y pagos correspondientes para su actualización en la planilla principal y oficial de la aguatera. 
+		
+		Los pagos mensuales que el usuario abona se registran en una planilla impresa de forma manual, en la que se agrega a los usuarios nuevos a mano alzada para posteriormente, al cierre del año lectivo, se actualice la planilla por computadora y se imprima nuevamente con el registro de los nuevos usuarios para el siguiente año, si los mismos aún siguieran siendo usuarios activos del servicio. 
+		Una vez terminado el año, las planillas correspondientes se archivan y quedan a disposición de los administradores de la prestadora para la evaluación de la tasa de morosidad de los usuarios y el nivel de endeudamiento de la aguatera respecto a su gestión, lo que ha resultado en una larga lista de morosos, año tras año.
+		
+		Dos de las principales problemáticas de la gestión actual es el alto nivel de morosidad y las conexiones clandestinas existentes, debido a que la aguatería se maneja con conexiones directas, no es posible hacer un seguimiento de consumo y por tanto es imposible para los administradores saber en qué punto o residencia se encuentran las conexiones clandestinas y si las mismas se encuentran conectadas a usuarios morosos o no. 
+		Finalmente, ante la reiterada notificación de desconexión por mora a los usuarios registrados del servicio y el nulo interés de los mismos por abonar el pago correspondiente, la prestadora recurre a un plomero para el corte manual del servicio, situación que resulta desfavorable para la prestadora, ya que han registrado casos en los que el plomero enviado para la desconexión acepta sobornos por parte de los usuarios morosos para evitar el corte. Esta situación ha llevado a la aguatera a incurrir en gastos excesivos por desconexión, que no surten los efectos esperados, que el usuario cubra su deuda con la prestadora con el fin de volver a contar con el servicio.
+	
+		\subsection{Situación deseada}
+		Ante la problemática presentada, se plantea la utilización de una electroválvula conectada a una placa programable para la obtención de datos de consumo por hogar, la cual enviará los datos a un sistema centralizado que se encargará de calcular las tarifas para cada usuario, de la misma manera permitirá llevar registro y obtener reportes de la gestión para la toma acertada de decisiones a futuro.
+		
+		De esta forma, la firma del contrato y la contratación de un plomero seguirá siendo necesaria en un principio para la conexión inicial del caño y el sistema de medición automatizado en la residencia del usuario. Posteriormente el sistema IoT será el encargado de tomar los datos de consumo que se registren y enviarlos al sistema centralizado que se encargará de calcular a cuántos guaraníes equivale el mismo al culminar el mes, de esa forma el monto abonado por cada usuario será directamente proporcional a la cantidad de agua que utilice en su residencia y no quedará ligado a un monto fijo determinado. 
+		
+		Si bien, en un principio el cobro mensual lo realiza un encargado con un registro manual y auxiliar, el sistema automatizado y centralizado permitirá liberar los gastos correspondientes a esta práctica, debido a que los usuarios serán capaces de realizar sus pagos mediante la integración de una red de pagos directamente desde el celular. 
+		
+		En cuanto al corte del suministro a los usuarios morosos, que involucra el mayor gasto operativo para la aguatera, la incorporación de la electroválvula permitirá realizar cortes automáticos en cuanto se detecte cierto periodo de endeudamiento de los usuarios, lo que facilitará la gestión administrativa al no tener que lidiar con casos de sobornos a los plomeros ya que los mismos no serán necesarios para el corte del servicio, así mismo, la prestadora no tendrá que esperar a la actualización de fin de año para saber la tasa de endeudamiento de los usuarios, puesto que el sistema permitirá obtener reportes mensuales que expresen la situación administrativa actualizada, de la misma forma, los usuarios no tendrán más opción que recurrir al pago de su deuda o una negociación con plan de pago para la reactivación del servicio. 
 	
 	\subsection{Diagrama de contexto del sistema}
+	\begin{figure}[H]
+		\centering
+		\caption{Diagrama que expresa el contexto operacional de la solución planteada.}
+		\includegraphics[width=0.99\textwidth]{Diagramas/Diagrama_Contexto__Anteproyecto_Romina_Benitez.png}
+		\begin{flushleft}
+			\footnotesize
+			\textit{Nota.} Este diagrama busca simplificar la solución planteada, de tal forma que al observar sea posible comprender la interacción de cada módulo del sistema en su contexto clave.
+			\textit{Fuente.} Elaboración propia.
+		\end{flushleft}
+		\label{fig:diagrama_contexto}
+	\end{figure}
 	
 	\subsection{Diagramas de caso de uso}
 	
