@@ -262,13 +262,10 @@ A continuación, se presenta el sustento legal y normativo que regula la impleme
 		\subsubsection{Normas ISO}
 		La medición del consumo de agua potable requiere considerar referencias técnicas internacionales relacionadas con las características metrológicas, técnicas y de instalación de los medidores de agua. En este contexto, las normas ISO 4064 establecen requisitos aplicables a los medidores de agua potable. \cite{iso4064_1_2024,iso4064_5_2025}.
 		
-		% Aquí irían posteriormente las citas textuales de los apartados
-		% correspondientes de las normas.
 		
 		\subsubsection{Recomendaciones OIML}
 		La metrología de los medidores de agua también se encuentra contemplada en las recomendaciones internacionales de la OIML, particularmente mediante la serie OIML R 49, que aborda requisitos metrológicos y técnicos, métodos de ensayo y documentación asociada a la evaluación de los medidores \cite{oiml_r49_1_2024,oiml_r49_2_2024}.
 		
-		% Aquí irían las citas textuales.
 		
 		\subsubsection{Directrices de la OMS}
 		La calidad y seguridad del agua destinada al consumo humano constituye otro aspecto relevante dentro del contexto de los servicios de agua potable. Las Directrices de la OMS proporcionan un marco para la gestión de los riesgos relacionados con la calidad del agua desde la captación hasta el consumidor. 
@@ -277,8 +274,8 @@ A continuación, se presenta el sustento legal y normativo que regula la impleme
 		\subsubsection{Estándares IEC}
 		Para garantizar la protección física de los componentes electrónicos, microcontroladores y fuentes de alimentación del sistema frente a factores ambientales externos como polvo y humedad en entornos de campo, se consideran los estándares de la Comisión Electrotécnica Internacional (IEC). En particular, la norma \textbf{IEC 60529} establece el sistema de clasificación de grados de protección mediante códigos IP (\textit{Ingress Protection}) \cite{iec_60529_1989}:
 		\begin{itemize}
-			\item \textbf{IP65:} Define gabinetes totalmente protegidos contra el ingreso de polvo (a prueba de polvo) y protegidos contra chorros de agua a baja presión provenientes de cualquier dirección.
-			\item \textbf{IP67:} Garantiza la protección contra el polvo y la inmersión temporal en agua a profundidades y tiempos normalizados, asegurando la estanqueidad del hardware instalado a la intemperie.
+			\item IP65: Define gabinetes totalmente protegidos contra el ingreso de polvo (a prueba de polvo) y protegidos contra chorros de agua a baja presión provenientes de cualquier dirección.
+			\item IP67: Garantiza la protección contra el polvo y la inmersión temporal en agua a profundidades y tiempos normalizados, asegurando la estanqueidad del hardware instalado a la intemperie.
 		\end{itemize}
 		
 	\subsection{Bases Éticas}
@@ -621,7 +618,7 @@ Las decisiones tecnológicas del proyecto se tomaron con una matriz de decisión
 	El resultado es sensible a los pesos: la alternativa de usar solo ESP32 queda cerca de la Raspberry Pi. Se prioriza la capacidad de procesamiento porque la Fase 1 exige enviar datos a una API local y guardarlos en Oracle (sección 3.11.1), algo que un microcontrolador solo resolvería con menos margen. 
 	%Se recomienda justificar este peso y probar qué ocurre si se modifica.
 	
-	Decisión: se selecciona la Raspberry Pi 5 como pasarela local.
+	Decisión: se selecciona la Raspberry Pi 5 como centro local.
 	
 	\subsection{Decisión operativa: regla para el corte del servicio}
 	Además de las decisiones tecnológicas, el sistema aplica una regla para decidir cuándo se suspende el suministro, alineada con los RF-22 a RF-24:
