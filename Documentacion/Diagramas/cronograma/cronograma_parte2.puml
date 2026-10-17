@@ -1,0 +1,57 @@
+@startgantt
+language es
+printscale weekly
+show column task
+hide column start
+hide column end
+hide column duration
+Project starts 2026-05-09
+<style>
+ganttDiagram {
+  task {
+    FontColor transparent
+    FontSize 1
+  }
+  milestone {
+    FontColor transparent
+  }
+}
+</style>
+'title Cronograma del proyecto - Parte 2: mayo a agosto 2026
+
+-- F01 Prototipo IoT --
+[07 Diseño digital de hardware (09/05 - 14/06)] starts 2026-05-09 and ends 2026-06-14
+[07 Diseño digital de hardware (09/05 - 14/06)] is colored in LightGreen
+[08 Adquisición Raspberry Pi 5 (28/07 - 04/08)] starts 2026-07-28 and ends 2026-08-04
+[08 Adquisición Raspberry Pi 5 (28/07 - 04/08)] is colored in LightGreen
+[09 Adquisición Heltec LoRa32 V3 (05/08 - 10/08)] starts 2026-08-05 and ends 2026-08-10
+[09 Adquisición Heltec LoRa32 V3 (05/08 - 10/08)] is colored in LightGreen
+[10 Adquisición caudalímetro y electroválvula (20/07 - 27/07)] starts 2026-07-20 and ends 2026-07-27
+[10 Adquisición caudalímetro y electroválvula (20/07 - 27/07)] is colored in LightGreen
+[11 Integración IoT (diseño) (10/08 - 21/08)] starts 2026-08-10 and ends 2026-08-21
+[11 Integración IoT (diseño) (10/08 - 21/08)] is colored in LightGreen
+[12 Pruebas lectura caudalímetro (22/08 - 19/09)] starts 2026-08-22 and ends 2026-09-19
+[12 Pruebas lectura caudalímetro (22/08 - 19/09)] is colored in LightGreen
+
+-- F02 Comprobante digital --
+[16 Modelo de BD en Oracle (09/06 - 10/06)] starts 2026-06-09 and ends 2026-06-10
+[16 Modelo de BD en Oracle (09/06 - 10/06)] is colored in LightGreen
+[17 Dashboard Oracle APEX (10/06 - 23/07)] starts 2026-06-10 and ends 2026-07-23
+[17 Dashboard Oracle APEX (10/06 - 23/07)] is colored in LightGreen
+[18 Entrevista ERSSAN (24/07 - 28/07)] starts 2026-07-24 and ends 2026-07-28
+[18 Entrevista ERSSAN (24/07 - 28/07)] is colored in LightGreen
+[19 Modelo tarifario (01/08 - 09/08)] starts 2026-08-01 and ends 2026-08-09
+[19 Modelo tarifario (01/08 - 09/08)] is colored in LightGreen
+[20 Lógica de consumo PL/SQL (09/08 - 19/09)] starts 2026-08-09 and ends 2026-09-19
+[20 Lógica de consumo PL/SQL (09/08 - 19/09)] is colored in LightGreen
+[21 Conexión de API (22/08 - 23/08)] starts 2026-08-22 and ends 2026-08-23
+[21 Conexión de API (22/08 - 23/08)] is colored in LightGreen
+
+-- F03 Corte automático --
+[26 Reglas de morosidad (27/08 - 03/09)] starts 2026-08-27 and ends 2026-09-03
+[26 Reglas de morosidad (27/08 - 03/09)] is colored in LightGreen
+
+-- F04 Pagos --
+[31 Análisis de pasarelas de pago (20/08 - 26/08)] starts 2026-08-20 and ends 2026-08-26
+[31 Análisis de pasarelas de pago (20/08 - 26/08)] is colored in LightGreen
+@endgantt

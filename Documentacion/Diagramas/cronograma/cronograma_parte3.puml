@@ -1,0 +1,78 @@
+@startgantt
+language es
+printscale weekly
+show column task
+hide column start
+hide column end
+hide column duration
+Project starts 2026-09-01
+<style>
+ganttDiagram {
+  task {
+    FontColor transparent
+    FontSize 1
+  }
+  milestone {
+    FontColor transparent
+  }
+}
+</style>
+'title Cronograma del proyecto - Parte 3: septiembre a diciembre 2026
+2026-10-14 is colored in Salmon
+
+-- F01 Prototipo IoT (continuación) --
+[13 Pruebas cierre electroválvula (19/09 - 26/09)] starts 2026-09-19 and ends 2026-09-26
+[13 Pruebas cierre electroválvula (19/09 - 26/09)] is colored in LightGreen
+[14 Conversión litros a guaraníes (26/09 - 03/10)] starts 2026-09-26 and ends 2026-10-03
+[14 Conversión litros a guaraníes (26/09 - 03/10)] is colored in LightGreen
+[15 Envío LoRa a Raspberry (26/09 - 03/10)] starts 2026-09-26 and ends 2026-10-03
+[15 Envío LoRa a Raspberry (26/09 - 03/10)] is colored in LightGreen
+
+-- F02 Comprobante digital (continuación) --
+[22 Procesamiento mensual de consumo (18/09 - 27/09)] starts 2026-09-18 and ends 2026-09-27
+[22 Procesamiento mensual de consumo (18/09 - 27/09)] is colored in LightGreen
+[23 Estructura de comprobante y emisión (18/09 - 27/09)] starts 2026-09-18 and ends 2026-09-27
+[23 Estructura de comprobante y emisión (18/09 - 27/09)] is colored in LightGreen
+[24 Registro histórico (existentes y nuevo) (25/09 - 26/09)] starts 2026-09-25 and ends 2026-09-26
+[24 Registro histórico (existentes y nuevo) (25/09 - 26/09)] is colored in LightGreen
+[25 Visualización y validación de datos (26/09 - 27/09)] starts 2026-09-26 and ends 2026-09-27
+[25 Visualización y validación de datos (26/09 - 27/09)] is colored in LightGreen
+
+-- F03 Corte automático (continuación) --
+[27 Lógica de corte y ejecución (03/09 - 10/09)] starts 2026-09-03 and ends 2026-09-10
+[27 Lógica de corte y ejecución (03/09 - 10/09)] is colored in LightGreen
+[28 Integración Oracle con Raspberry (09/09 - 23/09)] starts 2026-09-09 and ends 2026-09-23
+[28 Integración Oracle con Raspberry (09/09 - 23/09)] is colored in LightGreen
+[29 Control físico electroválvula y caudalímetro (19/09 - 20/09)] starts 2026-09-19 and ends 2026-09-20
+[29 Control físico electroválvula y caudalímetro (19/09 - 20/09)] is colored in LightGreen
+[30 Registro de pruebas de funcionalidad (20/09 - 10/10)] starts 2026-09-20 and ends 2026-10-10
+[30 Registro de pruebas de funcionalidad (20/09 - 10/10)] is colored in LightGreen
+
+-- F04 Pagos (continuación) --
+[32 Integración API de pasarela (21/09 - 27/09)] starts 2026-09-21 and ends 2026-09-27
+[32 Integración API de pasarela (21/09 - 27/09)] is colored in LightGreen
+[33 Webhooks (26/09 - 27/09)] starts 2026-09-26 and ends 2026-09-27
+[33 Webhooks (26/09 - 27/09)] is colored in LightGreen
+[34 Validación y confirmación de pagos (27/09 - 17/10)] starts 2026-09-27 and ends 2026-10-17
+[34 Validación y confirmación de pagos (27/09 - 17/10)] is colored in LightSkyBlue
+[35 Actualización de estados y pruebas (03/10 - 22/10)] starts 2026-10-03 and ends 2026-10-22
+[35 Actualización de estados y pruebas (03/10 - 22/10)] is colored in LightSkyBlue
+
+-- F05 Puesta en producción --
+[36 Seguridad y roles (10/10 - 17/10)] starts 2026-10-10 and ends 2026-10-17
+[36 Seguridad y roles (10/10 - 17/10)] is colored in LightSkyBlue
+[37 Monitoreo de incidencias (03/10 - 30/10)] starts 2026-10-03 and ends 2026-10-30
+[37 Monitoreo de incidencias (03/10 - 30/10)] is colored in LightSkyBlue
+[38 Logs para auditoría (10/10 - 02/11)] starts 2026-10-10 and ends 2026-11-02
+[38 Logs para auditoría (10/10 - 02/11)] is colored in LightSkyBlue
+[39 Respaldos y pruebas de seguridad (03/10 - 11/11)] starts 2026-10-03 and ends 2026-11-11
+[39 Respaldos y pruebas de seguridad (03/10 - 11/11)] is colored in LightSkyBlue
+
+-- Cierre --
+[40 Pruebas de funcionamiento y documentación (01/10 - 30/11)] starts 2026-10-01 and ends 2026-11-30
+[40 Pruebas de funcionamiento y documentación (01/10 - 30/11)] is colored in LightSkyBlue
+[Revisión con tutora y ajustes (propuesta) (01/12 - 11/12)] starts 2026-12-01 and ends 2026-12-11
+[Revisión con tutora y ajustes (propuesta) (01/12 - 11/12)] is colored in LightSkyBlue
+[41 Defensa de Tesis de Grado (14/12 - 25/12)] starts 2026-12-14 and ends 2026-12-25
+[41 Defensa de Tesis de Grado (14/12 - 25/12)] is colored in Orange
+@endgantt

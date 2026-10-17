@@ -1,0 +1,35 @@
+@startgantt
+language es
+printscale weekly
+show column task
+hide column start
+hide column end
+hide column duration
+Project starts 2026-02-02
+<style>
+ganttDiagram {
+  task {
+    FontColor transparent
+    FontSize 1
+  }
+  milestone {
+    FontColor transparent
+  }
+}
+</style>
+'title Cronograma del proyecto - Parte 1: inicio hasta la pre-defensa (feb a may 2026)
+
+-- Fase inicial --
+[01 Elección de tema y título (02/02 - 15/02)] starts 2026-02-02 and ends 2026-02-15
+[01 Elección de tema y título (02/02 - 15/02)] is colored in LightGreen
+[02 Análisis de datos y viabilidad (16/02 - 08/03)] starts 2026-02-16 and ends 2026-03-08
+[02 Análisis de datos y viabilidad (16/02 - 08/03)] is colored in LightGreen
+[03 Introducción y problemática (09/03 - 22/03)] starts 2026-03-09 and ends 2026-03-22
+[03 Introducción y problemática (09/03 - 22/03)] is colored in LightGreen
+[04 Modelado del sistema preliminar (17/03 - 16/04)] starts 2026-03-17 and ends 2026-04-16
+[04 Modelado del sistema preliminar (17/03 - 16/04)] is colored in LightGreen
+[05 Modelo de negocios preliminar (13/04 - 04/05)] starts 2026-04-13 and ends 2026-05-04
+[05 Modelo de negocios preliminar (13/04 - 04/05)] is colored in LightGreen
+[06 Pre-defensa (08/05)] happens 2026-05-08
+[06 Pre-defensa (08/05)] is colored in Orange
+@endgantt
