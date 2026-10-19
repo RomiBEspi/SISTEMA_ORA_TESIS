@@ -69,10 +69,8 @@ ganttDiagram {
 [39 Respaldos y pruebas de seguridad (03/10 - 11/11)] is colored in LightSkyBlue
 
 -- Cierre --
-[40 Pruebas de funcionamiento y documentación (01/10 - 30/11)] starts 2026-10-01 and ends 2026-11-30
-[40 Pruebas de funcionamiento y documentación (01/10 - 30/11)] is colored in LightSkyBlue
-[Revisión con tutora y ajustes (propuesta) (01/12 - 11/12)] starts 2026-12-01 and ends 2026-12-11
-[Revisión con tutora y ajustes (propuesta) (01/12 - 11/12)] is colored in LightSkyBlue
+[40 Monitoreo Pruebas de funcionamiento y documentación (01/10 - 30/11)] starts 2026-10-01 and ends 2026-11-30
+[40 Monitoreo Pruebas de funcionamiento y documentación (01/10 - 30/11)] is colored in LightSkyBlue
 [41 Defensa de Tesis de Grado (14/12 - 25/12)] starts 2026-12-14 and ends 2026-12-25
 [41 Defensa de Tesis de Grado (14/12 - 25/12)] is colored in Orange
 @endgantt

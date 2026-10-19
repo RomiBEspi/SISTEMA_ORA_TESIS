@@ -1,0 +1,41 @@
+@startuml
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #333333
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+  BackgroundColor<<Sistema>> #DCE9F7
+  BackgroundColor<<Nodo>> #DDF3DD
+  BackgroundColor<<Externo>> #FCE8D5
+}
+skinparam rectangle {
+  BackgroundColor #FAFAFA
+  BorderColor #666666
+}
+
+actor "Usuario final" as USR <<Humano>>
+actor "Administrador" as ADM <<Humano>>
+
+rectangle "CU-010 Consultar consumo" {
+  usecase "CU-010\nConsultar consumo\n(RF-14)" as MAIN
+  usecase "Indicar período o\nrango de fechas" as S1
+  usecase "Mostrar lecturas y\nconsumo acumulado" as S2
+  usecase "Informar ausencia\nde datos" as S3
+  usecase "CU-004\nIniciar sesión\n(RF-02)" as CU004 #EEEEEE
+}
+
+USR -- MAIN
+ADM -- MAIN
+
+MAIN .> S1 : <<include>>
+MAIN .> S2 : <<include>>
+S3 .> MAIN : <<extend>>
+MAIN .> CU004 : <<include>>
+
+@enduml

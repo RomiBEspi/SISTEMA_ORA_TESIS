@@ -1,0 +1,43 @@
+@startuml
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #333333
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+  BackgroundColor<<Sistema>> #DCE9F7
+  BackgroundColor<<Nodo>> #DDF3DD
+  BackgroundColor<<Externo>> #FCE8D5
+}
+skinparam rectangle {
+  BackgroundColor #FAFAFA
+  BorderColor #666666
+}
+
+actor "Administrador" as ADM <<Humano>>
+
+rectangle "CU-005 Gestionar usuarios y roles" {
+  usecase "CU-005\nGestionar usuarios y roles\n(RF-01, 03, 04, 05)" as MAIN
+  usecase "Crear usuario\n(RF-01)" as S1
+  usecase "Modificar datos de usuario\n(RF-04)" as S2
+  usecase "Asignar rol de acceso\n(RF-03)" as S3
+  usecase "Desactivar usuario\n(RF-05)" as S4
+  usecase "Registrar auditoría\nde cambios\n(sección 1.5.3)" as AUD
+  usecase "CU-004\nIniciar sesión\n(RF-02)" as CU004 #EEEEEE
+}
+
+ADM -- MAIN
+
+S1 .> MAIN : <<extend>>
+S2 .> MAIN : <<extend>>
+S3 .> MAIN : <<extend>>
+S4 .> MAIN : <<extend>>
+MAIN .> AUD : <<include>>
+MAIN .> CU004 : <<include>>
+
+@enduml

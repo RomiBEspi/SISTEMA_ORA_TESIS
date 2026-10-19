@@ -1,0 +1,61 @@
+@startuml
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #333333
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+  BackgroundColor<<Sistema>> #DCE9F7
+  BackgroundColor<<Nodo>> #DDF3DD
+  BackgroundColor<<Externo>> #FCE8D5
+}
+skinparam rectangle {
+  BackgroundColor #FAFAFA
+  BorderColor #666666
+}
+actor "Sistema" as SIS <<Sistema>>
+actor "Usuario final" as USR <<Humano>>
+
+rectangle "CU-022 Enviar notificaciones" {
+  usecase "CU-022\nEnviar notificaciones\n(RF-27 a RF-30)" as MAIN
+  usecase "Notificar aprobación o\nrechazo de cuenta" as N1
+  usecase "Notificar pago recibido\n(RF-27)" as N2
+  usecase "Notificar deuda acumulada\n(RF-28)" as N3
+  usecase "Notificar aviso previo\ny corte (RF-29)" as N4
+  usecase "Notificar reactivación\ndel servicio (RF-30)" as N5
+  usecase "Registrar envío\n(fecha, canal y resultado)" as S1
+  usecase "Reintentar envío\nante fallo" as S2
+  usecase "CU-002\nAutorizar documentos\ny aprobar usuario" as CU002 #EEEEEE
+  usecase "CU-014\nRegistrar pago\nconfirmado" as CU014 #EEEEEE
+  usecase "CU-015\nRegistrar pago\nen efectivo" as CU015 #EEEEEE
+  usecase "CU-017\nCalcular mora" as CU017 #EEEEEE
+  usecase "CU-018\nEjecutar corte\ndel servicio" as CU018 #EEEEEE
+  usecase "CU-020\nReactivar servicio" as CU020 #EEEEEE
+}
+
+SIS -- MAIN
+MAIN -- USR
+
+N1 --|> MAIN
+N2 --|> MAIN
+N3 --|> MAIN
+N4 --|> MAIN
+N5 --|> MAIN
+
+MAIN .> S1 : <<include>>
+S2 .> MAIN : <<extend>>
+
+CU002 .> N1 : <<include>>
+CU014 .> N2 : <<include>>
+CU015 .> N2 : <<include>>
+CU017 .> N3 : <<include>>
+CU017 .> N4 : <<include>>
+CU018 .> N4 : <<include>>
+CU020 .> N5 : <<include>>
+
+@enduml

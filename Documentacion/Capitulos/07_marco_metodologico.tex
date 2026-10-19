@@ -12,8 +12,8 @@ Es así que, la captación de datos se define en tres Grupos:
 
 \begin{itemize}
 	\item Grupo 1: Entrevista con un representante del \gls{erssan}, en su efecto, el Abg. Juan Leiva Bozzo.
-	\item Grupo 2: Entrevista con los representantes administrativos de las diferentes prestadoras de agua potable de la ciudad de Luque.
-	\item Grupo 3: Encuesta a los usuarios finales de las diferentes comunidades asociadas a las mencionadas prestadoras de servicio de agua potable.
+	\item Grupo 2: Entrevista con los representantes administrativos de la comisión vecinal Pytyvora de la ciudad de Luque.
+	\item Grupo 3: Encuesta a los usuarios finales de la comisión vecinal Pytyvora.
 \end{itemize}
 
 De esta forma, los grupos 1 y 2 de la investigación se enmarcan como cualitativos, al implicar un análisis de las perspectivas de los entrevistados  y su enfoque en cuanto sus experiencias en la gestión de prestadoras de servicio de agua potable. El Grupo 3 es de tipo cuantitativo, debido a que se busca cuantificar porcentualmente la inclinación de la muestra hacia determinados comportamientos en la adquisición de servicios relacionados a su consumo de agua potable.
@@ -130,7 +130,7 @@ El primer representante administrativo es el Abg. Juan Leiva Bozzo, Director de 
 	\end{flushleft}
 
 \section{Técnicas de muestreo}
-La técnica de muestreo utilizada será no probabilística, de tipo intencional o por conveniencia, debido a que los participantes serán seleccionados en función de su relación directa con el problema de investigación, su disponibilidad para participar y su capacidad para aportar información relevante sobre los procesos, necesidades, requerimientos y validación del sistema propuesto.
+La técnica de muestreo utilizada es no probabilística, de tipo intencional o por conveniencia, debido a que los participantes serán seleccionados en función de su relación directa con el problema de investigación, su disponibilidad para participar y su capacidad para aportar información relevante sobre los procesos, necesidades, requerimientos y validación del sistema propuesto.
 
 \section{Técnicas e instrumentos de recolección de datos}
 Las metodologías empleadas son la entrevista y la encuesta; se utiliza la entrevista para entender el contexto actual y real que implica la administración de una prestadora de servicio de agua potable, debido a que es ampliamente reconocida como método de investigación. La encuesta es utilizada debido a que facilita la recolección y procesamiento de datos de manera rápida y eficiente. 
@@ -379,7 +379,7 @@ Las herramientas aplicadas son el guión de entrevista, grabadora y cuaderno de 
 			- No
 		& Reforzar la validación del sistema por parte del usuario. \\ \hline
 	
-\end{longtable}
+	\end{longtable}
 	\begin{flushleft}
 		\textit{Nota.} Preguntas planteadas con sus posibles respuestas y objetivos para la obtención de datos cuantitativos en la encuesta realizada a los usuarios de la prestadora de servicio de agua potable Pytyvora.
 		\textit{Fuente.}Elaboración propia.
@@ -423,35 +423,45 @@ Para abordar la investigación es necesario utilizar técnicas de procesamiento 
 			\item RF-13: El sistema debe permitir almacenar los datos de consumo.
 			\item RF-14: El sistema debe permitir visualizar los datos de consumo por usuario.
 			\item RF-15: El sistema debe permitir actualizar el consumo por fecha de consumo.
+			\item RF-16: El sistema debe monitorear el estado de los nodos y generar alertas ante anomalías.
 		\end{itemize}
 		
 		\subsubsection{Comprobante Digital}
 		\begin{itemize}
-			\item RF-16: El sistema debe calcular automáticamente el consumo en base a una tarifa estipulada.
-			\item RF-17: El sistema debe generar automáticamente el comprobante pendiente de pago mensual para cada usuario.
-			\item RF-18: El sistema debe permitir consultar el histórico de comprobantes a cada usuario.
+			\item RF-17: El sistema debe permitir gestionar la tarifa vigente y conservar el histórico de tarifas.
+			\item RF-18: El sistema debe calcular automáticamente el consumo en base a la tarifa estipulada.
+			\item RF-19: El sistema debe generar automáticamente el comprobante pendiente de pago mensual para cada usuario.
+			\item RF-20: El sistema debe permitir consultar el histórico de comprobantes a cada usuario.
 		\end{itemize}
 		
 		\subsubsection{Gestión de pagos}
 		\begin{itemize}
-			\item RF-19: El sistema debe integrarse con una pasarela de pagos.
-			\item RF-20: El sistema debe registrar los pagos hechos.
-			\item RF-21: El sistema debe permitir consultar el histórico de pagos a cada usuario.
+			\item RF-21: El sistema debe integrarse con una pasarela de pagos.
+			\item RF-22: El sistema debe registrar los pagos hechos.
+			\item RF-23: El sistema debe permitir consultar el histórico de pagos a cada usuario.
 		\end{itemize}
 		
 		\subsubsection{Corte automático del servicio}
 		\begin{itemize}
-			\item RF-22: El sistema debe calcular los plazos de mora.
-			\item RF-23: El sistema debe activar el corte en base a los plazos de mora.
-			\item RF-24: El sistema debe permitir reactivar el servicio tras la detección de pago de deuda.
+			\item RF-24: El sistema debe calcular los plazos de mora.
+			\item RF-25: El sistema debe activar el corte en base a los plazos de mora.
+			\item RF-26: El sistema debe permitir reactivar el servicio tras la detección de pago de deuda.
 		\end{itemize}
 		
 		\subsubsection{Notificaciones}
 		\begin{itemize}
-			\item RF-25: El sistema debe notificar los pagos hechos a los usuarios.
-			\item RF-26: El sistema debe notificar las deudas acumuladas a los usuarios.
-			\item RF-27: El sistema debe notificar el corte de suministro por impago a los usuarios.
-			\item RF-28: El sistema debe notificar la activación del servicio tras pago a los usuarios.
+			\item RF-27: El sistema debe notificar los pagos hechos a los usuarios.
+			\item RF-28: El sistema debe notificar las deudas acumuladas a los usuarios.
+			\item RF-29: El sistema debe notificar el corte de suministro por impago a los usuarios.
+			\item RF-30: El sistema debe notificar la activación del servicio tras pago.
+		\end{itemize}
+		
+		\subsubsection{Gestión de empresas}
+		\begin{itemize}
+			\item RF-31: El sistema debe permitir registrar prestadoras con datos aislados por identificador de empresa.
+			\item RF-32: El sistema debe permitir inactivar prestadoras que ya no utilicen el servicio.
+			\item RF-33: El sistema debe permitir reactivar prestadoras que vuelvan a utilizar el servicio.
+			\item RF-34: El sistema debe permitir auditar registros de las diferentes empresas activas e inactivas.
 		\end{itemize}
 
 	\subsection{Requerimientos no funcionales}
@@ -459,7 +469,7 @@ Para abordar la investigación es necesario utilizar técnicas de procesamiento 
 		\begin{itemize}
 			\item RNF-01 El sistema debe responder a las consultas en menos de 5 segundos.
 			\item RNF-02 El sistema debe soportar al menos 50 usuarios concurrentes.
-			\item RNF-03 El sistema debe poder gestionar más de 500 usuarios registrados.
+			\item RNF-03 El sistema debe poder gestionar más de 100 usuarios registrados.
 		\end{itemize}
 		
 		\subsubsection{Seguridad}
@@ -552,7 +562,7 @@ cada uno de ellos:
 	\end{itemize}
 
 \section{Cronograma o diagrama de gantt}
-El diagrama se planteó en tres partes para facilidad visual. En él se pueden observar las tareas, fechas de inicio y fechas de fin correspondientemente. 
+El cronograma se presenta en tres partes para facilitar la lectura de las tareas y sus respectivos plazos (véanse las Figuras \ref{fig:cronograma01}, \ref{fig:cronograma02} y \ref{fig:cronograma03}). 
 
 \begin{figure}[H]
 	\centering
@@ -560,7 +570,7 @@ El diagrama se planteó en tres partes para facilidad visual. En él se pueden o
 	\includegraphics[width=0.9\textwidth]{Diagramas/cronograma/cronograma_parte1.pdf}
 	\begin{flushleft}
 		\footnotesize
-		\textit{Nota.} Para la primera parte del cronograma se plantea el tiempo invertido en la definición del tema, los objetivos y limitaciones, así como su viabilidad operativa y a nivel de negocios.
+		\textit{Nota.} Para la primera parte del cronograma se plantea el tiempo invertido en la definición del tema, los objetivos y limitaciones, así como su viabilidad operativa a nivel de negocios.
 		\textit{Fuente.} Elaboración propia.
 	\end{flushleft}
 	\label{fig:cronograma01}
@@ -590,10 +600,12 @@ El diagrama se planteó en tres partes para facilidad visual. En él se pueden o
 	\label{fig:cronograma03}
 \end{figure}
 
+En la figura \ref{fig:cronograma03} se puede observar una línea vertical roja que representa la semana en la que se encuentra el proyecto en relación a la fecha actual.
+
 \section{Presupuesto}
 
 
 \section{Modelo de negocios y lógica operativa}
-Se expresa según Lean Canvas, la cual es una forma de presentar el modelo de negocios en una sola página y de forma práctica, rápida y fácil, permitiendo identificar rápidamente los problemas del proyecto, destacar la propuesta de valor y medir métricas clave para el mismo (Esic University).
+Se expresa según Lean Canvas, la cual es una forma de presentar el modelo de negocios en una sola página y de forma práctica, rápida y fácil, permitiendo identificar rápidamente los problemas del proyecto, destacar la propuesta de valor y medir métricas clave para el mismo.
 
 

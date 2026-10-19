@@ -1,0 +1,49 @@
+@startuml
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #333333
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+  BackgroundColor<<Sistema>> #DCE9F7
+  BackgroundColor<<Nodo>> #DDF3DD
+  BackgroundColor<<Externo>> #FCE8D5
+}
+skinparam rectangle {
+  BackgroundColor #FAFAFA
+  BorderColor #666666
+}
+
+actor "Sistema" as SIS <<Sistema>>
+actor "Nodo de medición\n(LoRa32 + caudalímetro\n+ electroválvula)" as NOD <<Nodo>>
+
+rectangle "CU-018 Ejecutar corte del servicio" {
+  usecase "CU-018\nEjecutar corte\ndel servicio\n(RF-25, RF-29)" as MAIN
+  usecase "Verificar condiciones de corte\n(92 días de mora y 10 de gracia)" as S1
+  usecase "Cambiar estado a\nServicio cortado" as S2
+  usecase "Registrar evento de corte" as S3
+  usecase "Reintentar y alertar si el\nnodo no confirma" as S4
+  usecase "CU-017\nCalcular mora\n(RF-24)" as CU017 #EEEEEE
+  usecase "CU-021\nEjecutar orden de\nla electroválvula\n(RF-25, RF-29)" as CU021 #EEEEEE
+  usecase "CU-022\nEnviar notificaciones\n(RF-27 a RF-30)" as CU022 #EEEEEE
+  usecase "CU-019\nAnular corte\nmanualmente\n(sección 2.7.3)" as CU019 #EEEEEE
+}
+
+SIS -- MAIN
+MAIN -- NOD
+
+MAIN .> S1 : <<include>>
+MAIN .> S2 : <<include>>
+MAIN .> S3 : <<include>>
+S4 .> MAIN : <<extend>>
+MAIN .> CU017 : <<include>>
+MAIN .> CU021 : <<include>>
+MAIN .> CU022 : <<include>>
+CU019 .> MAIN : <<extend>>
+
+@enduml

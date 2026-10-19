@@ -1,0 +1,47 @@
+@startuml
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #333333
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+  BackgroundColor<<Sistema>> #DCE9F7
+  BackgroundColor<<Nodo>> #DDF3DD
+  BackgroundColor<<Externo>> #FCE8D5
+}
+skinparam rectangle {
+  BackgroundColor #FAFAFA
+  BorderColor #666666
+}
+
+actor "Administrador" as ADM <<Humano>>
+actor "Nodo de medición\n(LoRa32 + caudalímetro\n+ electroválvula)" as NOD <<Nodo>>
+
+rectangle "CU-025 Monitorear estado de los nodos" {
+  usecase "CU-025\nMonitorear estado\nde los nodos\n" as MAIN
+  usecase "Recibir estado del nodo\njunto con las lecturas" as S1
+  usecase "Aplicar reglas de detección\nde anomalías" as S2
+  usecase "Generar alerta" as S3
+  usecase "Mostrar tablero de alertas" as S4
+  usecase "Registrar atención\nde la alerta" as S5
+  usecase "Alertar por ausencia\nde datos" as S6
+  usecase "CU-004\nIniciar sesión\n(RF-02)" as CU004 #EEEEEE
+}
+
+ADM -- MAIN
+MAIN -- NOD
+
+MAIN .> S1 : <<include>>
+MAIN .> S2 : <<include>>
+MAIN .> S3 : <<include>>
+MAIN .> S4 : <<include>>
+S5 .> MAIN : <<extend>>
+S6 .> MAIN : <<extend>>
+MAIN .> CU004 : <<include>>
+
+@enduml

@@ -1,0 +1,43 @@
+@startuml
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #333333
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+  BackgroundColor<<Sistema>> #DCE9F7
+  BackgroundColor<<Nodo>> #DDF3DD
+  BackgroundColor<<Externo>> #FCE8D5
+}
+skinparam rectangle {
+  BackgroundColor #FAFAFA
+  BorderColor #666666
+}
+
+actor "Nodo de medición\n(LoRa32 + caudalímetro\n+ electroválvula)" as NOD <<Nodo>>
+
+rectangle "CU-009 Registrar lectura de consumo" {
+  usecase "CU-009\nRegistrar lectura\nde consumo\n(RF-12, RF-13)" as MAIN
+  usecase "Recibir paquete LoRa\nen la pasarela local" as S1
+  usecase "Validar identificador,\ncontador y formato" as S2
+  usecase "Almacenar lectura\nasociada al usuario" as S3
+  usecase "Confirmar recepción\nal nodo" as S4
+  usecase "Reenviar lecturas guardadas\nen el nodo (al recuperar\nel enlace)" as S5
+  usecase "Descartar paquete\ninválido o repetido" as S6
+}
+
+MAIN -- NOD
+
+MAIN .> S1 : <<include>>
+MAIN .> S2 : <<include>>
+MAIN .> S3 : <<include>>
+MAIN .> S4 : <<include>>
+S5 .> MAIN : <<extend>>
+S6 .> MAIN : <<extend>>
+
+@enduml

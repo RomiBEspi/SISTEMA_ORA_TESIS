@@ -1,0 +1,39 @@
+@startuml
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #333333
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+  BackgroundColor<<Sistema>> #DCE9F7
+  BackgroundColor<<Nodo>> #DDF3DD
+  BackgroundColor<<Externo>> #FCE8D5
+}
+skinparam rectangle {
+  BackgroundColor #FAFAFA
+  BorderColor #666666
+}
+
+actor "Administrador" as ADM <<Humano>>
+
+rectangle "CU-008 Gestionar tarifa" {
+  usecase "CU-008\nGestionar tarifa\n(RF-17)" as MAIN
+  usecase "Ingresar tarifa y\nfecha de vigencia" as S1
+  usecase "Guardar tarifa y conservar\nel histórico" as S2
+  usecase "Registrar auditoría\nde cambios\n(sección 1.5.3)" as AUD
+  usecase "CU-004\nIniciar sesión\n(RF-02)" as CU004 #EEEEEE
+}
+
+ADM -- MAIN
+
+MAIN .> S1 : <<include>>
+MAIN .> S2 : <<include>>
+MAIN .> AUD : <<include>>
+MAIN .> CU004 : <<include>>
+
+@enduml
