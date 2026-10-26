@@ -1,0 +1,51 @@
+%\chapter{MANUAL DE OPERACIÓN Y MANTENIMIENTO}
+
+% Si no se ha definido desde el documento principal,
+% asumimos que el manual se compila de forma independiente.
+\providecommand{\EnTesis}{false}
+
+\ifEnTesis
+	% MODO TESIS:
+	% El título principal ya existe en main.tex.
+	% No crear otro capítulo ni índice.
+\else
+	% MODO INDEPENDIENTE:
+	\chapter{Manual de operación y mantenimiento}
+	%\tableofcontents
+\fi
+
+% ----------------------------------------
+% CONTENIDO REUTILIZABLE DEL MANUAL
+% ----------------------------------------
+
+\ifEnTesis
+% Formato cuando se incluye en la tesis
+\subsection*{Introducción}
+\else
+% Formato cuando se compila independientemente
+\section{Introducción}
+\fi
+
+Contenido de la introducción del manual.
+
+% --------------------------------------------------------------------------------------
+\ifEnTesis
+	% Formato cuando se incluye en la tesis
+	\subsection*{Procedimiento de operación}
+\else
+	% Formato cuando se compila independientemente
+	\section{Procedimiento de operación}
+\fi
+
+Contenido del procedimiento de operación.
+
+% --------------------------------------------------------------------------------------
+\ifEnTesis
+% Formato cuando se incluye en la tesis
+\subsection*{Mantenimiento preventivo}
+\else
+% Formato cuando se compila independientemente
+\section{Mantenimiento preventivo}
+\fi
+
+Contenido del mantenimiento preventivo.
