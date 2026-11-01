@@ -1,0 +1,168 @@
+@startuml der_01_empresas_acceso
+title DER 01 - Empresas, personas, acceso y planes (13 tablas)
+left to right direction
+skinparam linetype polyline
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam nodesep 70
+skinparam ranksep 170
+skinparam ArrowColor #333333
+skinparam ArrowFontSize 12
+skinparam ArrowFontColor #222222
+skinparam entity {
+  BorderColor #333333
+}
+hide circle
+' Estructura: una relación por cada clave foránea de 01_esquema.sql
+
+entity "TIPO_PRESTADORA" as TIPO_PRESTADORA #E3EEF9 {
+  * id_tipo_prestadora : NUMBER <<PK>>
+  --
+  * codigo : VARCHAR2(10)
+  * nombre : VARCHAR2(150)
+  * estado : VARCHAR2(10)
+}
+entity "REGIMEN_PRESTACION" as REGIMEN_PRESTACION #E3EEF9 {
+  * id_regimen : NUMBER <<PK>>
+  --
+  * codigo : VARCHAR2(20)
+  * nombre : VARCHAR2(100)
+    base_legal : VARCHAR2(100)
+    instrumento_habilitante : VARCHAR2(40)
+    revision_tarifaria_anios : NUMBER
+    horizonte_evaluacion_anios : NUMBER
+}
+entity "EMPRESA" as EMPRESA #E3EEF9 {
+  * id_empresa : NUMBER <<PK>>
+  --
+  * nombre : VARCHAR2(150)
+  * id_tipo_prestadora : NUMBER <<FK>>
+  * id_regimen : NUMBER <<FK>>
+    ruc : VARCHAR2(20)
+    direccion : VARCHAR2(250)
+    telefono : VARCHAR2(30)
+    email : VARCHAR2(120)
+  * estado : VARCHAR2(10)
+  * es_sistema : VARCHAR2(1)
+  * fecha_registro : DATE
+}
+entity "PERSONA" as PERSONA #E3EEF9 {
+  * id_persona : NUMBER <<PK>>
+  --
+  * id_empresa : NUMBER <<FK>>
+  * nombre : VARCHAR2(100)
+  * apellido : VARCHAR2(100)
+  * cedula : VARCHAR2(20)
+    telefono : VARCHAR2(30)
+    email : VARCHAR2(120)
+    direccion : VARCHAR2(250)
+  * estado : VARCHAR2(10)
+  * fecha_creacion : DATE
+    fecha_modificacion : DATE
+}
+entity "ROL" as ROL #E3EEF9 {
+  * id_rol : NUMBER <<PK>>
+  --
+  * nombre : VARCHAR2(50)
+    descripcion : VARCHAR2(250)
+}
+entity "PERMISO" as PERMISO #E3EEF9 {
+  * id_permiso : NUMBER <<PK>>
+  --
+  * codigo : VARCHAR2(60)
+  * nombre : VARCHAR2(100)
+    descripcion : VARCHAR2(250)
+}
+entity "ROL_PERMISO" as ROL_PERMISO #E3EEF9 {
+  * id_rol : NUMBER <<PK,FK>>
+  * id_permiso : NUMBER <<PK,FK>>
+}
+entity "USUARIO" as USUARIO #E3EEF9 {
+  * id_usuario : NUMBER <<PK>>
+  --
+  * id_empresa : NUMBER <<FK>>
+  * id_persona : NUMBER <<FK>>
+  * nombre_usuario : VARCHAR2(60)
+    email : VARCHAR2(120)
+  * clave_hash : VARCHAR2(255)
+  * estado : VARCHAR2(12)
+  * intentos_fallidos : NUMBER
+    ultimo_acceso : DATE
+  * fecha_creacion : DATE
+    fecha_modificacion : DATE
+}
+entity "USUARIO_ROL" as USUARIO_ROL #E3EEF9 {
+  * id_usuario : NUMBER <<PK,FK>>
+  * id_rol : NUMBER <<PK,FK>>
+  --
+  * fecha_asignacion : DATE
+}
+entity "TIPO_DOCUMENTO" as TIPO_DOCUMENTO #E3EEF9 {
+  * id_tipo_documento : NUMBER <<PK>>
+  --
+  * id_empresa : NUMBER <<FK>>
+  * codigo : VARCHAR2(30)
+  * nombre : VARCHAR2(150)
+  * obligatorio : VARCHAR2(1)
+  * estado : VARCHAR2(10)
+}
+entity "DOCUMENTO_USUARIO" as DOCUMENTO_USUARIO #E3EEF9 {
+  * id_documento : NUMBER <<PK>>
+  --
+  * id_empresa : NUMBER <<FK>>
+  * id_usuario : NUMBER <<FK>>
+  * id_tipo_documento : NUMBER <<FK>>
+  * nombre_archivo : VARCHAR2(255)
+    tipo_mime : VARCHAR2(100)
+  * archivo : BLOB
+  * estado : VARCHAR2(12)
+    motivo_rechazo : VARCHAR2(250)
+    id_usuario_revisor : NUMBER <<FK>>
+  * fecha_presentacion : DATE
+    fecha_revision : DATE
+}
+entity "PLAN_SERVICIO" as PLAN_SERVICIO #E3EEF9 {
+  * id_plan : NUMBER <<PK>>
+  --
+  * codigo : VARCHAR2(20)
+  * nombre : VARCHAR2(60)
+    descripcion : VARCHAR2(250)
+  * incluye_medicion : VARCHAR2(1)
+  * incluye_dashboards : VARCHAR2(1)
+  * estado : VARCHAR2(10)
+}
+entity "SUSCRIPCION" as SUSCRIPCION #E3EEF9 {
+  * id_suscripcion : NUMBER <<PK>>
+  --
+  * id_empresa : NUMBER <<FK>>
+  * id_plan : NUMBER <<FK>>
+  * id_usuario : NUMBER <<FK>>
+  * fecha_inicio : TIMESTAMP
+    fecha_fin : TIMESTAMP
+    motivo : VARCHAR2(250)
+}
+
+EMPRESA ||--o{ DOCUMENTO_USUARIO : id_empresa
+EMPRESA ||--o{ PERSONA : id_empresa
+EMPRESA ||--o{ SUSCRIPCION : id_empresa
+EMPRESA ||--o{ TIPO_DOCUMENTO : id_empresa
+EMPRESA ||--o{ USUARIO : id_empresa
+PERMISO ||--o{ ROL_PERMISO : id_permiso
+PERSONA ||--o| USUARIO : id_persona
+PLAN_SERVICIO ||--o{ SUSCRIPCION : id_plan
+REGIMEN_PRESTACION ||--o{ EMPRESA : id_regimen
+ROL ||--o{ ROL_PERMISO : id_rol
+ROL ||--o{ USUARIO_ROL : id_rol
+TIPO_DOCUMENTO ||--o{ DOCUMENTO_USUARIO : id_tipo_documento
+TIPO_PRESTADORA ||--o{ EMPRESA : id_tipo_prestadora
+USUARIO ||--o{ DOCUMENTO_USUARIO : id_usuario
+USUARIO |o--o{ DOCUMENTO_USUARIO : id_usuario_revisor → id_usuario
+USUARIO ||--o{ SUSCRIPCION : id_usuario
+USUARIO ||--o{ USUARIO_ROL : id_usuario
+
+legend bottom
+  PK = clave primaria, FK = clave foránea, * = obligatoria (NOT NULL).
+  Cada línea indica la columna que une las tablas (hija → clave primaria cuando el nombre difiere).
+  Cada tabla de negocio lleva id_empresa (aislamiento por prestadora, RNF-06).
+endlegend
+@enduml

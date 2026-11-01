@@ -1,0 +1,2427 @@
+% ===== 4.1.1.1 Empresas, personas, acceso y planes =====
+\begin{longtable}{
+	@{}
+	>{\RaggedRight\arraybackslash}p{0.16\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.13\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.07\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.26\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.27\textwidth}
+	@{}
+}
+\caption{Diccionario de datos de la tabla tipo\_\allowbreak{}prestadora}
+\label{tab:dd_tipo_prestadora} \\
+
+\hline
+\textbf{Nombre de la tabla} & \multicolumn{4}{l}{tipo\_\allowbreak{}prestadora} \\ \hline
+\textbf{Descripción} & \multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.73\textwidth+6\tabcolsep\relax}}{Catálogo de tipos de prestadora que maneja el ERSSAN (JS, AP, OTROS, ESSAP, CV).} \\ \hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endfirsthead
+
+\multicolumn{5}{c}{
+	\tablename\ \thetable\ (continuación)
+} \\[0.3em]
+\hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{5}{r}{Continúa en la siguiente página}
+\endfoot
+
+\hline
+\endlastfoot
+
+id\_\allowbreak{}tipo\_\allowbreak{}prestadora & Numérico & PK & Identificador del tipo de prestadora. & Autoincremental (generado). \\ \hline
+codigo & Varchar(10) &  & Código corto del tipo (JS, AP, OTROS, ESSAP, CV). & NOT NULL. UNIQUE. \\ \hline
+nombre & Varchar(150) &  & Nombre del tipo de prestadora. & NOT NULL. \\ \hline
+estado & Varchar(10) &  & Indica si el tipo puede usarse. & NOT NULL. CHECK (ACTIVO, INACTIVO). Default: ACTIVO. \\ \hline
+\end{longtable}
+\begin{flushleft}
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+\begin{longtable}{
+	@{}
+	>{\RaggedRight\arraybackslash}p{0.16\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.13\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.07\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.26\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.27\textwidth}
+	@{}
+}
+\caption{Diccionario de datos de la tabla regimen\_\allowbreak{}prestacion}
+\label{tab:dd_regimen_prestacion} \\
+
+\hline
+\textbf{Nombre de la tabla} & \multicolumn{4}{l}{regimen\_\allowbreak{}prestacion} \\ \hline
+\textbf{Descripción} & \multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.73\textwidth+6\tabcolsep\relax}}{Catálogo de regímenes de prestación: permisionario o concesionario (Ley 1614/2000).} \\ \hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endfirsthead
+
+\multicolumn{5}{c}{
+	\tablename\ \thetable\ (continuación)
+} \\[0.3em]
+\hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{5}{r}{Continúa en la siguiente página}
+\endfoot
+
+\hline
+\endlastfoot
+
+id\_\allowbreak{}regimen & Numérico & PK & Identificador del régimen de prestación. & Autoincremental (generado). \\ \hline
+codigo & Varchar(20) &  & Código del régimen (CONCESIONARIO o PERMISIONARIO). & NOT NULL. UNIQUE. \\ \hline
+nombre & Varchar(100) &  & Nombre del régimen. & NOT NULL. \\ \hline
+base\_\allowbreak{}legal & Varchar(100) &  & Artículo de la Ley 1614/2000 en que se sustenta el régimen. &  \\ \hline
+instrumento\_\allowbreak{}habilitante & Varchar(40) &  & Documento que habilita a la prestadora (contrato de concesión o acto de permiso). &  \\ \hline
+revision\_\allowbreak{}tarifaria\_\allowbreak{}anios & Numérico &  & Cada cuántos años se revisa la tarifa. &  \\ \hline
+horizonte\_\allowbreak{}evaluacion\_\allowbreak{}anios & Numérico &  & Horizonte de evaluación de la tarifa, en años. Solo aplica a permisionarios. &  \\ \hline
+\end{longtable}
+\begin{flushleft}
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+\begin{longtable}{
+	@{}
+	>{\RaggedRight\arraybackslash}p{0.16\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.13\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.07\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.26\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.27\textwidth}
+	@{}
+}
+\caption{Diccionario de datos de la tabla empresa}
+\label{tab:dd_empresa} \\
+
+\hline
+\textbf{Nombre de la tabla} & \multicolumn{4}{l}{empresa} \\ \hline
+\textbf{Descripción} & \multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.73\textwidth+6\tabcolsep\relax}}{Prestadora del servicio. Todo dato de negocio se aísla por id\_\allowbreak{}empresa. La fila con es\_\allowbreak{}sistema = S representa a la plataforma.} \\ \hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endfirsthead
+
+\multicolumn{5}{c}{
+	\tablename\ \thetable\ (continuación)
+} \\[0.3em]
+\hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{5}{r}{Continúa en la siguiente página}
+\endfoot
+
+\hline
+\endlastfoot
+
+id\_\allowbreak{}empresa & Numérico & PK & Identificador de la prestadora. & Autoincremental (generado). \\ \hline
+nombre & Varchar(150) &  & Nombre de la prestadora. & NOT NULL. \\ \hline
+id\_\allowbreak{}tipo\_\allowbreak{}prestadora & Numérico & FK & Tipo de prestadora según el ERSSAN. & NOT NULL. Referencia a tipo\_\allowbreak{}prestadora. \\ \hline
+id\_\allowbreak{}regimen & Numérico & FK & Régimen de prestación (permisionario o concesionario). & NOT NULL. Referencia a regimen\_\allowbreak{}prestacion. \\ \hline
+ruc & Varchar(20) &  & RUC de la prestadora. & UNIQUE. \\ \hline
+direccion & Varchar(250) &  & Dirección de la prestadora. &  \\ \hline
+telefono & Varchar(30) &  & Teléfono de contacto. &  \\ \hline
+email & Varchar(120) &  & Correo electrónico de contacto. &  \\ \hline
+estado & Varchar(10) &  & Estado de la prestadora. & NOT NULL. CHECK (ACTIVA, INACTIVA). Default: ACTIVA. \\ \hline
+es\_\allowbreak{}sistema & Varchar(1) &  & S si la fila representa a la plataforma y no a una prestadora real. & NOT NULL. CHECK (S, N). Default: N. \\ \hline
+fecha\_\allowbreak{}registro & Fecha &  & Fecha de alta de la prestadora. & NOT NULL. Default: fecha actual. \\ \hline
+\end{longtable}
+\begin{flushleft}
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+\begin{longtable}{
+	@{}
+	>{\RaggedRight\arraybackslash}p{0.16\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.13\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.07\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.26\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.27\textwidth}
+	@{}
+}
+\caption{Diccionario de datos de la tabla persona}
+\label{tab:dd_persona} \\
+
+\hline
+\textbf{Nombre de la tabla} & \multicolumn{4}{l}{persona} \\ \hline
+\textbf{Descripción} & \multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.73\textwidth+6\tabcolsep\relax}}{Persona registrada en una prestadora (tabla centralizada). La cédula es única por empresa.} \\ \hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endfirsthead
+
+\multicolumn{5}{c}{
+	\tablename\ \thetable\ (continuación)
+} \\[0.3em]
+\hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{5}{r}{Continúa en la siguiente página}
+\endfoot
+
+\hline
+\endlastfoot
+
+id\_\allowbreak{}persona & Numérico & PK & Identificador de la persona. & Autoincremental (generado). \\ \hline
+id\_\allowbreak{}empresa & Numérico & FK & Prestadora a la que pertenece el registro (aislamiento por empresa, RNF-06). & NOT NULL. Referencia a empresa. \\ \hline
+nombre & Varchar(100) &  & Nombres de la persona. & NOT NULL. \\ \hline
+apellido & Varchar(100) &  & Apellidos de la persona. & NOT NULL. \\ \hline
+cedula & Varchar(20) &  & Número de cédula de identidad. Único dentro de la prestadora. & NOT NULL. \\ \hline
+telefono & Varchar(30) &  & Teléfono de contacto. &  \\ \hline
+email & Varchar(120) &  & Correo electrónico. &  \\ \hline
+direccion & Varchar(250) &  & Domicilio de la persona. &  \\ \hline
+estado & Varchar(10) &  & Estado del registro de la persona. & NOT NULL. CHECK (ACTIVA, INACTIVA). Default: ACTIVA. \\ \hline
+fecha\_\allowbreak{}creacion & Fecha &  & Fecha en que se creó el registro. & NOT NULL. Default: fecha actual. \\ \hline
+fecha\_\allowbreak{}modificacion & Fecha &  & Fecha de la última modificación del registro. &  \\ \hline
+\end{longtable}
+\begin{flushleft}
+	\textit{Nota.} Reglas de la tabla: (1) la combinación (id\_\allowbreak{}empresa, cedula) es única.
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+\begin{longtable}{
+	@{}
+	>{\RaggedRight\arraybackslash}p{0.16\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.13\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.07\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.26\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.27\textwidth}
+	@{}
+}
+\caption{Diccionario de datos de la tabla rol}
+\label{tab:dd_rol} \\
+
+\hline
+\textbf{Nombre de la tabla} & \multicolumn{4}{l}{rol} \\ \hline
+\textbf{Descripción} & \multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.73\textwidth+6\tabcolsep\relax}}{Roles de acceso: USUARIO\_\allowbreak{}FINAL, ADMINISTRADOR y ADMIN\_\allowbreak{}PLATAFORMA.} \\ \hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endfirsthead
+
+\multicolumn{5}{c}{
+	\tablename\ \thetable\ (continuación)
+} \\[0.3em]
+\hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{5}{r}{Continúa en la siguiente página}
+\endfoot
+
+\hline
+\endlastfoot
+
+id\_\allowbreak{}rol & Numérico & PK & Identificador del rol. & Autoincremental (generado). \\ \hline
+nombre & Varchar(50) &  & Nombre del rol (USUARIO\_\allowbreak{}FINAL, ADMINISTRADOR o ADMIN\_\allowbreak{}PLATAFORMA). & NOT NULL. UNIQUE. \\ \hline
+descripcion & Varchar(250) &  & Qué hace quien tiene el rol. &  \\ \hline
+\end{longtable}
+\begin{flushleft}
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+\begin{longtable}{
+	@{}
+	>{\RaggedRight\arraybackslash}p{0.16\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.13\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.07\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.26\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.27\textwidth}
+	@{}
+}
+\caption{Diccionario de datos de la tabla permiso}
+\label{tab:dd_permiso} \\
+
+\hline
+\textbf{Nombre de la tabla} & \multicolumn{4}{l}{permiso} \\ \hline
+\textbf{Descripción} & \multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.73\textwidth+6\tabcolsep\relax}}{Catálogo de permisos del sistema, derivados de los casos de uso.} \\ \hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endfirsthead
+
+\multicolumn{5}{c}{
+	\tablename\ \thetable\ (continuación)
+} \\[0.3em]
+\hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{5}{r}{Continúa en la siguiente página}
+\endfoot
+
+\hline
+\endlastfoot
+
+id\_\allowbreak{}permiso & Numérico & PK & Identificador del permiso. & Autoincremental (generado). \\ \hline
+codigo & Varchar(60) &  & Código del permiso, por ejemplo USUARIO\_\allowbreak{}APROBAR. & NOT NULL. UNIQUE. \\ \hline
+nombre & Varchar(100) &  & Nombre del permiso. & NOT NULL. \\ \hline
+descripcion & Varchar(250) &  & Caso de uso al que corresponde el permiso. &  \\ \hline
+\end{longtable}
+\begin{flushleft}
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+\begin{longtable}{
+	@{}
+	>{\RaggedRight\arraybackslash}p{0.16\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.13\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.07\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.26\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.27\textwidth}
+	@{}
+}
+\caption{Diccionario de datos de la tabla rol\_\allowbreak{}permiso}
+\label{tab:dd_rol_permiso} \\
+
+\hline
+\textbf{Nombre de la tabla} & \multicolumn{4}{l}{rol\_\allowbreak{}permiso} \\ \hline
+\textbf{Descripción} & \multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.73\textwidth+6\tabcolsep\relax}}{Permisos que tiene cada rol.} \\ \hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endfirsthead
+
+\multicolumn{5}{c}{
+	\tablename\ \thetable\ (continuación)
+} \\[0.3em]
+\hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{5}{r}{Continúa en la siguiente página}
+\endfoot
+
+\hline
+\endlastfoot
+
+id\_\allowbreak{}rol & Numérico & PK, FK & Rol que recibe el permiso. & Referencia a rol. \\ \hline
+id\_\allowbreak{}permiso & Numérico & PK, FK & Permiso concedido al rol. & Referencia a permiso. \\ \hline
+\end{longtable}
+\begin{flushleft}
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+\begin{longtable}{
+	@{}
+	>{\RaggedRight\arraybackslash}p{0.16\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.13\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.07\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.26\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.27\textwidth}
+	@{}
+}
+\caption{Diccionario de datos de la tabla usuario}
+\label{tab:dd_usuario} \\
+
+\hline
+\textbf{Nombre de la tabla} & \multicolumn{4}{l}{usuario} \\ \hline
+\textbf{Descripción} & \multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.73\textwidth+6\tabcolsep\relax}}{Cuenta de acceso de una persona. El usuario proceso\_\allowbreak{}sistema representa a los procesos automáticos y no puede iniciar sesión.} \\ \hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endfirsthead
+
+\multicolumn{5}{c}{
+	\tablename\ \thetable\ (continuación)
+} \\[0.3em]
+\hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{5}{r}{Continúa en la siguiente página}
+\endfoot
+
+\hline
+\endlastfoot
+
+id\_\allowbreak{}usuario & Numérico & PK & Identificador del usuario. & Autoincremental (generado). \\ \hline
+id\_\allowbreak{}empresa & Numérico & FK & Prestadora a la que pertenece el registro (aislamiento por empresa, RNF-06). & NOT NULL. Referencia a empresa. \\ \hline
+id\_\allowbreak{}persona & Numérico & FK & Persona titular de la cuenta. Cada persona tiene una sola cuenta. & NOT NULL. Referencia a persona. UNIQUE. \\ \hline
+nombre\_\allowbreak{}usuario & Varchar(60) &  & Nombre de acceso. Único en toda la plataforma. & NOT NULL. UNIQUE. \\ \hline
+email & Varchar(120) &  & Correo electrónico del usuario. &  \\ \hline
+clave\_\allowbreak{}hash & Varchar(255) &  & Contraseña guardada como resumen (hash); nunca en texto plano. & NOT NULL. \\ \hline
+estado & Varchar(12) &  & Estado de la cuenta. Nace PENDIENTE hasta que el administrador la aprueba. & NOT NULL. CHECK (PENDIENTE, ACTIVO, DESACTIVADO). Default: PENDIENTE. \\ \hline
+intentos\_\allowbreak{}fallidos & Numérico &  & Intentos de acceso fallidos consecutivos. & NOT NULL. Default: 0. \\ \hline
+ultimo\_\allowbreak{}acceso & Fecha &  & Fecha del último inicio de sesión. &  \\ \hline
+fecha\_\allowbreak{}creacion & Fecha &  & Fecha en que se creó el registro. & NOT NULL. Default: fecha actual. \\ \hline
+fecha\_\allowbreak{}modificacion & Fecha &  & Fecha de la última modificación del registro. &  \\ \hline
+\end{longtable}
+\begin{flushleft}
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+\begin{longtable}{
+	@{}
+	>{\RaggedRight\arraybackslash}p{0.16\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.13\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.07\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.26\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.27\textwidth}
+	@{}
+}
+\caption{Diccionario de datos de la tabla usuario\_\allowbreak{}rol}
+\label{tab:dd_usuario_rol} \\
+
+\hline
+\textbf{Nombre de la tabla} & \multicolumn{4}{l}{usuario\_\allowbreak{}rol} \\ \hline
+\textbf{Descripción} & \multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.73\textwidth+6\tabcolsep\relax}}{Roles asignados a cada usuario.} \\ \hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endfirsthead
+
+\multicolumn{5}{c}{
+	\tablename\ \thetable\ (continuación)
+} \\[0.3em]
+\hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{5}{r}{Continúa en la siguiente página}
+\endfoot
+
+\hline
+\endlastfoot
+
+id\_\allowbreak{}usuario & Numérico & PK, FK & Usuario que tiene el rol. & Referencia a usuario. \\ \hline
+id\_\allowbreak{}rol & Numérico & PK, FK & Rol asignado al usuario. & Referencia a rol. \\ \hline
+fecha\_\allowbreak{}asignacion & Fecha &  & Fecha en que se asignó el rol. & NOT NULL. Default: fecha actual. \\ \hline
+\end{longtable}
+\begin{flushleft}
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+\begin{longtable}{
+	@{}
+	>{\RaggedRight\arraybackslash}p{0.16\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.13\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.07\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.26\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.27\textwidth}
+	@{}
+}
+\caption{Diccionario de datos de la tabla tipo\_\allowbreak{}documento}
+\label{tab:dd_tipo_documento} \\
+
+\hline
+\textbf{Nombre de la tabla} & \multicolumn{4}{l}{tipo\_\allowbreak{}documento} \\ \hline
+\textbf{Descripción} & \multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.73\textwidth+6\tabcolsep\relax}}{Documentos que cada prestadora exige a un usuario nuevo.} \\ \hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endfirsthead
+
+\multicolumn{5}{c}{
+	\tablename\ \thetable\ (continuación)
+} \\[0.3em]
+\hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{5}{r}{Continúa en la siguiente página}
+\endfoot
+
+\hline
+\endlastfoot
+
+id\_\allowbreak{}tipo\_\allowbreak{}documento & Numérico & PK & Identificador del tipo de documento. & Autoincremental (generado). \\ \hline
+id\_\allowbreak{}empresa & Numérico & FK & Prestadora que exige el documento. & NOT NULL. Referencia a empresa. \\ \hline
+codigo & Varchar(30) &  & Código del documento dentro de la prestadora. Único por empresa. & NOT NULL. \\ \hline
+nombre & Varchar(150) &  & Nombre del documento. & NOT NULL. \\ \hline
+obligatorio & Varchar(1) &  & S si el documento es obligatorio para aprobar la cuenta. & NOT NULL. CHECK (S, N). Default: S. \\ \hline
+estado & Varchar(10) &  & Indica si el tipo de documento está en uso. & NOT NULL. CHECK (ACTIVO, INACTIVO). Default: ACTIVO. \\ \hline
+\end{longtable}
+\begin{flushleft}
+	\textit{Nota.} Reglas de la tabla: (1) la combinación (id\_\allowbreak{}empresa, codigo) es única.
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+\begin{longtable}{
+	@{}
+	>{\RaggedRight\arraybackslash}p{0.16\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.13\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.07\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.26\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.27\textwidth}
+	@{}
+}
+\caption{Diccionario de datos de la tabla documento\_\allowbreak{}usuario}
+\label{tab:dd_documento_usuario} \\
+
+\hline
+\textbf{Nombre de la tabla} & \multicolumn{4}{l}{documento\_\allowbreak{}usuario} \\ \hline
+\textbf{Descripción} & \multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.73\textwidth+6\tabcolsep\relax}}{Documentos presentados por un usuario, con su estado de revisión. El archivo se guarda en la base.} \\ \hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endfirsthead
+
+\multicolumn{5}{c}{
+	\tablename\ \thetable\ (continuación)
+} \\[0.3em]
+\hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{5}{r}{Continúa en la siguiente página}
+\endfoot
+
+\hline
+\endlastfoot
+
+id\_\allowbreak{}documento & Numérico & PK & Identificador del documento presentado. & Autoincremental (generado). \\ \hline
+id\_\allowbreak{}empresa & Numérico & FK & Prestadora a la que pertenece el registro (aislamiento por empresa, RNF-06). & NOT NULL. Referencia a empresa. \\ \hline
+id\_\allowbreak{}usuario & Numérico & FK & Usuario que presenta el documento. & NOT NULL. Referencia a usuario. \\ \hline
+id\_\allowbreak{}tipo\_\allowbreak{}documento & Numérico & FK & Tipo de documento presentado. & NOT NULL. Referencia a tipo\_\allowbreak{}documento. \\ \hline
+nombre\_\allowbreak{}archivo & Varchar(255) &  & Nombre del archivo cargado. & NOT NULL. \\ \hline
+tipo\_\allowbreak{}mime & Varchar(100) &  & Tipo de contenido del archivo, por ejemplo application/pdf. &  \\ \hline
+archivo & BLOB &  & Contenido del archivo, guardado en la base de datos. & NOT NULL. \\ \hline
+estado & Varchar(12) &  & Resultado de la revisión del documento. & NOT NULL. CHECK (PRESENTADO, APROBADO, RECHAZADO). Default: PRESENTADO. \\ \hline
+motivo\_\allowbreak{}rechazo & Varchar(250) &  & Motivo del rechazo (obligatorio si el documento se rechaza). &  \\ \hline
+id\_\allowbreak{}usuario\_\allowbreak{}revisor & Numérico & FK & Administrador que revisó el documento. & Referencia a usuario. \\ \hline
+fecha\_\allowbreak{}presentacion & Fecha &  & Fecha en que se presentó el documento. & NOT NULL. Default: fecha actual. \\ \hline
+fecha\_\allowbreak{}revision & Fecha &  & Fecha en que se revisó el documento. &  \\ \hline
+\end{longtable}
+\begin{flushleft}
+	\textit{Nota.} Reglas de la tabla: (1) la combinación (id\_\allowbreak{}usuario, id\_\allowbreak{}tipo\_\allowbreak{}documento) es única; (2) un documento rechazado exige el motivo del rechazo.
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+\begin{longtable}{
+	@{}
+	>{\RaggedRight\arraybackslash}p{0.16\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.13\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.07\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.26\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.27\textwidth}
+	@{}
+}
+\caption{Diccionario de datos de la tabla plan\_\allowbreak{}servicio}
+\label{tab:dd_plan_servicio} \\
+
+\hline
+\textbf{Nombre de la tabla} & \multicolumn{4}{l}{plan\_\allowbreak{}servicio} \\ \hline
+\textbf{Descripción} & \multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.73\textwidth+6\tabcolsep\relax}}{Planes de servicio de la plataforma (Básico, Medición, Premium) definidos por banderas de funciones.} \\ \hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endfirsthead
+
+\multicolumn{5}{c}{
+	\tablename\ \thetable\ (continuación)
+} \\[0.3em]
+\hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{5}{r}{Continúa en la siguiente página}
+\endfoot
+
+\hline
+\endlastfoot
+
+id\_\allowbreak{}plan & Numérico & PK & Identificador del plan de servicio. & Autoincremental (generado). \\ \hline
+codigo & Varchar(20) &  & Código del plan (BASICO, MEDICION o PREMIUM). & NOT NULL. UNIQUE. \\ \hline
+nombre & Varchar(60) &  & Nombre del plan. & NOT NULL. \\ \hline
+descripcion & Varchar(250) &  & Qué funciones incluye el plan. &  \\ \hline
+incluye\_\allowbreak{}medicion & Varchar(1) &  & S si el plan permite nodos, lecturas, alertas y corte automático. & NOT NULL. CHECK (S, N). Default: N. \\ \hline
+incluye\_\allowbreak{}dashboards & Varchar(1) &  & S si el plan incluye los dashboards estadísticos. & NOT NULL. CHECK (S, N). Default: N. \\ \hline
+estado & Varchar(10) &  & Indica si el plan puede asignarse. & NOT NULL. CHECK (ACTIVO, INACTIVO). Default: ACTIVO. \\ \hline
+\end{longtable}
+\begin{flushleft}
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+\begin{longtable}{
+	@{}
+	>{\RaggedRight\arraybackslash}p{0.16\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.13\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.07\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.26\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.27\textwidth}
+	@{}
+}
+\caption{Diccionario de datos de la tabla suscripcion}
+\label{tab:dd_suscripcion} \\
+
+\hline
+\textbf{Nombre de la tabla} & \multicolumn{4}{l}{suscripcion} \\ \hline
+\textbf{Descripción} & \multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.73\textwidth+6\tabcolsep\relax}}{Historial de planes de cada prestadora. Solo una suscripción activa por empresa.} \\ \hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endfirsthead
+
+\multicolumn{5}{c}{
+	\tablename\ \thetable\ (continuación)
+} \\[0.3em]
+\hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{5}{r}{Continúa en la siguiente página}
+\endfoot
+
+\hline
+\endlastfoot
+
+id\_\allowbreak{}suscripcion & Numérico & PK & Identificador de la suscripción. & Autoincremental (generado). \\ \hline
+id\_\allowbreak{}empresa & Numérico & FK & Prestadora que tiene el plan. & NOT NULL. Referencia a empresa. \\ \hline
+id\_\allowbreak{}plan & Numérico & FK & Plan de servicio contratado. & NOT NULL. Referencia a plan\_\allowbreak{}servicio. \\ \hline
+id\_\allowbreak{}usuario & Numérico & FK & Usuario que asignó el plan. & NOT NULL. Referencia a usuario. \\ \hline
+fecha\_\allowbreak{}inicio & Fecha y hora &  & Fecha en que comenzó el plan. & NOT NULL. Default: fecha y hora actuales. \\ \hline
+fecha\_\allowbreak{}fin & Fecha y hora &  & Fecha en que terminó el plan. Vacía mientras la suscripción está activa. &  \\ \hline
+motivo & Varchar(250) &  & Motivo del cierre o del cambio de plan (obligatorio al cerrar). &  \\ \hline
+\end{longtable}
+\begin{flushleft}
+	\textit{Nota.} Reglas de la tabla: (1) solo una suscripción activa (sin fecha de fin) por empresa; (2) la fecha de fin no puede ser anterior a la de inicio; (3) al cerrar la suscripción (fecha de fin) se debe indicar el motivo. Triggers: trg\_\allowbreak{}susc\_\allowbreak{}valida: No se cambia a un plan sin medición si la prestadora tiene nodos activos.
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+% ===== 4.1.1.2 Conexiones, nodos y medición =====
+\begin{longtable}{
+	@{}
+	>{\RaggedRight\arraybackslash}p{0.16\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.13\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.07\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.26\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.27\textwidth}
+	@{}
+}
+\caption{Diccionario de datos de la tabla conexion}
+\label{tab:dd_conexion} \\
+
+\hline
+\textbf{Nombre de la tabla} & \multicolumn{4}{l}{conexion} \\ \hline
+\textbf{Descripción} & \multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.73\textwidth+6\tabcolsep\relax}}{Cuenta de servicio de una persona en un domicilio. Lleva el estado del servicio: activo, en mora o cortado.} \\ \hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endfirsthead
+
+\multicolumn{5}{c}{
+	\tablename\ \thetable\ (continuación)
+} \\[0.3em]
+\hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{5}{r}{Continúa en la siguiente página}
+\endfoot
+
+\hline
+\endlastfoot
+
+id\_\allowbreak{}conexion & Numérico & PK & Identificador de la conexión. & Autoincremental (generado). \\ \hline
+id\_\allowbreak{}empresa & Numérico & FK & Prestadora a la que pertenece el registro (aislamiento por empresa, RNF-06). & NOT NULL. Parte de una clave foránea compuesta. \\ \hline
+id\_\allowbreak{}persona & Numérico & FK & Persona titular de la conexión. & NOT NULL. Referencia a persona. \\ \hline
+codigo & Varchar(30) &  & Código de la conexión. Único por empresa. & NOT NULL. \\ \hline
+direccion & Varchar(250) &  & Domicilio donde se presta el servicio. & NOT NULL. \\ \hline
+estado\_\allowbreak{}servicio & Varchar(10) &  & Estado del servicio de agua: activo, en mora o cortado. & NOT NULL. CHECK (ACTIVO, EN\_\allowbreak{}MORA, CORTADO). Default: ACTIVO. \\ \hline
+estado & Varchar(10) &  & Estado de la conexión como cuenta de servicio. & NOT NULL. CHECK (PENDIENTE, ACTIVA, INACTIVA). Default: PENDIENTE. \\ \hline
+fecha\_\allowbreak{}creacion & Fecha &  & Fecha en que se creó el registro. & NOT NULL. Default: fecha actual. \\ \hline
+fecha\_\allowbreak{}modificacion & Fecha &  & Fecha de la última modificación del registro. &  \\ \hline
+\end{longtable}
+\begin{flushleft}
+	\textit{Nota.} Reglas de la tabla: (1) la combinación (id\_\allowbreak{}empresa, codigo) es única.
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+\begin{longtable}{
+	@{}
+	>{\RaggedRight\arraybackslash}p{0.16\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.13\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.07\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.26\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.27\textwidth}
+	@{}
+}
+\caption{Diccionario de datos de la tabla tipo\_\allowbreak{}dispositivo}
+\label{tab:dd_tipo_dispositivo} \\
+
+\hline
+\textbf{Nombre de la tabla} & \multicolumn{4}{l}{tipo\_\allowbreak{}dispositivo} \\ \hline
+\textbf{Descripción} & \multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.73\textwidth+6\tabcolsep\relax}}{Catálogo de piezas físicas: placa LoRa, caudalímetro, electroválvula, pasarela y receptor LoRa.} \\ \hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endfirsthead
+
+\multicolumn{5}{c}{
+	\tablename\ \thetable\ (continuación)
+} \\[0.3em]
+\hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{5}{r}{Continúa en la siguiente página}
+\endfoot
+
+\hline
+\endlastfoot
+
+id\_\allowbreak{}tipo\_\allowbreak{}dispositivo & Numérico & PK & Identificador del tipo de pieza. & Autoincremental (generado). \\ \hline
+codigo & Varchar(20) &  & Código de la pieza: LORA, CAUDALIMETRO, ELECTROVALVULA, PASARELA o RECEPTOR\_\allowbreak{}LORA. & NOT NULL. UNIQUE. \\ \hline
+nombre & Varchar(100) &  & Nombre de la pieza. & NOT NULL. \\ \hline
+\end{longtable}
+\begin{flushleft}
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+\begin{longtable}{
+	@{}
+	>{\RaggedRight\arraybackslash}p{0.16\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.13\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.07\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.26\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.27\textwidth}
+	@{}
+}
+\caption{Diccionario de datos de la tabla dispositivo}
+\label{tab:dd_dispositivo} \\
+
+\hline
+\textbf{Nombre de la tabla} & \multicolumn{4}{l}{dispositivo} \\ \hline
+\textbf{Descripción} & \multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.73\textwidth+6\tabcolsep\relax}}{Inventario de piezas físicas. La identidad y la clave LoRa pertenecen a la placa, no al nodo.} \\ \hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endfirsthead
+
+\multicolumn{5}{c}{
+	\tablename\ \thetable\ (continuación)
+} \\[0.3em]
+\hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{5}{r}{Continúa en la siguiente página}
+\endfoot
+
+\hline
+\endlastfoot
+
+id\_\allowbreak{}dispositivo & Numérico & PK & Identificador de la pieza física. & Autoincremental (generado). \\ \hline
+id\_\allowbreak{}empresa & Numérico & FK & Prestadora a la que pertenece el registro (aislamiento por empresa, RNF-06). & NOT NULL. Referencia a empresa. \\ \hline
+id\_\allowbreak{}tipo\_\allowbreak{}dispositivo & Numérico & FK & Tipo de pieza. & NOT NULL. Referencia a tipo\_\allowbreak{}dispositivo. \\ \hline
+modelo & Varchar(100) &  & Modelo de la pieza. &  \\ \hline
+numero\_\allowbreak{}serie & Varchar(100) &  & Número de serie del fabricante. Único por empresa y tipo de pieza. & NOT NULL. \\ \hline
+id\_\allowbreak{}lora & Varchar(40) &  & Identificador LoRa de la placa. Solo lo tienen las placas LORA. & UNIQUE. \\ \hline
+clave\_\allowbreak{}lora & Varchar(128) &  & Clave LoRa de la placa. Obligatoria en placas LORA y vacía en el resto. &  \\ \hline
+estado & Varchar(12) &  & Estado de la pieza. & NOT NULL. CHECK (DISPONIBLE, EN\_\allowbreak{}USO, AVERIADO, RETIRADO). Default: DISPONIBLE. \\ \hline
+fecha\_\allowbreak{}adquisicion & Fecha &  & Fecha en que se adquirió la pieza. &  \\ \hline
+fecha\_\allowbreak{}creacion & Fecha &  & Fecha en que se creó el registro. & NOT NULL. Default: fecha actual. \\ \hline
+fecha\_\allowbreak{}modificacion & Fecha &  & Fecha de la última modificación del registro. &  \\ \hline
+\end{longtable}
+\begin{flushleft}
+	\textit{Nota.} Reglas de la tabla: (1) la combinación (id\_\allowbreak{}empresa, id\_\allowbreak{}tipo\_\allowbreak{}dispositivo, numero\_\allowbreak{}serie) es única. Triggers: trg\_\allowbreak{}disp\_\allowbreak{}lora: Una placa LORA exige id\_\allowbreak{}lora y clave\_\allowbreak{}lora; en cualquier otra pieza esas columnas deben quedar vacías.
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+\begin{longtable}{
+	@{}
+	>{\RaggedRight\arraybackslash}p{0.16\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.13\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.07\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.26\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.27\textwidth}
+	@{}
+}
+\caption{Diccionario de datos de la tabla pasarela}
+\label{tab:dd_pasarela} \\
+
+\hline
+\textbf{Nombre de la tabla} & \multicolumn{4}{l}{pasarela} \\ \hline
+\textbf{Descripción} & \multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.73\textwidth+6\tabcolsep\relax}}{Punto lógico de una zona: la pasarela local que comunica los nodos con la nube.} \\ \hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endfirsthead
+
+\multicolumn{5}{c}{
+	\tablename\ \thetable\ (continuación)
+} \\[0.3em]
+\hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{5}{r}{Continúa en la siguiente página}
+\endfoot
+
+\hline
+\endlastfoot
+
+id\_\allowbreak{}pasarela & Numérico & PK & Identificador de la pasarela local. & Autoincremental (generado). \\ \hline
+id\_\allowbreak{}empresa & Numérico & FK & Prestadora a la que pertenece el registro (aislamiento por empresa, RNF-06). & NOT NULL. Referencia a empresa. \\ \hline
+nombre & Varchar(100) &  & Nombre de la pasarela. Único por empresa. & NOT NULL. \\ \hline
+ubicacion & Varchar(250) &  & Descripción del lugar donde está instalada. &  \\ \hline
+latitud & Numérico(9,6) &  & Latitud en grados decimales. &  \\ \hline
+longitud & Numérico(9,6) &  & Longitud en grados decimales. &  \\ \hline
+estado & Varchar(10) &  & Estado de la pasarela. & NOT NULL. CHECK (ACTIVA, INACTIVA, EN\_\allowbreak{}FALLA). Default: ACTIVA. \\ \hline
+ultimo\_\allowbreak{}contacto & Fecha y hora &  & Fecha y hora del último mensaje recibido de la pasarela. &  \\ \hline
+fecha\_\allowbreak{}creacion & Fecha &  & Fecha en que se creó el registro. & NOT NULL. Default: fecha actual. \\ \hline
+fecha\_\allowbreak{}modificacion & Fecha &  & Fecha de la última modificación del registro. &  \\ \hline
+\end{longtable}
+\begin{flushleft}
+	\textit{Nota.} Reglas de la tabla: (1) la combinación (id\_\allowbreak{}empresa, nombre) es única.
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+\begin{longtable}{
+	@{}
+	>{\RaggedRight\arraybackslash}p{0.16\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.13\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.07\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.26\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.27\textwidth}
+	@{}
+}
+\caption{Diccionario de datos de la tabla pasarela\_\allowbreak{}dispositivo}
+\label{tab:dd_pasarela_dispositivo} \\
+
+\hline
+\textbf{Nombre de la tabla} & \multicolumn{4}{l}{pasarela\_\allowbreak{}dispositivo} \\ \hline
+\textbf{Descripción} & \multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.73\textwidth+6\tabcolsep\relax}}{Historial de las piezas (Raspberry y receptor LoRa) que implementan una pasarela.} \\ \hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endfirsthead
+
+\multicolumn{5}{c}{
+	\tablename\ \thetable\ (continuación)
+} \\[0.3em]
+\hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{5}{r}{Continúa en la siguiente página}
+\endfoot
+
+\hline
+\endlastfoot
+
+id\_\allowbreak{}pasarela\_\allowbreak{}dispositivo & Numérico & PK & Identificador del registro. & Autoincremental (generado). \\ \hline
+id\_\allowbreak{}empresa & Numérico & FK & Prestadora a la que pertenece el registro (aislamiento por empresa, RNF-06). & NOT NULL. Parte de una clave foránea compuesta. \\ \hline
+id\_\allowbreak{}pasarela & Numérico & FK & Pasarela en la que se instala la pieza. & NOT NULL. Referencia a pasarela. \\ \hline
+id\_\allowbreak{}dispositivo & Numérico & FK & Pieza instalada (Raspberry o receptor LoRa). & NOT NULL. Referencia a dispositivo. \\ \hline
+id\_\allowbreak{}tipo\_\allowbreak{}dispositivo & Numérico & FK & Tipo de la pieza; debe coincidir con el de la pieza instalada. & NOT NULL. Parte de una clave foránea compuesta. \\ \hline
+fecha\_\allowbreak{}inicio & Fecha y hora &  & Fecha en que la pieza entró en la pasarela. & NOT NULL. Default: fecha y hora actuales. \\ \hline
+fecha\_\allowbreak{}fin & Fecha y hora &  & Fecha en que salió. Vacía mientras sigue activa. &  \\ \hline
+motivo & Varchar(250) &  & Motivo del cambio (obligatorio al cerrar el registro). &  \\ \hline
+id\_\allowbreak{}usuario & Numérico & FK & Usuario que registró el cambio. & NOT NULL. Referencia a usuario. \\ \hline
+\end{longtable}
+\begin{flushleft}
+	\textit{Nota.} Reglas de la tabla: (1) una pieza solo puede estar activa en una pasarela a la vez; (2) cada pasarela tiene como máximo una pieza activa de cada tipo; (3) la fecha de fin no puede ser anterior a la de inicio; (4) al cerrar el registro (fecha de fin) se debe indicar el motivo del cambio. Triggers: trg\_\allowbreak{}pasdisp\_\allowbreak{}valida: Una pasarela solo admite piezas PASARELA o RECEPTOR\_\allowbreak{}LORA, y la pieza no puede estar activa en un nodo.
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+\begin{longtable}{
+	@{}
+	>{\RaggedRight\arraybackslash}p{0.16\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.13\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.07\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.26\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.27\textwidth}
+	@{}
+}
+\caption{Diccionario de datos de la tabla nodo}
+\label{tab:dd_nodo} \\
+
+\hline
+\textbf{Nombre de la tabla} & \multicolumn{4}{l}{nodo} \\ \hline
+\textbf{Descripción} & \multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.73\textwidth+6\tabcolsep\relax}}{Punto de medición de una conexión: placa LoRa, caudalímetro y electroválvula. Una conexión tiene como máximo un nodo activo.} \\ \hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endfirsthead
+
+\multicolumn{5}{c}{
+	\tablename\ \thetable\ (continuación)
+} \\[0.3em]
+\hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{5}{r}{Continúa en la siguiente página}
+\endfoot
+
+\hline
+\endlastfoot
+
+id\_\allowbreak{}nodo & Numérico & PK & Identificador del nodo de medición. & Autoincremental (generado). \\ \hline
+id\_\allowbreak{}empresa & Numérico & FK & Prestadora a la que pertenece el registro (aislamiento por empresa, RNF-06). & NOT NULL. Parte de una clave foránea compuesta. \\ \hline
+id\_\allowbreak{}conexion & Numérico & FK & Conexión que mide el nodo. & NOT NULL. Referencia a conexion. \\ \hline
+id\_\allowbreak{}pasarela & Numérico & FK & Pasarela local por la que se comunica el nodo. & NOT NULL. Referencia a pasarela. \\ \hline
+codigo & Varchar(30) &  & Código del nodo. Único por empresa. & NOT NULL. \\ \hline
+latitud & Numérico(9,6) &  & Latitud en grados decimales. &  \\ \hline
+longitud & Numérico(9,6) &  & Longitud en grados decimales. &  \\ \hline
+estado & Varchar(10) &  & Estado del nodo. & NOT NULL. CHECK (PENDIENTE, ACTIVO, INACTIVO, EN\_\allowbreak{}FALLA). Default: PENDIENTE. \\ \hline
+fecha\_\allowbreak{}instalacion & Fecha &  & Fecha en que se instaló el nodo. &  \\ \hline
+fecha\_\allowbreak{}creacion & Fecha &  & Fecha en que se creó el registro. & NOT NULL. Default: fecha actual. \\ \hline
+fecha\_\allowbreak{}modificacion & Fecha &  & Fecha de la última modificación del registro. &  \\ \hline
+\end{longtable}
+\begin{flushleft}
+	\textit{Nota.} Reglas de la tabla: (1) la combinación (id\_\allowbreak{}empresa, codigo) es única; (2) una conexión tiene como máximo un nodo que no esté inactivo. Triggers: trg\_\allowbreak{}nodo\_\allowbreak{}plan: No se registran nodos si el plan de la prestadora no incluye medición.
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+\begin{longtable}{
+	@{}
+	>{\RaggedRight\arraybackslash}p{0.16\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.13\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.07\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.26\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.27\textwidth}
+	@{}
+}
+\caption{Diccionario de datos de la tabla nodo\_\allowbreak{}dispositivo}
+\label{tab:dd_nodo_dispositivo} \\
+
+\hline
+\textbf{Nombre de la tabla} & \multicolumn{4}{l}{nodo\_\allowbreak{}dispositivo} \\ \hline
+\textbf{Descripción} & \multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.73\textwidth+6\tabcolsep\relax}}{Historial de las piezas que componen cada nodo, con fecha y motivo de cada cambio.} \\ \hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endfirsthead
+
+\multicolumn{5}{c}{
+	\tablename\ \thetable\ (continuación)
+} \\[0.3em]
+\hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{5}{r}{Continúa en la siguiente página}
+\endfoot
+
+\hline
+\endlastfoot
+
+id\_\allowbreak{}nodo\_\allowbreak{}dispositivo & Numérico & PK & Identificador del registro. & Autoincremental (generado). \\ \hline
+id\_\allowbreak{}empresa & Numérico & FK & Prestadora a la que pertenece el registro (aislamiento por empresa, RNF-06). & NOT NULL. Parte de una clave foránea compuesta. \\ \hline
+id\_\allowbreak{}nodo & Numérico & FK & Nodo que lleva la pieza. & NOT NULL. Referencia a nodo. \\ \hline
+id\_\allowbreak{}dispositivo & Numérico & FK & Pieza instalada en el nodo. & NOT NULL. Referencia a dispositivo. \\ \hline
+id\_\allowbreak{}tipo\_\allowbreak{}dispositivo & Numérico & FK & Tipo de la pieza; debe coincidir con el de la pieza instalada. & NOT NULL. Parte de una clave foránea compuesta. \\ \hline
+fecha\_\allowbreak{}inicio & Fecha y hora &  & Fecha en que la pieza entró en el nodo. & NOT NULL. Default: fecha y hora actuales. \\ \hline
+fecha\_\allowbreak{}fin & Fecha y hora &  & Fecha en que salió. Vacía mientras sigue activa. &  \\ \hline
+motivo & Varchar(250) &  & Motivo del cambio (obligatorio al cerrar el registro). &  \\ \hline
+id\_\allowbreak{}usuario & Numérico & FK & Usuario que registró el cambio. & NOT NULL. Referencia a usuario. \\ \hline
+\end{longtable}
+\begin{flushleft}
+	\textit{Nota.} Reglas de la tabla: (1) una pieza solo puede estar activa en un nodo a la vez; (2) cada nodo tiene como máximo una pieza activa de cada tipo; (3) la fecha de fin no puede ser anterior a la de inicio; (4) al cerrar el registro (fecha de fin) se debe indicar el motivo del cambio. Triggers: trg\_\allowbreak{}nododisp\_\allowbreak{}valida: Un nodo solo admite piezas LORA, CAUDALIMETRO o ELECTROVALVULA, y la pieza no puede estar activa en una pasarela.
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+\begin{longtable}{
+	@{}
+	>{\RaggedRight\arraybackslash}p{0.16\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.13\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.07\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.26\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.27\textwidth}
+	@{}
+}
+\caption{Diccionario de datos de la tabla calibracion}
+\label{tab:dd_calibracion} \\
+
+\hline
+\textbf{Nombre de la tabla} & \multicolumn{4}{l}{calibracion} \\ \hline
+\textbf{Descripción} & \multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.73\textwidth+6\tabcolsep\relax}}{Calibración de un caudalímetro contra un volumen patrón. El factor se calcula solo. Una vigente por caudalímetro.} \\ \hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endfirsthead
+
+\multicolumn{5}{c}{
+	\tablename\ \thetable\ (continuación)
+} \\[0.3em]
+\hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{5}{r}{Continúa en la siguiente página}
+\endfoot
+
+\hline
+\endlastfoot
+
+id\_\allowbreak{}calibracion & Numérico & PK & Identificador de la calibración. & Autoincremental (generado). \\ \hline
+id\_\allowbreak{}empresa & Numérico & FK & Prestadora a la que pertenece el registro (aislamiento por empresa, RNF-06). & NOT NULL. Parte de una clave foránea compuesta. \\ \hline
+id\_\allowbreak{}dispositivo & Numérico & FK & Caudalímetro calibrado. & NOT NULL. Referencia a dispositivo. \\ \hline
+id\_\allowbreak{}usuario & Numérico & FK & Usuario que registró la calibración. & NOT NULL. Referencia a usuario. \\ \hline
+fecha\_\allowbreak{}calibracion & Fecha y hora &  & Fecha y hora de la calibración. & NOT NULL. Default: fecha y hora actuales. \\ \hline
+volumen\_\allowbreak{}patron\_\allowbreak{}l & Numérico(10,3) &  & Volumen de referencia usado, en litros. & NOT NULL. \\ \hline
+volumen\_\allowbreak{}medido\_\allowbreak{}l & Numérico(10,3) &  & Volumen que midió el caudalímetro, en litros. & NOT NULL. \\ \hline
+factor\_\allowbreak{}calibracion & Numérico &  & Factor de corrección. Columna virtual: volumen patrón dividido por volumen medido. &  \\ \hline
+estado & Varchar(12) &  & Indica si la calibración rige o fue reemplazada. & NOT NULL. CHECK (VIGENTE, REEMPLAZADA). Default: VIGENTE. \\ \hline
+observacion & Varchar(250) &  & Observaciones de la calibración. &  \\ \hline
+\end{longtable}
+\begin{flushleft}
+	\textit{Nota.} Reglas de la tabla: (1) un caudalímetro tiene una sola calibración vigente; (2) el volumen patrón debe ser mayor que 0; (3) el volumen medido debe ser mayor que 0. Triggers: trg\_\allowbreak{}calib\_\allowbreak{}valida: Solo un caudalímetro puede calibrarse.
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+\begin{longtable}{
+	@{}
+	>{\RaggedRight\arraybackslash}p{0.16\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.13\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.07\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.26\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.27\textwidth}
+	@{}
+}
+\caption{Diccionario de datos de la tabla lectura}
+\label{tab:dd_lectura} \\
+
+\hline
+\textbf{Nombre de la tabla} & \multicolumn{4}{l}{lectura} \\ \hline
+\textbf{Descripción} & \multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.73\textwidth+6\tabcolsep\relax}}{Lectura enviada por un nodo: litros acumulados y contador de mensaje (anti-repetición). El valor original no se modifica.} \\ \hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endfirsthead
+
+\multicolumn{5}{c}{
+	\tablename\ \thetable\ (continuación)
+} \\[0.3em]
+\hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{5}{r}{Continúa en la siguiente página}
+\endfoot
+
+\hline
+\endlastfoot
+
+id\_\allowbreak{}lectura & Numérico & PK & Identificador de la lectura. & Autoincremental (generado). \\ \hline
+id\_\allowbreak{}empresa & Numérico & FK & Prestadora a la que pertenece el registro (aislamiento por empresa, RNF-06). & NOT NULL. Parte de una clave foránea compuesta. \\ \hline
+id\_\allowbreak{}nodo & Numérico & FK & Nodo que envió la lectura. & NOT NULL. Referencia a nodo. \\ \hline
+id\_\allowbreak{}dispositivo & Numérico & FK & Caudalímetro que midió. & NOT NULL. Referencia a dispositivo. \\ \hline
+id\_\allowbreak{}calibracion & Numérico & FK & Calibración aplicada a la lectura, si existe. & Referencia a calibracion. \\ \hline
+contador\_\allowbreak{}mensaje & Numérico &  & Contador del mensaje del nodo; evita aceptar paquetes repetidos. & NOT NULL. \\ \hline
+litros\_\allowbreak{}acumulados & Numérico(14,3) &  & Litros acumulados que informó el medidor. & NOT NULL. \\ \hline
+consumo\_\allowbreak{}intervalo\_\allowbreak{}l & Numérico(12,3) &  & Litros consumidos desde la lectura anterior. &  \\ \hline
+consumo\_\allowbreak{}corregido\_\allowbreak{}l & Numérico(12,3) &  & Consumo corregido por el administrador. El valor original no se modifica. &  \\ \hline
+reinicio\_\allowbreak{}contador & Varchar(1) &  & S si el contador del medidor se reinició. & NOT NULL. CHECK (S, N). Default: N. \\ \hline
+fecha\_\allowbreak{}medicion & Fecha y hora &  & Fecha y hora de la medición en el nodo. & NOT NULL. \\ \hline
+fecha\_\allowbreak{}recepcion & Fecha y hora &  & Fecha y hora en que el sistema recibió la lectura. & NOT NULL. Default: fecha y hora actuales. \\ \hline
+motivo\_\allowbreak{}correccion & Varchar(250) &  & Motivo de la corrección. &  \\ \hline
+id\_\allowbreak{}usuario\_\allowbreak{}correccion & Numérico & FK & Usuario que corrigió el consumo. & Referencia a usuario. \\ \hline
+fecha\_\allowbreak{}correccion & Fecha y hora &  & Fecha y hora de la corrección. &  \\ \hline
+\end{longtable}
+\begin{flushleft}
+	\textit{Nota.} Reglas de la tabla: (1) la combinación (id\_\allowbreak{}nodo, contador\_\allowbreak{}mensaje) es única; (2) los litros acumulados no pueden ser negativos; (3) el consumo del intervalo, si existe, no puede ser negativo; (4) para corregir el consumo se exigen el motivo, el usuario y la fecha de la corrección.
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+\begin{longtable}{
+	@{}
+	>{\RaggedRight\arraybackslash}p{0.16\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.13\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.07\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.26\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.27\textwidth}
+	@{}
+}
+\caption{Diccionario de datos de la tabla tipo\_\allowbreak{}alerta}
+\label{tab:dd_tipo_alerta} \\
+
+\hline
+\textbf{Nombre de la tabla} & \multicolumn{4}{l}{tipo\_\allowbreak{}alerta} \\ \hline
+\textbf{Descripción} & \multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.73\textwidth+6\tabcolsep\relax}}{Catálogo de alertas de nodos (CU-025).} \\ \hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endfirsthead
+
+\multicolumn{5}{c}{
+	\tablename\ \thetable\ (continuación)
+} \\[0.3em]
+\hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{5}{r}{Continúa en la siguiente página}
+\endfoot
+
+\hline
+\endlastfoot
+
+id\_\allowbreak{}tipo\_\allowbreak{}alerta & Numérico & PK & Identificador del tipo de alerta. & Autoincremental (generado). \\ \hline
+codigo & Varchar(30) &  & Código de la alerta, por ejemplo SIN\_\allowbreak{}COMUNICACION. & NOT NULL. UNIQUE. \\ \hline
+nombre & Varchar(120) &  & Nombre de la alerta. & NOT NULL. \\ \hline
+severidad & Varchar(12) &  & Gravedad de la alerta. & NOT NULL. CHECK (INFO, ADVERTENCIA, CRITICA). \\ \hline
+\end{longtable}
+\begin{flushleft}
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+\begin{longtable}{
+	@{}
+	>{\RaggedRight\arraybackslash}p{0.16\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.13\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.07\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.26\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.27\textwidth}
+	@{}
+}
+\caption{Diccionario de datos de la tabla alerta\_\allowbreak{}nodo}
+\label{tab:dd_alerta_nodo} \\
+
+\hline
+\textbf{Nombre de la tabla} & \multicolumn{4}{l}{alerta\_\allowbreak{}nodo} \\ \hline
+\textbf{Descripción} & \multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.73\textwidth+6\tabcolsep\relax}}{Alertas detectadas en los nodos y su atención. Una sola alerta no resuelta por nodo y tipo.} \\ \hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endfirsthead
+
+\multicolumn{5}{c}{
+	\tablename\ \thetable\ (continuación)
+} \\[0.3em]
+\hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{5}{r}{Continúa en la siguiente página}
+\endfoot
+
+\hline
+\endlastfoot
+
+id\_\allowbreak{}alerta & Numérico & PK & Identificador de la alerta. & Autoincremental (generado). \\ \hline
+id\_\allowbreak{}empresa & Numérico & FK & Prestadora a la que pertenece el registro (aislamiento por empresa, RNF-06). & NOT NULL. Parte de una clave foránea compuesta. \\ \hline
+id\_\allowbreak{}nodo & Numérico & FK & Nodo que originó la alerta. & NOT NULL. Referencia a nodo. \\ \hline
+id\_\allowbreak{}tipo\_\allowbreak{}alerta & Numérico & FK & Tipo de alerta. & NOT NULL. Referencia a tipo\_\allowbreak{}alerta. \\ \hline
+id\_\allowbreak{}lectura & Numérico & FK & Lectura que originó la alerta, si corresponde. & Referencia a lectura. \\ \hline
+estado & Varchar(12) &  & Estado de atención de la alerta. & NOT NULL. CHECK (ABIERTA, RECONOCIDA, RESUELTA). Default: ABIERTA. \\ \hline
+ocurrencias & Numérico &  & Veces que se repitió la alerta mientras estuvo sin resolver. & NOT NULL. Default: 1. \\ \hline
+detalle & Varchar(1000) &  & Descripción de la anomalía detectada. &  \\ \hline
+fecha\_\allowbreak{}deteccion & Fecha y hora &  & Fecha y hora en que se detectó. & NOT NULL. Default: fecha y hora actuales. \\ \hline
+fecha\_\allowbreak{}ultima & Fecha y hora &  & Fecha y hora de la última ocurrencia. & NOT NULL. Default: fecha y hora actuales. \\ \hline
+id\_\allowbreak{}usuario\_\allowbreak{}atencion & Numérico & FK & Usuario que atendió la alerta. & Referencia a usuario. \\ \hline
+fecha\_\allowbreak{}resolucion & Fecha y hora &  & Fecha y hora en que se resolvió. &  \\ \hline
+observacion & Varchar(250) &  & Observaciones de la atención. &  \\ \hline
+\end{longtable}
+\begin{flushleft}
+	\textit{Nota.} Reglas de la tabla: (1) un nodo tiene una sola alerta sin resolver de cada tipo; (2) las ocurrencias son al menos 1; (3) una alerta que no está abierta debe tener usuario de atención; (4) una alerta resuelta debe tener fecha de resolución.
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+% ===== 4.1.1.3 Tarifas, comprobantes y pagos =====
+\begin{longtable}{
+	@{}
+	>{\RaggedRight\arraybackslash}p{0.16\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.13\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.07\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.26\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.27\textwidth}
+	@{}
+}
+\caption{Diccionario de datos de la tabla tipo\_\allowbreak{}cargo}
+\label{tab:dd_tipo_cargo} \\
+
+\hline
+\textbf{Nombre de la tabla} & \multicolumn{4}{l}{tipo\_\allowbreak{}cargo} \\ \hline
+\textbf{Descripción} & \multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.73\textwidth+6\tabcolsep\relax}}{Catálogo de cargos de una tarifa: fijo mensual, variable por metro cúbico y cargo único de conexión.} \\ \hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endfirsthead
+
+\multicolumn{5}{c}{
+	\tablename\ \thetable\ (continuación)
+} \\[0.3em]
+\hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{5}{r}{Continúa en la siguiente página}
+\endfoot
+
+\hline
+\endlastfoot
+
+id\_\allowbreak{}tipo\_\allowbreak{}cargo & Numérico & PK & Identificador del tipo de cargo. & Autoincremental (generado). \\ \hline
+codigo & Varchar(30) &  & Código del cargo (CARGO\_\allowbreak{}FIJO, CV\_\allowbreak{}AGUA\_\allowbreak{}POTABLE o CARGO\_\allowbreak{}CONEXION). & NOT NULL. UNIQUE. \\ \hline
+nombre & Varchar(120) &  & Nombre del cargo. & NOT NULL. \\ \hline
+unidad & Varchar(10) &  & Unidad del cargo: guaraníes por mes, por metro cúbico o pago único. & NOT NULL. CHECK (GS\_\allowbreak{}MES, GS\_\allowbreak{}M3, GS\_\allowbreak{}UNICO). \\ \hline
+estado & Varchar(10) &  & Indica si el cargo puede usarse. & NOT NULL. CHECK (ACTIVO, INACTIVO). Default: ACTIVO. \\ \hline
+\end{longtable}
+\begin{flushleft}
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+\begin{longtable}{
+	@{}
+	>{\RaggedRight\arraybackslash}p{0.16\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.13\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.07\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.26\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.27\textwidth}
+	@{}
+}
+\caption{Diccionario de datos de la tabla tarifa}
+\label{tab:dd_tarifa} \\
+
+\hline
+\textbf{Nombre de la tabla} & \multicolumn{4}{l}{tarifa} \\ \hline
+\textbf{Descripción} & \multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.73\textwidth+6\tabcolsep\relax}}{Cabecera de la tarifa de una prestadora. Nace pendiente de aprobación del ERSSAN. Una vigente por empresa.} \\ \hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endfirsthead
+
+\multicolumn{5}{c}{
+	\tablename\ \thetable\ (continuación)
+} \\[0.3em]
+\hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{5}{r}{Continúa en la siguiente página}
+\endfoot
+
+\hline
+\endlastfoot
+
+id\_\allowbreak{}tarifa & Numérico & PK & Identificador de la tarifa. & Autoincremental (generado). \\ \hline
+id\_\allowbreak{}empresa & Numérico & FK & Prestadora a la que pertenece la tarifa. & NOT NULL. Referencia a empresa. \\ \hline
+id\_\allowbreak{}usuario & Numérico & FK & Usuario que cargó la tarifa. & NOT NULL. Referencia a usuario. \\ \hline
+consumo\_\allowbreak{}presunto\_\allowbreak{}m3 & Numérico(8,2) &  & Consumo, en m\textsuperscript{3}, que se factura cuando no hay lecturas. & NOT NULL. Default: 15. \\ \hline
+estado & Varchar(20) &  & Estado de la tarifa. Nace pendiente de aprobación del ERSSAN. & NOT NULL. CHECK (PENDIENTE\_\allowbreak{}APROBACION, VIGENTE, REEMPLAZADA). Default: PENDIENTE\_\allowbreak{}APROBACION. \\ \hline
+resolucion\_\allowbreak{}erssan & Varchar(100) &  & Número de la resolución del ERSSAN que aprueba la tarifa. &  \\ \hline
+fecha\_\allowbreak{}aprobacion & Fecha &  & Fecha de aprobación de la tarifa. &  \\ \hline
+fecha\_\allowbreak{}vigencia\_\allowbreak{}desde & Fecha &  & Primer día de vigencia. & NOT NULL. \\ \hline
+fecha\_\allowbreak{}vigencia\_\allowbreak{}hasta & Fecha &  & Último día de vigencia. Vacía mientras la tarifa rige. &  \\ \hline
+observacion & Varchar(250) &  & Observaciones de la tarifa. &  \\ \hline
+fecha\_\allowbreak{}creacion & Fecha &  & Fecha en que se creó el registro. & NOT NULL. Default: fecha actual. \\ \hline
+\end{longtable}
+\begin{flushleft}
+	\textit{Nota.} Reglas de la tabla: (1) una prestadora tiene una sola tarifa vigente; (2) el consumo presunto debe ser mayor que 0; (3) la vigencia hasta no puede ser anterior a la vigencia desde; (4) una tarifa vigente exige número de resolución del ERSSAN y fecha de aprobación. Triggers: trg\_\allowbreak{}tarifa\_\allowbreak{}aprueba: La tarifa se crea pendiente de aprobación. Para pasar a VIGENTE necesita al menos el cargo fijo y, si tiene cargo variable, un plan con medición.
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+\begin{longtable}{
+	@{}
+	>{\RaggedRight\arraybackslash}p{0.16\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.13\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.07\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.26\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.27\textwidth}
+	@{}
+}
+\caption{Diccionario de datos de la tabla tarifa\_\allowbreak{}cargo}
+\label{tab:dd_tarifa_cargo} \\
+
+\hline
+\textbf{Nombre de la tabla} & \multicolumn{4}{l}{tarifa\_\allowbreak{}cargo} \\ \hline
+\textbf{Descripción} & \multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.73\textwidth+6\tabcolsep\relax}}{Cargos de una tarifa, una fila por cargo. No se modifican una vez aprobada la tarifa.} \\ \hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endfirsthead
+
+\multicolumn{5}{c}{
+	\tablename\ \thetable\ (continuación)
+} \\[0.3em]
+\hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{5}{r}{Continúa en la siguiente página}
+\endfoot
+
+\hline
+\endlastfoot
+
+id\_\allowbreak{}tarifa & Numérico & PK, FK & Tarifa a la que pertenece el cargo. & Referencia a tarifa. \\ \hline
+id\_\allowbreak{}tipo\_\allowbreak{}cargo & Numérico & PK, FK & Tipo de cargo. & Referencia a tipo\_\allowbreak{}cargo. \\ \hline
+id\_\allowbreak{}empresa & Numérico & FK & Prestadora a la que pertenece el registro (aislamiento por empresa, RNF-06). & NOT NULL. Parte de una clave foránea compuesta. \\ \hline
+valor\_\allowbreak{}gs & Numérico(12,2) &  & Valor del cargo, en guaraníes. & NOT NULL. \\ \hline
+\end{longtable}
+\begin{flushleft}
+	\textit{Nota.} Reglas de la tabla: (1) el valor del cargo debe ser mayor que 0. Triggers: trg\_\allowbreak{}tarcargo\_\allowbreak{}inmutable: Los cargos de una tarifa aprobada no se modifican.
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+\begin{longtable}{
+	@{}
+	>{\RaggedRight\arraybackslash}p{0.16\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.13\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.07\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.26\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.27\textwidth}
+	@{}
+}
+\caption{Diccionario de datos de la tabla comprobante}
+\label{tab:dd_comprobante} \\
+
+\hline
+\textbf{Nombre de la tabla} & \multicolumn{4}{l}{comprobante} \\ \hline
+\textbf{Descripción} & \multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.73\textwidth+6\tabcolsep\relax}}{Comprobante emitido a una conexión: mensual o de cargo de conexión. Un mensual no anulado por conexión y período.} \\ \hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endfirsthead
+
+\multicolumn{5}{c}{
+	\tablename\ \thetable\ (continuación)
+} \\[0.3em]
+\hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{5}{r}{Continúa en la siguiente página}
+\endfoot
+
+\hline
+\endlastfoot
+
+id\_\allowbreak{}comprobante & Numérico & PK & Identificador del comprobante. & Autoincremental (generado). \\ \hline
+id\_\allowbreak{}empresa & Numérico & FK & Prestadora a la que pertenece el registro (aislamiento por empresa, RNF-06). & NOT NULL. Parte de una clave foránea compuesta. \\ \hline
+id\_\allowbreak{}conexion & Numérico & FK & Conexión a la que se factura. & NOT NULL. Referencia a conexion. \\ \hline
+id\_\allowbreak{}persona & Numérico & FK & Persona titular de la conexión al emitir el comprobante. & NOT NULL. Referencia a persona. \\ \hline
+id\_\allowbreak{}tarifa & Numérico & FK & Tarifa aplicada. & NOT NULL. Referencia a tarifa. \\ \hline
+id\_\allowbreak{}usuario & Numérico & FK & Usuario que emite el comprobante (el proceso automático cuando lo genera el sistema). & NOT NULL. Referencia a usuario. \\ \hline
+numero & Varchar(30) &  & Número del comprobante. Único por empresa. & NOT NULL. \\ \hline
+tipo & Varchar(10) &  & Tipo de comprobante: mensual o de conexión. & NOT NULL. CHECK (MENSUAL, CONEXION). Default: MENSUAL. \\ \hline
+periodo & Fecha &  & Primer día del mes que se factura. & NOT NULL. \\ \hline
+consumo\_\allowbreak{}m3 & Numérico(12,3) &  & Consumo facturado, en m\textsuperscript{3}. & NOT NULL. \\ \hline
+consumo\_\allowbreak{}presunto & Varchar(1) &  & S si el consumo es presunto por falta de lecturas. & NOT NULL. CHECK (S, N). Default: N. \\ \hline
+monto\_\allowbreak{}total\_\allowbreak{}gs & Numérico(14,0) &  & Importe total, en guaraníes. & NOT NULL. \\ \hline
+estado & Varchar(10) &  & Estado del comprobante. & NOT NULL. CHECK (EMITIDO, PAGADO, VENCIDO, ANULADO). Default: EMITIDO. \\ \hline
+fecha\_\allowbreak{}emision & Fecha y hora &  & Fecha y hora de emisión. & NOT NULL. \\ \hline
+fecha\_\allowbreak{}vencimiento & Fecha &  & Fecha de vencimiento del pago. & NOT NULL. \\ \hline
+motivo\_\allowbreak{}anulacion & Varchar(250) &  & Motivo de la anulación (obligatorio al anular). &  \\ \hline
+id\_\allowbreak{}usuario\_\allowbreak{}anulacion & Numérico & FK & Usuario que realizó la anulación. & Referencia a usuario. \\ \hline
+fecha\_\allowbreak{}anulacion & Fecha y hora &  & Fecha y hora de la anulación. &  \\ \hline
+fecha\_\allowbreak{}creacion & Fecha &  & Fecha en que se creó el registro. & NOT NULL. Default: fecha actual. \\ \hline
+\end{longtable}
+\begin{flushleft}
+	\textit{Nota.} Reglas de la tabla: (1) la combinación (id\_\allowbreak{}empresa, numero) es única; (2) una conexión no repite el comprobante mensual de un período (salvo los anulados); (3) una conexión tiene un solo comprobante de conexión (salvo el anulado); (4) el período es siempre el primer día del mes; (5) en un comprobante mensual, el vencimiento es igual o posterior al primer día del mes siguiente al período; en uno de conexión, no es anterior a la emisión; (6) el consumo no puede ser negativo; (7) el monto total no puede ser negativo; (8) un comprobante anulado exige motivo, usuario y fecha de anulación.
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+\begin{longtable}{
+	@{}
+	>{\RaggedRight\arraybackslash}p{0.16\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.13\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.07\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.26\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.27\textwidth}
+	@{}
+}
+\caption{Diccionario de datos de la tabla detalle\_\allowbreak{}comprobante}
+\label{tab:dd_detalle_comprobante} \\
+
+\hline
+\textbf{Nombre de la tabla} & \multicolumn{4}{l}{detalle\_\allowbreak{}comprobante} \\ \hline
+\textbf{Descripción} & \multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.73\textwidth+6\tabcolsep\relax}}{Conceptos de cada comprobante (cargo fijo, consumo, mora, etc.).} \\ \hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endfirsthead
+
+\multicolumn{5}{c}{
+	\tablename\ \thetable\ (continuación)
+} \\[0.3em]
+\hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{5}{r}{Continúa en la siguiente página}
+\endfoot
+
+\hline
+\endlastfoot
+
+id\_\allowbreak{}detalle & Numérico & PK & Identificador de la línea de detalle. & Autoincremental (generado). \\ \hline
+id\_\allowbreak{}empresa & Numérico & FK & Prestadora a la que pertenece el registro (aislamiento por empresa, RNF-06). & NOT NULL. Parte de una clave foránea compuesta. \\ \hline
+id\_\allowbreak{}comprobante & Numérico & FK & Comprobante al que pertenece la línea. & NOT NULL. Referencia a comprobante. \\ \hline
+concepto & Varchar(30) &  & Código del concepto cobrado. & NOT NULL. \\ \hline
+descripcion & Varchar(150) &  & Descripción de la línea. & NOT NULL. \\ \hline
+cantidad & Numérico(14,3) &  & Cantidad facturada, por ejemplo m\textsuperscript{3}. & NOT NULL. \\ \hline
+precio\_\allowbreak{}unitario\_\allowbreak{}gs & Numérico(12,2) &  & Precio por unidad, en guaraníes. & NOT NULL. \\ \hline
+subtotal\_\allowbreak{}gs & Numérico(14,0) &  & Importe de la línea: cantidad por precio unitario, redondeado. & NOT NULL. \\ \hline
+\end{longtable}
+\begin{flushleft}
+	\textit{Nota.} Reglas de la tabla: (1) la cantidad no puede ser negativa; (2) el precio unitario no puede ser negativo; (3) el subtotal es la cantidad por el precio unitario, redondeado a 0 decimales.
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+\begin{longtable}{
+	@{}
+	>{\RaggedRight\arraybackslash}p{0.16\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.13\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.07\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.26\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.27\textwidth}
+	@{}
+}
+\caption{Diccionario de datos de la tabla pago}
+\label{tab:dd_pago} \\
+
+\hline
+\textbf{Nombre de la tabla} & \multicolumn{4}{l}{pago} \\ \hline
+\textbf{Descripción} & \multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.73\textwidth+6\tabcolsep\relax}}{Pagos de un comprobante, parciales o totales. Solo los confirmados cuentan para el saldo. La referencia externa es única por empresa.} \\ \hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endfirsthead
+
+\multicolumn{5}{c}{
+	\tablename\ \thetable\ (continuación)
+} \\[0.3em]
+\hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{5}{r}{Continúa en la siguiente página}
+\endfoot
+
+\hline
+\endlastfoot
+
+id\_\allowbreak{}pago & Numérico & PK & Identificador del pago. & Autoincremental (generado). \\ \hline
+id\_\allowbreak{}empresa & Numérico & FK & Prestadora a la que pertenece el registro (aislamiento por empresa, RNF-06). & NOT NULL. Parte de una clave foránea compuesta. \\ \hline
+id\_\allowbreak{}comprobante & Numérico & FK & Comprobante que se paga. & NOT NULL. Referencia a comprobante. \\ \hline
+id\_\allowbreak{}usuario & Numérico & FK & Usuario que registra o inicia el pago. & NOT NULL. Referencia a usuario. \\ \hline
+monto\_\allowbreak{}gs & Numérico(14,0) &  & Monto pagado, en guaraníes. & NOT NULL. \\ \hline
+medio\_\allowbreak{}pago & Varchar(10) &  & Medio de pago: efectivo o pasarela. & NOT NULL. CHECK (EFECTIVO, PASARELA). \\ \hline
+referencia\_\allowbreak{}externa & Varchar(100) &  & Referencia de la operación (pasarela o número de recibo). No se repite dentro de la empresa. & NOT NULL. \\ \hline
+estado & Varchar(10) &  & Estado del pago. & NOT NULL. CHECK (PENDIENTE, CONFIRMADO, RECHAZADO, ANULADO). Default: PENDIENTE. \\ \hline
+fecha\_\allowbreak{}pago & Fecha y hora &  & Fecha y hora del pago. & NOT NULL. Default: fecha y hora actuales. \\ \hline
+fecha\_\allowbreak{}confirmacion & Fecha y hora &  & Fecha y hora de confirmación (obligatoria si el pago está CONFIRMADO). &  \\ \hline
+motivo\_\allowbreak{}anulacion & Varchar(250) &  & Motivo de la anulación (obligatorio al anular). &  \\ \hline
+id\_\allowbreak{}usuario\_\allowbreak{}anulacion & Numérico & FK & Usuario que realizó la anulación. & Referencia a usuario. \\ \hline
+fecha\_\allowbreak{}anulacion & Fecha y hora &  & Fecha y hora de la anulación. &  \\ \hline
+observacion & Varchar(250) &  & Observaciones del pago. &  \\ \hline
+\end{longtable}
+\begin{flushleft}
+	\textit{Nota.} Reglas de la tabla: (1) la referencia externa de un pago no se repite dentro de la empresa; (2) el monto debe ser mayor que 0; (3) la referencia externa es obligatoria; (4) un pago confirmado exige fecha de confirmación; (5) un pago anulado exige motivo, usuario y fecha de anulación.
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+\begin{longtable}{
+	@{}
+	>{\RaggedRight\arraybackslash}p{0.16\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.13\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.07\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.26\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.27\textwidth}
+	@{}
+}
+\caption{Diccionario de datos de la tabla pago\_\allowbreak{}conciliacion}
+\label{tab:dd_pago_conciliacion} \\
+
+\hline
+\textbf{Nombre de la tabla} & \multicolumn{4}{l}{pago\_\allowbreak{}conciliacion} \\ \hline
+\textbf{Descripción} & \multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.73\textwidth+6\tabcolsep\relax}}{Pagos recibidos que no calzan con un comprobante y quedan para conciliar manualmente.} \\ \hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endfirsthead
+
+\multicolumn{5}{c}{
+	\tablename\ \thetable\ (continuación)
+} \\[0.3em]
+\hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{5}{r}{Continúa en la siguiente página}
+\endfoot
+
+\hline
+\endlastfoot
+
+id\_\allowbreak{}conciliacion & Numérico & PK & Identificador de la conciliación. & Autoincremental (generado). \\ \hline
+id\_\allowbreak{}empresa & Numérico & FK & Prestadora a la que pertenece el registro (aislamiento por empresa, RNF-06). & NOT NULL. Referencia a empresa. \\ \hline
+referencia\_\allowbreak{}externa & Varchar(100) &  & Referencia del pago recibido que no pudo asociarse a un comprobante. Única por empresa. & NOT NULL. \\ \hline
+monto\_\allowbreak{}gs & Numérico(14,0) &  & Monto recibido, en guaraníes. & NOT NULL. \\ \hline
+motivo & Varchar(25) &  & Por qué el pago no calzó con un comprobante. & NOT NULL. CHECK (COMPROBANTE\_\allowbreak{}INEXISTENTE, COMPROBANTE\_\allowbreak{}ANULADO, COMPROBANTE\_\allowbreak{}PAGADO, MONTO\_\allowbreak{}EXCEDE\_\allowbreak{}SALDO, PAGO\_\allowbreak{}NO\_\allowbreak{}INICIADO). \\ \hline
+estado & Varchar(12) &  & Estado de la conciliación. & NOT NULL. CHECK (PENDIENTE, CONCILIADO, DEVUELTO, DESCARTADO). Default: PENDIENTE. \\ \hline
+detalle & Varchar(1000) &  & Información adicional del pago recibido. &  \\ \hline
+fecha\_\allowbreak{}recepcion & Fecha y hora &  & Fecha y hora en que se recibió el pago. & NOT NULL. Default: fecha y hora actuales. \\ \hline
+id\_\allowbreak{}usuario\_\allowbreak{}resolucion & Numérico & FK & Usuario que resolvió la conciliación. & Referencia a usuario. \\ \hline
+fecha\_\allowbreak{}resolucion & Fecha y hora &  & Fecha y hora de la resolución. &  \\ \hline
+observacion & Varchar(250) &  & Explicación de la resolución (obligatoria al resolver). &  \\ \hline
+id\_\allowbreak{}pago & Numérico & FK & Pago generado al conciliar (obligatorio si queda CONCILIADO). & Referencia a pago. \\ \hline
+\end{longtable}
+\begin{flushleft}
+	\textit{Nota.} Reglas de la tabla: (1) la combinación (id\_\allowbreak{}empresa, referencia\_\allowbreak{}externa) es única; (2) el monto debe ser mayor que 0; (3) una conciliación ya resuelta exige usuario, fecha de resolución y observación; (4) una conciliación en estado CONCILIADO exige el pago asociado.
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+% ===== 4.1.1.4 Mora, corte y parámetros =====
+\begin{longtable}{
+	@{}
+	>{\RaggedRight\arraybackslash}p{0.16\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.13\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.07\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.26\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.27\textwidth}
+	@{}
+}
+\caption{Diccionario de datos de la tabla evento\_\allowbreak{}servicio}
+\label{tab:dd_evento_servicio} \\
+
+\hline
+\textbf{Nombre de la tabla} & \multicolumn{4}{l}{evento\_\allowbreak{}servicio} \\ \hline
+\textbf{Descripción} & \multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.73\textwidth+6\tabcolsep\relax}}{Hechos del ciclo de mora de una conexión: mora, aviso previo, corte y reactivación. Registra el nodo y el medio de los cortes.} \\ \hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endfirsthead
+
+\multicolumn{5}{c}{
+	\tablename\ \thetable\ (continuación)
+} \\[0.3em]
+\hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{5}{r}{Continúa en la siguiente página}
+\endfoot
+
+\hline
+\endlastfoot
+
+id\_\allowbreak{}evento & Numérico & PK & Identificador del evento. & Autoincremental (generado). \\ \hline
+id\_\allowbreak{}empresa & Numérico & FK & Prestadora a la que pertenece el registro (aislamiento por empresa, RNF-06). & NOT NULL. Parte de una clave foránea compuesta. \\ \hline
+id\_\allowbreak{}conexion & Numérico & FK & Conexión afectada por el evento. & NOT NULL. Referencia a conexion. \\ \hline
+id\_\allowbreak{}comprobante & Numérico & FK & Comprobante que origina el evento. & NOT NULL. Referencia a comprobante. \\ \hline
+id\_\allowbreak{}nodo & Numérico & FK & Nodo que ejecutó la orden. Solo se informa en cortes y reactivaciones automáticos. & Referencia a nodo. \\ \hline
+id\_\allowbreak{}usuario & Numérico & FK & Usuario que registra el evento (el proceso automático cuando lo genera el sistema). & NOT NULL. Referencia a usuario. \\ \hline
+tipo & Varchar(15) &  & Tipo de evento: mora, aviso de corte, corte o reactivación. & NOT NULL. CHECK (MORA, AVISO\_\allowbreak{}CORTE, CORTE, REACTIVACION). \\ \hline
+estado & Varchar(10) &  & Estado del evento. & NOT NULL. CHECK (PENDIENTE, EJECUTADO, FALLIDO, ANULADO). Default: PENDIENTE. \\ \hline
+medio & Varchar(10) &  & Cómo se ejecutó: automático o manual. & NOT NULL. CHECK (AUTOMATICO, MANUAL). Default: AUTOMATICO. \\ \hline
+dias\_\allowbreak{}mora & Numérico(5) &  & Días de mora al registrarse el evento. & NOT NULL. Default: 0. \\ \hline
+intentos & Numérico(3) &  & Intentos de ejecución de la orden. & NOT NULL. Default: 0. \\ \hline
+fecha\_\allowbreak{}evento & Fecha y hora &  & Fecha y hora en que se registró el evento. & NOT NULL. Default: fecha y hora actuales. \\ \hline
+fecha\_\allowbreak{}programada & Fecha y hora &  & Fecha y hora en que debe ejecutarse (obligatoria en los cortes). &  \\ \hline
+fecha\_\allowbreak{}ejecucion & Fecha y hora &  & Fecha y hora en que se ejecutó. &  \\ \hline
+motivo\_\allowbreak{}anulacion & Varchar(250) &  & Motivo de la anulación (obligatorio al anular). &  \\ \hline
+id\_\allowbreak{}usuario\_\allowbreak{}anulacion & Numérico & FK & Usuario que realizó la anulación. & Referencia a usuario. \\ \hline
+fecha\_\allowbreak{}anulacion & Fecha y hora &  & Fecha y hora de la anulación. &  \\ \hline
+detalle & Varchar(250) &  & Información adicional del evento. &  \\ \hline
+\end{longtable}
+\begin{flushleft}
+	\textit{Nota.} Reglas de la tabla: (1) un comprobante tiene como máximo un evento MORA y uno AVISO\_\allowbreak{}CORTE; (2) una conexión tiene como máximo un evento pendiente de cada tipo; (3) los días de mora no pueden ser negativos; (4) los intentos no pueden ser negativos; (5) un evento de tipo CORTE exige fecha programada; (6) un evento ejecutado exige fecha de ejecución; (7) un evento anulado exige motivo, usuario y fecha de anulación; (8) solo los eventos de tipo CORTE pueden anularse; (9) el nodo solo se informa en eventos de tipo CORTE o REACTIVACION; (10) el nodo solo se informa en eventos de medio AUTOMATICO; (11) un corte o una reactivación automáticos ya ejecutados deben registrar el nodo que ejecutó la orden. Triggers: trg\_\allowbreak{}evsrv\_\allowbreak{}reactiva: No se reactiva el servicio si la conexión tiene comprobantes con saldo pendiente.
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+\begin{longtable}{
+	@{}
+	>{\RaggedRight\arraybackslash}p{0.16\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.13\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.07\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.26\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.27\textwidth}
+	@{}
+}
+\caption{Diccionario de datos de la tabla parametro}
+\label{tab:dd_parametro} \\
+
+\hline
+\textbf{Nombre de la tabla} & \multicolumn{4}{l}{parametro} \\ \hline
+\textbf{Descripción} & \multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.73\textwidth+6\tabcolsep\relax}}{Catálogo de parámetros configurables por prestadora, con valor por defecto y límites.} \\ \hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endfirsthead
+
+\multicolumn{5}{c}{
+	\tablename\ \thetable\ (continuación)
+} \\[0.3em]
+\hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{5}{r}{Continúa en la siguiente página}
+\endfoot
+
+\hline
+\endlastfoot
+
+id\_\allowbreak{}parametro & Numérico & PK & Identificador del parámetro. & Autoincremental (generado). \\ \hline
+codigo & Varchar(40) &  & Código del parámetro, por ejemplo DIAS\_\allowbreak{}MORA\_\allowbreak{}CORTE. & NOT NULL. UNIQUE. \\ \hline
+nombre & Varchar(120) &  & Nombre del parámetro. & NOT NULL. \\ \hline
+descripcion & Varchar(250) &  & Qué controla el parámetro. &  \\ \hline
+unidad & Varchar(15) &  & Unidad del valor: días, porcentaje o guaraníes. & NOT NULL. CHECK (DIAS, PORCENTAJE, GUARANIES). \\ \hline
+valor\_\allowbreak{}defecto & Numérico(12,2) &  & Valor que se usa si la prestadora no fija uno propio. & NOT NULL. \\ \hline
+valor\_\allowbreak{}minimo & Numérico(12,2) &  & Valor mínimo permitido. & NOT NULL. \\ \hline
+valor\_\allowbreak{}maximo & Numérico(12,2) &  & Valor máximo permitido. & NOT NULL. \\ \hline
+\end{longtable}
+\begin{flushleft}
+	\textit{Nota.} Reglas de la tabla: (1) el valor por defecto está entre el mínimo y el máximo.
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+\begin{longtable}{
+	@{}
+	>{\RaggedRight\arraybackslash}p{0.16\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.13\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.07\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.26\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.27\textwidth}
+	@{}
+}
+\caption{Diccionario de datos de la tabla parametro\_\allowbreak{}empresa}
+\label{tab:dd_parametro_empresa} \\
+
+\hline
+\textbf{Nombre de la tabla} & \multicolumn{4}{l}{parametro\_\allowbreak{}empresa} \\ \hline
+\textbf{Descripción} & \multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.73\textwidth+6\tabcolsep\relax}}{Valor elegido por cada prestadora para un parámetro. Cada cambio queda en la auditoría.} \\ \hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endfirsthead
+
+\multicolumn{5}{c}{
+	\tablename\ \thetable\ (continuación)
+} \\[0.3em]
+\hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{5}{r}{Continúa en la siguiente página}
+\endfoot
+
+\hline
+\endlastfoot
+
+id\_\allowbreak{}empresa & Numérico & PK, FK & Prestadora que fija el valor. & Referencia a empresa. \\ \hline
+id\_\allowbreak{}parametro & Numérico & PK, FK & Parámetro configurado. & Referencia a parametro. \\ \hline
+valor & Numérico(12,2) &  & Valor fijado por la prestadora; debe estar entre el mínimo y el máximo del parámetro. & NOT NULL. \\ \hline
+id\_\allowbreak{}usuario & Numérico & FK & Usuario que fijó o modificó el valor. & NOT NULL. Referencia a usuario. \\ \hline
+fecha\_\allowbreak{}modificacion & Fecha y hora &  & Fecha de la última modificación del registro. & NOT NULL. Default: fecha y hora actuales. \\ \hline
+\end{longtable}
+\begin{flushleft}
+	\textit{Nota.} Triggers: trg\_\allowbreak{}parem\_\allowbreak{}valida: El valor debe estar entre el mínimo y el máximo del parámetro. trg\_\allowbreak{}parem\_\allowbreak{}tope: La tasa activa del BCP solo se carga en la empresa plataforma, y el interés moratorio no puede superarla.
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+% ===== 4.1.1.5 Notificaciones y auditoría =====
+\begin{longtable}{
+	@{}
+	>{\RaggedRight\arraybackslash}p{0.16\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.13\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.07\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.26\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.27\textwidth}
+	@{}
+}
+\caption{Diccionario de datos de la tabla tipo\_\allowbreak{}notificacion}
+\label{tab:dd_tipo_notificacion} \\
+
+\hline
+\textbf{Nombre de la tabla} & \multicolumn{4}{l}{tipo\_\allowbreak{}notificacion} \\ \hline
+\textbf{Descripción} & \multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.73\textwidth+6\tabcolsep\relax}}{Catálogo de motivos de notificación (CU-022).} \\ \hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endfirsthead
+
+\multicolumn{5}{c}{
+	\tablename\ \thetable\ (continuación)
+} \\[0.3em]
+\hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{5}{r}{Continúa en la siguiente página}
+\endfoot
+
+\hline
+\endlastfoot
+
+id\_\allowbreak{}tipo\_\allowbreak{}notificacion & Numérico & PK & Identificador del tipo de notificación. & Autoincremental (generado). \\ \hline
+codigo & Varchar(30) &  & Código del tipo, por ejemplo PAGO\_\allowbreak{}RECIBIDO. & NOT NULL. UNIQUE. \\ \hline
+nombre & Varchar(120) &  & Nombre del tipo de notificación. & NOT NULL. \\ \hline
+estado & Varchar(10) &  & Indica si el tipo está en uso. & NOT NULL. CHECK (ACTIVO, INACTIVO). Default: ACTIVO. \\ \hline
+\end{longtable}
+\begin{flushleft}
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+\begin{longtable}{
+	@{}
+	>{\RaggedRight\arraybackslash}p{0.16\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.13\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.07\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.26\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.27\textwidth}
+	@{}
+}
+\caption{Diccionario de datos de la tabla plantilla\_\allowbreak{}notificacion}
+\label{tab:dd_plantilla_notificacion} \\
+
+\hline
+\textbf{Nombre de la tabla} & \multicolumn{4}{l}{plantilla\_\allowbreak{}notificacion} \\ \hline
+\textbf{Descripción} & \multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.73\textwidth+6\tabcolsep\relax}}{Texto de cada notificación por prestadora, tipo y canal (correo, SMS, WhatsApp).} \\ \hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endfirsthead
+
+\multicolumn{5}{c}{
+	\tablename\ \thetable\ (continuación)
+} \\[0.3em]
+\hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{5}{r}{Continúa en la siguiente página}
+\endfoot
+
+\hline
+\endlastfoot
+
+id\_\allowbreak{}plantilla & Numérico & PK & Identificador de la plantilla. & Autoincremental (generado). \\ \hline
+id\_\allowbreak{}empresa & Numérico & FK & Prestadora a la que pertenece el registro (aislamiento por empresa, RNF-06). & NOT NULL. Referencia a empresa. \\ \hline
+id\_\allowbreak{}tipo\_\allowbreak{}notificacion & Numérico & FK & Tipo de notificación a la que corresponde. & NOT NULL. Referencia a tipo\_\allowbreak{}notificacion. \\ \hline
+canal & Varchar(10) &  & Canal de envío del mensaje. & NOT NULL. CHECK (CORREO, SMS, WHATSAPP). \\ \hline
+asunto & Varchar(150) &  & Asunto del mensaje (obligatorio en el canal CORREO). &  \\ \hline
+cuerpo & Varchar(2000) &  & Texto del mensaje. & NOT NULL. \\ \hline
+estado & Varchar(10) &  & Indica si la plantilla está en uso. & NOT NULL. CHECK (ACTIVA, INACTIVA). Default: ACTIVA. \\ \hline
+fecha\_\allowbreak{}modificacion & Fecha &  & Fecha de la última modificación del registro. & NOT NULL. Default: fecha actual. \\ \hline
+\end{longtable}
+\begin{flushleft}
+	\textit{Nota.} Reglas de la tabla: (1) la combinación (id\_\allowbreak{}empresa, id\_\allowbreak{}tipo\_\allowbreak{}notificacion, canal) es única; (2) las plantillas del canal CORREO exigen asunto.
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+\begin{longtable}{
+	@{}
+	>{\RaggedRight\arraybackslash}p{0.16\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.13\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.07\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.26\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.27\textwidth}
+	@{}
+}
+\caption{Diccionario de datos de la tabla notificacion}
+\label{tab:dd_notificacion} \\
+
+\hline
+\textbf{Nombre de la tabla} & \multicolumn{4}{l}{notificacion} \\ \hline
+\textbf{Descripción} & \multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.73\textwidth+6\tabcolsep\relax}}{Orden de notificar a una persona por un hecho. Se envía por los tres canales a la vez.} \\ \hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endfirsthead
+
+\multicolumn{5}{c}{
+	\tablename\ \thetable\ (continuación)
+} \\[0.3em]
+\hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{5}{r}{Continúa en la siguiente página}
+\endfoot
+
+\hline
+\endlastfoot
+
+id\_\allowbreak{}notificacion & Numérico & PK & Identificador de la notificación. & Autoincremental (generado). \\ \hline
+id\_\allowbreak{}empresa & Numérico & FK & Prestadora a la que pertenece el registro (aislamiento por empresa, RNF-06). & NOT NULL. Parte de una clave foránea compuesta. \\ \hline
+id\_\allowbreak{}persona & Numérico & FK & Persona destinataria. & NOT NULL. Referencia a persona. \\ \hline
+id\_\allowbreak{}tipo\_\allowbreak{}notificacion & Numérico & FK & Tipo de notificación. & NOT NULL. Referencia a tipo\_\allowbreak{}notificacion. \\ \hline
+id\_\allowbreak{}usuario & Numérico & FK & Usuario que origina la notificación (el proceso automático cuando la genera el sistema). & NOT NULL. Referencia a usuario. \\ \hline
+entidad\_\allowbreak{}origen & Varchar(20) &  & Tipo de registro que originó la notificación. & NOT NULL. CHECK (COMPROBANTE, PAGO, EVENTO\_\allowbreak{}SERVICIO, USUARIO). \\ \hline
+id\_\allowbreak{}origen & Numérico &  & Identificador del registro que originó la notificación. & NOT NULL. \\ \hline
+fecha\_\allowbreak{}creacion & Fecha y hora &  & Fecha en que se creó el registro. & NOT NULL. Default: fecha y hora actuales. \\ \hline
+\end{longtable}
+\begin{flushleft}
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+\begin{longtable}{
+	@{}
+	>{\RaggedRight\arraybackslash}p{0.16\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.13\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.07\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.26\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.27\textwidth}
+	@{}
+}
+\caption{Diccionario de datos de la tabla notificacion\_\allowbreak{}envio}
+\label{tab:dd_notificacion_envio} \\
+
+\hline
+\textbf{Nombre de la tabla} & \multicolumn{4}{l}{notificacion\_\allowbreak{}envio} \\ \hline
+\textbf{Descripción} & \multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.73\textwidth+6\tabcolsep\relax}}{Envío de una notificación por un canal. Es la evidencia de que se avisó al abonado.} \\ \hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endfirsthead
+
+\multicolumn{5}{c}{
+	\tablename\ \thetable\ (continuación)
+} \\[0.3em]
+\hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{5}{r}{Continúa en la siguiente página}
+\endfoot
+
+\hline
+\endlastfoot
+
+id\_\allowbreak{}envio & Numérico & PK & Identificador del envío. & Autoincremental (generado). \\ \hline
+id\_\allowbreak{}empresa & Numérico & FK & Prestadora a la que pertenece el registro (aislamiento por empresa, RNF-06). & NOT NULL. Parte de una clave foránea compuesta. \\ \hline
+id\_\allowbreak{}notificacion & Numérico & FK & Notificación a la que pertenece el envío. & NOT NULL. Referencia a notificacion. \\ \hline
+canal & Varchar(10) &  & Canal por el que se envía. Hay un envío por canal. & NOT NULL. CHECK (CORREO, SMS, WHATSAPP). \\ \hline
+destino & Varchar(150) &  & Correo o teléfono de destino. &  \\ \hline
+mensaje & Varchar(2000) &  & Texto enviado. & NOT NULL. \\ \hline
+estado & Varchar(10) &  & Estado del envío. & NOT NULL. CHECK (PENDIENTE, ENVIADO, ENTREGADO, FALLIDO, OMITIDO). Default: PENDIENTE. \\ \hline
+intentos & Numérico(3) &  & Intentos de envío realizados. & NOT NULL. Default: 0. \\ \hline
+id\_\allowbreak{}proveedor & Varchar(100) &  & Identificador del mensaje en el proveedor del canal. &  \\ \hline
+error & Varchar(250) &  & Texto del error (obligatorio si el envío falla). &  \\ \hline
+fecha\_\allowbreak{}creacion & Fecha y hora &  & Fecha y hora en que se creó el envío. & NOT NULL. Default: fecha y hora actuales. \\ \hline
+fecha\_\allowbreak{}envio & Fecha y hora &  & Fecha y hora de envío. &  \\ \hline
+fecha\_\allowbreak{}entrega & Fecha y hora &  & Fecha y hora de entrega. &  \\ \hline
+\end{longtable}
+\begin{flushleft}
+	\textit{Nota.} Reglas de la tabla: (1) la combinación (id\_\allowbreak{}notificacion, canal) es única; (2) los intentos no pueden ser negativos; (3) un envío que no está OMITIDO exige destino; (4) un envío ENVIADO o ENTREGADO exige fecha de envío; (5) un envío ENTREGADO exige fecha de entrega; (6) un envío FALLIDO exige el texto del error.
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+\begin{longtable}{
+	@{}
+	>{\RaggedRight\arraybackslash}p{0.16\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.13\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.07\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.26\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.27\textwidth}
+	@{}
+}
+\caption{Diccionario de datos de la tabla auditoria\_\allowbreak{}aplicativo}
+\label{tab:dd_auditoria_aplicativo} \\
+
+\hline
+\textbf{Nombre de la tabla} & \multicolumn{4}{l}{auditoria\_\allowbreak{}aplicativo} \\ \hline
+\textbf{Descripción} & \multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.73\textwidth+6\tabcolsep\relax}}{Bitácora de acciones de la aplicación. Es de solo inserción.} \\ \hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endfirsthead
+
+\multicolumn{5}{c}{
+	\tablename\ \thetable\ (continuación)
+} \\[0.3em]
+\hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{5}{r}{Continúa en la siguiente página}
+\endfoot
+
+\hline
+\endlastfoot
+
+id\_\allowbreak{}auditoria & Numérico & PK & Identificador del registro de auditoría. & Autoincremental (generado). \\ \hline
+id\_\allowbreak{}empresa & Numérico & FK & Prestadora a la que pertenece el registro (aislamiento por empresa, RNF-06). & NOT NULL. Referencia a empresa. \\ \hline
+id\_\allowbreak{}usuario & Numérico & FK & Usuario que realizó la acción. & NOT NULL. Referencia a usuario. \\ \hline
+accion & Varchar(40) &  & Acción realizada sobre la entidad. & NOT NULL. \\ \hline
+entidad & Varchar(60) &  & Tabla o entidad afectada por la acción. & NOT NULL. \\ \hline
+id\_\allowbreak{}registro & Varchar(60) &  & Identificador del registro afectado. &  \\ \hline
+valor\_\allowbreak{}anterior & Varchar(4000) &  & Valor antes del cambio. &  \\ \hline
+valor\_\allowbreak{}nuevo & Varchar(4000) &  & Valor después del cambio. &  \\ \hline
+motivo & Varchar(250) &  & Motivo del cambio, cuando se indica. &  \\ \hline
+fecha\_\allowbreak{}hora & Fecha y hora &  & Fecha y hora de la acción. & NOT NULL. Default: fecha y hora actuales. \\ \hline
+ip & Varchar(45) &  & Dirección IP desde la que se hizo la acción. &  \\ \hline
+detalle & Varchar(4000) &  & Información adicional de la acción. &  \\ \hline
+\end{longtable}
+\begin{flushleft}
+	\textit{Nota.} Triggers: trg\_\allowbreak{}audapp\_\allowbreak{}inmutable: La bitácora es de solo inserción: no permite modificar ni borrar.
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+\begin{longtable}{
+	@{}
+	>{\RaggedRight\arraybackslash}p{0.16\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.13\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.07\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.26\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.27\textwidth}
+	@{}
+}
+\caption{Diccionario de datos de la tabla auditoria\_\allowbreak{}db}
+\label{tab:dd_auditoria_db} \\
+
+\hline
+\textbf{Nombre de la tabla} & \multicolumn{4}{l}{auditoria\_\allowbreak{}db} \\ \hline
+\textbf{Descripción} & \multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.73\textwidth+6\tabcolsep\relax}}{Bitácora de eventos a nivel de base de datos. Es de solo inserción.} \\ \hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endfirsthead
+
+\multicolumn{5}{c}{
+	\tablename\ \thetable\ (continuación)
+} \\[0.3em]
+\hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{5}{r}{Continúa en la siguiente página}
+\endfoot
+
+\hline
+\endlastfoot
+
+id\_\allowbreak{}auditoria\_\allowbreak{}db & Numérico & PK & Identificador del registro de auditoría. & Autoincremental (generado). \\ \hline
+id\_\allowbreak{}empresa & Numérico & FK & Prestadora a la que pertenece el registro (aislamiento por empresa, RNF-06). & NOT NULL. Referencia a empresa. \\ \hline
+id\_\allowbreak{}usuario & Numérico & FK & Usuario de la aplicación asociado al evento. & NOT NULL. Referencia a usuario. \\ \hline
+usuario\_\allowbreak{}db & Varchar(128) &  & Usuario de base de datos que ejecutó el evento. & NOT NULL. \\ \hline
+evento & Varchar(40) &  & Evento registrado. & NOT NULL. \\ \hline
+objeto\_\allowbreak{}afectado & Varchar(200) &  & Objeto de base de datos afectado. &  \\ \hline
+resultado & Varchar(10) &  & Resultado del evento. & NOT NULL. CHECK (EXITO, FALLO). Default: EXITO. \\ \hline
+fecha\_\allowbreak{}hora & Fecha y hora &  & Fecha y hora del evento. & NOT NULL. Default: fecha y hora actuales. \\ \hline
+ip & Varchar(45) &  & Dirección IP de la sesión. &  \\ \hline
+detalle & Varchar(4000) &  & Información adicional del evento. &  \\ \hline
+\end{longtable}
+\begin{flushleft}
+	\textit{Nota.} Triggers: trg\_\allowbreak{}auddb\_\allowbreak{}inmutable: La bitácora es de solo inserción: no permite modificar ni borrar.
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+% ===== 4.1.1.6 Vista, funciones y triggers =====
+\begin{longtable}{
+	@{}
+	>{\RaggedRight\arraybackslash}p{0.16\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.13\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.07\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.26\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.27\textwidth}
+	@{}
+}
+\caption{Diccionario de datos de la vista v\_\allowbreak{}notificacion\_\allowbreak{}resumen}
+\label{tab:dd_v_notificacion_resumen} \\
+
+\hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endfirsthead
+
+\multicolumn{5}{c}{
+	\tablename\ \thetable\ (continuación)
+} \\[0.3em]
+\hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{5}{r}{Continúa en la siguiente página}
+\endfoot
+
+\hline
+\endlastfoot
+
+id\_\allowbreak{}notificacion & Numérico &  & Identificador de la notificación. &  \\ \hline
+id\_\allowbreak{}empresa & Numérico &  & Prestadora a la que pertenece la notificación. &  \\ \hline
+id\_\allowbreak{}persona & Numérico &  & Persona destinataria. &  \\ \hline
+id\_\allowbreak{}tipo\_\allowbreak{}notificacion & Numérico &  & Tipo de notificación. &  \\ \hline
+entidad\_\allowbreak{}origen & Varchar(20) &  & Tipo de registro que originó la notificación. &  \\ \hline
+id\_\allowbreak{}origen & Numérico &  & Identificador del registro de origen. &  \\ \hline
+fecha\_\allowbreak{}creacion & Fecha y hora &  & Fecha y hora de creación de la notificación. &  \\ \hline
+canales & Numérico &  & Cantidad de envíos (canales) de la notificación. & Columna calculada. \\ \hline
+enviados & Numérico &  & Envíos en estado ENVIADO o ENTREGADO. & Columna calculada. \\ \hline
+confirmados & Numérico &  & Envíos confirmados: ENTREGADO, o ENVIADO por correo. & Columna calculada. \\ \hline
+fallidos & Numérico &  & Envíos en estado FALLIDO. & Columna calculada. \\ \hline
+omitidos & Numérico &  & Envíos en estado OMITIDO. & Columna calculada. \\ \hline
+recibida & Varchar(1) &  & S si al menos un canal está confirmado; N en caso contrario. & Columna calculada. \\ \hline
+\end{longtable}
+\begin{flushleft}
+	\textit{Nota.} Resume cada notificación con sus envíos por canal. Una notificación se considera recibida (recibida = S) cuando al menos un canal está confirmado: entregado, o enviado en el caso del correo.
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+\begin{longtable}{
+	@{}
+	>{\RaggedRight\arraybackslash}p{0.20\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.22\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.11\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.36\textwidth}
+	@{}
+}
+\caption{Funciones de la base de datos}
+\label{tab:dd_funciones} \\
+
+\hline
+\textbf{Función} &
+	\textbf{Parámetros} &
+	\textbf{Devuelve} &
+	\textbf{Qué hace} \\
+\hline
+\endfirsthead
+
+\multicolumn{4}{c}{
+	\tablename\ \thetable\ (continuación)
+} \\[0.3em]
+\hline
+\textbf{Función} &
+	\textbf{Parámetros} &
+	\textbf{Devuelve} &
+	\textbf{Qué hace} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{4}{r}{Continúa en la siguiente página}
+\endfoot
+
+\hline
+\endlastfoot
+
+fn\_\allowbreak{}parametro & p\_\allowbreak{}id\_\allowbreak{}empresa, p\_\allowbreak{}codigo & NUMBER & Devuelve el valor de un parámetro para una prestadora: el que ella fijó o, si no fijó ninguno, el valor por defecto. \\ \hline
+fn\_\allowbreak{}plan\_\allowbreak{}incluye & p\_\allowbreak{}id\_\allowbreak{}empresa, p\_\allowbreak{}funcion & VARCHAR2 & Indica con S o N si el plan vigente de la prestadora incluye una función (MEDICION o DASHBOARDS). Devuelve N si no hay suscripción activa. \\ \hline
+fn\_\allowbreak{}interes\_\allowbreak{}efectivo & p\_\allowbreak{}id\_\allowbreak{}empresa & NUMBER & Devuelve el interés moratorio anual que se aplica: el menor entre el que fijó la prestadora y la tasa activa del BCP cargada en la plataforma. \\ \hline
+\end{longtable}
+\begin{flushleft}
+	\textit{Nota.} Las funciones consultan los parámetros de cada prestadora y las funciones incluidas en su plan.
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+\begin{longtable}{
+	@{}
+	>{\RaggedRight\arraybackslash}p{0.17\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.15\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.14\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.09\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.34\textwidth}
+	@{}
+}
+\caption{Triggers de la base de datos}
+\label{tab:dd_triggers} \\
+
+\hline
+\textbf{Trigger} &
+	\textbf{Tabla} &
+	\textbf{Momento} &
+	\textbf{Error ORA} &
+	\textbf{Regla} \\
+\hline
+\endfirsthead
+
+\multicolumn{5}{c}{
+	\tablename\ \thetable\ (continuación)
+} \\[0.3em]
+\hline
+\textbf{Trigger} &
+	\textbf{Tabla} &
+	\textbf{Momento} &
+	\textbf{Error ORA} &
+	\textbf{Regla} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{5}{r}{Continúa en la siguiente página}
+\endfoot
+
+\hline
+\endlastfoot
+
+trg\_\allowbreak{}pasdisp\_\allowbreak{}valida & pasarela\_\allowbreak{}dispositivo & Antes de insertar o actualizar & 20001, 20003 & Una pasarela solo admite piezas PASARELA o RECEPTOR\_\allowbreak{}LORA, y la pieza no puede estar activa en un nodo. \\ \hline
+trg\_\allowbreak{}nododisp\_\allowbreak{}valida & nodo\_\allowbreak{}dispositivo & Antes de insertar o actualizar & 20002, 20004 & Un nodo solo admite piezas LORA, CAUDALIMETRO o ELECTROVALVULA, y la pieza no puede estar activa en una pasarela. \\ \hline
+trg\_\allowbreak{}disp\_\allowbreak{}lora & dispositivo & Antes de insertar o actualizar & 20005, 20006 & Una placa LORA exige id\_\allowbreak{}lora y clave\_\allowbreak{}lora; en cualquier otra pieza esas columnas deben quedar vacías. \\ \hline
+trg\_\allowbreak{}calib\_\allowbreak{}valida & calibracion & Antes de insertar o actualizar & 20007 & Solo un caudalímetro puede calibrarse. \\ \hline
+trg\_\allowbreak{}nodo\_\allowbreak{}plan & nodo & Antes de insertar & 20011 & No se registran nodos si el plan de la prestadora no incluye medición. \\ \hline
+trg\_\allowbreak{}susc\_\allowbreak{}valida & suscripcion & Antes de insertar & 20012 & No se cambia a un plan sin medición si la prestadora tiene nodos activos. \\ \hline
+trg\_\allowbreak{}tarifa\_\allowbreak{}aprueba & tarifa & Antes de insertar o actualizar & 20014, 20016 & La tarifa se crea pendiente de aprobación. Para pasar a VIGENTE necesita al menos el cargo fijo y, si tiene cargo variable, un plan con medición. \\ \hline
+trg\_\allowbreak{}tarcargo\_\allowbreak{}inmutable & tarifa\_\allowbreak{}cargo & Antes de insertar, actualizar o borrar & 20015 & Los cargos de una tarifa aprobada no se modifican. \\ \hline
+trg\_\allowbreak{}evsrv\_\allowbreak{}reactiva & evento\_\allowbreak{}servicio & Antes de insertar o actualizar & 20017 & No se reactiva el servicio si la conexión tiene comprobantes con saldo pendiente. \\ \hline
+trg\_\allowbreak{}parem\_\allowbreak{}valida & parametro\_\allowbreak{}empresa & Antes de insertar o actualizar & 20008 & El valor debe estar entre el mínimo y el máximo del parámetro. \\ \hline
+trg\_\allowbreak{}parem\_\allowbreak{}tope & parametro\_\allowbreak{}empresa & Compuesto, al insertar o actualizar & 20018, 20019 & La tasa activa del BCP solo se carga en la empresa plataforma, y el interés moratorio no puede superarla. \\ \hline
+trg\_\allowbreak{}audapp\_\allowbreak{}inmutable & auditoria\_\allowbreak{}aplicativo & Antes de actualizar o borrar & 20010 & La bitácora es de solo inserción: no permite modificar ni borrar. \\ \hline
+trg\_\allowbreak{}auddb\_\allowbreak{}inmutable & auditoria\_\allowbreak{}db & Antes de actualizar o borrar & 20010 & La bitácora es de solo inserción: no permite modificar ni borrar. \\ \hline
+\end{longtable}
+\begin{flushleft}
+	\textit{Nota.} Los códigos de error ORA-20001 a ORA-20019 son propios del sistema.
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+

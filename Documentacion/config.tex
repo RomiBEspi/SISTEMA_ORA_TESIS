@@ -24,6 +24,7 @@
 
 \usepackage{multicol}					% distribuir una lista en dos o más columnas y conservar las viñetas, la sangría y el formato de una lista normal.
 \usepackage{ifthen}						% para manejo de manuales enTesis y de forma independiente
+\usepackage{etoolbox} 					% Permite modificar el comportamiento de entornos
 
 % --- CONFIGURACIÓN DE FUENTE GLOBAL ---
 \usepackage{newtxtext,newtxmath} % Configura Times New Roman como la fuente del documento
@@ -92,6 +93,9 @@
 
 \renewcommand{\thefigure}{\arabic{figure}}
 \renewcommand{\thetable}{\arabic{table}}
+
+% --- para tablas longtable ---
+\AtBeginEnvironment{longtable}{\onehalfspacing}
 
 % --- NOMBRES DE LOS ÍNDICES Y LISTAS ---
 
