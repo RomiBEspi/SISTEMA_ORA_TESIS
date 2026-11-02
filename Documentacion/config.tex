@@ -9,7 +9,8 @@
 \usepackage{ragged2e}
 \usepackage[style=apa, backend=biber]{biblatex} % Motor de citas APA 7
 \usepackage{fancyhdr}					% Modificar encabezado y pie de página
-\usepackage[acronym]{glossaries}		% Activa el módulo de acrónimos.
+\usepackage[acronym,xindy,esclocations=true, nomain, toc]{glossaries}	% Activa el módulo de acrónimos.
+\usepackage{tocbibind}					% manejo de indice de tablas y figuras
 \usepackage{enumitem}					% manipulación de viñetas e itemsde listas
 \usepackage{booktabs}					% manejo de tablas para normativas APA7
 \usepackage{tabularx}					% manejo diseño de tablas
@@ -61,6 +62,7 @@
 % construcción de pie de pagina -> \fancyfoot[posición]{contenido}
 
 % --- GLOSARIOS Y ABREVIATURAS ---
+\GlsSetXdyLanguage{spanish}		% para procesar mediante xindy en español
 \makeglossaries					% prepara el llamado a la lista de abreviaturas
 \input{acronimos}
 

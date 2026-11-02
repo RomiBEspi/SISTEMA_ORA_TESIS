@@ -20,17 +20,24 @@
 	\include{Capitulos/02_dedicatoria_agradecimientos_frase}
 	
 	% --- INDICES ----
-	\cleardoublepage
 	%\addcontentsline{toc}{chapter}{Tabla de Contenido}
+	\cleardoublepage
 	\tableofcontents  % Índice General automático
-	\addcontentsline{toc}{chapter}{Lista de Tablas}
+	
+	%\addcontentsline{toc}{chapter}{Lista de Tablas}
+	\cleardoublepage
 	\listoftables     % Índice de Tablas automático
-	\addcontentsline{toc}{chapter}{Lista de Figuras}
+	
+	%\addcontentsline{toc}{chapter}{Lista de Figuras}
+	\cleardoublepage
 	\listoffigures    % Índice de Figuras automático
-	\addcontentsline{toc}{chapter}{Lista de Abreviaturas}
+	
+	%\addcontentsline{toc}{chapter}{Lista de Acrónimos}
+	\cleardoublepage
 	\printglossary[				% llama e inserta los acronimos en el main
-		type=\acronymtype,		% y se visualiza después de los indices 
-		title={Lista de Abreviaturas}
+		type=\acronymtype,		% y se visualiza después de el indice 
+		title={Lista de Acrónimos},
+		toctitle={Lista de Acrónimos}
 	]
 	
 	\include{Capitulos/03_resumen_abstract}
