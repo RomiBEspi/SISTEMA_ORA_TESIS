@@ -7,6 +7,7 @@
 \usepackage{titlesec}          			% Personalización avanzada de títulos
 \usepackage{alphalph} 					% Para manejar letras si los niveles se extienden
 \usepackage{ragged2e}
+\usepackage{csquotes}
 \usepackage[style=apa, backend=biber]{biblatex} % Motor de citas APA 7
 \usepackage{fancyhdr}					% Modificar encabezado y pie de página
 \usepackage[acronym,xindy,esclocations=true, nomain, toc]{glossaries}	% Activa el módulo de acrónimos.
@@ -65,6 +66,43 @@
 \GlsSetXdyLanguage{spanish}		% para procesar mediante xindy en español
 \makeglossaries					% prepara el llamado a la lista de abreviaturas
 \input{acronimos}
+
+% --- ESTILO DE LISTA DE ABREVIATURAS ---
+
+\newglossarystyle{tablaabreviaturas}{%
+	
+	% Tabla de tres columnas
+	\renewenvironment{theglossary}
+	{\begin{longtable}{
+				>{\raggedright\arraybackslash}p{0.15\textwidth}
+				>{\raggedright\arraybackslash}p{0.38\textwidth}
+				>{\raggedright\arraybackslash}p{0.39\textwidth}
+		}}
+		{\end{longtable}}
+	
+	% Encabezados
+	\renewcommand*{\glossaryheader}{%
+		\textbf{Sigla} &
+		\textbf{Inglés} &
+		\textbf{Español} \\
+		\hline
+		\endhead
+	}
+	
+	% Ocultar agrupaciones alfabéticas
+	\renewcommand*{\glsgroupheading}[1]{}
+	
+	% Filas de la tabla
+	\renewcommand*{\glossentry}[2]{%
+		\glstarget{##1}{\glsentryshort{##1}} &
+		\glsentryuseri{##1} &
+		\glsentrylong{##1} \\
+	}
+	
+	% Eliminar espacios entre grupos
+	\renewcommand*{\glsgroupskip}{}
+	
+}
 
 % --- DISEÑO DEL TITULO Y DESCRIPCIÓN DE LAS TABLAS Y FIGURAS ---
 \captionsetup{

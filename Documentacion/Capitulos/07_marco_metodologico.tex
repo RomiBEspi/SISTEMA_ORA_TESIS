@@ -437,8 +437,8 @@ Para abordar la investigación es necesario utilizar técnicas de procesamiento 
 		\subsubsection{Gestión de pagos}
 		\begin{itemize}
 			\item RF-21: El sistema debe integrarse con una pasarela de pagos.
-			\item RF-22: El sistema debe registrar los pagos hechos.
-			\item RF-23: El sistema debe permitir consultar el histórico de pagos a cada usuario.
+			\item RF-22: El sistema debe registrar los pagos hechos, un pago puede aplicarse a uno o varios comprobantes de una conexión, y el excedente queda como saldo a favor y se aplica automáticamente al siguiente comprobante emitido.
+			\item RF-23: El sistema debe permitir consultar el histórico de pagos pudiéndose reversar un pago confirmado y reabrir los comprobantes afectados.
 		\end{itemize}
 		
 		\subsubsection{Corte automático del servicio}
@@ -462,6 +462,20 @@ Para abordar la investigación es necesario utilizar técnicas de procesamiento 
 			\item RF-32: El sistema debe permitir inactivar prestadoras que ya no utilicen el servicio.
 			\item RF-33: El sistema debe permitir reactivar prestadoras que vuelvan a utilizar el servicio.
 			\item RF-34: El sistema debe permitir auditar registros de las diferentes empresas activas e inactivas.
+		\end{itemize}
+		
+		\subsubsection{Gestión de egresos}
+		\begin{itemize}
+			\item RF-35: El sistema debe permitir registrar los egresos de la prestadora (alta, modificación y anulación), con categoría, beneficiario y comprobante del proveedor.
+			\item RF-36: El sistema debe permitir registrar un egreso en cuotas con su vencimiento, y el pago de cada cuota.
+			\item RF-37: El sistema debe permitir consultar los egresos pagados y por vencer, y el balance de ingresos y egresos.
+		\end{itemize}
+
+		\subsubsection{Gestión de tasa tributaria}
+		\begin{itemize}
+			\item RF-38: El sistema debe permitir definir en la tarifa el consumo base incluido en el cargo fijo.
+			\item RF-39: El sistema debe permitir gestionar la tasa retributiva del ERSSAN por régimen y tipo de prestadora, con vigencia.
+			\item RF-40: El sistema debe permitir discriminar la tasa retributiva en el comprobante.
 		\end{itemize}
 
 	\subsection{Requerimientos no funcionales}
