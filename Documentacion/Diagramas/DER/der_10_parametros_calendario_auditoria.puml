@@ -1,0 +1,74 @@
+@startuml der_10_parametros_calendario_auditoria
+title DER 10 - Parámetros, calendario y auditoría
+left to right direction
+skinparam linetype ortho
+skinparam shadowing false
+skinparam dpi 130
+skinparam nodesep 40
+skinparam ranksep 60
+
+entity PARAMETRO {
+  +ID_PARAMETRO : PK
+  CODIGO
+  NOMBRE
+  DESCRIPCION
+  UNIDAD
+  VALOR_DEFECTO
+  VALOR_MINIMO
+  VALOR_MAXIMO
+}
+
+entity PARAMETRO_EMPRESA {
+  +ID_EMPRESA : PK, FK
+  +ID_PARAMETRO : PK, FK
+  VALOR
+  ID_USUARIO : FK
+  FECHA_MODIFICACION
+}
+
+entity FERIADO {
+  +FECHA : PK
+  DESCRIPCION
+  FUENTE
+  CONFIRMADO
+  ID_USUARIO : FK
+  FECHA_CREACION
+}
+
+entity AUDITORIA_APLICATIVO {
+  +ID_AUDITORIA : PK
+  ID_EMPRESA : FK
+  ID_USUARIO : FK
+  ACCION
+  ENTIDAD
+  ID_REGISTRO
+  VALOR_ANTERIOR
+  VALOR_NUEVO
+  MOTIVO
+  FECHA_HORA
+  IP
+  DETALLE
+}
+
+entity AUDITORIA_DB {
+  +ID_AUDITORIA_DB : PK
+  ID_EMPRESA : FK
+  ID_USUARIO : FK
+  USUARIO_DB
+  EVENTO
+  OBJETO_AFECTADO
+  RESULTADO
+  FECHA_HORA
+  IP
+  DETALLE
+}
+
+
+PARAMETRO ||--o{ PARAMETRO_EMPRESA
+
+legend bottom
+  PK = clave primaria, FK = clave foránea. Las tablas en gris pertenecen a otro grupo.
+  ID_EMPRESA (FK a EMPRESA) e ID_USUARIO (FK a USUARIO) figuran como columnas FK y no se dibujan
+  como líneas para no saturar el diagrama (ver RELACIONES.md).
+endlegend
+@enduml

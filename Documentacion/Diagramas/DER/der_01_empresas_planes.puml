@@ -1,0 +1,75 @@
+@startuml der_01_empresas_planes
+title DER 01 - Empresas, regímenes y planes
+left to right direction
+skinparam linetype ortho
+skinparam shadowing false
+skinparam dpi 130
+skinparam nodesep 40
+skinparam ranksep 60
+
+entity TIPO_PRESTADORA {
+  +ID_TIPO_PRESTADORA : PK
+  CODIGO
+  NOMBRE
+  ESTADO
+}
+
+entity REGIMEN_PRESTACION {
+  +ID_REGIMEN : PK
+  CODIGO
+  NOMBRE
+  BASE_LEGAL
+  INSTRUMENTO_HABILITANTE
+  REVISION_TARIFARIA_ANIOS
+  HORIZONTE_EVALUACION_ANIOS
+}
+
+entity EMPRESA {
+  +ID_EMPRESA : PK
+  NOMBRE
+  ID_TIPO_PRESTADORA : FK
+  ID_REGIMEN : FK
+  RUC
+  DIRECCION
+  TELEFONO
+  EMAIL
+  ESTADO
+  ES_SISTEMA
+  FECHA_REGISTRO
+}
+
+entity PLAN_SERVICIO {
+  +ID_PLAN : PK
+  CODIGO
+  NOMBRE
+  DESCRIPCION
+  INCLUYE_MEDICION
+  INCLUYE_DASHBOARDS
+  ESTADO
+}
+
+entity SUSCRIPCION {
+  +ID_SUSCRIPCION : PK
+  ID_EMPRESA : FK
+  ID_PLAN : FK
+  ID_USUARIO : FK
+  FECHA_INICIO
+  FECHA_FIN
+  MOTIVO
+}
+
+entity TASA_RETRIBUTIVA #E0E0E0
+
+EMPRESA ||--o{ SUSCRIPCION
+PLAN_SERVICIO ||--o{ SUSCRIPCION
+REGIMEN_PRESTACION ||--o{ EMPRESA
+REGIMEN_PRESTACION ||--o{ TASA_RETRIBUTIVA
+TIPO_PRESTADORA ||--o{ EMPRESA
+TIPO_PRESTADORA ||--o{ TASA_RETRIBUTIVA
+
+legend bottom
+  PK = clave primaria, FK = clave foránea. Las tablas en gris pertenecen a otro grupo.
+  ID_EMPRESA (FK a EMPRESA) e ID_USUARIO (FK a USUARIO) figuran como columnas FK y no se dibujan
+  como líneas para no saturar el diagrama (ver RELACIONES.md).
+endlegend
+@enduml

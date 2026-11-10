@@ -1,0 +1,85 @@
+@startuml der_12_egresos
+title DER 12 - Egresos de la prestadora
+left to right direction
+skinparam linetype ortho
+skinparam shadowing false
+skinparam dpi 130
+skinparam nodesep 40
+skinparam ranksep 60
+
+entity CATEGORIA_EGRESO {
+  +ID_CATEGORIA_EGRESO : PK
+  CODIGO
+  NOMBRE
+  ESTADO
+}
+
+entity BENEFICIARIO {
+  +ID_BENEFICIARIO : PK
+  ID_EMPRESA : FK
+  NOMBRE
+  DOCUMENTO
+  TIPO
+  TELEFONO
+  EMAIL
+  ESTADO
+  FECHA_CREACION
+}
+
+entity EGRESO {
+  +ID_EGRESO : PK
+  ID_EMPRESA : FK
+  ID_CATEGORIA_EGRESO : FK
+  ID_BENEFICIARIO : FK
+  ID_CONEXION : FK
+  ID_USUARIO : FK
+  NUMERO_COMPROBANTE
+  FECHA_COMPROBANTE
+  DESCRIPCION
+  MONTO_TOTAL_GS
+  CANTIDAD_CUOTAS
+  ESTADO
+  MOTIVO_ANULACION
+  ID_USUARIO_ANULACION : FK
+  FECHA_ANULACION
+  FECHA_CREACION
+}
+
+entity EGRESO_CUOTA {
+  +ID_CUOTA : PK
+  ID_EMPRESA : FK
+  ID_EGRESO : FK
+  NRO_CUOTA
+  FECHA_VENCIMIENTO
+  MONTO_GS
+  ESTADO
+  FECHA_PAGO
+  MEDIO_PAGO
+  NUMERO_RECIBO
+  ID_USUARIO_PAGO : FK
+}
+
+entity DETALLE_EGRESO {
+  +ID_DETALLE_EGRESO : PK
+  ID_EMPRESA : FK
+  ID_EGRESO : FK
+  DESCRIPCION
+  CANTIDAD
+  PRECIO_UNITARIO_GS
+  SUBTOTAL_GS
+}
+
+entity CONEXION #E0E0E0
+
+BENEFICIARIO ||--o{ EGRESO
+CATEGORIA_EGRESO ||--o{ EGRESO
+CONEXION |o--o{ EGRESO
+EGRESO ||--o{ DETALLE_EGRESO
+EGRESO ||--o{ EGRESO_CUOTA
+
+legend bottom
+  PK = clave primaria, FK = clave foránea. Las tablas en gris pertenecen a otro grupo.
+  ID_EMPRESA (FK a EMPRESA) e ID_USUARIO (FK a USUARIO) figuran como columnas FK y no se dibujan
+  como líneas para no saturar el diagrama (ver RELACIONES.md).
+endlegend
+@enduml

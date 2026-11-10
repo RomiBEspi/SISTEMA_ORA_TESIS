@@ -1,4 +1,6 @@
-% ===== 4.1.1.1 Empresas, personas, acceso y planes =====
+% Diccionario de datos - actualizado al Paso 11M: 57 tablas en 12 grupos (los mismos del DER), 3 vistas,
+% 16 funciones, 2 procedimientos y 65 triggers. Se genera a partir de 01_esquema.sql.
+% ===== 4.1.1.1 Empresas, regímenes y planes =====
 \begin{longtable}{
 	@{}
 	>{\RaggedRight\arraybackslash}p{0.16\textwidth}
@@ -159,9 +161,121 @@ es\_\allowbreak{}sistema & Varchar(1) &  & S si la fila representa a la platafor
 fecha\_\allowbreak{}registro & Fecha &  & Fecha de alta de la prestadora. & NOT NULL. Default: fecha actual. \\ \hline
 \end{longtable}
 \begin{flushleft}
+	\textit{Nota.} Triggers: trg\_\allowbreak{}aud\_\allowbreak{}empresa: Registra cada alta o cambio en la auditoría de la aplicación (una fila por columna cambiada).
 	\textit{Fuente.} Elaboración propia.
 \end{flushleft}
 
+\begin{longtable}{
+	@{}
+	>{\RaggedRight\arraybackslash}p{0.16\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.13\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.07\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.26\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.27\textwidth}
+	@{}
+}
+\caption{Diccionario de datos de la tabla plan\_\allowbreak{}servicio}
+\label{tab:dd_plan_servicio} \\
+
+\hline
+\textbf{Nombre de la tabla} & \multicolumn{4}{l}{plan\_\allowbreak{}servicio} \\ \hline
+\textbf{Descripción} & \multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.73\textwidth+6\tabcolsep\relax}}{Planes de servicio de la plataforma (Básico y Estándar) definidos por banderas de funciones.} \\ \hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endfirsthead
+
+\multicolumn{5}{c}{
+	\tablename\ \thetable\ (continuación)
+} \\[0.3em]
+\hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{5}{r}{Continúa en la siguiente página}
+\endfoot
+
+\hline
+\endlastfoot
+
+id\_\allowbreak{}plan & Numérico & PK & Identificador del plan de servicio. & Autoincremental (generado). \\ \hline
+codigo & Varchar(20) &  & Código del plan (BASICO, MEDICION o PREMIUM). & NOT NULL. UNIQUE. \\ \hline
+nombre & Varchar(60) &  & Nombre del plan. & NOT NULL. \\ \hline
+descripcion & Varchar(250) &  & Qué funciones incluye el plan. &  \\ \hline
+incluye\_\allowbreak{}medicion & Varchar(1) &  & S si el plan permite nodos, lecturas, alertas y corte automático. & NOT NULL. CHECK (S, N). Default: N. \\ \hline
+incluye\_\allowbreak{}dashboards & Varchar(1) &  & S si el plan incluye los dashboards estadísticos. & NOT NULL. CHECK (S, N). Default: N. \\ \hline
+estado & Varchar(10) &  & Indica si el plan puede asignarse. & NOT NULL. CHECK (ACTIVO, INACTIVO). Default: ACTIVO. \\ \hline
+\end{longtable}
+\begin{flushleft}
+	\textit{Nota.} Triggers: trg\_\allowbreak{}aud\_\allowbreak{}plan\_\allowbreak{}servicio: Registra cada cambio en la auditoría de la aplicación (una fila por columna cambiada).
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+\begin{longtable}{
+	@{}
+	>{\RaggedRight\arraybackslash}p{0.16\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.13\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.07\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.26\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.27\textwidth}
+	@{}
+}
+\caption{Diccionario de datos de la tabla suscripcion}
+\label{tab:dd_suscripcion} \\
+
+\hline
+\textbf{Nombre de la tabla} & \multicolumn{4}{l}{suscripcion} \\ \hline
+\textbf{Descripción} & \multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.73\textwidth+6\tabcolsep\relax}}{Historial de planes de cada prestadora. Solo una suscripción activa por empresa.} \\ \hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endfirsthead
+
+\multicolumn{5}{c}{
+	\tablename\ \thetable\ (continuación)
+} \\[0.3em]
+\hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{5}{r}{Continúa en la siguiente página}
+\endfoot
+
+\hline
+\endlastfoot
+
+id\_\allowbreak{}suscripcion & Numérico & PK & Identificador de la suscripción. & Autoincremental (generado). \\ \hline
+id\_\allowbreak{}empresa & Numérico & FK & Prestadora que tiene el plan. & NOT NULL. Referencia a empresa. \\ \hline
+id\_\allowbreak{}plan & Numérico & FK & Plan de servicio contratado. & NOT NULL. Referencia a plan\_\allowbreak{}servicio. \\ \hline
+id\_\allowbreak{}usuario & Numérico & FK & Usuario que asignó el plan. & NOT NULL. Referencia a usuario. \\ \hline
+fecha\_\allowbreak{}inicio & Fecha y hora &  & Fecha en que comenzó el plan. & NOT NULL. Default: fecha y hora actuales. \\ \hline
+fecha\_\allowbreak{}fin & Fecha y hora &  & Fecha en que terminó el plan. Vacía mientras la suscripción está activa. &  \\ \hline
+motivo & Varchar(250) &  & Motivo del cierre o del cambio de plan (obligatorio al cerrar). &  \\ \hline
+\end{longtable}
+\begin{flushleft}
+	\textit{Nota.} Reglas de la tabla: (1) solo una suscripción activa (sin fecha de fin) por empresa; (2) la fecha de fin no puede ser anterior a la de inicio; (3) al cerrar la suscripción (fecha de fin) se debe indicar el motivo. Triggers: trg\_\allowbreak{}susc\_\allowbreak{}valida: No se cambia a un plan sin medición si la prestadora tiene nodos activos. trg\_\allowbreak{}aud\_\allowbreak{}suscripcion: Registra cada alta o cambio en la auditoría de la aplicación (una fila por columna cambiada).
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+% ===== 4.1.1.2 Personas, usuarios, roles y documentos =====
 \begin{longtable}{
 	@{}
 	>{\RaggedRight\arraybackslash}p{0.16\textwidth}
@@ -217,7 +331,7 @@ fecha\_\allowbreak{}creacion & Fecha &  & Fecha en que se creó el registro. & N
 fecha\_\allowbreak{}modificacion & Fecha &  & Fecha de la última modificación del registro. &  \\ \hline
 \end{longtable}
 \begin{flushleft}
-	\textit{Nota.} Reglas de la tabla: (1) la combinación (id\_\allowbreak{}empresa, cedula) es única.
+	\textit{Nota.} Reglas de la tabla: (1) la combinación (id\_\allowbreak{}empresa, cedula) es única. Triggers: trg\_\allowbreak{}aud\_\allowbreak{}persona: Registra cada alta, cambio o baja en la auditoría de la aplicación (una fila por columna cambiada).
 	\textit{Fuente.} Elaboración propia.
 \end{flushleft}
 
@@ -426,6 +540,7 @@ fecha\_\allowbreak{}creacion & Fecha &  & Fecha en que se creó el registro. & N
 fecha\_\allowbreak{}modificacion & Fecha &  & Fecha de la última modificación del registro. &  \\ \hline
 \end{longtable}
 \begin{flushleft}
+	\textit{Nota.} Triggers: trg\_\allowbreak{}aud\_\allowbreak{}usuario: Registra cada alta, cambio o baja en la auditoría de la aplicación (una fila por columna cambiada). La columna clave\_\allowbreak{}hash se registra como ***.
 	\textit{Fuente.} Elaboración propia.
 \end{flushleft}
 
@@ -476,6 +591,7 @@ id\_\allowbreak{}rol & Numérico & PK, FK & Rol asignado al usuario. & Referenci
 fecha\_\allowbreak{}asignacion & Fecha &  & Fecha en que se asignó el rol. & NOT NULL. Default: fecha actual. \\ \hline
 \end{longtable}
 \begin{flushleft}
+	\textit{Nota.} Triggers: trg\_\allowbreak{}aud\_\allowbreak{}usuario\_\allowbreak{}rol: Registra cada alta o baja en la auditoría de la aplicación (una fila por columna cambiada).
 	\textit{Fuente.} Elaboración propia.
 \end{flushleft}
 
@@ -589,120 +705,11 @@ fecha\_\allowbreak{}presentacion & Fecha &  & Fecha en que se presentó el docum
 fecha\_\allowbreak{}revision & Fecha &  & Fecha en que se revisó el documento. &  \\ \hline
 \end{longtable}
 \begin{flushleft}
-	\textit{Nota.} Reglas de la tabla: (1) la combinación (id\_\allowbreak{}usuario, id\_\allowbreak{}tipo\_\allowbreak{}documento) es única; (2) un documento rechazado exige el motivo del rechazo.
+	\textit{Nota.} Reglas de la tabla: (1) la combinación (id\_\allowbreak{}usuario, id\_\allowbreak{}tipo\_\allowbreak{}documento) es única; (2) un documento rechazado exige el motivo del rechazo. Triggers: trg\_\allowbreak{}aud\_\allowbreak{}documento\_\allowbreak{}usuario: Registra cada alta o cambio en la auditoría de la aplicación (una fila por columna cambiada).
 	\textit{Fuente.} Elaboración propia.
 \end{flushleft}
 
-\begin{longtable}{
-	@{}
-	>{\RaggedRight\arraybackslash}p{0.16\textwidth}
-	>{\RaggedRight\arraybackslash}p{0.13\textwidth}
-	>{\RaggedRight\arraybackslash}p{0.07\textwidth}
-	>{\RaggedRight\arraybackslash}p{0.26\textwidth}
-	>{\RaggedRight\arraybackslash}p{0.27\textwidth}
-	@{}
-}
-\caption{Diccionario de datos de la tabla plan\_\allowbreak{}servicio}
-\label{tab:dd_plan_servicio} \\
-
-\hline
-\textbf{Nombre de la tabla} & \multicolumn{4}{l}{plan\_\allowbreak{}servicio} \\ \hline
-\textbf{Descripción} & \multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.73\textwidth+6\tabcolsep\relax}}{Planes de servicio de la plataforma (Básico, Medición, Premium) definidos por banderas de funciones.} \\ \hline
-\textbf{Nombre del campo} &
-	\textbf{Tipo de dato} &
-	\textbf{Llave} &
-	\textbf{Breve descripción del campo} &
-	\textbf{Validación / Notas} \\
-\hline
-\endfirsthead
-
-\multicolumn{5}{c}{
-	\tablename\ \thetable\ (continuación)
-} \\[0.3em]
-\hline
-\textbf{Nombre del campo} &
-	\textbf{Tipo de dato} &
-	\textbf{Llave} &
-	\textbf{Breve descripción del campo} &
-	\textbf{Validación / Notas} \\
-\hline
-\endhead
-
-\hline
-\multicolumn{5}{r}{Continúa en la siguiente página}
-\endfoot
-
-\hline
-\endlastfoot
-
-id\_\allowbreak{}plan & Numérico & PK & Identificador del plan de servicio. & Autoincremental (generado). \\ \hline
-codigo & Varchar(20) &  & Código del plan (BASICO, MEDICION o PREMIUM). & NOT NULL. UNIQUE. \\ \hline
-nombre & Varchar(60) &  & Nombre del plan. & NOT NULL. \\ \hline
-descripcion & Varchar(250) &  & Qué funciones incluye el plan. &  \\ \hline
-incluye\_\allowbreak{}medicion & Varchar(1) &  & S si el plan permite nodos, lecturas, alertas y corte automático. & NOT NULL. CHECK (S, N). Default: N. \\ \hline
-incluye\_\allowbreak{}dashboards & Varchar(1) &  & S si el plan incluye los dashboards estadísticos. & NOT NULL. CHECK (S, N). Default: N. \\ \hline
-estado & Varchar(10) &  & Indica si el plan puede asignarse. & NOT NULL. CHECK (ACTIVO, INACTIVO). Default: ACTIVO. \\ \hline
-\end{longtable}
-\begin{flushleft}
-	\textit{Fuente.} Elaboración propia.
-\end{flushleft}
-
-\begin{longtable}{
-	@{}
-	>{\RaggedRight\arraybackslash}p{0.16\textwidth}
-	>{\RaggedRight\arraybackslash}p{0.13\textwidth}
-	>{\RaggedRight\arraybackslash}p{0.07\textwidth}
-	>{\RaggedRight\arraybackslash}p{0.26\textwidth}
-	>{\RaggedRight\arraybackslash}p{0.27\textwidth}
-	@{}
-}
-\caption{Diccionario de datos de la tabla suscripcion}
-\label{tab:dd_suscripcion} \\
-
-\hline
-\textbf{Nombre de la tabla} & \multicolumn{4}{l}{suscripcion} \\ \hline
-\textbf{Descripción} & \multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.73\textwidth+6\tabcolsep\relax}}{Historial de planes de cada prestadora. Solo una suscripción activa por empresa.} \\ \hline
-\textbf{Nombre del campo} &
-	\textbf{Tipo de dato} &
-	\textbf{Llave} &
-	\textbf{Breve descripción del campo} &
-	\textbf{Validación / Notas} \\
-\hline
-\endfirsthead
-
-\multicolumn{5}{c}{
-	\tablename\ \thetable\ (continuación)
-} \\[0.3em]
-\hline
-\textbf{Nombre del campo} &
-	\textbf{Tipo de dato} &
-	\textbf{Llave} &
-	\textbf{Breve descripción del campo} &
-	\textbf{Validación / Notas} \\
-\hline
-\endhead
-
-\hline
-\multicolumn{5}{r}{Continúa en la siguiente página}
-\endfoot
-
-\hline
-\endlastfoot
-
-id\_\allowbreak{}suscripcion & Numérico & PK & Identificador de la suscripción. & Autoincremental (generado). \\ \hline
-id\_\allowbreak{}empresa & Numérico & FK & Prestadora que tiene el plan. & NOT NULL. Referencia a empresa. \\ \hline
-id\_\allowbreak{}plan & Numérico & FK & Plan de servicio contratado. & NOT NULL. Referencia a plan\_\allowbreak{}servicio. \\ \hline
-id\_\allowbreak{}usuario & Numérico & FK & Usuario que asignó el plan. & NOT NULL. Referencia a usuario. \\ \hline
-fecha\_\allowbreak{}inicio & Fecha y hora &  & Fecha en que comenzó el plan. & NOT NULL. Default: fecha y hora actuales. \\ \hline
-fecha\_\allowbreak{}fin & Fecha y hora &  & Fecha en que terminó el plan. Vacía mientras la suscripción está activa. &  \\ \hline
-motivo & Varchar(250) &  & Motivo del cierre o del cambio de plan (obligatorio al cerrar). &  \\ \hline
-\end{longtable}
-\begin{flushleft}
-	\textit{Nota.} Reglas de la tabla: (1) solo una suscripción activa (sin fecha de fin) por empresa; (2) la fecha de fin no puede ser anterior a la de inicio; (3) al cerrar la suscripción (fecha de fin) se debe indicar el motivo. Triggers: trg\_\allowbreak{}susc\_\allowbreak{}valida: No se cambia a un plan sin medición si la prestadora tiene nodos activos.
-	\textit{Fuente.} Elaboración propia.
-\end{flushleft}
-
-% ===== 4.1.1.2 Conexiones, nodos y medición =====
+% ===== 4.1.1.3 Conexiones, dispositivos, pasarelas y nodos =====
 \begin{longtable}{
 	@{}
 	>{\RaggedRight\arraybackslash}p{0.16\textwidth}
@@ -756,7 +763,7 @@ fecha\_\allowbreak{}creacion & Fecha &  & Fecha en que se creó el registro. & N
 fecha\_\allowbreak{}modificacion & Fecha &  & Fecha de la última modificación del registro. &  \\ \hline
 \end{longtable}
 \begin{flushleft}
-	\textit{Nota.} Reglas de la tabla: (1) la combinación (id\_\allowbreak{}empresa, codigo) es única.
+	\textit{Nota.} Reglas de la tabla: (1) la combinación (id\_\allowbreak{}empresa, codigo) es única. Triggers: trg\_\allowbreak{}aud\_\allowbreak{}conexion: Registra cada alta, cambio o baja en la auditoría de la aplicación (una fila por columna cambiada).
 	\textit{Fuente.} Elaboración propia.
 \end{flushleft}
 
@@ -865,7 +872,7 @@ fecha\_\allowbreak{}creacion & Fecha &  & Fecha en que se creó el registro. & N
 fecha\_\allowbreak{}modificacion & Fecha &  & Fecha de la última modificación del registro. &  \\ \hline
 \end{longtable}
 \begin{flushleft}
-	\textit{Nota.} Reglas de la tabla: (1) la combinación (id\_\allowbreak{}empresa, id\_\allowbreak{}tipo\_\allowbreak{}dispositivo, numero\_\allowbreak{}serie) es única. Triggers: trg\_\allowbreak{}disp\_\allowbreak{}lora: Una placa LORA exige id\_\allowbreak{}lora y clave\_\allowbreak{}lora; en cualquier otra pieza esas columnas deben quedar vacías.
+	\textit{Nota.} Reglas de la tabla: (1) la combinación (id\_\allowbreak{}empresa, id\_\allowbreak{}tipo\_\allowbreak{}dispositivo, numero\_\allowbreak{}serie) es única. Triggers: trg\_\allowbreak{}disp\_\allowbreak{}lora: Una placa LORA exige id\_\allowbreak{}lora y clave\_\allowbreak{}lora; en cualquier otra pieza esas columnas deben quedar vacías. trg\_\allowbreak{}aud\_\allowbreak{}dispositivo: Registra cada alta, cambio o baja en la auditoría de la aplicación (una fila por columna cambiada). La columna clave\_\allowbreak{}lora se registra como ***.
 	\textit{Fuente.} Elaboración propia.
 \end{flushleft}
 
@@ -923,7 +930,7 @@ fecha\_\allowbreak{}creacion & Fecha &  & Fecha en que se creó el registro. & N
 fecha\_\allowbreak{}modificacion & Fecha &  & Fecha de la última modificación del registro. &  \\ \hline
 \end{longtable}
 \begin{flushleft}
-	\textit{Nota.} Reglas de la tabla: (1) la combinación (id\_\allowbreak{}empresa, nombre) es única.
+	\textit{Nota.} Reglas de la tabla: (1) la combinación (id\_\allowbreak{}empresa, nombre) es única. Triggers: trg\_\allowbreak{}aud\_\allowbreak{}pasarela: Registra cada alta, cambio o baja en la auditoría de la aplicación (una fila por columna cambiada).
 	\textit{Fuente.} Elaboración propia.
 \end{flushleft}
 
@@ -998,7 +1005,7 @@ id\_\allowbreak{}usuario & Numérico & FK & Usuario que registró el cambio. & N
 
 \hline
 \textbf{Nombre de la tabla} & \multicolumn{4}{l}{nodo} \\ \hline
-\textbf{Descripción} & \multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.73\textwidth+6\tabcolsep\relax}}{Punto de medición de una conexión: placa LoRa, caudalímetro y electroválvula. Una conexión tiene como máximo un nodo activo.} \\ \hline
+\textbf{Descripción} & \multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.73\textwidth+6\tabcolsep\relax}}{Punto de medición de una conexión: placa LoRa, caudalímetro y electroválvula. Una conexión tiene como máximo un nodo activo. Lleva el contador de las órdenes que se le envían.} \\ \hline
 \textbf{Nombre del campo} &
 	\textbf{Tipo de dato} &
 	\textbf{Llave} &
@@ -1034,12 +1041,13 @@ codigo & Varchar(30) &  & Código del nodo. Único por empresa. & NOT NULL. \\ \
 latitud & Numérico(9,6) &  & Latitud en grados decimales. &  \\ \hline
 longitud & Numérico(9,6) &  & Longitud en grados decimales. &  \\ \hline
 estado & Varchar(10) &  & Estado del nodo. & NOT NULL. CHECK (PENDIENTE, ACTIVO, INACTIVO, EN\_\allowbreak{}FALLA). Default: PENDIENTE. \\ \hline
+ultimo\_\allowbreak{}contador\_\allowbreak{}orden & Numérico(10) &  & Último contador de orden asignado a este nodo (lo avanza la base). & NOT NULL. Default: 0. \\ \hline
 fecha\_\allowbreak{}instalacion & Fecha &  & Fecha en que se instaló el nodo. &  \\ \hline
 fecha\_\allowbreak{}creacion & Fecha &  & Fecha en que se creó el registro. & NOT NULL. Default: fecha actual. \\ \hline
 fecha\_\allowbreak{}modificacion & Fecha &  & Fecha de la última modificación del registro. &  \\ \hline
 \end{longtable}
 \begin{flushleft}
-	\textit{Nota.} Reglas de la tabla: (1) la combinación (id\_\allowbreak{}empresa, codigo) es única; (2) una conexión tiene como máximo un nodo que no esté inactivo. Triggers: trg\_\allowbreak{}nodo\_\allowbreak{}plan: No se registran nodos si el plan de la prestadora no incluye medición.
+	\textit{Nota.} Reglas de la tabla: (1) la combinación (id\_\allowbreak{}empresa, codigo) es única; (2) una conexión tiene como máximo un nodo que no esté inactivo; (3) el contador de órdenes no puede ser negativo. Triggers: trg\_\allowbreak{}nodo\_\allowbreak{}plan: No se registran nodos si el plan de la prestadora no incluye medición. trg\_\allowbreak{}aud\_\allowbreak{}nodo: Registra cada alta, cambio o baja en la auditoría de la aplicación (una fila por columna cambiada).
 	\textit{Fuente.} Elaboración propia.
 \end{flushleft}
 
@@ -1154,10 +1162,11 @@ estado & Varchar(12) &  & Indica si la calibración rige o fue reemplazada. & NO
 observacion & Varchar(250) &  & Observaciones de la calibración. &  \\ \hline
 \end{longtable}
 \begin{flushleft}
-	\textit{Nota.} Reglas de la tabla: (1) un caudalímetro tiene una sola calibración vigente; (2) el volumen patrón debe ser mayor que 0; (3) el volumen medido debe ser mayor que 0. Triggers: trg\_\allowbreak{}calib\_\allowbreak{}valida: Solo un caudalímetro puede calibrarse.
+	\textit{Nota.} Reglas de la tabla: (1) un caudalímetro tiene una sola calibración vigente; (2) el volumen patrón debe ser mayor que 0; (3) el volumen medido debe ser mayor que 0. Triggers: trg\_\allowbreak{}calib\_\allowbreak{}valida: Solo un caudalímetro puede calibrarse. trg\_\allowbreak{}aud\_\allowbreak{}calibracion: Registra cada alta o cambio en la auditoría de la aplicación (una fila por columna cambiada).
 	\textit{Fuente.} Elaboración propia.
 \end{flushleft}
 
+% ===== 4.1.1.4 Medición, órdenes y alertas del nodo =====
 \begin{longtable}{
 	@{}
 	>{\RaggedRight\arraybackslash}p{0.16\textwidth}
@@ -1172,7 +1181,7 @@ observacion & Varchar(250) &  & Observaciones de la calibración. &  \\ \hline
 
 \hline
 \textbf{Nombre de la tabla} & \multicolumn{4}{l}{lectura} \\ \hline
-\textbf{Descripción} & \multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.73\textwidth+6\tabcolsep\relax}}{Lectura enviada por un nodo: litros acumulados y contador de mensaje (anti-repetición). El valor original no se modifica.} \\ \hline
+\textbf{Descripción} & \multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.73\textwidth+6\tabcolsep\relax}}{Lectura enviada por un nodo: litros acumulados, contador de mensaje (anti-repetición), estado de la válvula, señal, batería y firmware. El valor original no se modifica.} \\ \hline
 \textbf{Nombre del campo} &
 	\textbf{Tipo de dato} &
 	\textbf{Llave} &
@@ -1210,6 +1219,11 @@ litros\_\allowbreak{}acumulados & Numérico(14,3) &  & Litros acumulados que inf
 consumo\_\allowbreak{}intervalo\_\allowbreak{}l & Numérico(12,3) &  & Litros consumidos desde la lectura anterior. &  \\ \hline
 consumo\_\allowbreak{}corregido\_\allowbreak{}l & Numérico(12,3) &  & Consumo corregido por el administrador. El valor original no se modifica. &  \\ \hline
 reinicio\_\allowbreak{}contador & Varchar(1) &  & S si el contador del medidor se reinició. & NOT NULL. CHECK (S, N). Default: N. \\ \hline
+estado\_\allowbreak{}valvula & Varchar(11) &  & Estado de la válvula informado por el nodo: ABIERTA, CERRADA o DESCONOCIDA. & NOT NULL. CHECK (ABIERTA, CERRADA, DESCONOCIDA). Default: DESCONOCIDA. \\ \hline
+rssi\_\allowbreak{}dbm & Numérico(5) &  & Intensidad de la señal recibida, en dBm. &  \\ \hline
+snr\_\allowbreak{}db & Numérico(5,2) &  & Relación señal-ruido de la recepción, en dB. &  \\ \hline
+bateria\_\allowbreak{}mv & Numérico(5) &  & Tensión de la batería del nodo, en milivoltios. &  \\ \hline
+version\_\allowbreak{}firmware & Varchar(20) &  & Versión del firmware que informó el nodo. &  \\ \hline
 fecha\_\allowbreak{}medicion & Fecha y hora &  & Fecha y hora de la medición en el nodo. & NOT NULL. \\ \hline
 fecha\_\allowbreak{}recepcion & Fecha y hora &  & Fecha y hora en que el sistema recibió la lectura. & NOT NULL. Default: fecha y hora actuales. \\ \hline
 motivo\_\allowbreak{}correccion & Varchar(250) &  & Motivo de la corrección. &  \\ \hline
@@ -1217,7 +1231,71 @@ id\_\allowbreak{}usuario\_\allowbreak{}correccion & Numérico & FK & Usuario que
 fecha\_\allowbreak{}correccion & Fecha y hora &  & Fecha y hora de la corrección. &  \\ \hline
 \end{longtable}
 \begin{flushleft}
-	\textit{Nota.} Reglas de la tabla: (1) la combinación (id\_\allowbreak{}nodo, contador\_\allowbreak{}mensaje) es única; (2) los litros acumulados no pueden ser negativos; (3) el consumo del intervalo, si existe, no puede ser negativo; (4) para corregir el consumo se exigen el motivo, el usuario y la fecha de la corrección.
+	\textit{Nota.} Reglas de la tabla: (1) la combinación (id\_\allowbreak{}nodo, contador\_\allowbreak{}mensaje) es única; (2) los litros acumulados no pueden ser negativos; (3) el consumo del intervalo, si existe, no puede ser negativo; (4) para corregir el consumo se exigen el motivo, el usuario y la fecha de la corrección; (5) el estado de la válvula es ABIERTA, CERRADA o DESCONOCIDA; (6) la señal (RSSI) está entre -200 y 0 dBm; (7) la relación señal-ruido está entre -50 y 50 dB; (8) la batería está entre 0 y 10000 mV. Triggers: trg\_\allowbreak{}aud\_\allowbreak{}lectura: Registra cada corrección del consumo en la auditoría de la aplicación.
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+\begin{longtable}{
+	@{}
+	>{\RaggedRight\arraybackslash}p{0.16\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.13\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.07\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.26\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.27\textwidth}
+	@{}
+}
+\caption{Diccionario de datos de la tabla orden\_\allowbreak{}nodo}
+\label{tab:dd_orden_nodo} \\
+
+\hline
+\textbf{Nombre de la tabla} & \multicolumn{4}{l}{orden\_\allowbreak{}nodo} \\ \hline
+\textbf{Descripción} & \multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.73\textwidth+6\tabcolsep\relax}}{Orden de cerrar o abrir la electroválvula enviada a un nodo. Lleva un contador anti-repetición y se confirma con el estado de la válvula. Un nodo tiene una sola orden abierta.} \\ \hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endfirsthead
+
+\multicolumn{5}{c}{
+	\tablename\ \thetable\ (continuación)
+} \\[0.3em]
+\hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{5}{r}{Continúa en la siguiente página}
+\endfoot
+
+\hline
+\endlastfoot
+
+id\_\allowbreak{}orden & Numérico & PK & Identificador de la orden al nodo. & Autoincremental (generado). \\ \hline
+id\_\allowbreak{}empresa & Numérico & FK & Prestadora a la que pertenece el registro (aislamiento por empresa, RNF-06). & NOT NULL. Parte de una clave foránea compuesta. \\ \hline
+id\_\allowbreak{}nodo & Numérico & FK & Nodo que recibe la orden. & NOT NULL. Referencia a nodo. \\ \hline
+id\_\allowbreak{}evento & Numérico & FK & Evento de servicio que originó la orden (obligatorio en las automáticas). & Referencia a evento\_\allowbreak{}servicio. \\ \hline
+id\_\allowbreak{}usuario & Numérico & FK & Usuario o proceso que emitió la orden. & NOT NULL. Referencia a usuario. \\ \hline
+tipo & Varchar(6) &  & CERRAR o ABRIR la electroválvula. & NOT NULL. CHECK (CERRAR, ABRIR). \\ \hline
+origen & Varchar(10) &  & AUTOMATICA (por un evento de corte o reactivación) o MANUAL. & NOT NULL. CHECK (AUTOMATICA, MANUAL). Default: AUTOMATICA. \\ \hline
+contador\_\allowbreak{}orden & Numérico(10) &  & Contador anti-repetición de la orden; lo asigna la base y es continuo por nodo. & NOT NULL. \\ \hline
+estado & Varchar(10) &  & Estado de la orden: PENDIENTE, ENVIADA, CONFIRMADA, FALLIDA o EXPIRADA. & NOT NULL. CHECK (PENDIENTE, ENVIADA, CONFIRMADA, FALLIDA, EXPIRADA). Default: PENDIENTE. \\ \hline
+intentos & Numérico(3) &  & Cantidad de envíos intentados. & NOT NULL. Default: 0. \\ \hline
+fecha\_\allowbreak{}creacion & Fecha y hora &  & Fecha y hora en que se creó la orden. & NOT NULL. Default: fecha y hora actuales. \\ \hline
+fecha\_\allowbreak{}envio & Fecha y hora &  & Fecha y hora del último envío al nodo. &  \\ \hline
+fecha\_\allowbreak{}confirmacion & Fecha y hora &  & Fecha y hora en que el nodo confirmó la orden. &  \\ \hline
+estado\_\allowbreak{}valvula\_\allowbreak{}confirmado & Varchar(11) &  & Estado de la válvula que informó el nodo al confirmar: ABIERTA o CERRADA. & CHECK (ABIERTA, CERRADA). \\ \hline
+id\_\allowbreak{}lectura\_\allowbreak{}confirmacion & Numérico & FK & Lectura en la que el nodo confirmó la orden. & Referencia a lectura. \\ \hline
+motivo\_\allowbreak{}falla & Varchar(250) &  & Motivo por el que la orden falló o expiró. &  \\ \hline
+\end{longtable}
+\begin{flushleft}
+	\textit{Nota.} Reglas de la tabla: (1) la combinación (id\_\allowbreak{}nodo, contador\_\allowbreak{}orden) es única; (2) los intentos no pueden ser negativos; (3) una orden automática exige un evento de servicio y una manual no lo lleva; (4) una orden enviada o confirmada exige fecha de envío; (5) una orden confirmada exige fecha de confirmación y que el estado de la válvula informado corresponda al tipo (CERRAR con CERRADA, ABRIR con ABIERTA); (6) una orden fallida o expirada exige el motivo; (7) un nodo tiene como máximo una orden abierta (pendiente o enviada). Triggers: trg\_\allowbreak{}orden\_\allowbreak{}valida: La orden nace pendiente y solo se envía a nodos activos; su tipo corresponde al evento; no se modifica salvo su estado y su confirmación; los intentos no disminuyen y una orden cerrada no cambia de estado. trg\_\allowbreak{}aud\_\allowbreak{}orden\_\allowbreak{}nodo: Registra cada alta o cambio en la auditoría de la aplicación (una fila por columna cambiada).
 	\textit{Fuente.} Elaboración propia.
 \end{flushleft}
 
@@ -1333,7 +1411,7 @@ observacion & Varchar(250) &  & Observaciones de la atención. &  \\ \hline
 	\textit{Fuente.} Elaboración propia.
 \end{flushleft}
 
-% ===== 4.1.1.3 Tarifas, comprobantes y pagos =====
+% ===== 4.1.1.5 Tarifas y tasa retributiva =====
 \begin{longtable}{
 	@{}
 	>{\RaggedRight\arraybackslash}p{0.16\textwidth}
@@ -1348,7 +1426,7 @@ observacion & Varchar(250) &  & Observaciones de la atención. &  \\ \hline
 
 \hline
 \textbf{Nombre de la tabla} & \multicolumn{4}{l}{tipo\_\allowbreak{}cargo} \\ \hline
-\textbf{Descripción} & \multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.73\textwidth+6\tabcolsep\relax}}{Catálogo de cargos de una tarifa: fijo mensual, variable por metro cúbico y cargo único de conexión.} \\ \hline
+\textbf{Descripción} & \multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.73\textwidth+6\tabcolsep\relax}}{Catálogo de cargos de una tarifa: fijo mensual, variable por metro cúbico, cargo único de conexión y cargos de desconexión y reconexión. Indica si el cargo integra la base de la tasa retributiva.} \\ \hline
 \textbf{Nombre del campo} &
 	\textbf{Tipo de dato} &
 	\textbf{Llave} &
@@ -1380,6 +1458,7 @@ id\_\allowbreak{}tipo\_\allowbreak{}cargo & Numérico & PK & Identificador del t
 codigo & Varchar(30) &  & Código del cargo (CARGO\_\allowbreak{}FIJO, CV\_\allowbreak{}AGUA\_\allowbreak{}POTABLE o CARGO\_\allowbreak{}CONEXION). & NOT NULL. UNIQUE. \\ \hline
 nombre & Varchar(120) &  & Nombre del cargo. & NOT NULL. \\ \hline
 unidad & Varchar(10) &  & Unidad del cargo: guaraníes por mes, por metro cúbico o pago único. & NOT NULL. CHECK (GS\_\allowbreak{}MES, GS\_\allowbreak{}M3, GS\_\allowbreak{}UNICO). \\ \hline
+sujeto\_\allowbreak{}tasa & Varchar(1) &  & S si el cargo forma parte de la base de la tasa retributiva; N si no. & NOT NULL. CHECK (S, N). \\ \hline
 estado & Varchar(10) &  & Indica si el cargo puede usarse. & NOT NULL. CHECK (ACTIVO, INACTIVO). Default: ACTIVO. \\ \hline
 \end{longtable}
 \begin{flushleft}
@@ -1400,7 +1479,7 @@ estado & Varchar(10) &  & Indica si el cargo puede usarse. & NOT NULL. CHECK (AC
 
 \hline
 \textbf{Nombre de la tabla} & \multicolumn{4}{l}{tarifa} \\ \hline
-\textbf{Descripción} & \multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.73\textwidth+6\tabcolsep\relax}}{Cabecera de la tarifa de una prestadora. Nace pendiente de aprobación del ERSSAN. Una vigente por empresa.} \\ \hline
+\textbf{Descripción} & \multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.73\textwidth+6\tabcolsep\relax}}{Cabecera de la tarifa de una prestadora. Nace pendiente de aprobación del ERSSAN. Una vigente por empresa. Define el consumo base incluido en el cargo fijo.} \\ \hline
 \textbf{Nombre del campo} &
 	\textbf{Tipo de dato} &
 	\textbf{Llave} &
@@ -1432,6 +1511,7 @@ id\_\allowbreak{}tarifa & Numérico & PK & Identificador de la tarifa. & Autoinc
 id\_\allowbreak{}empresa & Numérico & FK & Prestadora a la que pertenece la tarifa. & NOT NULL. Referencia a empresa. \\ \hline
 id\_\allowbreak{}usuario & Numérico & FK & Usuario que cargó la tarifa. & NOT NULL. Referencia a usuario. \\ \hline
 consumo\_\allowbreak{}presunto\_\allowbreak{}m3 & Numérico(8,2) &  & Consumo, en m\textsuperscript{3}, que se factura cuando no hay lecturas. & NOT NULL. Default: 15. \\ \hline
+consumo\_\allowbreak{}base\_\allowbreak{}m3 & Numérico(8,2) &  & Consumo base incluido en el cargo fijo, en metros cúbicos (15 en Pytyvora). & NOT NULL. \\ \hline
 estado & Varchar(20) &  & Estado de la tarifa. Nace pendiente de aprobación del ERSSAN. & NOT NULL. CHECK (PENDIENTE\_\allowbreak{}APROBACION, VIGENTE, REEMPLAZADA). Default: PENDIENTE\_\allowbreak{}APROBACION. \\ \hline
 resolucion\_\allowbreak{}erssan & Varchar(100) &  & Número de la resolución del ERSSAN que aprueba la tarifa. &  \\ \hline
 fecha\_\allowbreak{}aprobacion & Fecha &  & Fecha de aprobación de la tarifa. &  \\ \hline
@@ -1441,7 +1521,7 @@ observacion & Varchar(250) &  & Observaciones de la tarifa. &  \\ \hline
 fecha\_\allowbreak{}creacion & Fecha &  & Fecha en que se creó el registro. & NOT NULL. Default: fecha actual. \\ \hline
 \end{longtable}
 \begin{flushleft}
-	\textit{Nota.} Reglas de la tabla: (1) una prestadora tiene una sola tarifa vigente; (2) el consumo presunto debe ser mayor que 0; (3) la vigencia hasta no puede ser anterior a la vigencia desde; (4) una tarifa vigente exige número de resolución del ERSSAN y fecha de aprobación. Triggers: trg\_\allowbreak{}tarifa\_\allowbreak{}aprueba: La tarifa se crea pendiente de aprobación. Para pasar a VIGENTE necesita al menos el cargo fijo y, si tiene cargo variable, un plan con medición.
+	\textit{Nota.} Reglas de la tabla: (1) una prestadora tiene una sola tarifa vigente; (2) el consumo presunto debe ser mayor que 0; (3) el consumo base no puede ser negativo; (4) la vigencia hasta no puede ser anterior a la vigencia desde; (5) una tarifa vigente exige número de resolución del ERSSAN y fecha de aprobación. Triggers: trg\_\allowbreak{}tarifa\_\allowbreak{}aprueba: La tarifa se crea pendiente de aprobación. Para pasar a VIGENTE necesita al menos el cargo fijo y, si tiene cargo variable, un plan con medición. trg\_\allowbreak{}aud\_\allowbreak{}tarifa: Registra cada alta o cambio en la auditoría de la aplicación (una fila por columna cambiada).
 	\textit{Fuente.} Elaboración propia.
 \end{flushleft}
 
@@ -1493,10 +1573,71 @@ id\_\allowbreak{}empresa & Numérico & FK & Prestadora a la que pertenece el reg
 valor\_\allowbreak{}gs & Numérico(12,2) &  & Valor del cargo, en guaraníes. & NOT NULL. \\ \hline
 \end{longtable}
 \begin{flushleft}
-	\textit{Nota.} Reglas de la tabla: (1) el valor del cargo debe ser mayor que 0. Triggers: trg\_\allowbreak{}tarcargo\_\allowbreak{}inmutable: Los cargos de una tarifa aprobada no se modifican.
+	\textit{Nota.} Reglas de la tabla: (1) el valor del cargo debe ser mayor que 0. Triggers: trg\_\allowbreak{}tarcargo\_\allowbreak{}inmutable: Los cargos de una tarifa aprobada no se modifican. trg\_\allowbreak{}aud\_\allowbreak{}tarifa\_\allowbreak{}cargo: Registra cada alta, cambio o baja en la auditoría de la aplicación (una fila por columna cambiada).
 	\textit{Fuente.} Elaboración propia.
 \end{flushleft}
 
+\begin{longtable}{
+	@{}
+	>{\RaggedRight\arraybackslash}p{0.16\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.13\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.07\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.26\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.27\textwidth}
+	@{}
+}
+\caption{Diccionario de datos de la tabla tasa\_\allowbreak{}retributiva}
+\label{tab:dd_tasa_retributiva} \\
+
+\hline
+\textbf{Nombre de la tabla} & \multicolumn{4}{l}{tasa\_\allowbreak{}retributiva} \\ \hline
+\textbf{Descripción} & \multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.73\textwidth+6\tabcolsep\relax}}{Tasa retributiva del ERSSAN por régimen, tipo de prestadora y tramo de conexiones. La carga solo la plataforma y no se modifica: una nueva vigencia reemplaza a la anterior.} \\ \hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endfirsthead
+
+\multicolumn{5}{c}{
+	\tablename\ \thetable\ (continuación)
+} \\[0.3em]
+\hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{5}{r}{Continúa en la siguiente página}
+\endfoot
+
+\hline
+\endlastfoot
+
+id\_\allowbreak{}tasa & Numérico & PK & Identificador de la tasa. & Autoincremental (generado). \\ \hline
+id\_\allowbreak{}regimen & Numérico & FK & Régimen de prestación al que se aplica la tasa. & NOT NULL. Referencia a regimen\_\allowbreak{}prestacion. \\ \hline
+id\_\allowbreak{}tipo\_\allowbreak{}prestadora & Numérico & FK & Tipo de prestadora al que se aplica la tasa. & NOT NULL. Referencia a tipo\_\allowbreak{}prestadora. \\ \hline
+conexiones\_\allowbreak{}umbral & Numérico(8) &  & La tasa rige para prestadoras con más de esta cantidad de conexiones activas. & NOT NULL. Default: 0. \\ \hline
+porcentaje & Numérico(5,2) &  & Porcentaje de la tasa sobre la facturación (tope legal: 2 \%). & NOT NULL. \\ \hline
+resolucion\_\allowbreak{}erssan & Varchar(100) &  & Resolución del ERSSAN que fija la tasa. & NOT NULL. \\ \hline
+estado & Varchar(12) &  & Estado de la tasa: VIGENTE o REEMPLAZADA. & NOT NULL. CHECK (VIGENTE, REEMPLAZADA). Default: VIGENTE. \\ \hline
+fecha\_\allowbreak{}vigencia\_\allowbreak{}desde & Fecha &  & Fecha desde la que rige la tasa. & NOT NULL. \\ \hline
+fecha\_\allowbreak{}vigencia\_\allowbreak{}hasta & Fecha &  & Fecha hasta la que rigió la tasa (obligatoria si está REEMPLAZADA). &  \\ \hline
+id\_\allowbreak{}usuario & Numérico & FK & Usuario de la plataforma que cargó la tasa. & NOT NULL. Referencia a usuario. \\ \hline
+observacion & Varchar(250) &  & Observaciones de la tasa. &  \\ \hline
+fecha\_\allowbreak{}creacion & Fecha &  & Fecha en que se creó el registro. & NOT NULL. Default: fecha actual. \\ \hline
+\end{longtable}
+\begin{flushleft}
+	\textit{Nota.} Reglas de la tabla: (1) el umbral de conexiones no puede ser negativo; (2) el porcentaje está entre 0 y 2 (tope legal); (3) la vigencia hasta no puede ser anterior a la vigencia desde; (4) una tasa reemplazada exige fecha de vigencia hasta; (5) hay una sola tasa vigente por régimen, tipo de prestadora y tramo de conexiones. Triggers: trg\_\allowbreak{}tasaret\_\allowbreak{}valida: La tasa solo la carga la plataforma y no se modifica: una nueva vigencia la reemplaza. trg\_\allowbreak{}aud\_\allowbreak{}tasa\_\allowbreak{}retributiva: Registra cada alta o cambio en la auditoría de la aplicación (una fila por columna cambiada).
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+% ===== 4.1.1.6 Comprobantes y pagos =====
 \begin{longtable}{
 	@{}
 	>{\RaggedRight\arraybackslash}p{0.16\textwidth}
@@ -1511,7 +1652,7 @@ valor\_\allowbreak{}gs & Numérico(12,2) &  & Valor del cargo, en guaraníes. & 
 
 \hline
 \textbf{Nombre de la tabla} & \multicolumn{4}{l}{comprobante} \\ \hline
-\textbf{Descripción} & \multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.73\textwidth+6\tabcolsep\relax}}{Comprobante emitido a una conexión: mensual o de cargo de conexión. Un mensual no anulado por conexión y período.} \\ \hline
+\textbf{Descripción} & \multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.73\textwidth+6\tabcolsep\relax}}{Comprobante emitido a una conexión: mensual o de cargo de conexión. Un mensual no anulado por conexión y período. Guarda el porcentaje y el monto de la tasa retributiva.} \\ \hline
 \textbf{Nombre del campo} &
 	\textbf{Tipo de dato} &
 	\textbf{Llave} &
@@ -1551,6 +1692,8 @@ periodo & Fecha &  & Primer día del mes que se factura. & NOT NULL. \\ \hline
 consumo\_\allowbreak{}m3 & Numérico(12,3) &  & Consumo facturado, en m\textsuperscript{3}. & NOT NULL. \\ \hline
 consumo\_\allowbreak{}presunto & Varchar(1) &  & S si el consumo es presunto por falta de lecturas. & NOT NULL. CHECK (S, N). Default: N. \\ \hline
 monto\_\allowbreak{}total\_\allowbreak{}gs & Numérico(14,0) &  & Importe total, en guaraníes. & NOT NULL. \\ \hline
+tasa\_\allowbreak{}retributiva\_\allowbreak{}pct & Numérico(5,2) &  & Porcentaje de la tasa retributiva aplicado al comprobante (máximo 2 \%). & NOT NULL. Default: 0. \\ \hline
+tasa\_\allowbreak{}retributiva\_\allowbreak{}gs & Numérico(14,0) &  & Monto de la tasa retributiva incluido en el total, en guaraníes. & NOT NULL. Default: 0. \\ \hline
 estado & Varchar(10) &  & Estado del comprobante. & NOT NULL. CHECK (EMITIDO, PAGADO, VENCIDO, ANULADO). Default: EMITIDO. \\ \hline
 fecha\_\allowbreak{}emision & Fecha y hora &  & Fecha y hora de emisión. & NOT NULL. \\ \hline
 fecha\_\allowbreak{}vencimiento & Fecha &  & Fecha de vencimiento del pago. & NOT NULL. \\ \hline
@@ -1560,7 +1703,7 @@ fecha\_\allowbreak{}anulacion & Fecha y hora &  & Fecha y hora de la anulación.
 fecha\_\allowbreak{}creacion & Fecha &  & Fecha en que se creó el registro. & NOT NULL. Default: fecha actual. \\ \hline
 \end{longtable}
 \begin{flushleft}
-	\textit{Nota.} Reglas de la tabla: (1) la combinación (id\_\allowbreak{}empresa, numero) es única; (2) una conexión no repite el comprobante mensual de un período (salvo los anulados); (3) una conexión tiene un solo comprobante de conexión (salvo el anulado); (4) el período es siempre el primer día del mes; (5) en un comprobante mensual, el vencimiento es igual o posterior al primer día del mes siguiente al período; en uno de conexión, no es anterior a la emisión; (6) el consumo no puede ser negativo; (7) el monto total no puede ser negativo; (8) un comprobante anulado exige motivo, usuario y fecha de anulación.
+	\textit{Nota.} Reglas de la tabla: (1) la combinación (id\_\allowbreak{}empresa, numero) es única; (2) una conexión no repite el comprobante mensual de un período (salvo los anulados); (3) una conexión tiene un solo comprobante de conexión (salvo el anulado); (4) el período es siempre el primer día del mes; (5) en un comprobante mensual, el vencimiento es igual o posterior al primer día del mes siguiente al período; en uno de conexión, no es anterior a la emisión; (6) el consumo no puede ser negativo; (7) el monto total no puede ser negativo; (8) la tasa retributiva no supera el 2 \% ni el total del comprobante, y si el porcentaje es 0 el monto también lo es; (9) un comprobante anulado exige motivo, usuario y fecha de anulación. Triggers: trg\_\allowbreak{}comp\_\allowbreak{}pagado: El comprobante solo pasa a pagado cuando los pagos aplicados cubren su total. trg\_\allowbreak{}aud\_\allowbreak{}comprobante: Registra cada cambio o baja en la auditoría de la aplicación (una fila por columna cambiada).
 	\textit{Fuente.} Elaboración propia.
 \end{flushleft}
 
@@ -1634,7 +1777,7 @@ subtotal\_\allowbreak{}gs & Numérico(14,0) &  & Importe de la línea: cantidad 
 
 \hline
 \textbf{Nombre de la tabla} & \multicolumn{4}{l}{pago} \\ \hline
-\textbf{Descripción} & \multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.73\textwidth+6\tabcolsep\relax}}{Pagos de un comprobante, parciales o totales. Solo los confirmados cuentan para el saldo. La referencia externa es única por empresa.} \\ \hline
+\textbf{Descripción} & \multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.73\textwidth+6\tabcolsep\relax}}{Transacción de pago de una conexión (efectivo o pasarela). Se aplica a uno o varios comprobantes; lo no aplicado queda como saldo a favor. La referencia externa es única por empresa.} \\ \hline
 \textbf{Nombre del campo} &
 	\textbf{Tipo de dato} &
 	\textbf{Llave} &
@@ -1664,7 +1807,7 @@ subtotal\_\allowbreak{}gs & Numérico(14,0) &  & Importe de la línea: cantidad 
 
 id\_\allowbreak{}pago & Numérico & PK & Identificador del pago. & Autoincremental (generado). \\ \hline
 id\_\allowbreak{}empresa & Numérico & FK & Prestadora a la que pertenece el registro (aislamiento por empresa, RNF-06). & NOT NULL. Parte de una clave foránea compuesta. \\ \hline
-id\_\allowbreak{}comprobante & Numérico & FK & Comprobante que se paga. & NOT NULL. Referencia a comprobante. \\ \hline
+id\_\allowbreak{}conexion & Numérico & FK & Conexión que paga. Un pago puede cubrir varios comprobantes de la misma conexión. & NOT NULL. Referencia a conexion. \\ \hline
 id\_\allowbreak{}usuario & Numérico & FK & Usuario que registra o inicia el pago. & NOT NULL. Referencia a usuario. \\ \hline
 monto\_\allowbreak{}gs & Numérico(14,0) &  & Monto pagado, en guaraníes. & NOT NULL. \\ \hline
 medio\_\allowbreak{}pago & Varchar(10) &  & Medio de pago: efectivo o pasarela. & NOT NULL. CHECK (EFECTIVO, PASARELA). \\ \hline
@@ -1678,7 +1821,69 @@ fecha\_\allowbreak{}anulacion & Fecha y hora &  & Fecha y hora de la anulación.
 observacion & Varchar(250) &  & Observaciones del pago. &  \\ \hline
 \end{longtable}
 \begin{flushleft}
-	\textit{Nota.} Reglas de la tabla: (1) la referencia externa de un pago no se repite dentro de la empresa; (2) el monto debe ser mayor que 0; (3) la referencia externa es obligatoria; (4) un pago confirmado exige fecha de confirmación; (5) un pago anulado exige motivo, usuario y fecha de anulación.
+	\textit{Nota.} Reglas de la tabla: (1) la referencia externa de un pago no se repite dentro de la empresa; (2) el monto debe ser mayor que 0; (3) la referencia externa es obligatoria; (4) un pago confirmado exige fecha de confirmación; (5) un pago anulado exige motivo, usuario y fecha de anulación; (6) el pago y sus aplicaciones pertenecen a la misma conexión. Triggers: trg\_\allowbreak{}pago\_\allowbreak{}valida: El monto de un pago confirmado no se modifica, y no se anula un pago que tiene aplicaciones vigentes: primero se revierten. trg\_\allowbreak{}aud\_\allowbreak{}pago: Registra cada alta, cambio o baja en la auditoría de la aplicación (una fila por columna cambiada).
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+\begin{longtable}{
+	@{}
+	>{\RaggedRight\arraybackslash}p{0.16\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.13\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.07\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.26\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.27\textwidth}
+	@{}
+}
+\caption{Diccionario de datos de la tabla pago\_\allowbreak{}aplicacion}
+\label{tab:dd_pago_aplicacion} \\
+
+\hline
+\textbf{Nombre de la tabla} & \multicolumn{4}{l}{pago\_\allowbreak{}aplicacion} \\ \hline
+\textbf{Descripción} & \multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.73\textwidth+6\tabcolsep\relax}}{Aplicación de un pago a un comprobante de la conexión. Un pago puede cubrir varios comprobantes. Una aplicación no se modifica: solo se revierte.} \\ \hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endfirsthead
+
+\multicolumn{5}{c}{
+	\tablename\ \thetable\ (continuación)
+} \\[0.3em]
+\hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{5}{r}{Continúa en la siguiente página}
+\endfoot
+
+\hline
+\endlastfoot
+
+id\_\allowbreak{}aplicacion & Numérico & PK & Identificador de la aplicación del pago. & Autoincremental (generado). \\ \hline
+id\_\allowbreak{}empresa & Numérico & FK & Prestadora a la que pertenece el registro (aislamiento por empresa, RNF-06). & NOT NULL. Parte de una clave foránea compuesta. \\ \hline
+id\_\allowbreak{}conexion & Numérico & FK & Conexión a la que pertenecen el pago y el comprobante. & NOT NULL. Referencia a conexion. \\ \hline
+id\_\allowbreak{}pago & Numérico & FK & Pago que se aplica. & NOT NULL. Referencia a pago. \\ \hline
+id\_\allowbreak{}comprobante & Numérico & FK & Comprobante al que se aplica el pago. & NOT NULL. Referencia a comprobante. \\ \hline
+monto\_\allowbreak{}aplicado\_\allowbreak{}gs & Numérico(14,0) &  & Monto del pago que cubre este comprobante, en guaraníes (incluye la parte de la tasa retributiva). & NOT NULL. \\ \hline
+monto\_\allowbreak{}tasa\_\allowbreak{}gs & Numérico(14,0) &  & Parte del monto aplicado que corresponde a la tasa retributiva, en guaraníes. & NOT NULL. Default: 0. \\ \hline
+origen & Varchar(12) &  & DIRECTA si sale del pago de ese momento; SALDO\_\allowbreak{}FAVOR si usa el saldo a favor de pagos anteriores. & NOT NULL. CHECK (DIRECTA, SALDO\_\allowbreak{}FAVOR). Default: DIRECTA. \\ \hline
+estado & Varchar(10) &  & Estado de la aplicación: VIGENTE o REVERTIDA. & NOT NULL. CHECK (VIGENTE, REVERTIDA). Default: VIGENTE. \\ \hline
+fecha\_\allowbreak{}aplicacion & Fecha y hora &  & Fecha y hora en que se aplicó el pago. & NOT NULL. Default: fecha y hora actuales. \\ \hline
+id\_\allowbreak{}usuario & Numérico & FK & Usuario o proceso que aplicó el pago. & NOT NULL. Referencia a usuario. \\ \hline
+fecha\_\allowbreak{}reversion & Fecha y hora &  & Fecha y hora de la reversión (obligatoria si la aplicación está REVERTIDA). &  \\ \hline
+motivo\_\allowbreak{}reversion & Varchar(250) &  & Motivo de la reversión. &  \\ \hline
+id\_\allowbreak{}usuario\_\allowbreak{}reversion & Numérico & FK & Usuario que revirtió la aplicación. & Referencia a usuario. \\ \hline
+\end{longtable}
+\begin{flushleft}
+	\textit{Nota.} Reglas de la tabla: (1) un pago se aplica una sola vez a cada comprobante; (2) el monto aplicado debe ser mayor que 0; (3) la parte de tasa no puede ser negativa ni mayor que el monto aplicado; (4) una aplicación revertida exige fecha, motivo y usuario de la reversión; (5) el pago y el comprobante pertenecen a la misma conexión. Triggers: trg\_\allowbreak{}pagoaplic\_\allowbreak{}valida: Solo se aplican pagos confirmados a comprobantes no anulados, y una aplicación no se modifica: solo se revierte. trg\_\allowbreak{}pagoaplic\_\allowbreak{}tope: Las aplicaciones vigentes no superan el monto del pago ni el total del comprobante, y la tasa percibida no supera la facturada. trg\_\allowbreak{}aud\_\allowbreak{}pago\_\allowbreak{}aplicacion: Registra cada alta o cambio en la auditoría de la aplicación (una fila por columna cambiada).
 	\textit{Fuente.} Elaboración propia.
 \end{flushleft}
 
@@ -1696,7 +1901,7 @@ observacion & Varchar(250) &  & Observaciones del pago. &  \\ \hline
 
 \hline
 \textbf{Nombre de la tabla} & \multicolumn{4}{l}{pago\_\allowbreak{}conciliacion} \\ \hline
-\textbf{Descripción} & \multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.73\textwidth+6\tabcolsep\relax}}{Pagos recibidos que no calzan con un comprobante y quedan para conciliar manualmente.} \\ \hline
+\textbf{Descripción} & \multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.73\textwidth+6\tabcolsep\relax}}{Pagos recibidos que no se pueden asociar a una conexión o comprobante y quedan para conciliar manualmente.} \\ \hline
 \textbf{Nombre del campo} &
 	\textbf{Tipo de dato} &
 	\textbf{Llave} &
@@ -1728,7 +1933,7 @@ id\_\allowbreak{}conciliacion & Numérico & PK & Identificador de la conciliaci�
 id\_\allowbreak{}empresa & Numérico & FK & Prestadora a la que pertenece el registro (aislamiento por empresa, RNF-06). & NOT NULL. Referencia a empresa. \\ \hline
 referencia\_\allowbreak{}externa & Varchar(100) &  & Referencia del pago recibido que no pudo asociarse a un comprobante. Única por empresa. & NOT NULL. \\ \hline
 monto\_\allowbreak{}gs & Numérico(14,0) &  & Monto recibido, en guaraníes. & NOT NULL. \\ \hline
-motivo & Varchar(25) &  & Por qué el pago no calzó con un comprobante. & NOT NULL. CHECK (COMPROBANTE\_\allowbreak{}INEXISTENTE, COMPROBANTE\_\allowbreak{}ANULADO, COMPROBANTE\_\allowbreak{}PAGADO, MONTO\_\allowbreak{}EXCEDE\_\allowbreak{}SALDO, PAGO\_\allowbreak{}NO\_\allowbreak{}INICIADO). \\ \hline
+motivo & Varchar(25) &  & Por qué el pago no calzó con un comprobante. & NOT NULL. CHECK (COMPROBANTE\_\allowbreak{}INEXISTENTE, COMPROBANTE\_\allowbreak{}ANULADO, PAGO\_\allowbreak{}NO\_\allowbreak{}INICIADO). \\ \hline
 estado & Varchar(12) &  & Estado de la conciliación. & NOT NULL. CHECK (PENDIENTE, CONCILIADO, DEVUELTO, DESCARTADO). Default: PENDIENTE. \\ \hline
 detalle & Varchar(1000) &  & Información adicional del pago recibido. &  \\ \hline
 fecha\_\allowbreak{}recepcion & Fecha y hora &  & Fecha y hora en que se recibió el pago. & NOT NULL. Default: fecha y hora actuales. \\ \hline
@@ -1742,7 +1947,253 @@ id\_\allowbreak{}pago & Numérico & FK & Pago generado al conciliar (obligatorio
 	\textit{Fuente.} Elaboración propia.
 \end{flushleft}
 
-% ===== 4.1.1.4 Mora, corte y parámetros =====
+% ===== 4.1.1.7 Pago online (pasarelas de pago) =====
+\begin{longtable}{
+	@{}
+	>{\RaggedRight\arraybackslash}p{0.16\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.13\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.07\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.26\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.27\textwidth}
+	@{}
+}
+\caption{Diccionario de datos de la tabla proveedor\_\allowbreak{}pago}
+\label{tab:dd_proveedor_pago} \\
+
+\hline
+\textbf{Nombre de la tabla} & \multicolumn{4}{l}{proveedor\_\allowbreak{}pago} \\ \hline
+\textbf{Descripción} & \multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.73\textwidth+6\tabcolsep\relax}}{Catálogo de proveedores de pago online que carga la plataforma (Bancard y un simulador para pruebas).} \\ \hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endfirsthead
+
+\multicolumn{5}{c}{
+	\tablename\ \thetable\ (continuación)
+} \\[0.3em]
+\hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{5}{r}{Continúa en la siguiente página}
+\endfoot
+
+\hline
+\endlastfoot
+
+id\_\allowbreak{}proveedor & Numérico & PK & Identificador del proveedor de pago. & Autoincremental (generado). \\ \hline
+codigo & Varchar(30) &  & Código del proveedor (por ejemplo, BANCARD\_\allowbreak{}VPOS o SIMULADOR). Único. & NOT NULL. UNIQUE. \\ \hline
+nombre & Varchar(100) &  & Nombre del proveedor. & NOT NULL. \\ \hline
+version\_\allowbreak{}api & Varchar(40) &  & Versión de la API del proveedor con la que se integró. &  \\ \hline
+estado & Varchar(8) &  & Indica si el proveedor puede usarse. & NOT NULL. CHECK (ACTIVO, INACTIVO). Default: ACTIVO. \\ \hline
+observacion & Varchar(250) &  & Observaciones del proveedor. &  \\ \hline
+\end{longtable}
+\begin{flushleft}
+	\textit{Nota.} Reglas de la tabla: (1) el código es único. Triggers: trg\_\allowbreak{}aud\_\allowbreak{}proveedor\_\allowbreak{}pago: Registra cada alta o cambio en la auditoría de la aplicación (una fila por columna cambiada).
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+\begin{longtable}{
+	@{}
+	>{\RaggedRight\arraybackslash}p{0.16\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.13\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.07\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.26\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.27\textwidth}
+	@{}
+}
+\caption{Diccionario de datos de la tabla config\_\allowbreak{}pago\_\allowbreak{}empresa}
+\label{tab:dd_config_pago_empresa} \\
+
+\hline
+\textbf{Nombre de la tabla} & \multicolumn{4}{l}{config\_\allowbreak{}pago\_\allowbreak{}empresa} \\ \hline
+\textbf{Descripción} & \multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.73\textwidth+6\tabcolsep\relax}}{Proveedor de pago online que elige cada prestadora, con su ambiente y sus claves (la privada, cifrada). Una sola configuración principal por prestadora; el simulador no se usa en producción.} \\ \hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endfirsthead
+
+\multicolumn{5}{c}{
+	\tablename\ \thetable\ (continuación)
+} \\[0.3em]
+\hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{5}{r}{Continúa en la siguiente página}
+\endfoot
+
+\hline
+\endlastfoot
+
+id\_\allowbreak{}config & Numérico & PK & Identificador de la configuración de pago. & Autoincremental (generado). \\ \hline
+id\_\allowbreak{}empresa & Numérico & FK & Prestadora a la que pertenece el registro (aislamiento por empresa, RNF-06). & NOT NULL. Referencia a empresa. \\ \hline
+id\_\allowbreak{}proveedor & Numérico & FK & Proveedor de pago que contrató la prestadora. & NOT NULL. Referencia a proveedor\_\allowbreak{}pago. \\ \hline
+ambiente & Varchar(10) &  & PRUEBA o PRODUCCION. & NOT NULL. CHECK (PRUEBA, PRODUCCION). \\ \hline
+clave\_\allowbreak{}publica & Varchar(100) &  & Clave pública (identificador del comercio) que entrega el proveedor. &  \\ \hline
+clave\_\allowbreak{}privada\_\allowbreak{}cifrada & RAW(512) &  & Clave privada del comercio, guardada cifrada; nunca se muestra ni se registra en la auditoría. &  \\ \hline
+url\_\allowbreak{}base & Varchar(300) &  & Dirección base del servicio del proveedor (o del relevo, en el ambiente de pruebas de Bancard). & NOT NULL. \\ \hline
+url\_\allowbreak{}confirmacion & Varchar(300) &  & Dirección pública a la que el proveedor envía las confirmaciones (informativa). &  \\ \hline
+minutos\_\allowbreak{}espera & Numérico(3) &  & Minutos que se espera la confirmación antes de consultar y revertir (10 por defecto). & NOT NULL. Default: 10. \\ \hline
+estado & Varchar(8) &  & ACTIVA o INACTIVA. & NOT NULL. CHECK (ACTIVA, INACTIVA). Default: ACTIVA. \\ \hline
+es\_\allowbreak{}principal & Varchar(1) &  & S si es el proveedor que se ofrece al usuario; solo uno por prestadora. & NOT NULL. CHECK (S, N). CHECK (N' or estado = 'ACTIVA). Default: N. \\ \hline
+id\_\allowbreak{}usuario & Numérico & FK & Usuario que registró la configuración. & NOT NULL. Referencia a usuario. \\ \hline
+observacion & Varchar(250) &  & Observaciones de la configuración. &  \\ \hline
+fecha\_\allowbreak{}creacion & Fecha y hora &  & Fecha y hora en que se creó el registro. & NOT NULL. Default: fecha y hora actuales. \\ \hline
+\end{longtable}
+\begin{flushleft}
+	\textit{Nota.} Reglas de la tabla: (1) la combinación (id\_\allowbreak{}empresa, id\_\allowbreak{}proveedor, ambiente) es única; (2) los minutos de espera están entre 1 y 120; (3) una configuración activa exige la clave pública; (4) la configuración principal debe estar activa y hay una sola por prestadora. Triggers: trg\_\allowbreak{}config\_\allowbreak{}pago\_\allowbreak{}valida: El simulador solo se configura en el ambiente de pruebas, y una configuración no cambia de empresa, proveedor ni ambiente. trg\_\allowbreak{}aud\_\allowbreak{}config\_\allowbreak{}pago\_\allowbreak{}empresa: Registra cada alta, cambio o baja en la auditoría de la aplicación (una fila por columna cambiada). La columna clave\_\allowbreak{}privada\_\allowbreak{}cifrada se registra como ***.
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+\begin{longtable}{
+	@{}
+	>{\RaggedRight\arraybackslash}p{0.16\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.13\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.07\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.26\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.27\textwidth}
+	@{}
+}
+\caption{Diccionario de datos de la tabla pedido\_\allowbreak{}pago}
+\label{tab:dd_pedido_pago} \\
+
+\hline
+\textbf{Nombre de la tabla} & \multicolumn{4}{l}{pedido\_\allowbreak{}pago} \\ \hline
+\textbf{Descripción} & \multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.73\textwidth+6\tabcolsep\relax}}{Cada intento de pago online de una conexión y su estado. Un solo pedido abierto por conexión; solo se aprueba con un pago confirmado por el mismo monto, sin comisiones para el usuario.} \\ \hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endfirsthead
+
+\multicolumn{5}{c}{
+	\tablename\ \thetable\ (continuación)
+} \\[0.3em]
+\hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{5}{r}{Continúa en la siguiente página}
+\endfoot
+
+\hline
+\endlastfoot
+
+id\_\allowbreak{}pedido & Numérico & PK & Identificador del pedido; es el shop\_\allowbreak{}process\_\allowbreak{}id que se envía al proveedor. & Autoincremental (generado). \\ \hline
+id\_\allowbreak{}empresa & Numérico & FK & Prestadora a la que pertenece el registro (aislamiento por empresa, RNF-06). & NOT NULL. Parte de una clave foránea compuesta. \\ \hline
+id\_\allowbreak{}conexion & Numérico & FK & Conexión que paga. & NOT NULL. Referencia a conexion. \\ \hline
+id\_\allowbreak{}config & Numérico & FK & Configuración de pago utilizada. & NOT NULL. Referencia a config\_\allowbreak{}pago\_\allowbreak{}empresa. \\ \hline
+id\_\allowbreak{}usuario & Numérico & FK & Usuario que inició el pago. & NOT NULL. Referencia a usuario. \\ \hline
+monto\_\allowbreak{}gs & Numérico(14,0) &  & Monto a pagar, en guaraníes; no incluye comisiones para el usuario. & NOT NULL. \\ \hline
+moneda & Varchar(3) &  & Siempre PYG (guaraníes). & NOT NULL. CHECK (PYG). Default: PYG. \\ \hline
+descripcion & Varchar(100) &  & Descripción que se envía al proveedor. &  \\ \hline
+estado & Varchar(10) &  & Estado del pedido: CREADO, EN\_\allowbreak{}PROCESO, APROBADO, RECHAZADO, CANCELADO, EXPIRADO, FALLIDO o REVERTIDO. Nace CREADO. & NOT NULL. CHECK (CREADO, EN\_\allowbreak{}PROCESO, APROBADO, RECHAZADO, CANCELADO, EXPIRADO, FALLIDO, REVERTIDO). Default: CREADO. \\ \hline
+id\_\allowbreak{}externo & Varchar(100) &  & Identificador del proceso en el proveedor (process\_\allowbreak{}id). &  \\ \hline
+fecha\_\allowbreak{}creacion & Fecha y hora &  & Fecha y hora en que se creó el pedido. & NOT NULL. Default: fecha y hora actuales. \\ \hline
+fecha\_\allowbreak{}limite & Fecha y hora &  & Fecha y hora desde la que se consulta la confirmación y, si no llegó, se revierte el pedido. &  \\ \hline
+fecha\_\allowbreak{}respuesta & Fecha y hora &  & Fecha y hora de la respuesta del proveedor. &  \\ \hline
+codigo\_\allowbreak{}respuesta & Varchar(10) &  & Código de respuesta del proveedor (00 es aprobado). &  \\ \hline
+descripcion\_\allowbreak{}respuesta & Varchar(200) &  & Descripción de la respuesta del proveedor. &  \\ \hline
+codigo\_\allowbreak{}autorizacion & Varchar(30) &  & Código de autorización de la transacción. &  \\ \hline
+numero\_\allowbreak{}ticket & Varchar(30) &  & Número de ticket de la transacción. &  \\ \hline
+id\_\allowbreak{}pago & Numérico & FK & Pago confirmado que se generó al aprobarse el pedido. & Referencia a pago. UNIQUE. \\ \hline
+motivo\_\allowbreak{}cierre & Varchar(250) &  & Motivo del cierre (obligatorio si el pedido falla, se cancela, expira o se revierte). &  \\ \hline
+datos\_\allowbreak{}adicionales & CLOB &  & Datos propios del proveedor en formato JSON (campos que varían según la guía de cada uno). &  \\ \hline
+\end{longtable}
+\begin{flushleft}
+	\textit{Nota.} Reglas de la tabla: (1) el monto debe ser mayor que 0; (2) la moneda es siempre PYG; (3) un pedido aprobado exige pago, fecha y código de respuesta; uno rechazado, código y fecha de respuesta; (4) el pago solo se informa en pedidos aprobados o revertidos, y un pago pertenece a un solo pedido; (5) un pedido fallido, cancelado, expirado o revertido exige el motivo; (6) los datos adicionales, si existen, son un JSON válido; (7) una conexión tiene como máximo un pedido abierto (creado o en proceso). Triggers: trg\_\allowbreak{}pedido\_\allowbreak{}pago\_\allowbreak{}valida: El pedido nace creado y con una configuración activa; sus datos no cambian; sigue las transiciones permitidas; se aprueba solo con un pago confirmado, por pasarela y por el mismo monto, y se revierte solo si ese pago está anulado. trg\_\allowbreak{}aud\_\allowbreak{}pedido\_\allowbreak{}pago: Registra cada alta o cambio en la auditoría de la aplicación (una fila por columna cambiada).
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+\begin{longtable}{
+	@{}
+	>{\RaggedRight\arraybackslash}p{0.16\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.13\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.07\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.26\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.27\textwidth}
+	@{}
+}
+\caption{Diccionario de datos de la tabla evento\_\allowbreak{}pago}
+\label{tab:dd_evento_pago} \\
+
+\hline
+\textbf{Nombre de la tabla} & \multicolumn{4}{l}{evento\_\allowbreak{}pago} \\ \hline
+\textbf{Descripción} & \multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.73\textwidth+6\tabcolsep\relax}}{Traza de todo lo que se envía y recibe del proveedor de pago online. Es de solo inserción.} \\ \hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endfirsthead
+
+\multicolumn{5}{c}{
+	\tablename\ \thetable\ (continuación)
+} \\[0.3em]
+\hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{5}{r}{Continúa en la siguiente página}
+\endfoot
+
+\hline
+\endlastfoot
+
+id\_\allowbreak{}evento\_\allowbreak{}pago & Numérico & PK & Identificador del mensaje. & Autoincremental (generado). \\ \hline
+id\_\allowbreak{}empresa & Numérico & FK & Prestadora a la que pertenece el registro (aislamiento por empresa, RNF-06). & NOT NULL. Referencia a empresa. \\ \hline
+id\_\allowbreak{}pedido & Numérico & FK & Pedido al que se refiere el mensaje, si se pudo identificar. & Referencia a pedido\_\allowbreak{}pago. \\ \hline
+id\_\allowbreak{}config & Numérico & FK & Configuración de pago con la que se envió o recibió el mensaje. & Referencia a config\_\allowbreak{}pago\_\allowbreak{}empresa. \\ \hline
+direccion & Varchar(9) &  & SALIENTE (del sistema al proveedor) o ENTRANTE (del proveedor al sistema). & NOT NULL. CHECK (SALIENTE, ENTRANTE). \\ \hline
+operacion & Varchar(40) &  & Operación del mensaje (single\_\allowbreak{}buy, confirmación, consulta, rollback u otra). & NOT NULL. \\ \hline
+http\_\allowbreak{}status & Numérico(3) &  & Código HTTP de la respuesta. &  \\ \hline
+token\_\allowbreak{}valido & Varchar(1) &  & S si el token del mensaje entrante es correcto; N si no lo es. & CHECK (S, N). \\ \hline
+cuerpo & CLOB &  & Mensaje enviado o recibido, tal cual (sin claves). &  \\ \hline
+respuesta & CLOB &  & Respuesta dada o recibida. &  \\ \hline
+resultado & Varchar(10) &  & OK, ERROR o IGNORADO. & NOT NULL. CHECK (OK, ERROR, IGNORADO). Default: OK. \\ \hline
+detalle & Varchar(500) &  & Detalle del resultado. &  \\ \hline
+fecha\_\allowbreak{}evento & Fecha y hora &  & Fecha y hora del mensaje. & NOT NULL. Default: fecha y hora actuales. \\ \hline
+\end{longtable}
+\begin{flushleft}
+	\textit{Nota.} Triggers: trg\_\allowbreak{}evpago\_\allowbreak{}inmutable: La traza no se modifica ni se borra.
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+% ===== 4.1.1.8 Mora, intimación y corte =====
 \begin{longtable}{
 	@{}
 	>{\RaggedRight\arraybackslash}p{0.16\textwidth}
@@ -1757,7 +2208,7 @@ id\_\allowbreak{}pago & Numérico & FK & Pago generado al conciliar (obligatorio
 
 \hline
 \textbf{Nombre de la tabla} & \multicolumn{4}{l}{evento\_\allowbreak{}servicio} \\ \hline
-\textbf{Descripción} & \multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.73\textwidth+6\tabcolsep\relax}}{Hechos del ciclo de mora de una conexión: mora, aviso previo, corte y reactivación. Registra el nodo y el medio de los cortes.} \\ \hline
+\textbf{Descripción} & \multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.73\textwidth+6\tabcolsep\relax}}{Hechos del ciclo de mora de una conexión: mora, aviso previo, corte y reactivación. Registra el nodo y el medio de los cortes, el aviso del corte al ERSSAN y la solicitud de reconexión.} \\ \hline
 \textbf{Nombre del campo} &
 	\textbf{Tipo de dato} &
 	\textbf{Llave} &
@@ -1803,12 +2254,262 @@ motivo\_\allowbreak{}anulacion & Varchar(250) &  & Motivo de la anulación (obli
 id\_\allowbreak{}usuario\_\allowbreak{}anulacion & Numérico & FK & Usuario que realizó la anulación. & Referencia a usuario. \\ \hline
 fecha\_\allowbreak{}anulacion & Fecha y hora &  & Fecha y hora de la anulación. &  \\ \hline
 detalle & Varchar(250) &  & Información adicional del evento. &  \\ \hline
+fecha\_\allowbreak{}notif\_\allowbreak{}erssan & Fecha &  & Fecha en que se avisó el corte al ERSSAN. &  \\ \hline
+constancia\_\allowbreak{}erssan & Varchar(100) &  & Constancia o número de la nota con que se avisó el corte al ERSSAN. &  \\ \hline
+fecha\_\allowbreak{}solicitud & Fecha y hora &  & Fecha y hora en que el usuario solicitó la reconexión (sirve para medir el plazo de 24 horas). &  \\ \hline
 \end{longtable}
 \begin{flushleft}
-	\textit{Nota.} Reglas de la tabla: (1) un comprobante tiene como máximo un evento MORA y uno AVISO\_\allowbreak{}CORTE; (2) una conexión tiene como máximo un evento pendiente de cada tipo; (3) los días de mora no pueden ser negativos; (4) los intentos no pueden ser negativos; (5) un evento de tipo CORTE exige fecha programada; (6) un evento ejecutado exige fecha de ejecución; (7) un evento anulado exige motivo, usuario y fecha de anulación; (8) solo los eventos de tipo CORTE pueden anularse; (9) el nodo solo se informa en eventos de tipo CORTE o REACTIVACION; (10) el nodo solo se informa en eventos de medio AUTOMATICO; (11) un corte o una reactivación automáticos ya ejecutados deben registrar el nodo que ejecutó la orden. Triggers: trg\_\allowbreak{}evsrv\_\allowbreak{}reactiva: No se reactiva el servicio si la conexión tiene comprobantes con saldo pendiente.
+	\textit{Nota.} Reglas de la tabla: (1) un comprobante tiene como máximo un evento MORA y uno AVISO\_\allowbreak{}CORTE; (2) una conexión tiene como máximo un evento pendiente de cada tipo; (3) los días de mora no pueden ser negativos; (4) los intentos no pueden ser negativos; (5) un evento de tipo CORTE exige fecha programada; (6) un evento ejecutado exige fecha de ejecución; (7) un evento anulado exige motivo, usuario y fecha de anulación; (8) solo los eventos de tipo CORTE pueden anularse; (9) el nodo solo se informa en eventos de tipo CORTE o REACTIVACION; (10) el nodo solo se informa en eventos de medio AUTOMATICO; (11) un corte o una reactivación automáticos ya ejecutados deben registrar el nodo que ejecutó la orden; (12) el aviso al ERSSAN exige fecha y constancia a la vez, y solo en un corte ejecutado, con fecha no anterior a la del corte; (13) la solicitud de reconexión solo se informa en eventos REACTIVACION y no es posterior a la ejecución. Triggers: trg\_\allowbreak{}evsrv\_\allowbreak{}reactiva: Al ejecutar una reactivación, no se reactiva el servicio si la conexión tiene comprobantes con saldo pendiente que no estén cubiertos por un plan de pago vigente y al día. trg\_\allowbreak{}evsrv\_\allowbreak{}orden: Un corte o una reactivación por nodo nace pendiente y solo se ejecuta cuando existe una orden confirmada por el nodo. trg\_\allowbreak{}evsrv\_\allowbreak{}plan: No se corta una conexión con plan de pago vigente y al día. trg\_\allowbreak{}evsrv\_\allowbreak{}intimacion: No se corta sin una intimación notificada cuyo plazo en días hábiles, con su prórroga, esté vencido. trg\_\allowbreak{}aud\_\allowbreak{}evento\_\allowbreak{}servicio: Registra cada alta o cambio en la auditoría de la aplicación (una fila por columna cambiada).
 	\textit{Fuente.} Elaboración propia.
 \end{flushleft}
 
+\begin{longtable}{
+	@{}
+	>{\RaggedRight\arraybackslash}p{0.16\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.13\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.07\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.26\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.27\textwidth}
+	@{}
+}
+\caption{Diccionario de datos de la tabla intimacion}
+\label{tab:dd_intimacion} \\
+
+\hline
+\textbf{Nombre de la tabla} & \multicolumn{4}{l}{intimacion} \\ \hline
+\textbf{Descripción} & \multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.73\textwidth+6\tabcolsep\relax}}{Intimación previa al corte, por telegrama colacionado o nota. Guarda la deuda, los recargos y los costos intimados, el plazo en días hábiles y las fechas de notificación y recepción. Sin intimación notificada y vencida no se corta.} \\ \hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endfirsthead
+
+\multicolumn{5}{c}{
+	\tablename\ \thetable\ (continuación)
+} \\[0.3em]
+\hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{5}{r}{Continúa en la siguiente página}
+\endfoot
+
+\hline
+\endlastfoot
+
+id\_\allowbreak{}intimacion & Numérico & PK & Identificador de la intimación. & Autoincremental (generado). \\ \hline
+id\_\allowbreak{}empresa & Numérico & FK & Prestadora a la que pertenece el registro (aislamiento por empresa, RNF-06). & NOT NULL. Parte de una clave foránea compuesta. \\ \hline
+id\_\allowbreak{}conexion & Numérico & FK & Conexión intimada. & NOT NULL. Referencia a conexion. \\ \hline
+id\_\allowbreak{}usuario & Numérico & FK & Usuario que emitió la intimación. & NOT NULL. Referencia a usuario. \\ \hline
+medio & Varchar(10) &  & TELEGRAMA (colacionado) o NOTA. & NOT NULL. CHECK (TELEGRAMA, NOTA). \\ \hline
+numero\_\allowbreak{}constancia & Varchar(60) &  & Número de constancia del telegrama o de la nota. & NOT NULL. \\ \hline
+deuda\_\allowbreak{}acumulada\_\allowbreak{}gs & Numérico(14,0) &  & Deuda intimada, en guaraníes. & NOT NULL. \\ \hline
+recargos\_\allowbreak{}gs & Numérico(14,0) &  & Recargos moratorios intimados, en guaraníes. & NOT NULL. Default: 0. \\ \hline
+costo\_\allowbreak{}desconexion\_\allowbreak{}gs & Numérico(14,0) &  & Costo de desconexión informado al usuario, en guaraníes. & NOT NULL. Default: 0. \\ \hline
+costo\_\allowbreak{}reconexion\_\allowbreak{}gs & Numérico(14,0) &  & Costo de reconexión informado al usuario, en guaraníes. & NOT NULL. Default: 0. \\ \hline
+plazo\_\allowbreak{}dias & Numérico(3) &  & Plazo concedido, en días hábiles (no menor al parámetro DIAS\_\allowbreak{}GRACIA\_\allowbreak{}CORTE). & NOT NULL. \\ \hline
+plazo\_\allowbreak{}tipo & Varchar(8) &  & Siempre HABILES: de lunes a viernes, sin feriados. & NOT NULL. CHECK (HABILES). Default: HABILES. \\ \hline
+fecha\_\allowbreak{}emision & Fecha &  & Fecha en que se emitió la intimación. & NOT NULL. \\ \hline
+fecha\_\allowbreak{}notificacion & Fecha &  & Fecha en que se notificó; desde ella corre el plazo. &  \\ \hline
+fecha\_\allowbreak{}recepcion & Fecha &  & Fecha de recepción, si se conoce; si existe, el plazo se cuenta desde ella. &  \\ \hline
+fecha\_\allowbreak{}prorroga & Fecha &  & Fecha hasta la que se prorrogó el plazo, si corresponde. &  \\ \hline
+estado & Varchar(12) &  & Estado de la intimación: EMITIDA, NOTIFICADA, REGULARIZADA o ANULADA. Nace EMITIDA. & NOT NULL. CHECK (EMITIDA, NOTIFICADA, REGULARIZADA, ANULADA). Default: EMITIDA. \\ \hline
+motivo\_\allowbreak{}cierre & Varchar(250) &  & Motivo de la regularización o anulación. &  \\ \hline
+fecha\_\allowbreak{}creacion & Fecha y hora &  & Fecha y hora en que se creó el registro. & NOT NULL. Default: fecha y hora actuales. \\ \hline
+\end{longtable}
+\begin{flushleft}
+	\textit{Nota.} Reglas de la tabla: (1) la deuda debe ser mayor que 0, y los recargos y costos no pueden ser negativos; (2) el plazo es de al menos 1 día y se cuenta siempre en días hábiles; (3) una intimación notificada o regularizada exige fecha de notificación; (4) la notificación no es anterior a la emisión, y la recepción y la prórroga no son anteriores a la notificación; (5) una intimación regularizada o anulada exige el motivo. Triggers: trg\_\allowbreak{}intim\_\allowbreak{}valida: La intimación nace emitida; su plazo no es menor al parámetro DIAS\_\allowbreak{}GRACIA\_\allowbreak{}CORTE; solo se intima una conexión con deuda sin cubrir y con la mora mínima; los datos de una intimación emitida no se modifican y una cerrada no cambia de estado. trg\_\allowbreak{}aud\_\allowbreak{}intimacion: Registra cada alta o cambio en la auditoría de la aplicación (una fila por columna cambiada).
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+% ===== 4.1.1.9 Planes de pago del moroso =====
+\begin{longtable}{
+	@{}
+	>{\RaggedRight\arraybackslash}p{0.16\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.13\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.07\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.26\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.27\textwidth}
+	@{}
+}
+\caption{Diccionario de datos de la tabla plan\_\allowbreak{}pago}
+\label{tab:dd_plan_pago} \\
+
+\hline
+\textbf{Nombre de la tabla} & \multicolumn{4}{l}{plan\_\allowbreak{}pago} \\ \hline
+\textbf{Descripción} & \multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.73\textwidth+6\tabcolsep\relax}}{Plan de pago de una conexión en mora: entrega inicial y saldo en cuotas mensuales iguales. Un solo plan activo por conexión; el interés no supera el permitido a la prestadora.} \\ \hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endfirsthead
+
+\multicolumn{5}{c}{
+	\tablename\ \thetable\ (continuación)
+} \\[0.3em]
+\hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{5}{r}{Continúa en la siguiente página}
+\endfoot
+
+\hline
+\endlastfoot
+
+id\_\allowbreak{}plan\_\allowbreak{}pago & Numérico & PK & Identificador del plan de pago. & Autoincremental (generado). \\ \hline
+id\_\allowbreak{}empresa & Numérico & FK & Prestadora a la que pertenece el registro (aislamiento por empresa, RNF-06). & NOT NULL. Parte de una clave foránea compuesta. \\ \hline
+id\_\allowbreak{}conexion & Numérico & FK & Conexión en mora que recibe el plan. & NOT NULL. Referencia a conexion. \\ \hline
+id\_\allowbreak{}usuario & Numérico & FK & Usuario que creó el plan. & NOT NULL. Referencia a usuario. \\ \hline
+deuda\_\allowbreak{}total\_\allowbreak{}gs & Numérico(14,0) &  & Deuda que se financia, en guaraníes (suma de los saldos incluidos). & NOT NULL. \\ \hline
+entrega\_\allowbreak{}pct & Numérico(5,2) &  & Porcentaje de la deuda que se entrega al inicio. & NOT NULL. \\ \hline
+entrega\_\allowbreak{}gs & Numérico(14,0) &  & Monto de la entrega inicial, en guaraníes. & NOT NULL. \\ \hline
+saldo\_\allowbreak{}financiado\_\allowbreak{}gs & Numérico(14,0) &  & Saldo que se paga en cuotas (deuda menos entrega), en guaraníes. & NOT NULL. \\ \hline
+cantidad\_\allowbreak{}cuotas & Numérico(3) &  & Cantidad de cuotas mensuales iguales del saldo. & NOT NULL. \\ \hline
+interes\_\allowbreak{}anual\_\allowbreak{}pct & Numérico(5,2) &  & Interés anual del financiamiento; no supera el interés permitido a la prestadora. & NOT NULL. Default: 0. \\ \hline
+estado & Varchar(12) &  & Estado del plan: BORRADOR, PENDIENTE, VIGENTE, CUMPLIDO, INCUMPLIDO o ANULADO. Nace en BORRADOR. & NOT NULL. CHECK (BORRADOR, PENDIENTE, VIGENTE, CUMPLIDO, INCUMPLIDO, ANULADO). Default: BORRADOR. \\ \hline
+fecha\_\allowbreak{}creacion & Fecha y hora &  & Fecha y hora en que se creó el plan. & NOT NULL. Default: fecha y hora actuales. \\ \hline
+fecha\_\allowbreak{}confirmacion & Fecha y hora &  & Fecha y hora en que se confirmaron los términos. &  \\ \hline
+fecha\_\allowbreak{}inicio & Fecha y hora &  & Fecha y hora en que el plan pasó a vigente (al pagarse la entrega). &  \\ \hline
+fecha\_\allowbreak{}cierre & Fecha y hora &  & Fecha y hora en que el plan se cumplió, se incumplió o se anuló. &  \\ \hline
+motivo\_\allowbreak{}cierre & Varchar(250) &  & Motivo del cierre (obligatorio si se incumple o se anula). &  \\ \hline
+id\_\allowbreak{}usuario\_\allowbreak{}cierre & Numérico & FK & Usuario que cerró el plan. & Referencia a usuario. \\ \hline
+\end{longtable}
+\begin{flushleft}
+	\textit{Nota.} Reglas de la tabla: (1) hay un solo plan activo (borrador, pendiente o vigente) por conexión; (2) la deuda debe ser mayor que 0; (3) la entrega está entre 0 y 100 \% y no supera la deuda; (4) el saldo financiado es la deuda menos la entrega; (5) las cuotas son al menos 1; (6) el interés no puede ser negativo; (7) un plan confirmado exige fecha de confirmación; uno vigente, cumplido o incumplido exige fecha de inicio; uno cumplido, incumplido o anulado exige fecha de cierre; uno incumplido o anulado exige motivo y usuario. Triggers: trg\_\allowbreak{}plan\_\allowbreak{}valida: El plan nace en borrador. Al confirmarlo, los comprobantes incluidos suman la deuda, la entrega cumple el porcentaje de la prestadora, las cuotas no superan el máximo, el interés no supera el permitido y la entrega y las cuotas coinciden con los términos; después los términos no cambian. Pasa a vigente al pagarse la entrega, a cumplido al pagarse todas las cuotas y a incumplido solo con una cuota vencida sin pagar. trg\_\allowbreak{}aud\_\allowbreak{}plan\_\allowbreak{}pago: Registra cada alta o cambio en la auditoría de la aplicación (una fila por columna cambiada).
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+\begin{longtable}{
+	@{}
+	>{\RaggedRight\arraybackslash}p{0.16\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.13\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.07\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.26\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.27\textwidth}
+	@{}
+}
+\caption{Diccionario de datos de la tabla plan\_\allowbreak{}pago\_\allowbreak{}comprobante}
+\label{tab:dd_plan_pago_comprobante} \\
+
+\hline
+\textbf{Nombre de la tabla} & \multicolumn{4}{l}{plan\_\allowbreak{}pago\_\allowbreak{}comprobante} \\ \hline
+\textbf{Descripción} & \multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.73\textwidth+6\tabcolsep\relax}}{Comprobantes, y el saldo de cada uno, incluidos en un plan de pago. El saldo incluido no supera lo que el comprobante debe.} \\ \hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endfirsthead
+
+\multicolumn{5}{c}{
+	\tablename\ \thetable\ (continuación)
+} \\[0.3em]
+\hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{5}{r}{Continúa en la siguiente página}
+\endfoot
+
+\hline
+\endlastfoot
+
+id\_\allowbreak{}plan\_\allowbreak{}pago & Numérico & PK, FK & Plan de pago al que pertenece la fila. & Referencia a plan\_\allowbreak{}pago. \\ \hline
+id\_\allowbreak{}comprobante & Numérico & PK, FK & Comprobante incluido en el plan. & Referencia a comprobante. \\ \hline
+id\_\allowbreak{}empresa & Numérico & FK & Prestadora a la que pertenece el registro (aislamiento por empresa, RNF-06). & NOT NULL. Parte de una clave foránea compuesta. \\ \hline
+id\_\allowbreak{}conexion & Numérico & FK & Conexión del plan y del comprobante. & NOT NULL. Referencia a conexion. \\ \hline
+saldo\_\allowbreak{}incluido\_\allowbreak{}gs & Numérico(14,0) &  & Parte del saldo del comprobante que se financia, en guaraníes. & NOT NULL. \\ \hline
+plan\_\allowbreak{}activo & Varchar(1) &  & S mientras el plan sigue activo; N cuando se cierra. Impide que un comprobante esté en dos planes activos. & NOT NULL. CHECK (S, N). Default: S. \\ \hline
+\end{longtable}
+\begin{flushleft}
+	\textit{Nota.} Reglas de la tabla: (1) el saldo incluido debe ser mayor que 0; (2) un comprobante está en un solo plan activo. Triggers: trg\_\allowbreak{}plancomp\_\allowbreak{}valida: Los comprobantes del plan solo se modifican con el plan en borrador; no se incluye un comprobante anulado o pagado ni más saldo del que debe.
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+\begin{longtable}{
+	@{}
+	>{\RaggedRight\arraybackslash}p{0.16\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.13\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.07\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.26\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.27\textwidth}
+	@{}
+}
+\caption{Diccionario de datos de la tabla plan\_\allowbreak{}pago\_\allowbreak{}cuota}
+\label{tab:dd_plan_pago_cuota} \\
+
+\hline
+\textbf{Nombre de la tabla} & \multicolumn{4}{l}{plan\_\allowbreak{}pago\_\allowbreak{}cuota} \\ \hline
+\textbf{Descripción} & \multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.73\textwidth+6\tabcolsep\relax}}{Cuota de un plan de pago (la número 0 es la entrega). Guarda solo la parte financiada: la cuota total es esta más el comprobante del mes.} \\ \hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endfirsthead
+
+\multicolumn{5}{c}{
+	\tablename\ \thetable\ (continuación)
+} \\[0.3em]
+\hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{5}{r}{Continúa en la siguiente página}
+\endfoot
+
+\hline
+\endlastfoot
+
+id\_\allowbreak{}cuota\_\allowbreak{}plan & Numérico & PK & Identificador de la cuota del plan. & Autoincremental (generado). \\ \hline
+id\_\allowbreak{}empresa & Numérico & FK & Prestadora a la que pertenece el registro (aislamiento por empresa, RNF-06). & NOT NULL. Parte de una clave foránea compuesta. \\ \hline
+id\_\allowbreak{}conexion & Numérico & FK & Conexión del plan. & NOT NULL. Referencia a conexion. \\ \hline
+id\_\allowbreak{}plan\_\allowbreak{}pago & Numérico & FK & Plan de pago al que pertenece la cuota. & NOT NULL. Referencia a plan\_\allowbreak{}pago. \\ \hline
+nro\_\allowbreak{}cuota & Numérico(3) &  & Número de la cuota; la 0 es la entrega. & NOT NULL. \\ \hline
+tipo & Varchar(7) &  & ENTREGA o CUOTA. & NOT NULL. CHECK (ENTREGA, CUOTA). \\ \hline
+fecha\_\allowbreak{}vencimiento & Fecha &  & Fecha de vencimiento de la cuota. & NOT NULL. \\ \hline
+monto\_\allowbreak{}gs & Numérico(14,0) &  & Monto financiado de la cuota, en guaraníes. Lo que paga el usuario es este monto más el comprobante del mes. & NOT NULL. \\ \hline
+estado & Varchar(10) &  & Estado de la cuota: PENDIENTE, PAGADA o ANULADA. & NOT NULL. CHECK (PENDIENTE, PAGADA, ANULADA). Default: PENDIENTE. \\ \hline
+fecha\_\allowbreak{}pago & Fecha &  & Fecha en que se pagó la cuota. &  \\ \hline
+id\_\allowbreak{}pago & Numérico & FK & Pago confirmado con el que se pagó la cuota. & Referencia a pago. \\ \hline
+\end{longtable}
+\begin{flushleft}
+	\textit{Nota.} Reglas de la tabla: (1) la combinación (id\_\allowbreak{}plan\_\allowbreak{}pago, nro\_\allowbreak{}cuota) es única; (2) la entrega es la cuota 0 y las cuotas se numeran desde 1; (3) el monto debe ser mayor que 0; (4) una cuota pagada exige fecha de pago y pago. Triggers: trg\_\allowbreak{}plancuota\_\allowbreak{}valida: Las cuotas se agregan solo con el plan en borrador; su importe y vencimiento no cambian al confirmar; solo se pagan con un pago confirmado y una cuota pagada no se modifica. trg\_\allowbreak{}aud\_\allowbreak{}plan\_\allowbreak{}pago\_\allowbreak{}cuota: Registra cada alta o cambio en la auditoría de la aplicación (una fila por columna cambiada).
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+% ===== 4.1.1.10 Parámetros, calendario y auditoría =====
 \begin{longtable}{
 	@{}
 	>{\RaggedRight\arraybackslash}p{0.16\textwidth}
@@ -1823,7 +2524,7 @@ detalle & Varchar(250) &  & Información adicional del evento. &  \\ \hline
 
 \hline
 \textbf{Nombre de la tabla} & \multicolumn{4}{l}{parametro} \\ \hline
-\textbf{Descripción} & \multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.73\textwidth+6\tabcolsep\relax}}{Catálogo de parámetros configurables por prestadora, con valor por defecto y límites.} \\ \hline
+\textbf{Descripción} & \multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.73\textwidth+6\tabcolsep\relax}}{Catálogo de parámetros configurables por prestadora, con valor por defecto y límites legales.} \\ \hline
 \textbf{Nombre del campo} &
 	\textbf{Tipo de dato} &
 	\textbf{Llave} &
@@ -1855,13 +2556,13 @@ id\_\allowbreak{}parametro & Numérico & PK & Identificador del parámetro. & Au
 codigo & Varchar(40) &  & Código del parámetro, por ejemplo DIAS\_\allowbreak{}MORA\_\allowbreak{}CORTE. & NOT NULL. UNIQUE. \\ \hline
 nombre & Varchar(120) &  & Nombre del parámetro. & NOT NULL. \\ \hline
 descripcion & Varchar(250) &  & Qué controla el parámetro. &  \\ \hline
-unidad & Varchar(15) &  & Unidad del valor: días, porcentaje o guaraníes. & NOT NULL. CHECK (DIAS, PORCENTAJE, GUARANIES). \\ \hline
+unidad & Varchar(15) &  & Unidad del valor: días, porcentaje o guaraníes. & NOT NULL. CHECK (DIAS, PORCENTAJE, GUARANIES, CUOTAS). \\ \hline
 valor\_\allowbreak{}defecto & Numérico(12,2) &  & Valor que se usa si la prestadora no fija uno propio. & NOT NULL. \\ \hline
 valor\_\allowbreak{}minimo & Numérico(12,2) &  & Valor mínimo permitido. & NOT NULL. \\ \hline
 valor\_\allowbreak{}maximo & Numérico(12,2) &  & Valor máximo permitido. & NOT NULL. \\ \hline
 \end{longtable}
 \begin{flushleft}
-	\textit{Nota.} Reglas de la tabla: (1) el valor por defecto está entre el mínimo y el máximo.
+	\textit{Nota.} Reglas de la tabla: (1) el valor por defecto está entre el mínimo y el máximo. Triggers: trg\_\allowbreak{}aud\_\allowbreak{}parametro: Registra cada cambio en la auditoría de la aplicación (una fila por columna cambiada).
 	\textit{Fuente.} Elaboración propia.
 \end{flushleft}
 
@@ -1918,7 +2619,179 @@ fecha\_\allowbreak{}modificacion & Fecha y hora &  & Fecha de la última modific
 	\textit{Fuente.} Elaboración propia.
 \end{flushleft}
 
-% ===== 4.1.1.5 Notificaciones y auditoría =====
+\begin{longtable}{
+	@{}
+	>{\RaggedRight\arraybackslash}p{0.16\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.13\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.07\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.26\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.27\textwidth}
+	@{}
+}
+\caption{Diccionario de datos de la tabla feriado}
+\label{tab:dd_feriado} \\
+
+\hline
+\textbf{Nombre de la tabla} & \multicolumn{4}{l}{feriado} \\ \hline
+\textbf{Descripción} & \multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.73\textwidth+6\tabcolsep\relax}}{Días no laborables que se excluyen del conteo de días hábiles (lunes a viernes). Lo carga solo la plataforma; los movibles provisorios se marcan como no confirmados.} \\ \hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endfirsthead
+
+\multicolumn{5}{c}{
+	\tablename\ \thetable\ (continuación)
+} \\[0.3em]
+\hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{5}{r}{Continúa en la siguiente página}
+\endfoot
+
+\hline
+\endlastfoot
+
+fecha & Fecha & PK & Fecha del feriado (sin hora). &  \\ \hline
+descripcion & Varchar(100) &  & Nombre del feriado. & NOT NULL. \\ \hline
+fuente & Varchar(200) &  & Norma o fuente de la fecha (por ejemplo, Ley 7544/2025). & NOT NULL. \\ \hline
+confirmado & Varchar(1) &  & S si la fecha está confirmada; N si es provisoria (feriados movibles). & NOT NULL. CHECK (S, N). Default: S. \\ \hline
+id\_\allowbreak{}usuario & Numérico & FK & Usuario de la plataforma que cargó la fecha. & NOT NULL. Referencia a usuario. \\ \hline
+fecha\_\allowbreak{}creacion & Fecha &  & Fecha en que se creó el registro. & NOT NULL. Default: fecha actual. \\ \hline
+\end{longtable}
+\begin{flushleft}
+	\textit{Nota.} Reglas de la tabla: (1) la fecha no lleva hora. Triggers: trg\_\allowbreak{}feriado\_\allowbreak{}valida: El calendario de feriados solo lo carga la plataforma. trg\_\allowbreak{}aud\_\allowbreak{}feriado: Registra cada alta o baja en la auditoría de la aplicación (una fila por columna cambiada).
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+\begin{longtable}{
+	@{}
+	>{\RaggedRight\arraybackslash}p{0.16\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.13\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.07\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.26\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.27\textwidth}
+	@{}
+}
+\caption{Diccionario de datos de la tabla auditoria\_\allowbreak{}aplicativo}
+\label{tab:dd_auditoria_aplicativo} \\
+
+\hline
+\textbf{Nombre de la tabla} & \multicolumn{4}{l}{auditoria\_\allowbreak{}aplicativo} \\ \hline
+\textbf{Descripción} & \multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.73\textwidth+6\tabcolsep\relax}}{Bitácora de cambios y acciones de la aplicación. La completan los triggers de auditoría, con una fila por columna cambiada. Es de solo inserción.} \\ \hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endfirsthead
+
+\multicolumn{5}{c}{
+	\tablename\ \thetable\ (continuación)
+} \\[0.3em]
+\hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{5}{r}{Continúa en la siguiente página}
+\endfoot
+
+\hline
+\endlastfoot
+
+id\_\allowbreak{}auditoria & Numérico & PK & Identificador del registro de auditoría. & Autoincremental (generado). \\ \hline
+id\_\allowbreak{}empresa & Numérico & FK & Prestadora a la que pertenece el registro (aislamiento por empresa, RNF-06). & NOT NULL. Referencia a empresa. \\ \hline
+id\_\allowbreak{}usuario & Numérico & FK & Usuario que realizó la acción. & NOT NULL. Referencia a usuario. \\ \hline
+accion & Varchar(40) &  & Acción realizada sobre la entidad. & NOT NULL. \\ \hline
+entidad & Varchar(60) &  & Tabla o entidad afectada por la acción. & NOT NULL. \\ \hline
+id\_\allowbreak{}registro & Varchar(60) &  & Identificador del registro afectado. &  \\ \hline
+valor\_\allowbreak{}anterior & Varchar(4000) &  & Valor antes del cambio. &  \\ \hline
+valor\_\allowbreak{}nuevo & Varchar(4000) &  & Valor después del cambio. &  \\ \hline
+motivo & Varchar(250) &  & Motivo del cambio, cuando se indica. &  \\ \hline
+fecha\_\allowbreak{}hora & Fecha y hora &  & Fecha y hora de la acción. & NOT NULL. Default: fecha y hora actuales. \\ \hline
+ip & Varchar(45) &  & Dirección IP desde la que se hizo la acción. &  \\ \hline
+detalle & Varchar(4000) &  & Información adicional de la acción. &  \\ \hline
+\end{longtable}
+\begin{flushleft}
+	\textit{Nota.} Triggers: trg\_\allowbreak{}audapp\_\allowbreak{}inmutable: La bitácora es de solo inserción: no permite modificar ni borrar.
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+\begin{longtable}{
+	@{}
+	>{\RaggedRight\arraybackslash}p{0.16\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.13\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.07\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.26\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.27\textwidth}
+	@{}
+}
+\caption{Diccionario de datos de la tabla auditoria\_\allowbreak{}db}
+\label{tab:dd_auditoria_db} \\
+
+\hline
+\textbf{Nombre de la tabla} & \multicolumn{4}{l}{auditoria\_\allowbreak{}db} \\ \hline
+\textbf{Descripción} & \multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.73\textwidth+6\tabcolsep\relax}}{Bitácora de eventos a nivel de base de datos: cada cambio de estructura del esquema (create, alter, drop). Es de solo inserción.} \\ \hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endfirsthead
+
+\multicolumn{5}{c}{
+	\tablename\ \thetable\ (continuación)
+} \\[0.3em]
+\hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{5}{r}{Continúa en la siguiente página}
+\endfoot
+
+\hline
+\endlastfoot
+
+id\_\allowbreak{}auditoria\_\allowbreak{}db & Numérico & PK & Identificador del registro de auditoría. & Autoincremental (generado). \\ \hline
+id\_\allowbreak{}empresa & Numérico & FK & Prestadora a la que pertenece el registro (aislamiento por empresa, RNF-06). & NOT NULL. Referencia a empresa. \\ \hline
+id\_\allowbreak{}usuario & Numérico & FK & Usuario de la aplicación asociado al evento. & NOT NULL. Referencia a usuario. \\ \hline
+usuario\_\allowbreak{}db & Varchar(128) &  & Usuario de base de datos que ejecutó el evento. & NOT NULL. \\ \hline
+evento & Varchar(40) &  & Evento registrado. & NOT NULL. \\ \hline
+objeto\_\allowbreak{}afectado & Varchar(200) &  & Objeto de base de datos afectado. &  \\ \hline
+resultado & Varchar(10) &  & Resultado del evento. & NOT NULL. CHECK (EXITO, FALLO). Default: EXITO. \\ \hline
+fecha\_\allowbreak{}hora & Fecha y hora &  & Fecha y hora del evento. & NOT NULL. Default: fecha y hora actuales. \\ \hline
+ip & Varchar(45) &  & Dirección IP de la sesión. &  \\ \hline
+detalle & Varchar(4000) &  & Información adicional del evento. &  \\ \hline
+\end{longtable}
+\begin{flushleft}
+	\textit{Nota.} Triggers: trg\_\allowbreak{}auddb\_\allowbreak{}inmutable: La bitácora es de solo inserción: no permite modificar ni borrar. trg\_\allowbreak{}audit\_\allowbreak{}ddl: Registra en esta tabla cada create, alter y drop del esquema, con el usuario de la base y el objeto afectado.
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+% ===== 4.1.1.11 Notificaciones =====
 \begin{longtable}{
 	@{}
 	>{\RaggedRight\arraybackslash}p{0.16\textwidth}
@@ -2022,7 +2895,7 @@ estado & Varchar(10) &  & Indica si la plantilla está en uso. & NOT NULL. CHECK
 fecha\_\allowbreak{}modificacion & Fecha &  & Fecha de la última modificación del registro. & NOT NULL. Default: fecha actual. \\ \hline
 \end{longtable}
 \begin{flushleft}
-	\textit{Nota.} Reglas de la tabla: (1) la combinación (id\_\allowbreak{}empresa, id\_\allowbreak{}tipo\_\allowbreak{}notificacion, canal) es única; (2) las plantillas del canal CORREO exigen asunto.
+	\textit{Nota.} Reglas de la tabla: (1) la combinación (id\_\allowbreak{}empresa, id\_\allowbreak{}tipo\_\allowbreak{}notificacion, canal) es única; (2) las plantillas del canal CORREO exigen asunto. Triggers: trg\_\allowbreak{}aud\_\allowbreak{}plantilla\_\allowbreak{}notificacion: Registra cada alta o cambio en la auditoría de la aplicación (una fila por columna cambiada).
 	\textit{Fuente.} Elaboración propia.
 \end{flushleft}
 
@@ -2142,6 +3015,7 @@ fecha\_\allowbreak{}entrega & Fecha y hora &  & Fecha y hora de entrega. &  \\ \
 	\textit{Fuente.} Elaboración propia.
 \end{flushleft}
 
+% ===== 4.1.1.12 Egresos de la prestadora =====
 \begin{longtable}{
 	@{}
 	>{\RaggedRight\arraybackslash}p{0.16\textwidth}
@@ -2151,12 +3025,12 @@ fecha\_\allowbreak{}entrega & Fecha y hora &  & Fecha y hora de entrega. &  \\ \
 	>{\RaggedRight\arraybackslash}p{0.27\textwidth}
 	@{}
 }
-\caption{Diccionario de datos de la tabla auditoria\_\allowbreak{}aplicativo}
-\label{tab:dd_auditoria_aplicativo} \\
+\caption{Diccionario de datos de la tabla categoria\_\allowbreak{}egreso}
+\label{tab:dd_categoria_egreso} \\
 
 \hline
-\textbf{Nombre de la tabla} & \multicolumn{4}{l}{auditoria\_\allowbreak{}aplicativo} \\ \hline
-\textbf{Descripción} & \multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.73\textwidth+6\tabcolsep\relax}}{Bitácora de acciones de la aplicación. Es de solo inserción.} \\ \hline
+\textbf{Nombre de la tabla} & \multicolumn{4}{l}{categoria\_\allowbreak{}egreso} \\ \hline
+\textbf{Descripción} & \multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.73\textwidth+6\tabcolsep\relax}}{Catálogo de categorías de egreso de la prestadora.} \\ \hline
 \textbf{Nombre del campo} &
 	\textbf{Tipo de dato} &
 	\textbf{Llave} &
@@ -2184,21 +3058,13 @@ fecha\_\allowbreak{}entrega & Fecha y hora &  & Fecha y hora de entrega. &  \\ \
 \hline
 \endlastfoot
 
-id\_\allowbreak{}auditoria & Numérico & PK & Identificador del registro de auditoría. & Autoincremental (generado). \\ \hline
-id\_\allowbreak{}empresa & Numérico & FK & Prestadora a la que pertenece el registro (aislamiento por empresa, RNF-06). & NOT NULL. Referencia a empresa. \\ \hline
-id\_\allowbreak{}usuario & Numérico & FK & Usuario que realizó la acción. & NOT NULL. Referencia a usuario. \\ \hline
-accion & Varchar(40) &  & Acción realizada sobre la entidad. & NOT NULL. \\ \hline
-entidad & Varchar(60) &  & Tabla o entidad afectada por la acción. & NOT NULL. \\ \hline
-id\_\allowbreak{}registro & Varchar(60) &  & Identificador del registro afectado. &  \\ \hline
-valor\_\allowbreak{}anterior & Varchar(4000) &  & Valor antes del cambio. &  \\ \hline
-valor\_\allowbreak{}nuevo & Varchar(4000) &  & Valor después del cambio. &  \\ \hline
-motivo & Varchar(250) &  & Motivo del cambio, cuando se indica. &  \\ \hline
-fecha\_\allowbreak{}hora & Fecha y hora &  & Fecha y hora de la acción. & NOT NULL. Default: fecha y hora actuales. \\ \hline
-ip & Varchar(45) &  & Dirección IP desde la que se hizo la acción. &  \\ \hline
-detalle & Varchar(4000) &  & Información adicional de la acción. &  \\ \hline
+id\_\allowbreak{}categoria\_\allowbreak{}egreso & Numérico & PK & Identificador de la categoría de egreso. & Autoincremental (generado). \\ \hline
+codigo & Varchar(30) &  & Código corto de la categoría. Único. & NOT NULL. UNIQUE. \\ \hline
+nombre & Varchar(120) &  & Nombre de la categoría de egreso. & NOT NULL. \\ \hline
+estado & Varchar(10) &  & Indica si la categoría puede usarse. & NOT NULL. CHECK (ACTIVA, INACTIVA). Default: ACTIVA. \\ \hline
 \end{longtable}
 \begin{flushleft}
-	\textit{Nota.} Triggers: trg\_\allowbreak{}audapp\_\allowbreak{}inmutable: La bitácora es de solo inserción: no permite modificar ni borrar.
+	\textit{Nota.} Reglas de la tabla: (1) el código es único.
 	\textit{Fuente.} Elaboración propia.
 \end{flushleft}
 
@@ -2211,12 +3077,12 @@ detalle & Varchar(4000) &  & Información adicional de la acción. &  \\ \hline
 	>{\RaggedRight\arraybackslash}p{0.27\textwidth}
 	@{}
 }
-\caption{Diccionario de datos de la tabla auditoria\_\allowbreak{}db}
-\label{tab:dd_auditoria_db} \\
+\caption{Diccionario de datos de la tabla beneficiario}
+\label{tab:dd_beneficiario} \\
 
 \hline
-\textbf{Nombre de la tabla} & \multicolumn{4}{l}{auditoria\_\allowbreak{}db} \\ \hline
-\textbf{Descripción} & \multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.73\textwidth+6\tabcolsep\relax}}{Bitácora de eventos a nivel de base de datos. Es de solo inserción.} \\ \hline
+\textbf{Nombre de la tabla} & \multicolumn{4}{l}{beneficiario} \\ \hline
+\textbf{Descripción} & \multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.73\textwidth+6\tabcolsep\relax}}{A quién le paga la prestadora (entes, profesionales, comercios). El documento es único por prestadora.} \\ \hline
 \textbf{Nombre del campo} &
 	\textbf{Tipo de dato} &
 	\textbf{Llave} &
@@ -2244,23 +3110,200 @@ detalle & Varchar(4000) &  & Información adicional de la acción. &  \\ \hline
 \hline
 \endlastfoot
 
-id\_\allowbreak{}auditoria\_\allowbreak{}db & Numérico & PK & Identificador del registro de auditoría. & Autoincremental (generado). \\ \hline
+id\_\allowbreak{}beneficiario & Numérico & PK & Identificador del beneficiario. & Autoincremental (generado). \\ \hline
 id\_\allowbreak{}empresa & Numérico & FK & Prestadora a la que pertenece el registro (aislamiento por empresa, RNF-06). & NOT NULL. Referencia a empresa. \\ \hline
-id\_\allowbreak{}usuario & Numérico & FK & Usuario de la aplicación asociado al evento. & NOT NULL. Referencia a usuario. \\ \hline
-usuario\_\allowbreak{}db & Varchar(128) &  & Usuario de base de datos que ejecutó el evento. & NOT NULL. \\ \hline
-evento & Varchar(40) &  & Evento registrado. & NOT NULL. \\ \hline
-objeto\_\allowbreak{}afectado & Varchar(200) &  & Objeto de base de datos afectado. &  \\ \hline
-resultado & Varchar(10) &  & Resultado del evento. & NOT NULL. CHECK (EXITO, FALLO). Default: EXITO. \\ \hline
-fecha\_\allowbreak{}hora & Fecha y hora &  & Fecha y hora del evento. & NOT NULL. Default: fecha y hora actuales. \\ \hline
-ip & Varchar(45) &  & Dirección IP de la sesión. &  \\ \hline
-detalle & Varchar(4000) &  & Información adicional del evento. &  \\ \hline
+nombre & Varchar(150) &  & Nombre o razón social de quien recibe el pago. & NOT NULL. \\ \hline
+documento & Varchar(20) &  & RUC o cédula del beneficiario. Único por prestadora. & NOT NULL. \\ \hline
+tipo & Varchar(12) &  & Tipo de beneficiario: ENTE, PROFESIONAL, COMERCIO u OTRO. & NOT NULL. CHECK (ENTE, PROFESIONAL, COMERCIO, OTRO). \\ \hline
+telefono & Varchar(30) &  & Teléfono de contacto. &  \\ \hline
+email & Varchar(120) &  & Correo electrónico de contacto. &  \\ \hline
+estado & Varchar(10) &  & Indica si el beneficiario puede usarse. & NOT NULL. CHECK (ACTIVO, INACTIVO). Default: ACTIVO. \\ \hline
+fecha\_\allowbreak{}creacion & Fecha &  & Fecha en que se creó el registro. & NOT NULL. Default: fecha actual. \\ \hline
 \end{longtable}
 \begin{flushleft}
-	\textit{Nota.} Triggers: trg\_\allowbreak{}auddb\_\allowbreak{}inmutable: La bitácora es de solo inserción: no permite modificar ni borrar.
+	\textit{Nota.} Reglas de la tabla: (1) la combinación (id\_\allowbreak{}empresa, documento) es única.
 	\textit{Fuente.} Elaboración propia.
 \end{flushleft}
 
-% ===== 4.1.1.6 Vista, funciones y triggers =====
+\begin{longtable}{
+	@{}
+	>{\RaggedRight\arraybackslash}p{0.16\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.13\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.07\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.26\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.27\textwidth}
+	@{}
+}
+\caption{Diccionario de datos de la tabla egreso}
+\label{tab:dd_egreso} \\
+
+\hline
+\textbf{Nombre de la tabla} & \multicolumn{4}{l}{egreso} \\ \hline
+\textbf{Descripción} & \multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.73\textwidth+6\tabcolsep\relax}}{Egreso de la prestadora: gasto pagado o por pagar, en una o más cuotas. Nace en borrador y se confirma con sus cuotas completas.} \\ \hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endfirsthead
+
+\multicolumn{5}{c}{
+	\tablename\ \thetable\ (continuación)
+} \\[0.3em]
+\hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{5}{r}{Continúa en la siguiente página}
+\endfoot
+
+\hline
+\endlastfoot
+
+id\_\allowbreak{}egreso & Numérico & PK & Identificador del egreso. & Autoincremental (generado). \\ \hline
+id\_\allowbreak{}empresa & Numérico & FK & Prestadora a la que pertenece el registro (aislamiento por empresa, RNF-06). & NOT NULL. Parte de una clave foránea compuesta. \\ \hline
+id\_\allowbreak{}categoria\_\allowbreak{}egreso & Numérico & FK & Categoría del egreso. & NOT NULL. Referencia a categoria\_\allowbreak{}egreso. \\ \hline
+id\_\allowbreak{}beneficiario & Numérico & FK & Beneficiario del egreso. & NOT NULL. Referencia a beneficiario. \\ \hline
+id\_\allowbreak{}conexion & Numérico & FK & Conexión a la que se asocia el egreso, si corresponde (por ejemplo, una reparación). & Referencia a conexion. \\ \hline
+id\_\allowbreak{}usuario & Numérico & FK & Usuario que registró el egreso. & NOT NULL. Referencia a usuario. \\ \hline
+numero\_\allowbreak{}comprobante & Varchar(40) &  & Número de la factura o recibo del egreso. & NOT NULL. \\ \hline
+fecha\_\allowbreak{}comprobante & Fecha &  & Fecha del comprobante del egreso. & NOT NULL. \\ \hline
+descripcion & Varchar(250) &  & Descripción del egreso. & NOT NULL. \\ \hline
+monto\_\allowbreak{}total\_\allowbreak{}gs & Numérico(14,0) &  & Monto total del egreso, en guaraníes. & NOT NULL. \\ \hline
+cantidad\_\allowbreak{}cuotas & Numérico(3) &  & Cantidad de cuotas en que se paga el egreso. & NOT NULL. Default: 1. \\ \hline
+estado & Varchar(10) &  & Estado del egreso: BORRADOR, PENDIENTE, PAGADO o ANULADO. Nace en BORRADOR. & NOT NULL. CHECK (BORRADOR, PENDIENTE, PAGADO, ANULADO). Default: BORRADOR. \\ \hline
+motivo\_\allowbreak{}anulacion & Varchar(250) &  & Motivo de la anulación (obligatorio al anular). &  \\ \hline
+id\_\allowbreak{}usuario\_\allowbreak{}anulacion & Numérico & FK & Usuario que anuló el egreso. & Referencia a usuario. \\ \hline
+fecha\_\allowbreak{}anulacion & Fecha y hora &  & Fecha y hora de la anulación. &  \\ \hline
+fecha\_\allowbreak{}creacion & Fecha y hora &  & Fecha y hora en que se creó el registro. & NOT NULL. Default: fecha y hora actuales. \\ \hline
+\end{longtable}
+\begin{flushleft}
+	\textit{Nota.} Reglas de la tabla: (1) el monto total debe ser mayor que 0; (2) la cantidad de cuotas es al menos 1; (3) un egreso anulado exige motivo, usuario y fecha de anulación; (4) un beneficiario no repite el número de comprobante dentro de la prestadora (salvo los egresos anulados); (5) la conexión, si se informa, pertenece a la misma prestadora. Triggers: trg\_\allowbreak{}egreso\_\allowbreak{}valida: El egreso se confirma con sus cuotas completas: la cantidad y la suma coinciden con el egreso (y con el detalle, si existe) y no superan el máximo de cuotas del parámetro. No vuelve a un estado anterior, no cambia su monto ni sus cuotas una vez confirmado, solo pasa a pagado sin cuotas pendientes y no se anula con cuotas pagadas. trg\_\allowbreak{}aud\_\allowbreak{}egreso: Registra cada alta o cambio en la auditoría de la aplicación (una fila por columna cambiada).
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+\begin{longtable}{
+	@{}
+	>{\RaggedRight\arraybackslash}p{0.16\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.13\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.07\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.26\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.27\textwidth}
+	@{}
+}
+\caption{Diccionario de datos de la tabla egreso\_\allowbreak{}cuota}
+\label{tab:dd_egreso_cuota} \\
+
+\hline
+\textbf{Nombre de la tabla} & \multicolumn{4}{l}{egreso\_\allowbreak{}cuota} \\ \hline
+\textbf{Descripción} & \multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.73\textwidth+6\tabcolsep\relax}}{Cuota de un egreso, con su vencimiento y el registro de su pago.} \\ \hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endfirsthead
+
+\multicolumn{5}{c}{
+	\tablename\ \thetable\ (continuación)
+} \\[0.3em]
+\hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{5}{r}{Continúa en la siguiente página}
+\endfoot
+
+\hline
+\endlastfoot
+
+id\_\allowbreak{}cuota & Numérico & PK & Identificador de la cuota. & Autoincremental (generado). \\ \hline
+id\_\allowbreak{}empresa & Numérico & FK & Prestadora a la que pertenece el registro (aislamiento por empresa, RNF-06). & NOT NULL. Parte de una clave foránea compuesta. \\ \hline
+id\_\allowbreak{}egreso & Numérico & FK & Egreso al que pertenece la cuota. & NOT NULL. Referencia a egreso. \\ \hline
+nro\_\allowbreak{}cuota & Numérico(3) &  & Número de la cuota dentro del egreso (desde 1). & NOT NULL. \\ \hline
+fecha\_\allowbreak{}vencimiento & Fecha &  & Fecha de vencimiento de la cuota. & NOT NULL. \\ \hline
+monto\_\allowbreak{}gs & Numérico(14,0) &  & Monto de la cuota, en guaraníes. & NOT NULL. \\ \hline
+estado & Varchar(10) &  & Estado de la cuota: PENDIENTE, PAGADA o ANULADA. & NOT NULL. CHECK (PENDIENTE, PAGADA, ANULADA). Default: PENDIENTE. \\ \hline
+fecha\_\allowbreak{}pago & Fecha &  & Fecha en que se pagó la cuota. &  \\ \hline
+medio\_\allowbreak{}pago & Varchar(15) &  & Medio con que se pagó: EFECTIVO, TRANSFERENCIA u OTRO. & CHECK (EFECTIVO, TRANSFERENCIA, OTRO). \\ \hline
+numero\_\allowbreak{}recibo & Varchar(40) &  & Número del recibo o comprobante del pago de la cuota. &  \\ \hline
+id\_\allowbreak{}usuario\_\allowbreak{}pago & Numérico & FK & Usuario que registró el pago de la cuota. & Referencia a usuario. \\ \hline
+\end{longtable}
+\begin{flushleft}
+	\textit{Nota.} Reglas de la tabla: (1) la combinación (id\_\allowbreak{}egreso, nro\_\allowbreak{}cuota) es única; (2) el número de cuota es al menos 1; (3) el monto debe ser mayor que 0; (4) una cuota pagada exige fecha de pago, medio de pago y usuario que la registró. Triggers: trg\_\allowbreak{}egcuota\_\allowbreak{}valida: Las cuotas se agregan solo con el egreso en borrador; su importe y vencimiento no cambian al confirmar; solo se paga una cuota de un egreso pendiente y una cuota pagada no se modifica.
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+\begin{longtable}{
+	@{}
+	>{\RaggedRight\arraybackslash}p{0.16\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.13\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.07\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.26\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.27\textwidth}
+	@{}
+}
+\caption{Diccionario de datos de la tabla detalle\_\allowbreak{}egreso}
+\label{tab:dd_detalle_egreso} \\
+
+\hline
+\textbf{Nombre de la tabla} & \multicolumn{4}{l}{detalle\_\allowbreak{}egreso} \\ \hline
+\textbf{Descripción} & \multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.73\textwidth+6\tabcolsep\relax}}{Detalle opcional de un egreso (líneas con cantidad y precio). Si existe, suma el total del egreso.} \\ \hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endfirsthead
+
+\multicolumn{5}{c}{
+	\tablename\ \thetable\ (continuación)
+} \\[0.3em]
+\hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{5}{r}{Continúa en la siguiente página}
+\endfoot
+
+\hline
+\endlastfoot
+
+id\_\allowbreak{}detalle\_\allowbreak{}egreso & Numérico & PK & Identificador de la línea del detalle. & Autoincremental (generado). \\ \hline
+id\_\allowbreak{}empresa & Numérico & FK & Prestadora a la que pertenece el registro (aislamiento por empresa, RNF-06). & NOT NULL. Parte de una clave foránea compuesta. \\ \hline
+id\_\allowbreak{}egreso & Numérico & FK & Egreso al que pertenece la línea. & NOT NULL. Referencia a egreso. \\ \hline
+descripcion & Varchar(150) &  & Descripción de la línea. & NOT NULL. \\ \hline
+cantidad & Numérico(14,3) &  & Cantidad. & NOT NULL. \\ \hline
+precio\_\allowbreak{}unitario\_\allowbreak{}gs & Numérico(12,2) &  & Precio unitario, en guaraníes. & NOT NULL. \\ \hline
+subtotal\_\allowbreak{}gs & Numérico(14,0) &  & Subtotal de la línea: cantidad por precio unitario, redondeado a 0 decimales. & NOT NULL. \\ \hline
+\end{longtable}
+\begin{flushleft}
+	\textit{Nota.} Reglas de la tabla: (1) la cantidad debe ser mayor que 0; (2) el precio unitario no puede ser negativo; (3) el subtotal es la cantidad por el precio unitario, redondeado a 0 decimales. Triggers: trg\_\allowbreak{}detegreso\_\allowbreak{}valida: El detalle solo se modifica mientras el egreso está en borrador.
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+% ===== 4.1.1.13 Vistas, funciones, procedimientos y triggers =====
 \begin{longtable}{
 	@{}
 	>{\RaggedRight\arraybackslash}p{0.16\textwidth}
@@ -2322,13 +3365,136 @@ recibida & Varchar(1) &  & S si al menos un canal está confirmado; N en caso co
 
 \begin{longtable}{
 	@{}
+	>{\RaggedRight\arraybackslash}p{0.16\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.13\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.07\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.26\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.27\textwidth}
+	@{}
+}
+\caption{Diccionario de datos de la vista v\_\allowbreak{}nodo\_\allowbreak{}seguimiento}
+\label{tab:dd_v_nodo_seguimiento} \\
+
+\hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endfirsthead
+
+\multicolumn{5}{c}{
+	\tablename\ \thetable\ (continuación)
+} \\[0.3em]
+\hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{5}{r}{Continúa en la siguiente página}
+\endfoot
+
+\hline
+\endlastfoot
+
+id\_\allowbreak{}nodo & Numérico &  & Identificador del nodo. &  \\ \hline
+id\_\allowbreak{}empresa & Numérico &  & Prestadora a la que pertenece el nodo. &  \\ \hline
+id\_\allowbreak{}conexion & Numérico &  & Conexión donde está instalado el nodo. &  \\ \hline
+codigo & Varchar(30) &  & Código del nodo. &  \\ \hline
+estado\_\allowbreak{}nodo & Varchar(10) &  & Estado del nodo. &  \\ \hline
+ultima\_\allowbreak{}medicion & Fecha y hora &  & Fecha y hora de la última medición del nodo. &  \\ \hline
+ultima\_\allowbreak{}recepcion & Fecha y hora &  & Fecha y hora en que la plataforma recibió la última lectura. &  \\ \hline
+minutos\_\allowbreak{}sin\_\allowbreak{}datos & Numérico &  & Minutos transcurridos desde la última recepción. & Columna calculada. \\ \hline
+litros\_\allowbreak{}acumulados & Numérico(14,3) &  & Litros acumulados de la última lectura. &  \\ \hline
+estado\_\allowbreak{}valvula & Varchar(11) &  & Estado de la válvula en la última lectura. &  \\ \hline
+rssi\_\allowbreak{}dbm & Numérico(5) &  & Señal de la última lectura, en dBm. &  \\ \hline
+snr\_\allowbreak{}db & Numérico(5,2) &  & Relación señal-ruido de la última lectura, en dB. &  \\ \hline
+bateria\_\allowbreak{}mv & Numérico(5) &  & Batería de la última lectura, en milivoltios. &  \\ \hline
+version\_\allowbreak{}firmware & Varchar(20) &  & Firmware informado en la última lectura. &  \\ \hline
+alertas\_\allowbreak{}abiertas & Numérico &  & Cantidad de alertas del nodo que no están resueltas. & Columna calculada. \\ \hline
+ultima\_\allowbreak{}orden\_\allowbreak{}tipo & Varchar(6) &  & Tipo de la última orden enviada al nodo. &  \\ \hline
+ultima\_\allowbreak{}orden\_\allowbreak{}estado & Varchar(10) &  & Estado de la última orden. &  \\ \hline
+ultima\_\allowbreak{}orden\_\allowbreak{}fecha & Fecha y hora &  & Fecha y hora de creación de la última orden. &  \\ \hline
+\end{longtable}
+\begin{flushleft}
+	\textit{Nota.} Una fila por nodo con su última lectura, la última orden enviada y las alertas abiertas. Permite saber de un vistazo si un nodo está reportando, con qué señal y batería, y si su válvula obedeció la última orden.
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+\begin{longtable}{
+	@{}
+	>{\RaggedRight\arraybackslash}p{0.16\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.13\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.07\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.26\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.27\textwidth}
+	@{}
+}
+\caption{Diccionario de datos de la vista v\_\allowbreak{}auditoria}
+\label{tab:dd_v_auditoria} \\
+
+\hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endfirsthead
+
+\multicolumn{5}{c}{
+	\tablename\ \thetable\ (continuación)
+} \\[0.3em]
+\hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{5}{r}{Continúa en la siguiente página}
+\endfoot
+
+\hline
+\endlastfoot
+
+id\_\allowbreak{}auditoria & Numérico &  & Identificador del registro de auditoría. &  \\ \hline
+id\_\allowbreak{}empresa & Numérico &  & Prestadora a la que pertenece el registro. &  \\ \hline
+fecha\_\allowbreak{}hora & Fecha y hora &  & Fecha y hora del cambio. &  \\ \hline
+id\_\allowbreak{}usuario & Numérico &  & Usuario que hizo el cambio. &  \\ \hline
+usuario & Varchar(60) &  & Nombre de acceso del usuario que hizo el cambio. &  \\ \hline
+accion & Varchar(40) &  & INSERT, UPDATE o DELETE. &  \\ \hline
+entidad & Varchar(60) &  & Tabla cuyo registro cambió. &  \\ \hline
+id\_\allowbreak{}registro & Varchar(60) &  & Clave del registro que cambió. &  \\ \hline
+columna & Varchar(4000) &  & Columna que cambió (o el aviso de alta o baja del registro). &  \\ \hline
+valor\_\allowbreak{}anterior & Varchar(4000) &  & Valor antes del cambio. Las claves se muestran como ***. &  \\ \hline
+valor\_\allowbreak{}nuevo & Varchar(4000) &  & Valor después del cambio. Las claves se muestran como ***. &  \\ \hline
+motivo & Varchar(250) &  & Motivo del cambio, cuando la tabla lo exige. &  \\ \hline
+ip & Varchar(45) &  & Dirección de la sesión que hizo el cambio. &  \\ \hline
+\end{longtable}
+\begin{flushleft}
+	\textit{Nota.} Consulta de la auditoría de la aplicación con el nombre del usuario de cada cambio. Es la base de la pantalla del CU-024: se filtra por fecha, usuario, entidad o acción.
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+\begin{longtable}{
+	@{}
 	>{\RaggedRight\arraybackslash}p{0.20\textwidth}
 	>{\RaggedRight\arraybackslash}p{0.22\textwidth}
 	>{\RaggedRight\arraybackslash}p{0.11\textwidth}
 	>{\RaggedRight\arraybackslash}p{0.36\textwidth}
 	@{}
 }
-\caption{Funciones de la base de datos}
+\caption{Funciones y procedimientos de la base de datos}
 \label{tab:dd_funciones} \\
 
 \hline
@@ -2360,9 +3526,24 @@ recibida & Varchar(1) &  & S si al menos un canal está confirmado; N en caso co
 fn\_\allowbreak{}parametro & p\_\allowbreak{}id\_\allowbreak{}empresa, p\_\allowbreak{}codigo & NUMBER & Devuelve el valor de un parámetro para una prestadora: el que ella fijó o, si no fijó ninguno, el valor por defecto. \\ \hline
 fn\_\allowbreak{}plan\_\allowbreak{}incluye & p\_\allowbreak{}id\_\allowbreak{}empresa, p\_\allowbreak{}funcion & VARCHAR2 & Indica con S o N si el plan vigente de la prestadora incluye una función (MEDICION o DASHBOARDS). Devuelve N si no hay suscripción activa. \\ \hline
 fn\_\allowbreak{}interes\_\allowbreak{}efectivo & p\_\allowbreak{}id\_\allowbreak{}empresa & NUMBER & Devuelve el interés moratorio anual que se aplica: el menor entre el que fijó la prestadora y la tasa activa del BCP cargada en la plataforma. \\ \hline
+fn\_\allowbreak{}aplicado\_\allowbreak{}comprobante & p\_\allowbreak{}id\_\allowbreak{}comprobante & NUMBER & Suma lo que los pagos aplicaron a un comprobante (aplicaciones vigentes), incluida la parte de la tasa retributiva. \\ \hline
+fn\_\allowbreak{}saldo\_\allowbreak{}comprobante & p\_\allowbreak{}id\_\allowbreak{}comprobante & NUMBER & Devuelve lo que falta pagar de un comprobante: su total menos lo aplicado, sin bajar de cero. Devuelve vacío si el comprobante no existe. \\ \hline
+fn\_\allowbreak{}saldo\_\allowbreak{}a\_\allowbreak{}favor & p\_\allowbreak{}id\_\allowbreak{}conexion & NUMBER & Devuelve el saldo a favor de una conexión: lo pagado y confirmado que todavía no se aplicó a ningún comprobante. \\ \hline
+fn\_\allowbreak{}tasa\_\allowbreak{}retributiva & p\_\allowbreak{}id\_\allowbreak{}empresa, p\_\allowbreak{}fecha & NUMBER & Devuelve el porcentaje de la tasa retributiva que corresponde a la prestadora en una fecha, según su régimen, su tipo y su cantidad de conexiones activas. Devuelve 0 si no corresponde. \\ \hline
+fn\_\allowbreak{}plan\_\allowbreak{}al\_\allowbreak{}dia & p\_\allowbreak{}id\_\allowbreak{}plan\_\allowbreak{}pago & VARCHAR2 & Indica con S o N si un plan de pago está vigente y sin cuotas vencidas sin pagar. \\ \hline
+fn\_\allowbreak{}plan\_\allowbreak{}cubre & p\_\allowbreak{}id\_\allowbreak{}comprobante & NUMBER & Devuelve 1 si el comprobante está incluido en un plan de pago vigente y al día, y 0 en caso contrario. \\ \hline
+fn\_\allowbreak{}fecha\_\allowbreak{}limite & p\_\allowbreak{}fecha\_\allowbreak{}base, p\_\allowbreak{}dias, p\_\allowbreak{}tipo & DATE & Calcula una fecha límite sumando días HABILES (lunes a viernes, sin los feriados cargados) o CORRIDOS. Si falta el calendario de un año por el que pasa el cálculo, da el error 20062 en lugar de un plazo equivocado. \\ \hline
+fn\_\allowbreak{}aud\_\allowbreak{}num & p & VARCHAR2 & Convierte un número a texto con punto decimal, para registrarlo en la auditoría. \\ \hline
+fn\_\allowbreak{}aud\_\allowbreak{}fecha & p & VARCHAR2 & Convierte una fecha a texto (año, mes, día, hora), para registrarla en la auditoría. \\ \hline
+fn\_\allowbreak{}aud\_\allowbreak{}ts & p & VARCHAR2 & Convierte una fecha y hora a texto con milésimas, para registrarla en la auditoría. \\ \hline
+fn\_\allowbreak{}empresa\_\allowbreak{}sistema & (ninguno) & NUMBER & Devuelve la empresa de la plataforma, a cuyo nombre se auditan los datos que no pertenecen a una prestadora. \\ \hline
+fn\_\allowbreak{}empresa\_\allowbreak{}de\_\allowbreak{}usuario & p\_\allowbreak{}id\_\allowbreak{}usuario & NUMBER & Devuelve la empresa de un usuario; si no existe, la de la plataforma. \\ \hline
+fn\_\allowbreak{}actor\_\allowbreak{}auditoria & p\_\allowbreak{}id\_\allowbreak{}empresa, p\_\allowbreak{}respaldo & NUMBER & Devuelve el usuario que hizo un cambio: el que informa la sesión de la aplicación o, sin sesión, el usuario del sistema (proceso\_\allowbreak{}sistema). Si no encuentra ninguno usa el usuario de respaldo que se le indica. \\ \hline
+pr\_\allowbreak{}auditar & p\_\allowbreak{}id\_\allowbreak{}empresa, p\_\allowbreak{}entidad, p\_\allowbreak{}id\_\allowbreak{}registro, p\_\allowbreak{}accion, p\_\allowbreak{}columna, p\_\allowbreak{}anterior, p\_\allowbreak{}nuevo, p\_\allowbreak{}motivo, p\_\allowbreak{}respaldo & (procedimiento) & Registra una fila en la auditoría de la aplicación: quién, cuándo, qué tabla y registro, qué columna, valor anterior y nuevo, y motivo. La invocan los triggers de auditoría. Da el error 20068 si no puede identificar al usuario. \\ \hline
+pr\_\allowbreak{}auditar\_\allowbreak{}db & p\_\allowbreak{}evento, p\_\allowbreak{}objeto, p\_\allowbreak{}detalle & (procedimiento) & Registra una fila en la auditoría de la base de datos. La invoca el trigger de cambios de estructura. Se ejecuta en una transacción propia y nunca bloquea la sentencia auditada. \\ \hline
 \end{longtable}
 \begin{flushleft}
-	\textit{Nota.} Las funciones consultan los parámetros de cada prestadora y las funciones incluidas en su plan.
+	\textit{Nota.} Las funciones de reglas calculan saldos, saldo a favor, tasa retributiva, estado de los planes de pago y plazos en días hábiles; las de auditoría identifican quién hizo cada cambio y le dan formato. Los procedimientos registran los cambios de datos y de estructura.
 	\textit{Fuente.} Elaboración propia.
 \end{flushleft}
 
@@ -2375,7 +3556,7 @@ fn\_\allowbreak{}interes\_\allowbreak{}efectivo & p\_\allowbreak{}id\_\allowbrea
 	>{\RaggedRight\arraybackslash}p{0.34\textwidth}
 	@{}
 }
-\caption{Triggers de la base de datos}
+\caption{Triggers de reglas de la base de datos}
 \label{tab:dd_triggers} \\
 
 \hline
@@ -2414,14 +3595,111 @@ trg\_\allowbreak{}nodo\_\allowbreak{}plan & nodo & Antes de insertar & 20011 & N
 trg\_\allowbreak{}susc\_\allowbreak{}valida & suscripcion & Antes de insertar & 20012 & No se cambia a un plan sin medición si la prestadora tiene nodos activos. \\ \hline
 trg\_\allowbreak{}tarifa\_\allowbreak{}aprueba & tarifa & Antes de insertar o actualizar & 20014, 20016 & La tarifa se crea pendiente de aprobación. Para pasar a VIGENTE necesita al menos el cargo fijo y, si tiene cargo variable, un plan con medición. \\ \hline
 trg\_\allowbreak{}tarcargo\_\allowbreak{}inmutable & tarifa\_\allowbreak{}cargo & Antes de insertar, actualizar o borrar & 20015 & Los cargos de una tarifa aprobada no se modifican. \\ \hline
-trg\_\allowbreak{}evsrv\_\allowbreak{}reactiva & evento\_\allowbreak{}servicio & Antes de insertar o actualizar & 20017 & No se reactiva el servicio si la conexión tiene comprobantes con saldo pendiente. \\ \hline
+trg\_\allowbreak{}evsrv\_\allowbreak{}reactiva & evento\_\allowbreak{}servicio & Antes de insertar o actualizar & 20017 & Al ejecutar una reactivación, no se reactiva el servicio si la conexión tiene comprobantes con saldo pendiente que no estén cubiertos por un plan de pago vigente y al día. \\ \hline
+trg\_\allowbreak{}pagoaplic\_\allowbreak{}valida & pago\_\allowbreak{}aplicacion & Antes de insertar o actualizar & 20033, 20034, 20037 & Solo se aplican pagos confirmados a comprobantes no anulados, y una aplicación no se modifica: solo se revierte. \\ \hline
+trg\_\allowbreak{}pagoaplic\_\allowbreak{}tope & pago\_\allowbreak{}aplicacion & Compuesto, al insertar o actualizar & 20031, 20032, 20041 & Las aplicaciones vigentes no superan el monto del pago ni el total del comprobante, y la tasa percibida no supera la facturada. \\ \hline
+trg\_\allowbreak{}pago\_\allowbreak{}valida & pago & Antes de actualizar & 20036, 20038 & El monto de un pago confirmado no se modifica, y no se anula un pago que tiene aplicaciones vigentes: primero se revierten. \\ \hline
+trg\_\allowbreak{}comp\_\allowbreak{}pagado & comprobante & Antes de actualizar el estado & 20035 & El comprobante solo pasa a pagado cuando los pagos aplicados cubren su total. \\ \hline
+trg\_\allowbreak{}egreso\_\allowbreak{}valida & egreso & Antes de actualizar & 20020, 20021, 20022, 20023, 20024, 20025, 20026, 20029 & El egreso se confirma con sus cuotas completas: la cantidad y la suma coinciden con el egreso (y con el detalle, si existe) y no superan el máximo de cuotas del parámetro. No vuelve a un estado anterior, no cambia su monto ni sus cuotas una vez confirmado, solo pasa a pagado sin cuotas pendientes y no se anula con cuotas pagadas. \\ \hline
+trg\_\allowbreak{}egcuota\_\allowbreak{}valida & egreso\_\allowbreak{}cuota & Antes de insertar o actualizar & 20027, 20030 & Las cuotas se agregan solo con el egreso en borrador; su importe y vencimiento no cambian al confirmar; solo se paga una cuota de un egreso pendiente y una cuota pagada no se modifica. \\ \hline
+trg\_\allowbreak{}detegreso\_\allowbreak{}valida & detalle\_\allowbreak{}egreso & Antes de insertar, actualizar o borrar & 20028 & El detalle solo se modifica mientras el egreso está en borrador. \\ \hline
+trg\_\allowbreak{}tasaret\_\allowbreak{}valida & tasa\_\allowbreak{}retributiva & Antes de insertar o actualizar & 20039, 20040 & La tasa solo la carga la plataforma y no se modifica: una nueva vigencia la reemplaza. \\ \hline
+trg\_\allowbreak{}orden\_\allowbreak{}valida & orden\_\allowbreak{}nodo & Antes de insertar o actualizar & 20042, 20043, 20044, 20045 & La orden nace pendiente y solo se envía a nodos activos; su tipo corresponde al evento; no se modifica salvo su estado y su confirmación; los intentos no disminuyen y una orden cerrada no cambia de estado. \\ \hline
+trg\_\allowbreak{}evsrv\_\allowbreak{}orden & evento\_\allowbreak{}servicio & Antes de insertar o actualizar & 20046 & Un corte o una reactivación por nodo nace pendiente y solo se ejecuta cuando existe una orden confirmada por el nodo. \\ \hline
+trg\_\allowbreak{}plan\_\allowbreak{}valida & plan\_\allowbreak{}pago & Antes de insertar o actualizar & 20047, 20048, 20049, 20050, 20051, 20052 & El plan nace en borrador. Al confirmarlo, los comprobantes incluidos suman la deuda, la entrega cumple el porcentaje de la prestadora, las cuotas no superan el máximo, el interés no supera el permitido y la entrega y las cuotas coinciden con los términos; después los términos no cambian. Pasa a vigente al pagarse la entrega, a cumplido al pagarse todas las cuotas y a incumplido solo con una cuota vencida sin pagar. \\ \hline
+trg\_\allowbreak{}plancomp\_\allowbreak{}valida & plan\_\allowbreak{}pago\_\allowbreak{}comprobante & Antes de insertar o actualizar & 20054, 20055 & Los comprobantes del plan solo se modifican con el plan en borrador; no se incluye un comprobante anulado o pagado ni más saldo del que debe. \\ \hline
+trg\_\allowbreak{}plancuota\_\allowbreak{}valida & plan\_\allowbreak{}pago\_\allowbreak{}cuota & Antes de insertar o actualizar & 20055, 20056 & Las cuotas se agregan solo con el plan en borrador; su importe y vencimiento no cambian al confirmar; solo se pagan con un pago confirmado y una cuota pagada no se modifica. \\ \hline
+trg\_\allowbreak{}evsrv\_\allowbreak{}plan & evento\_\allowbreak{}servicio & Antes de insertar o actualizar & 20053 & No se corta una conexión con plan de pago vigente y al día. \\ \hline
+trg\_\allowbreak{}feriado\_\allowbreak{}valida & feriado & Antes de insertar & 20057 & El calendario de feriados solo lo carga la plataforma. \\ \hline
+trg\_\allowbreak{}intim\_\allowbreak{}valida & intimacion & Antes de insertar o actualizar & 20058, 20059, 20060 & La intimación nace emitida; su plazo no es menor al parámetro DIAS\_\allowbreak{}GRACIA\_\allowbreak{}CORTE; solo se intima una conexión con deuda sin cubrir y con la mora mínima; los datos de una intimación emitida no se modifican y una cerrada no cambia de estado. \\ \hline
+trg\_\allowbreak{}evsrv\_\allowbreak{}intimacion & evento\_\allowbreak{}servicio & Antes de insertar o actualizar & 20061 & No se corta sin una intimación notificada cuyo plazo en días hábiles, con su prórroga, esté vencido. \\ \hline
+trg\_\allowbreak{}config\_\allowbreak{}pago\_\allowbreak{}valida & config\_\allowbreak{}pago\_\allowbreak{}empresa & Antes de insertar o actualizar & 20063 & El simulador solo se configura en el ambiente de pruebas, y una configuración no cambia de empresa, proveedor ni ambiente. \\ \hline
+trg\_\allowbreak{}pedido\_\allowbreak{}pago\_\allowbreak{}valida & pedido\_\allowbreak{}pago & Antes de insertar o actualizar & 20064, 20066, 20067 & El pedido nace creado y con una configuración activa; sus datos no cambian; sigue las transiciones permitidas; se aprueba solo con un pago confirmado, por pasarela y por el mismo monto, y se revierte solo si ese pago está anulado. \\ \hline
+trg\_\allowbreak{}evpago\_\allowbreak{}inmutable & evento\_\allowbreak{}pago & Antes de actualizar o borrar & 20065 & La traza no se modifica ni se borra. \\ \hline
 trg\_\allowbreak{}parem\_\allowbreak{}valida & parametro\_\allowbreak{}empresa & Antes de insertar o actualizar & 20008 & El valor debe estar entre el mínimo y el máximo del parámetro. \\ \hline
 trg\_\allowbreak{}parem\_\allowbreak{}tope & parametro\_\allowbreak{}empresa & Compuesto, al insertar o actualizar & 20018, 20019 & La tasa activa del BCP solo se carga en la empresa plataforma, y el interés moratorio no puede superarla. \\ \hline
 trg\_\allowbreak{}audapp\_\allowbreak{}inmutable & auditoria\_\allowbreak{}aplicativo & Antes de actualizar o borrar & 20010 & La bitácora es de solo inserción: no permite modificar ni borrar. \\ \hline
 trg\_\allowbreak{}auddb\_\allowbreak{}inmutable & auditoria\_\allowbreak{}db & Antes de actualizar o borrar & 20010 & La bitácora es de solo inserción: no permite modificar ni borrar. \\ \hline
 \end{longtable}
 \begin{flushleft}
-	\textit{Nota.} Los códigos de error ORA-20001 a ORA-20019 son propios del sistema.
+	\textit{Nota.} Los triggers de reglas impiden los cambios que contradicen las reglas del negocio y devuelven el error ORA indicado.
 	\textit{Fuente.} Elaboración propia.
 \end{flushleft}
 
+\begin{longtable}{
+	@{}
+	>{\RaggedRight\arraybackslash}p{0.17\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.15\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.14\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.12\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.31\textwidth}
+	@{}
+}
+\caption{Triggers de auditoría automática}
+\label{tab:dd_triggers_auditoria} \\
+
+\hline
+\textbf{Trigger} &
+	\textbf{Tabla} &
+	\textbf{Momento} &
+	\textbf{Columnas} &
+	\textbf{Qué registra} \\
+\hline
+\endfirsthead
+
+\multicolumn{5}{c}{
+	\tablename\ \thetable\ (continuación)
+} \\[0.3em]
+\hline
+\textbf{Trigger} &
+	\textbf{Tabla} &
+	\textbf{Momento} &
+	\textbf{Columnas} &
+	\textbf{Qué registra} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{5}{r}{Continúa en la siguiente página}
+\endfoot
+
+\hline
+\endlastfoot
+
+trg\_\allowbreak{}aud\_\allowbreak{}usuario & usuario & Después de insertar, actualizar o borrar & 7 & Registra cada alta, cambio o baja en la auditoría de la aplicación (una fila por columna cambiada). La columna clave\_\allowbreak{}hash se registra como ***. \\ \hline
+trg\_\allowbreak{}aud\_\allowbreak{}usuario\_\allowbreak{}rol & usuario\_\allowbreak{}rol & Después de insertar o borrar & 3 & Registra cada alta o baja en la auditoría de la aplicación (una fila por columna cambiada). \\ \hline
+trg\_\allowbreak{}aud\_\allowbreak{}persona & persona & Después de insertar, actualizar o borrar & 9 & Registra cada alta, cambio o baja en la auditoría de la aplicación (una fila por columna cambiada). \\ \hline
+trg\_\allowbreak{}aud\_\allowbreak{}documento\_\allowbreak{}usuario & documento\_\allowbreak{}usuario & Después de insertar o actualizar & 11 & Registra cada alta o cambio en la auditoría de la aplicación (una fila por columna cambiada). \\ \hline
+trg\_\allowbreak{}aud\_\allowbreak{}tarifa & tarifa & Después de insertar o actualizar & 11 & Registra cada alta o cambio en la auditoría de la aplicación (una fila por columna cambiada). \\ \hline
+trg\_\allowbreak{}aud\_\allowbreak{}tarifa\_\allowbreak{}cargo & tarifa\_\allowbreak{}cargo & Después de insertar, actualizar o borrar & 4 & Registra cada alta, cambio o baja en la auditoría de la aplicación (una fila por columna cambiada). \\ \hline
+trg\_\allowbreak{}aud\_\allowbreak{}lectura & lectura & Después de actualizar & 1 & Registra cada corrección del consumo en la auditoría de la aplicación. \\ \hline
+trg\_\allowbreak{}aud\_\allowbreak{}pago & pago & Después de insertar, actualizar o borrar & 14 & Registra cada alta, cambio o baja en la auditoría de la aplicación (una fila por columna cambiada). \\ \hline
+trg\_\allowbreak{}aud\_\allowbreak{}pago\_\allowbreak{}aplicacion & pago\_\allowbreak{}aplicacion & Después de insertar o actualizar & 14 & Registra cada alta o cambio en la auditoría de la aplicación (una fila por columna cambiada). \\ \hline
+trg\_\allowbreak{}aud\_\allowbreak{}comprobante & comprobante & Después de actualizar o borrar & 20 & Registra cada cambio o baja en la auditoría de la aplicación (una fila por columna cambiada). \\ \hline
+trg\_\allowbreak{}aud\_\allowbreak{}evento\_\allowbreak{}servicio & evento\_\allowbreak{}servicio & Después de insertar o actualizar & 21 & Registra cada alta o cambio en la auditoría de la aplicación (una fila por columna cambiada). \\ \hline
+trg\_\allowbreak{}aud\_\allowbreak{}empresa & empresa & Después de insertar o actualizar & 11 & Registra cada alta o cambio en la auditoría de la aplicación (una fila por columna cambiada). \\ \hline
+trg\_\allowbreak{}aud\_\allowbreak{}suscripcion & suscripcion & Después de insertar o actualizar & 7 & Registra cada alta o cambio en la auditoría de la aplicación (una fila por columna cambiada). \\ \hline
+trg\_\allowbreak{}aud\_\allowbreak{}conexion & conexion & Después de insertar, actualizar o borrar & 7 & Registra cada alta, cambio o baja en la auditoría de la aplicación (una fila por columna cambiada). \\ \hline
+trg\_\allowbreak{}aud\_\allowbreak{}nodo & nodo & Después de insertar, actualizar o borrar & 9 & Registra cada alta, cambio o baja en la auditoría de la aplicación (una fila por columna cambiada). \\ \hline
+trg\_\allowbreak{}aud\_\allowbreak{}dispositivo & dispositivo & Después de insertar, actualizar o borrar & 9 & Registra cada alta, cambio o baja en la auditoría de la aplicación (una fila por columna cambiada). La columna clave\_\allowbreak{}lora se registra como ***. \\ \hline
+trg\_\allowbreak{}aud\_\allowbreak{}pasarela & pasarela & Después de insertar, actualizar o borrar & 7 & Registra cada alta, cambio o baja en la auditoría de la aplicación (una fila por columna cambiada). \\ \hline
+trg\_\allowbreak{}aud\_\allowbreak{}calibracion & calibracion & Después de insertar o actualizar & 10 & Registra cada alta o cambio en la auditoría de la aplicación (una fila por columna cambiada). \\ \hline
+trg\_\allowbreak{}aud\_\allowbreak{}orden\_\allowbreak{}nodo & orden\_\allowbreak{}nodo & Después de insertar o actualizar & 15 & Registra cada alta o cambio en la auditoría de la aplicación (una fila por columna cambiada). \\ \hline
+trg\_\allowbreak{}aud\_\allowbreak{}egreso & egreso & Después de insertar o actualizar & 15 & Registra cada alta o cambio en la auditoría de la aplicación (una fila por columna cambiada). \\ \hline
+trg\_\allowbreak{}aud\_\allowbreak{}plan\_\allowbreak{}pago & plan\_\allowbreak{}pago & Después de insertar o actualizar & 16 & Registra cada alta o cambio en la auditoría de la aplicación (una fila por columna cambiada). \\ \hline
+trg\_\allowbreak{}aud\_\allowbreak{}plan\_\allowbreak{}pago\_\allowbreak{}cuota & plan\_\allowbreak{}pago\_\allowbreak{}cuota & Después de insertar o actualizar & 11 & Registra cada alta o cambio en la auditoría de la aplicación (una fila por columna cambiada). \\ \hline
+trg\_\allowbreak{}aud\_\allowbreak{}intimacion & intimacion & Después de insertar o actualizar & 18 & Registra cada alta o cambio en la auditoría de la aplicación (una fila por columna cambiada). \\ \hline
+trg\_\allowbreak{}aud\_\allowbreak{}config\_\allowbreak{}pago\_\allowbreak{}empresa & config\_\allowbreak{}pago\_\allowbreak{}empresa & Después de insertar, actualizar o borrar & 13 & Registra cada alta, cambio o baja en la auditoría de la aplicación (una fila por columna cambiada). La columna clave\_\allowbreak{}privada\_\allowbreak{}cifrada se registra como ***. \\ \hline
+trg\_\allowbreak{}aud\_\allowbreak{}pedido\_\allowbreak{}pago & pedido\_\allowbreak{}pago & Después de insertar o actualizar & 18 & Registra cada alta o cambio en la auditoría de la aplicación (una fila por columna cambiada). \\ \hline
+trg\_\allowbreak{}aud\_\allowbreak{}plantilla\_\allowbreak{}notificacion & plantilla\_\allowbreak{}notificacion & Después de insertar o actualizar & 7 & Registra cada alta o cambio en la auditoría de la aplicación (una fila por columna cambiada). \\ \hline
+trg\_\allowbreak{}aud\_\allowbreak{}tasa\_\allowbreak{}retributiva & tasa\_\allowbreak{}retributiva & Después de insertar o actualizar & 11 & Registra cada alta o cambio en la auditoría de la aplicación (una fila por columna cambiada). \\ \hline
+trg\_\allowbreak{}aud\_\allowbreak{}feriado & feriado & Después de insertar o borrar & 5 & Registra cada alta o baja en la auditoría de la aplicación (una fila por columna cambiada). \\ \hline
+trg\_\allowbreak{}aud\_\allowbreak{}proveedor\_\allowbreak{}pago & proveedor\_\allowbreak{}pago & Después de insertar o actualizar & 6 & Registra cada alta o cambio en la auditoría de la aplicación (una fila por columna cambiada). \\ \hline
+trg\_\allowbreak{}aud\_\allowbreak{}plan\_\allowbreak{}servicio & plan\_\allowbreak{}servicio & Después de actualizar & 7 & Registra cada cambio en la auditoría de la aplicación (una fila por columna cambiada). \\ \hline
+trg\_\allowbreak{}aud\_\allowbreak{}parametro & parametro & Después de actualizar & 8 & Registra cada cambio en la auditoría de la aplicación (una fila por columna cambiada). \\ \hline
+trg\_\allowbreak{}audit\_\allowbreak{}ddl & (esquema) & Después de un cambio de estructura & -- & Registra en auditoria\_\allowbreak{}db cada create, alter y drop del esquema, con el usuario de la base y el objeto afectado. \\ \hline
+\end{longtable}
+\begin{flushleft}
+	\textit{Nota.} Cada trigger registra una fila en la auditoría de la aplicación por cada columna cambiada, con el usuario que informa la sesión de la aplicación (o el usuario del sistema si no hay sesión). Las claves se registran como ***. Estos triggers no impiden ninguna operación.
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}

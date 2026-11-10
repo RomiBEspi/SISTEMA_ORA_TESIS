@@ -2,37 +2,58 @@
 %\addcontentsline{toc}{chapter}{Modelado del Sistema}
 
 \section{Diseño de base de datos}
-En vista que el \gls{der} del proyecto contempla 40 tablas y 75 claves foráneas, se planteó dividir el diagrama general en grupos que reflejen escenarios particulares del proyecto, resultando en los siguientes grupos: 
+En vista que el \gls{der} del proyecto contempla 57 tablas y 118 claves, se planteó dividir el diagrama general en grupos que reflejen escenarios particulares del proyecto, resultando en los siguientes grupos: 
 \begin{itemize}
-	\item DER 01 - Empresas, personas, acceso y planes (figura \ref{fig:der_01}).
-	\item DER 02 - Conexiones, nodos y medición (figura \ref{fig:der_02}).
-	\item DER 03 - Tarifas, comprobantes y pagos (figura \ref{fig:der_03}).
-	\item DER 04 - Mora, corte y parámetros (figura \ref{fig:der_04}).
-	\item DER 05 - Notificaciones y auditoría (figura \ref{fig:der_05}).
+	\item DER 01 - Empresas, regímenes y planes (figura \ref{fig:der_01}).
+	\item DER 02 - Personas, usuarios, roles y documentos (figura \ref{fig:der_02}).
+	\item DER 03 - Conexiones, dispositivos, pasarelas y nodos (figura \ref{fig:der_03}).
+	\item DER 04 - Medición, órdenes y alertas del nodo (figura \ref{fig:der_04}).
+	\item DER 05 - Tarifas y tasa retributiva (figura \ref{fig:der_05}).
+	\item DER 06 - Comprobantes y pagos (figura \ref{fig:der_06}).
+	\item DER 07 - Pago online (pasarelas de pago) (figura \ref{fig:der_07}).
+	\item DER 08 - Mora, intimación y corte (figura \ref{fig:der_08}).
+	\item DER 09 - Planes de pago del moroso (figura \ref{fig:der_09}).
+	\item DER 10 - Parámetros, calendario y auditoría (figura \ref{fig:der_10}).
+	\item DER 11 - Notificaciones (figura \ref{fig:der_11}).
+	\item DER 12 - Egresos de la prestadora (figura \ref{fig:der_12}).
 \end{itemize}
-Así mismo, se aplicó un formato por colores a las tablas correspondiente a su respectivo grupo, donde las tablas grises representan a tablas de otros grupos cuya relación afecta a la/s tabla/s de color del diagrama que se este observando.
+
 
 % DER GENEERAL --------------------------------------------------------------------------------------------------------------------------------------
 \begin{figure}[H]
 	\centering
 	\caption{Diagrama Entidad-Relación del sistema.}
-	\includegraphics[width=0.90\textwidth]{Diagramas/DER/der_00_general_1.pdf}
+	\includegraphics[width=0.60\textwidth]{Diagramas/DER/der_00_general.pdf}
 	\begin{flushleft}
 		\footnotesize
 		\textit{Nota.} Se expresa el diagrama general sin sus respectivos atributos con el objetivo de entender la relación existente entre todas las tablas que componen al proyecto, viéndose de una forma simplificada para su fácil lectura.  
 		\textit{Fuente.} Elaboración propia.
 	\end{flushleft}
-	\label{fig:der_00}
+	\label{fig:der_00_general}
+\end{figure}
+
+
+% DER GENEERAL DEPENDENCIAS ---------------------------------------------------------------------------------------------------------------------------
+\begin{figure}[H]
+	\centering
+	\caption{Diagrama Entidad-Relación del sistema por grupo.}
+	\includegraphics[width=1.05\textwidth]{Diagramas/DER/der_00_mapa_de_grupos.pdf}
+	\begin{flushleft}
+		\footnotesize
+		\textit{Nota.} Este diagrama tiene como objetivo exponer de forma simple y sencilla las dependencias entre los grupos de tablas definidos para el proyecto.  
+		\textit{Fuente.} Elaboración propia.
+	\end{flushleft}
+	\label{fig:der_00_mapa}
 \end{figure}
 
 % DER 01 --------------------------------------------------------------------------------------------------------------------------------------
 \begin{figure}[H]
 	\centering
-	\caption{DER 01 - Empresas, personas, acceso y planes.}
-	\includegraphics[width=1\textwidth]{Diagramas/DER/der_01_empresas_acceso.pdf}
+	\caption{DER 01 - Empresas, regímenes y planes.}
+	\includegraphics[width=0.95\textwidth]{Diagramas/DER/der_01_empresas_planes.pdf}
 	\begin{flushleft}
 		\footnotesize
-		\textit{Nota.} .  
+		%\textit{Nota.} .  
 		\textit{Fuente.} Elaboración propia.
 	\end{flushleft}
 	\label{fig:der_01}
@@ -41,11 +62,11 @@ Así mismo, se aplicó un formato por colores a las tablas correspondiente a su 
 % DER 02 --------------------------------------------------------------------------------------------------------------------------------------
 \begin{figure}[H]
 	\centering
-	\caption{DER 02 - Conexiones, nodos y medición.}
-	\includegraphics[width=1\textwidth]{Diagramas/DER/der_02_conexion_medicion.pdf}
+	\caption{DER 02 - Personas, usuarios, roles y documentos.}
+	\includegraphics[width=0.85\textwidth]{Diagramas/DER/der_02_personas_acceso.pdf}
 	\begin{flushleft}
 		\footnotesize
-		\textit{Nota.} .  
+		%\textit{Nota.} .  
 		\textit{Fuente.} Elaboración propia.
 	\end{flushleft}
 	\label{fig:der_02}
@@ -54,11 +75,11 @@ Así mismo, se aplicó un formato por colores a las tablas correspondiente a su 
 % DER 03 --------------------------------------------------------------------------------------------------------------------------------------
 \begin{figure}[H]
 	\centering
-	\caption{DER 03 - Tarifas, comprobantes y pagos.}
-	\includegraphics[width=1\textwidth]{Diagramas/DER/der_03_tarifas_facturacion.pdf}
+	\caption{DER 03 - Conexiones, dispositivos, pasarelas y nodos.}
+	\includegraphics[width=0.70\textwidth]{Diagramas/DER/der_03_conexiones_dispositivos.pdf}
 	\begin{flushleft}
 		\footnotesize
-		\textit{Nota.} .  
+		%\textit{Nota.} .  
 		\textit{Fuente.} Elaboración propia.
 	\end{flushleft}
 	\label{fig:der_03}
@@ -67,11 +88,11 @@ Así mismo, se aplicó un formato por colores a las tablas correspondiente a su 
 % DER 04 --------------------------------------------------------------------------------------------------------------------------------------
 \begin{figure}[H]
 	\centering
-	\caption{DER 04 - Mora, corte y parámetros.}
-	\includegraphics[width=1\textwidth]{Diagramas/DER/der_04_mora_parametros.pdf}
+	\caption{DER 04 - Medición, órdenes y alertas del nodos.}
+	\includegraphics[width=0.85\textwidth]{Diagramas/DER/der_04_medicion_ordenes_alertas.pdf}
 	\begin{flushleft}
 		\footnotesize
-		\textit{Nota.} .  
+		%\textit{Nota.} .  
 		\textit{Fuente.} Elaboración propia.
 	\end{flushleft}
 	\label{fig:der_04}
@@ -80,20 +101,111 @@ Así mismo, se aplicó un formato por colores a las tablas correspondiente a su 
 % DER 05 --------------------------------------------------------------------------------------------------------------------------------------
 \begin{figure}[H]
 	\centering
-	\caption{DER 05 - Notificaciones y auditoría.}
-	\includegraphics[width=1\textwidth]{Diagramas/DER/der_05_notificaciones_auditoria.pdf}
+	\caption{DER 05 - Tarifas y tasa retributiva.}
+	\includegraphics[width=0.85\textwidth]{Diagramas/DER/der_05_tarifas_tasa.pdf}
 	\begin{flushleft}
 		\footnotesize
-		\textit{Nota.} .  
+		%\textit{Nota.} .  
 		\textit{Fuente.} Elaboración propia.
 	\end{flushleft}
 	\label{fig:der_05}
 \end{figure}
 
-	\subsection{Diccionario de datos}
-	La base de datos tiene 40 tablas, 1 vista, 3 funciones y 13 triggers. Cada tabla se describe con el nombre de sus campos, su tipo de dato, la llave (PK es clave primaria y FK clave foránea), una breve descripción y las validaciones: \texttt{NOT NULL} indica que el campo es obligatorio (un campo sin esa marca admite nulos), \texttt{UNIQUE} que no admite valores repetidos y \texttt{CHECK} que solo acepta los valores indicados. Las claves foráneas compuestas incluyen \texttt{id\_empresa} para garantizar que los registros relacionados pertenezcan a la misma prestadora.\par\vspace{0.6em}
+% DER 06 --------------------------------------------------------------------------------------------------------------------------------------
+\begin{figure}[H]
+	\centering
+	\caption{DER 06 - Comprobantes y pagos.}
+	\includegraphics[width=0.70\textwidth]{Diagramas/DER/der_06_comprobantes_pagos.pdf}
+	\begin{flushleft}
+		\footnotesize
+		%\textit{Nota.} .  
+		\textit{Fuente.} Elaboración propia.
+	\end{flushleft}
+	\label{fig:der_06}
+\end{figure}
+
+% DER 07 --------------------------------------------------------------------------------------------------------------------------------------
+\begin{figure}[H]
+	\centering
+	\caption{DER 07 - Pago online (pasarelas de pago).}
+	\includegraphics[width=1\textwidth]{Diagramas/DER/der_07_pago_online.pdf}
+	\begin{flushleft}
+		\footnotesize
+		%\textit{Nota.} .  
+		\textit{Fuente.} Elaboración propia.
+	\end{flushleft}
+	\label{fig:der_07}
+\end{figure}	
+
+% DER 08 --------------------------------------------------------------------------------------------------------------------------------------
+\begin{figure}[H]
+	\centering
+	\caption{DER 08 - Mora, intimación y corte.}
+	\includegraphics[width=0.85\textwidth]{Diagramas/DER/der_08_mora_intimacion_corte.pdf}
+	\begin{flushleft}
+		\footnotesize
+		%\textit{Nota.} .  
+		\textit{Fuente.} Elaboración propia.
+	\end{flushleft}
+	\label{fig:der_08}
+\end{figure}
+
+% DER 09 --------------------------------------------------------------------------------------------------------------------------------------
+\begin{figure}[H]
+	\centering
+	\caption{DER 09 - Planes de pago del moroso.}
+	\includegraphics[width=0.85\textwidth]{Diagramas/DER/der_09_planes_de_pago.pdf}
+	\begin{flushleft}
+		\footnotesize
+		%\textit{Nota.} .  
+		\textit{Fuente.} Elaboración propia.
+	\end{flushleft}
+	\label{fig:der_09}
+\end{figure}
+
+% DER 10 --------------------------------------------------------------------------------------------------------------------------------------
+\begin{figure}[H]
+	\centering
+	\caption{DER 10 - Parámetros, calendario y auditoría.}
+	\includegraphics[width=0.85\textwidth]{Diagramas/DER/der_10_parametros_calendario_auditoria.pdf}
+	\begin{flushleft}
+		\footnotesize
+		%\textit{Nota.} .  
+		\textit{Fuente.} Elaboración propia.
+	\end{flushleft}
+	\label{fig:der_10}
+\end{figure}
+
+% DER 11 --------------------------------------------------------------------------------------------------------------------------------------
+\begin{figure}[H]
+	\centering
+	\caption{DER 11 - Notificaciones.}
+	\includegraphics[width=0.85\textwidth]{Diagramas/DER/der_11_notificaciones.pdf}
+	\begin{flushleft}
+		\footnotesize
+		%\textit{Nota.} .  
+		\textit{Fuente.} Elaboración propia.
+	\end{flushleft}
+	\label{fig:der_11}
+\end{figure}
+
+% DER 12 --------------------------------------------------------------------------------------------------------------------------------------
+\begin{figure}[H]
+	\centering
+	\caption{DER 12 - Egresos de la prestadora.}
+	\includegraphics[width=0.85\textwidth]{Diagramas/DER/der_12_egresos.pdf}
+	\begin{flushleft}
+		\footnotesize
+		%\textit{Nota.} .  
+		\textit{Fuente.} Elaboración propia.
+	\end{flushleft}
+	\label{fig:der_12}
+\end{figure}
 	
-	% ===== 4.1.1.1 Empresas, personas, acceso y planes =====
+	\subsection{Diccionario de datos}
+	La base de datos tiene 57 tablas, 3 vista, 16 funciones y 65 triggers. Cada tabla se describe con el nombre de sus campos, su tipo de dato, la llave (PK es clave primaria y FK clave foránea), una breve descripción y las validaciones: \texttt{NOT NULL} indica que el campo es obligatorio (un campo sin esa marca admite nulos), \texttt{UNIQUE} que no admite valores repetidos y \texttt{CHECK} que solo acepta los valores indicados. Las claves foráneas compuestas incluyen \texttt{id\_empresa} para garantizar que los registros relacionados pertenezcan a la misma prestadora.\par\vspace{0.6em}
+	
+	% se adjunta como doc externo porque es muy grande para manejarlo en este .tex (va en anidacion)
 	\input{Capitulos/08_modelado_del_sistema_diccionario_datos_tablas}
 
 \section{Diseño UML}

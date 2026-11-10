@@ -1,0 +1,72 @@
+@startuml der_08_mora_intimacion_corte
+title DER 08 - Mora, intimación y corte
+left to right direction
+skinparam linetype ortho
+skinparam shadowing false
+skinparam dpi 130
+skinparam nodesep 40
+skinparam ranksep 60
+
+entity EVENTO_SERVICIO {
+  +ID_EVENTO : PK
+  ID_EMPRESA : FK
+  ID_CONEXION : FK
+  ID_COMPROBANTE : FK
+  ID_NODO : FK
+  ID_USUARIO : FK
+  TIPO
+  ESTADO
+  MEDIO
+  DIAS_MORA
+  INTENTOS
+  FECHA_EVENTO
+  FECHA_PROGRAMADA
+  FECHA_EJECUCION
+  MOTIVO_ANULACION
+  ID_USUARIO_ANULACION : FK
+  FECHA_ANULACION
+  DETALLE
+  FECHA_NOTIF_ERSSAN
+  CONSTANCIA_ERSSAN
+  FECHA_SOLICITUD
+}
+
+entity INTIMACION {
+  +ID_INTIMACION : PK
+  ID_EMPRESA : FK
+  ID_CONEXION : FK
+  ID_USUARIO : FK
+  MEDIO
+  NUMERO_CONSTANCIA
+  DEUDA_ACUMULADA_GS
+  RECARGOS_GS
+  COSTO_DESCONEXION_GS
+  COSTO_RECONEXION_GS
+  PLAZO_DIAS
+  PLAZO_TIPO
+  FECHA_EMISION
+  FECHA_NOTIFICACION
+  FECHA_RECEPCION
+  FECHA_PRORROGA
+  ESTADO
+  MOTIVO_CIERRE
+  FECHA_CREACION
+}
+
+entity CONEXION #E0E0E0
+entity COMPROBANTE #E0E0E0
+entity NODO #E0E0E0
+entity ORDEN_NODO #E0E0E0
+
+COMPROBANTE ||--o{ EVENTO_SERVICIO
+CONEXION ||--o{ EVENTO_SERVICIO
+CONEXION ||--o{ INTIMACION
+EVENTO_SERVICIO |o--o{ ORDEN_NODO
+NODO |o--o{ EVENTO_SERVICIO
+
+legend bottom
+  PK = clave primaria, FK = clave foránea. Las tablas en gris pertenecen a otro grupo.
+  ID_EMPRESA (FK a EMPRESA) e ID_USUARIO (FK a USUARIO) figuran como columnas FK y no se dibujan
+  como líneas para no saturar el diagrama (ver RELACIONES.md).
+endlegend
+@enduml

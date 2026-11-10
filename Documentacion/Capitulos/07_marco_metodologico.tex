@@ -400,84 +400,80 @@ Para abordar la investigación es necesario utilizar técnicas de procesamiento 
 	\subsection{Requerimientos funcionales}
 		\subsubsection{Gestión de usuarios}
 		\begin{itemize}
-			\item RF-01: El sistema debe permitir registrar usuarios del sistema.
+			\item RF-01: El sistema debe permitir registrar usuarios del sistema vinculados a una persona, por solicitud de la propia persona o por alta administrativa.
 			\item RF-02: El sistema debe permitir autenticación mediante usuario y contraseña.
-			\item RF-03: El sistema debe permitir asignar roles de acceso a los usuarios.
-			\item RF-04: El sistema debe permitir modificar los datos de los usuarios.
-			\item RF-05: El sistema debe permitir desactivar usuarios del sistema.
-			\item RF-06: El sistema debe permitir asociar usuarios a medidores.
+			\item RF-03: El sistema debe permitir asignar roles de acceso a los usuarios sin duplicar el registro de la persona.
+			\item RF-04: El sistema debe permitir modificar los datos de los usuarios y desactivarlos.
+			\item RF-05: El sistema debe permitir aprobar o rechazar las solicitudes de cuenta de usuario, previa verificación de la documentación presentada.
 		\end{itemize}
-		
+	
 		\subsubsection{Gestión de personas}
 		\begin{itemize}
-			\item RF-07: El sistema debe permitir registrar personas en una tabla centralizada.
-			\item RF-08: El sistema debe permitir asignar un usuario a una persona.
-			\item RF-09: El sistema debe permitir actualizar los datos de las personas.
-			\item RF-10: El sistema debe permitir consultar la lista de personas registradas.
-			\item RF-11: El sistema debe permitir cambiar el rol de una persona sin duplicar su registro.
+			\item RF-06: El sistema debe permitir registrar, actualizar y consultar personas en una tabla centralizada, sin duplicar sus registros.
+		\end{itemize}
+		
+		\subsubsection{Gestión de conexiones y nodos}
+		\begin{itemize}
+			\item RF-07: El sistema debe permitir registrar las conexiones de una persona, emitiendo el cargo de conexión de las nuevas y activándolas al confirmarse su pago; las conexiones existentes se cargan como activas sin ese cargo.
+			\item RF-08: El sistema debe permitir registrar los nodos de cada conexión, sus dispositivos y las pasarelas locales, conservando el historial de cambios de componentes y la calibración de cada caudalímetro.
 		\end{itemize}
 		
 		\subsubsection{Monitoreo de consumo de agua}
 		\begin{itemize}
-			\item RF-12: El sistema debe permitir recepcionar datos de consumo.
-			\item RF-13: El sistema debe permitir almacenar los datos de consumo.
-			\item RF-14: El sistema debe permitir visualizar los datos de consumo por usuario.
-			\item RF-15: El sistema debe permitir actualizar el consumo por fecha de consumo.
-			\item RF-16: El sistema debe monitorear el estado de los nodos y generar alertas ante anomalías.
+			\item RF-09: El sistema debe permitir recepcionar y almacenar los datos de consumo enviados por los nodos.
+			\item RF-10: El sistema debe permitir visualizar los datos de consumo por conexión.
+			\item RF-11: El sistema debe permitir corregir el consumo por fecha de consumo, con motivo y sin perder el valor original.
+			\item RF-12: El sistema debe monitorear el estado de los nodos y generar alertas ante anomalías.
 		\end{itemize}
 		
 		\subsubsection{Comprobante Digital}
 		\begin{itemize}
-			\item RF-17: El sistema debe permitir gestionar la tarifa vigente y conservar el histórico de tarifas.
-			\item RF-18: El sistema debe calcular automáticamente el consumo en base a la tarifa estipulada.
-			\item RF-19: El sistema debe generar automáticamente el comprobante pendiente de pago mensual para cada usuario.
-			\item RF-20: El sistema debe permitir consultar el histórico de comprobantes a cada usuario.
+			\item RF-13: El sistema debe permitir gestionar la tarifa por cargos (fijo, variable y de conexión), con el consumo base incluido en el cargo fijo, conservando el histórico de tarifas; la tarifa rige desde su aprobación por el ERSSAN.
+			\item RF-14: El sistema debe generar automáticamente el comprobante mensual de cada conexión, calculando el importe con la tarifa vigente y discriminando la tasa retributiva cuando corresponda.
+			\item RF-15: El sistema debe permitir consultar el histórico de comprobantes a cada usuario.
 		\end{itemize}
 		
 		\subsubsection{Gestión de pagos}
 		\begin{itemize}
-			\item RF-21: El sistema debe integrarse con una pasarela de pagos.
-			\item RF-22: El sistema debe registrar los pagos hechos, un pago puede aplicarse a uno o varios comprobantes de una conexión, y el excedente queda como saldo a favor y se aplica automáticamente al siguiente comprobante emitido.
-			\item RF-23: El sistema debe permitir consultar el histórico de pagos pudiéndose reversar un pago confirmado y reabrir los comprobantes afectados.
+			\item RF-16: El sistema debe integrarse con la pasarela de pagos que configure cada prestadora, para que el usuario pague en línea sus comprobantes.
+			\item RF-17: El sistema debe registrar los pagos hechos, por pasarela o en efectivo; un pago puede aplicarse a uno o varios comprobantes de una conexión, y el excedente queda como saldo a favor y se aplica automáticamente al siguiente comprobante emitido.
+			\item RF-18: El sistema debe permitir conciliar los pagos recibidos que no corresponden a ningún comprobante.
+			\item RF-19: El sistema debe permitir consultar el histórico de pagos pudiéndose reversar un pago confirmado y reabrir los comprobantes afectados.
+			\item RF-20: El sistema debe permitir acordar con el usuario moroso un plan de pago con entrega inicial y cuotas, que impide el corte mientras se cumpla.
 		\end{itemize}
 		
 		\subsubsection{Corte automático del servicio}
 		\begin{itemize}
-			\item RF-24: El sistema debe calcular los plazos de mora.
-			\item RF-25: El sistema debe activar el corte en base a los plazos de mora.
-			\item RF-26: El sistema debe permitir reactivar el servicio tras la detección de pago de deuda.
+			\item RF-21: El sistema debe calcular los plazos de mora y, cuando la prestadora lo defina, el interés moratorio y los gastos de cobro dentro de los límites legales.
+			\item RF-22: El sistema debe activar el corte en base a los plazos de mora, previa intimación notificada al usuario y vencido su plazo en días hábiles, avisando al ERSSAN; el corte lo ejecuta el nodo (plan Estándar) o el administrador (plan Básico) y puede anularse antes de ejecutarse.
+			\item RF-23: El sistema debe permitir reactivar el servicio tras la detección del pago de la deuda o de su novación mediante un plan de pago.
 		\end{itemize}
 		
 		\subsubsection{Notificaciones}
 		\begin{itemize}
-			\item RF-27: El sistema debe notificar los pagos hechos a los usuarios.
-			\item RF-28: El sistema debe notificar las deudas acumuladas a los usuarios.
-			\item RF-29: El sistema debe notificar el corte de suministro por impago a los usuarios.
-			\item RF-30: El sistema debe notificar la activación del servicio tras pago.
+			\item RF-24: El sistema debe notificar a los usuarios, por correo, SMS y WhatsApp, los pagos hechos, las deudas acumuladas, el aviso previo y el corte del servicio, su reactivación tras el pago y la decisión sobre su solicitud de cuenta.
 		\end{itemize}
 		
 		\subsubsection{Gestión de empresas}
 		\begin{itemize}
-			\item RF-31: El sistema debe permitir registrar prestadoras con datos aislados por identificador de empresa.
-			\item RF-32: El sistema debe permitir inactivar prestadoras que ya no utilicen el servicio.
-			\item RF-33: El sistema debe permitir reactivar prestadoras que vuelvan a utilizar el servicio.
-			\item RF-34: El sistema debe permitir auditar registros de las diferentes empresas activas e inactivas.
+			\item RF-25: El sistema debe permitir registrar prestadoras con datos aislados por identificador de empresa, e inactivarlas o reactivarlas.
+			\item RF-26: El sistema debe permitir asignar a cada prestadora un plan de servicio (Básico o Estándar), conservando el historial de suscripciones.
+			\item RF-27: El sistema debe permitir gestionar los datos de referencia de la plataforma: tasa retributiva del ERSSAN, tasa activa del BCP, calendario de feriados y proveedores de pago.
+			\item RF-28: El sistema debe permitir configurar los parámetros de cobro de cada prestadora (plazo de pago, plazos de mora y de gracia, interés, gastos de cobro y plan de pago) dentro de los límites legales.
+			\item RF-29: El sistema debe registrar automáticamente la auditoría de los cambios en los datos y permitir consultarla, incluida la de los registros de las empresas activas e inactivas.
 		\end{itemize}
 		
 		\subsubsection{Gestión de egresos}
 		\begin{itemize}
-			\item RF-35: El sistema debe permitir registrar los egresos de la prestadora (alta, modificación y anulación), con categoría, beneficiario y comprobante del proveedor.
-			\item RF-36: El sistema debe permitir registrar un egreso en cuotas con su vencimiento, y el pago de cada cuota.
-			\item RF-37: El sistema debe permitir consultar los egresos pagados y por vencer, y el balance de ingresos y egresos.
+			\item RF-30: El sistema debe permitir registrar los egresos de la prestadora (alta, modificación y anulación), con categoría, beneficiario y comprobante del proveedor, en una o varias cuotas con su vencimiento, y el pago de cada cuota.
+			\item RF-31: El sistema debe permitir consultar los egresos pagados y por vencer, y el balance de ingresos y egresos.
 		\end{itemize}
-
-		\subsubsection{Gestión de tasa tributaria}
+		
+		\subsubsection{Reportes}
 		\begin{itemize}
-			\item RF-38: El sistema debe permitir definir en la tarifa el consumo base incluido en el cargo fijo.
-			\item RF-39: El sistema debe permitir gestionar la tasa retributiva del ERSSAN por régimen y tipo de prestadora, con vigencia.
-			\item RF-40: El sistema debe permitir discriminar la tasa retributiva en el comprobante.
+			\item RF-32: El sistema debe permitir generar reportes administrativos filtrables de usuarios, consumo, comprobantes, pagos, mora y cortes, para la gestión de la prestadora y los informes al ERSSAN.
 		\end{itemize}
-
+	
 	\subsection{Requerimientos no funcionales}
 		\subsubsection{Rendimiento}
 		\begin{itemize}
@@ -617,9 +613,27 @@ El cronograma se presenta en tres partes para facilitar la lectura de las tareas
 En la figura \ref{fig:cronograma03} se puede observar una línea vertical roja que representa la semana en la que se encuentra el proyecto en relación a la fecha actual.
 
 \section{Presupuesto}
+% [Presupuesto detallado de Hardware, Software (costo de horas de desarrollo / investigación), Gastos Administrativos, Recursos Humanos, etc.]
 
+Una vez abordados los puntos referentes al problema, los antecedentes y planteamientos que definen al presente proyecto, a continuación se estipulan las bases presupuestarias que justifican el prototipo del mismo y permiten estipular la viabilidad del proyecto con miras a futuras inversiones. 
 
+	\subsubsection{Gastos administrativos}
+	
+	
+	\subsubsection{Recursos Humanos}
+	
+	 
+	\subsubsection{Hardware}
+
+El proyecto se planteó en dos casos particulares en los que se plantea el uso del set de Oracle Databases en sus versiones Free y Pago	
+	
+	\subsubsection{Software}
+
+	
+	
 \section{Modelo de negocios y lógica operativa}
+% [Describe el modelo de negocio (clientes/usuarios, procesos, reglas, flujo de valor) y cómo el sistema lo soporta] 
+
 Se expresa según Lean Canvas, la cual es una forma de presentar el modelo de negocios en una sola página y de forma práctica, rápida y fácil, permitiendo identificar rápidamente los problemas del proyecto, destacar la propuesta de valor y medir métricas clave para el mismo.
 
 

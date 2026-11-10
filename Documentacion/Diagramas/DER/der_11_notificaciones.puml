@@ -1,0 +1,67 @@
+@startuml der_11_notificaciones
+title DER 11 - Notificaciones
+left to right direction
+skinparam linetype ortho
+skinparam shadowing false
+skinparam dpi 130
+skinparam nodesep 40
+skinparam ranksep 60
+
+entity TIPO_NOTIFICACION {
+  +ID_TIPO_NOTIFICACION : PK
+  CODIGO
+  NOMBRE
+  ESTADO
+}
+
+entity PLANTILLA_NOTIFICACION {
+  +ID_PLANTILLA : PK
+  ID_EMPRESA : FK
+  ID_TIPO_NOTIFICACION : FK
+  CANAL
+  ASUNTO
+  CUERPO
+  ESTADO
+  FECHA_MODIFICACION
+}
+
+entity NOTIFICACION {
+  +ID_NOTIFICACION : PK
+  ID_EMPRESA : FK
+  ID_PERSONA : FK
+  ID_TIPO_NOTIFICACION : FK
+  ID_USUARIO : FK
+  ENTIDAD_ORIGEN
+  ID_ORIGEN
+  FECHA_CREACION
+}
+
+entity NOTIFICACION_ENVIO {
+  +ID_ENVIO : PK
+  ID_EMPRESA : FK
+  ID_NOTIFICACION : FK
+  CANAL
+  DESTINO
+  MENSAJE
+  ESTADO
+  INTENTOS
+  ID_PROVEEDOR
+  ERROR
+  FECHA_CREACION
+  FECHA_ENVIO
+  FECHA_ENTREGA
+}
+
+entity PERSONA #E0E0E0
+
+NOTIFICACION ||--o{ NOTIFICACION_ENVIO
+PERSONA ||--o{ NOTIFICACION
+TIPO_NOTIFICACION ||--o{ NOTIFICACION
+TIPO_NOTIFICACION ||--o{ PLANTILLA_NOTIFICACION
+
+legend bottom
+  PK = clave primaria, FK = clave foránea. Las tablas en gris pertenecen a otro grupo.
+  ID_EMPRESA (FK a EMPRESA) e ID_USUARIO (FK a USUARIO) figuran como columnas FK y no se dibujan
+  como líneas para no saturar el diagrama (ver RELACIONES.md).
+endlegend
+@enduml

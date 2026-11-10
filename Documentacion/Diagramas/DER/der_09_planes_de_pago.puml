@@ -1,0 +1,70 @@
+@startuml der_09_planes_de_pago
+title DER 09 - Planes de pago del moroso
+left to right direction
+skinparam linetype ortho
+skinparam shadowing false
+skinparam dpi 130
+skinparam nodesep 40
+skinparam ranksep 60
+
+entity PLAN_PAGO {
+  +ID_PLAN_PAGO : PK
+  ID_EMPRESA : FK
+  ID_CONEXION : FK
+  ID_USUARIO : FK
+  DEUDA_TOTAL_GS
+  ENTREGA_PCT
+  ENTREGA_GS
+  SALDO_FINANCIADO_GS
+  CANTIDAD_CUOTAS
+  INTERES_ANUAL_PCT
+  ESTADO
+  FECHA_CREACION
+  FECHA_CONFIRMACION
+  FECHA_INICIO
+  FECHA_CIERRE
+  MOTIVO_CIERRE
+  ID_USUARIO_CIERRE : FK
+}
+
+entity PLAN_PAGO_COMPROBANTE {
+  +ID_PLAN_PAGO : PK, FK
+  +ID_COMPROBANTE : PK, FK
+  ID_EMPRESA : FK
+  ID_CONEXION : FK
+  SALDO_INCLUIDO_GS
+  PLAN_ACTIVO
+}
+
+entity PLAN_PAGO_CUOTA {
+  +ID_CUOTA_PLAN : PK
+  ID_EMPRESA : FK
+  ID_CONEXION : FK
+  ID_PLAN_PAGO : FK
+  NRO_CUOTA
+  TIPO
+  FECHA_VENCIMIENTO
+  MONTO_GS
+  ESTADO
+  FECHA_PAGO
+  ID_PAGO : FK
+}
+
+entity CONEXION #E0E0E0
+entity COMPROBANTE #E0E0E0
+entity PAGO #E0E0E0
+
+COMPROBANTE ||--o{ PLAN_PAGO_COMPROBANTE
+CONEXION ||--o{ PLAN_PAGO
+CONEXION ||--o{ PLAN_PAGO_COMPROBANTE
+CONEXION ||--o{ PLAN_PAGO_CUOTA
+PAGO |o--o{ PLAN_PAGO_CUOTA
+PLAN_PAGO ||--o{ PLAN_PAGO_COMPROBANTE
+PLAN_PAGO ||--o{ PLAN_PAGO_CUOTA
+
+legend bottom
+  PK = clave primaria, FK = clave foránea. Las tablas en gris pertenecen a otro grupo.
+  ID_EMPRESA (FK a EMPRESA) e ID_USUARIO (FK a USUARIO) figuran como columnas FK y no se dibujan
+  como líneas para no saturar el diagrama (ver RELACIONES.md).
+endlegend
+@enduml

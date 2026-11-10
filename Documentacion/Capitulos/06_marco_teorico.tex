@@ -418,7 +418,7 @@ Con los criterios definidos es posible establecer los principales riesgos que en
 	R01 &
 	Corte indebido del suministro por dato erróneo o falla en la lógica de mora &
 	3 & 5 & 15 (Alto) &
-	Plazo de gracia, notificación previa al usuario (RF-28, RF-29), registro de eventos, reactivación inmediata al detectar el pago (RF-26) y anulación manual por el administrador &
+	Plazo de gracia, notificación previa al usuario (RF-24), registro de eventos, reactivación inmediata al detectar el pago (RF-23) y anulación manual por el administrador &
 	3 \\ \hline
 	
 	R02 &
@@ -623,13 +623,13 @@ Las decisiones tecnológicas del proyecto se tomaron con una matriz de decisión
 	Decisión: se selecciona la Raspberry Pi 5 como centro local.
 	
 	\subsection{Decisión operativa: regla para el corte del servicio}
-	Además de las decisiones tecnológicas, el sistema aplica una regla para decidir cuándo se suspende el suministro, alineada con los RF-24 a RF-26 y RF-28 a RF-30: 
+	Además de las decisiones tecnológicas, el sistema aplica una regla para decidir cuándo se suspende el suministro, alineada con los RF-21 a RF-24: 
 	\begin{itemize}
 		\item Se genera el comprobante mensual y se fija su fecha de vencimiento.
-		\item Si no hay pago al vencimiento, el usuario pasa a estado de mora y se le notifica la deuda (RF-28).
-		\item Si la mora supera 92 días, se envía un aviso previo de corte (RF-29).
+		\item Si no hay pago al vencimiento, el usuario pasa a estado de mora y se le notifica la deuda (RF-24).
+		\item Si la mora supera 92 días, se envía un aviso previo de corte (RF-24).
 		\item Si transcurre un plazo de gracia de 10 días sin pago, el sistema ordena el cierre de la electroválvula.
-		\item Al registrarse el pago, el sistema ordena la reapertura y notifica al usuario (RF-26, RF-30).
+		\item Al registrarse el pago, el sistema ordena la reapertura y notifica al usuario (RF-23, RF-24).
 	\end{itemize}
 	
 	El administrador puede anular manualmente cualquier corte antes de ejecutarse. Esto responde a los principios de continuidad y regularidad del servicio del reglamento de la Ley N° 1614/2000 (ver 2.4.1.3).

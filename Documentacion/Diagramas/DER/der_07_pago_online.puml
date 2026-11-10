@@ -1,0 +1,90 @@
+@startuml der_07_pago_online
+title DER 07 - Pago online (pasarelas de pago)
+left to right direction
+skinparam linetype ortho
+skinparam shadowing false
+skinparam dpi 130
+skinparam nodesep 40
+skinparam ranksep 60
+
+entity PROVEEDOR_PAGO {
+  +ID_PROVEEDOR : PK
+  CODIGO
+  NOMBRE
+  VERSION_API
+  ESTADO
+  OBSERVACION
+}
+
+entity CONFIG_PAGO_EMPRESA {
+  +ID_CONFIG : PK
+  ID_EMPRESA : FK
+  ID_PROVEEDOR : FK
+  AMBIENTE
+  CLAVE_PUBLICA
+  CLAVE_PRIVADA_CIFRADA
+  URL_BASE
+  URL_CONFIRMACION
+  MINUTOS_ESPERA
+  ESTADO
+  ES_PRINCIPAL
+  ID_USUARIO : FK
+  OBSERVACION
+  FECHA_CREACION
+}
+
+entity PEDIDO_PAGO {
+  +ID_PEDIDO : PK
+  ID_EMPRESA : FK
+  ID_CONEXION : FK
+  ID_CONFIG : FK
+  ID_USUARIO : FK
+  MONTO_GS
+  MONEDA
+  DESCRIPCION
+  ESTADO
+  ID_EXTERNO
+  FECHA_CREACION
+  FECHA_LIMITE
+  FECHA_RESPUESTA
+  CODIGO_RESPUESTA
+  DESCRIPCION_RESPUESTA
+  CODIGO_AUTORIZACION
+  NUMERO_TICKET
+  ID_PAGO : FK
+  MOTIVO_CIERRE
+  DATOS_ADICIONALES
+}
+
+entity EVENTO_PAGO {
+  +ID_EVENTO_PAGO : PK
+  ID_EMPRESA : FK
+  ID_PEDIDO : FK
+  ID_CONFIG : FK
+  DIRECCION
+  OPERACION
+  HTTP_STATUS
+  TOKEN_VALIDO
+  CUERPO
+  RESPUESTA
+  RESULTADO
+  DETALLE
+  FECHA_EVENTO
+}
+
+entity CONEXION #E0E0E0
+entity PAGO #E0E0E0
+
+CONEXION ||--o{ PEDIDO_PAGO
+CONFIG_PAGO_EMPRESA |o--o{ EVENTO_PAGO
+CONFIG_PAGO_EMPRESA ||--o{ PEDIDO_PAGO
+PAGO |o--o| PEDIDO_PAGO
+PEDIDO_PAGO |o--o{ EVENTO_PAGO
+PROVEEDOR_PAGO ||--o{ CONFIG_PAGO_EMPRESA
+
+legend bottom
+  PK = clave primaria, FK = clave foránea. Las tablas en gris pertenecen a otro grupo.
+  ID_EMPRESA (FK a EMPRESA) e ID_USUARIO (FK a USUARIO) figuran como columnas FK y no se dibujan
+  como líneas para no saturar el diagrama (ver RELACIONES.md).
+endlegend
+@enduml

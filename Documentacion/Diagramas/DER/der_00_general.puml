@@ -1,0 +1,176 @@
+@startuml der_00_general
+title DER general - 57 tablas en 12 grupos (sin líneas hacia EMPRESA y USUARIO)
+left to right direction
+skinparam linetype ortho
+skinparam shadowing false
+skinparam dpi 130
+skinparam nodesep 20
+skinparam ranksep 40
+
+package "01 Empresas, regímenes y planes" {
+  entity TIPO_PRESTADORA
+  entity REGIMEN_PRESTACION
+  entity EMPRESA
+  entity PLAN_SERVICIO
+  entity SUSCRIPCION
+}
+
+package "02 Personas, usuarios, roles y documentos" {
+  entity PERSONA
+  entity ROL
+  entity PERMISO
+  entity ROL_PERMISO
+  entity USUARIO
+  entity USUARIO_ROL
+  entity TIPO_DOCUMENTO
+  entity DOCUMENTO_USUARIO
+}
+
+package "03 Conexiones, dispositivos, pasarelas y nodos" {
+  entity CONEXION
+  entity TIPO_DISPOSITIVO
+  entity DISPOSITIVO
+  entity PASARELA
+  entity PASARELA_DISPOSITIVO
+  entity NODO
+  entity NODO_DISPOSITIVO
+  entity CALIBRACION
+}
+
+package "04 Medición, órdenes y alertas del nodo" {
+  entity LECTURA
+  entity ORDEN_NODO
+  entity TIPO_ALERTA
+  entity ALERTA_NODO
+}
+
+package "05 Tarifas y tasa retributiva" {
+  entity TIPO_CARGO
+  entity TARIFA
+  entity TARIFA_CARGO
+  entity TASA_RETRIBUTIVA
+}
+
+package "06 Comprobantes y pagos" {
+  entity COMPROBANTE
+  entity DETALLE_COMPROBANTE
+  entity PAGO
+  entity PAGO_APLICACION
+  entity PAGO_CONCILIACION
+}
+
+package "07 Pago online (pasarelas de pago)" {
+  entity PROVEEDOR_PAGO
+  entity CONFIG_PAGO_EMPRESA
+  entity PEDIDO_PAGO
+  entity EVENTO_PAGO
+}
+
+package "08 Mora, intimación y corte" {
+  entity EVENTO_SERVICIO
+  entity INTIMACION
+}
+
+package "09 Planes de pago del moroso" {
+  entity PLAN_PAGO
+  entity PLAN_PAGO_COMPROBANTE
+  entity PLAN_PAGO_CUOTA
+}
+
+package "10 Parámetros, calendario y auditoría" {
+  entity PARAMETRO
+  entity PARAMETRO_EMPRESA
+  entity FERIADO
+  entity AUDITORIA_APLICATIVO
+  entity AUDITORIA_DB
+}
+
+package "11 Notificaciones" {
+  entity TIPO_NOTIFICACION
+  entity PLANTILLA_NOTIFICACION
+  entity NOTIFICACION
+  entity NOTIFICACION_ENVIO
+}
+
+package "12 Egresos de la prestadora" {
+  entity CATEGORIA_EGRESO
+  entity BENEFICIARIO
+  entity EGRESO
+  entity EGRESO_CUOTA
+  entity DETALLE_EGRESO
+}
+
+BENEFICIARIO ||--o{ EGRESO
+CALIBRACION |o--o{ LECTURA
+CATEGORIA_EGRESO ||--o{ EGRESO
+COMPROBANTE ||--o{ DETALLE_COMPROBANTE
+COMPROBANTE ||--o{ EVENTO_SERVICIO
+COMPROBANTE ||--o{ PAGO_APLICACION
+COMPROBANTE ||--o{ PLAN_PAGO_COMPROBANTE
+CONEXION ||--o{ COMPROBANTE
+CONEXION |o--o{ EGRESO
+CONEXION ||--o{ EVENTO_SERVICIO
+CONEXION ||--o{ INTIMACION
+CONEXION ||--o{ NODO
+CONEXION ||--o{ PAGO
+CONEXION ||--o{ PAGO_APLICACION
+CONEXION ||--o{ PEDIDO_PAGO
+CONEXION ||--o{ PLAN_PAGO
+CONEXION ||--o{ PLAN_PAGO_COMPROBANTE
+CONEXION ||--o{ PLAN_PAGO_CUOTA
+CONFIG_PAGO_EMPRESA |o--o{ EVENTO_PAGO
+CONFIG_PAGO_EMPRESA ||--o{ PEDIDO_PAGO
+DISPOSITIVO ||--o{ CALIBRACION
+DISPOSITIVO ||--o{ LECTURA
+DISPOSITIVO ||--o{ NODO_DISPOSITIVO
+DISPOSITIVO ||--o{ NODO_DISPOSITIVO
+DISPOSITIVO ||--o{ PASARELA_DISPOSITIVO
+DISPOSITIVO ||--o{ PASARELA_DISPOSITIVO
+EGRESO ||--o{ DETALLE_EGRESO
+EGRESO ||--o{ EGRESO_CUOTA
+EVENTO_SERVICIO |o--o{ ORDEN_NODO
+LECTURA |o--o{ ALERTA_NODO
+LECTURA |o--o{ ORDEN_NODO
+NODO ||--o{ ALERTA_NODO
+NODO |o--o{ EVENTO_SERVICIO
+NODO ||--o{ LECTURA
+NODO ||--o{ NODO_DISPOSITIVO
+NODO ||--o{ ORDEN_NODO
+NOTIFICACION ||--o{ NOTIFICACION_ENVIO
+PAGO ||--o{ PAGO_APLICACION
+PAGO |o--o{ PAGO_CONCILIACION
+PAGO |o--o| PEDIDO_PAGO
+PAGO |o--o{ PLAN_PAGO_CUOTA
+PARAMETRO ||--o{ PARAMETRO_EMPRESA
+PASARELA ||--o{ NODO
+PASARELA ||--o{ PASARELA_DISPOSITIVO
+PEDIDO_PAGO |o--o{ EVENTO_PAGO
+PERMISO ||--o{ ROL_PERMISO
+PERSONA ||--o{ COMPROBANTE
+PERSONA ||--o{ CONEXION
+PERSONA ||--o{ NOTIFICACION
+PERSONA ||--o| USUARIO
+PLAN_PAGO ||--o{ PLAN_PAGO_COMPROBANTE
+PLAN_PAGO ||--o{ PLAN_PAGO_CUOTA
+PLAN_SERVICIO ||--o{ SUSCRIPCION
+PROVEEDOR_PAGO ||--o{ CONFIG_PAGO_EMPRESA
+REGIMEN_PRESTACION ||--o{ EMPRESA
+REGIMEN_PRESTACION ||--o{ TASA_RETRIBUTIVA
+ROL ||--o{ ROL_PERMISO
+ROL ||--o{ USUARIO_ROL
+TARIFA ||--o{ COMPROBANTE
+TARIFA ||--o{ TARIFA_CARGO
+TIPO_ALERTA ||--o{ ALERTA_NODO
+TIPO_CARGO ||--o{ TARIFA_CARGO
+TIPO_DISPOSITIVO ||--o{ DISPOSITIVO
+TIPO_DOCUMENTO ||--o{ DOCUMENTO_USUARIO
+TIPO_NOTIFICACION ||--o{ NOTIFICACION
+TIPO_NOTIFICACION ||--o{ PLANTILLA_NOTIFICACION
+TIPO_PRESTADORA ||--o{ EMPRESA
+TIPO_PRESTADORA ||--o{ TASA_RETRIBUTIVA
+
+legend bottom
+  ID_EMPRESA (FK a EMPRESA) e ID_USUARIO (FK a USUARIO) figuran como columnas FK y no se dibujan
+  como líneas para no saturar el diagrama (ver el mapa de grupos y RELACIONES.md).
+endlegend
+@enduml

@@ -1,0 +1,47 @@
+@startuml der_00_mapa_de_grupos
+title Mapa de grupos: de qué grupo depende cada grupo (número de relaciones)
+top to bottom direction
+skinparam linetype ortho
+skinparam shadowing false
+skinparam dpi 130
+skinparam nodesep 40
+skinparam ranksep 60
+
+skinparam rectangle {
+  RoundCorner 12
+  BackgroundColor #F5F5F5
+}
+rectangle "**01 Empresas, regímenes y planes**\nTIPO_PRESTADORA, REGIMEN_PRESTACION, EMPRESA\nPLAN_SERVICIO, SUSCRIPCION" as G01
+rectangle "**02 Personas, usuarios, roles y documentos**\nPERSONA, ROL, PERMISO\nROL_PERMISO, USUARIO, USUARIO_ROL\nTIPO_DOCUMENTO, DOCUMENTO_USUARIO" as G02
+rectangle "**03 Conexiones, dispositivos, pasarelas y nodos**\nCONEXION, TIPO_DISPOSITIVO, DISPOSITIVO\nPASARELA, PASARELA_DISPOSITIVO, NODO\nNODO_DISPOSITIVO, CALIBRACION" as G03
+rectangle "**04 Medición, órdenes y alertas del nodo**\nLECTURA, ORDEN_NODO, TIPO_ALERTA\nALERTA_NODO" as G04
+rectangle "**05 Tarifas y tasa retributiva**\nTIPO_CARGO, TARIFA, TARIFA_CARGO\nTASA_RETRIBUTIVA" as G05
+rectangle "**06 Comprobantes y pagos**\nCOMPROBANTE, DETALLE_COMPROBANTE, PAGO\nPAGO_APLICACION, PAGO_CONCILIACION" as G06
+rectangle "**07 Pago online (pasarelas de pago)**\nPROVEEDOR_PAGO, CONFIG_PAGO_EMPRESA, PEDIDO_PAGO\nEVENTO_PAGO" as G07
+rectangle "**08 Mora, intimación y corte**\nEVENTO_SERVICIO, INTIMACION" as G08
+rectangle "**09 Planes de pago del moroso**\nPLAN_PAGO, PLAN_PAGO_COMPROBANTE, PLAN_PAGO_CUOTA" as G09
+rectangle "**10 Parámetros, calendario y auditoría**\nPARAMETRO, PARAMETRO_EMPRESA, FERIADO\nAUDITORIA_APLICATIVO, AUDITORIA_DB" as G10
+rectangle "**11 Notificaciones**\nTIPO_NOTIFICACION, PLANTILLA_NOTIFICACION, NOTIFICACION\nNOTIFICACION_ENVIO" as G11
+rectangle "**12 Egresos de la prestadora**\nCATEGORIA_EGRESO, BENEFICIARIO, EGRESO\nEGRESO_CUOTA, DETALLE_EGRESO" as G12
+
+G01 --> G05 : 2
+G02 --> G03 : 1
+G02 --> G06 : 1
+G02 --> G11 : 1
+G03 --> G04 : 5
+G03 --> G06 : 3
+G03 --> G07 : 1
+G03 --> G08 : 3
+G03 --> G09 : 3
+G03 --> G12 : 1
+G05 --> G06 : 1
+G06 --> G07 : 1
+G06 --> G08 : 1
+G06 --> G09 : 2
+G08 --> G04 : 1
+
+legend bottom
+  La flecha va del grupo que contiene la tabla referenciada (padre) al grupo que la referencia (hijo).
+  No se dibujan las referencias a EMPRESA (grupo 01) y USUARIO (grupo 02): casi todas las tablas las llevan.
+endlegend
+@enduml

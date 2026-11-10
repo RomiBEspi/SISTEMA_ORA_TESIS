@@ -1,0 +1,107 @@
+@startuml der_02_personas_acceso
+title DER 02 - Personas, usuarios, roles y documentos
+left to right direction
+skinparam linetype ortho
+skinparam shadowing false
+skinparam dpi 130
+skinparam nodesep 40
+skinparam ranksep 60
+
+entity PERSONA {
+  +ID_PERSONA : PK
+  ID_EMPRESA : FK
+  NOMBRE
+  APELLIDO
+  CEDULA
+  TELEFONO
+  EMAIL
+  DIRECCION
+  ESTADO
+  FECHA_CREACION
+  FECHA_MODIFICACION
+}
+
+entity ROL {
+  +ID_ROL : PK
+  NOMBRE
+  DESCRIPCION
+}
+
+entity PERMISO {
+  +ID_PERMISO : PK
+  CODIGO
+  NOMBRE
+  DESCRIPCION
+}
+
+entity ROL_PERMISO {
+  +ID_ROL : PK, FK
+  +ID_PERMISO : PK, FK
+}
+
+entity USUARIO {
+  +ID_USUARIO : PK
+  ID_EMPRESA : FK
+  ID_PERSONA : FK
+  NOMBRE_USUARIO
+  EMAIL
+  CLAVE_HASH
+  ESTADO
+  INTENTOS_FALLIDOS
+  ULTIMO_ACCESO
+  FECHA_CREACION
+  FECHA_MODIFICACION
+}
+
+entity USUARIO_ROL {
+  +ID_USUARIO : PK, FK
+  +ID_ROL : PK, FK
+  FECHA_ASIGNACION
+}
+
+entity TIPO_DOCUMENTO {
+  +ID_TIPO_DOCUMENTO : PK
+  ID_EMPRESA : FK
+  CODIGO
+  NOMBRE
+  OBLIGATORIO
+  ESTADO
+}
+
+entity DOCUMENTO_USUARIO {
+  +ID_DOCUMENTO : PK
+  ID_EMPRESA : FK
+  ID_USUARIO : FK
+  ID_TIPO_DOCUMENTO : FK
+  NOMBRE_ARCHIVO
+  TIPO_MIME
+  ARCHIVO
+  ESTADO
+  MOTIVO_RECHAZO
+  ID_USUARIO_REVISOR : FK
+  FECHA_PRESENTACION
+  FECHA_REVISION
+}
+
+entity CONEXION #E0E0E0
+entity COMPROBANTE #E0E0E0
+entity NOTIFICACION #E0E0E0
+
+PERMISO ||--o{ ROL_PERMISO
+PERSONA ||--o{ COMPROBANTE
+PERSONA ||--o{ CONEXION
+PERSONA ||--o{ NOTIFICACION
+PERSONA ||--o| USUARIO
+ROL ||--o{ ROL_PERMISO
+ROL ||--o{ USUARIO_ROL
+TIPO_DOCUMENTO ||--o{ DOCUMENTO_USUARIO
+USUARIO ||--o{ DOCUMENTO_USUARIO : ID_USUARIO
+USUARIO |o--o{ DOCUMENTO_USUARIO : ID_USUARIO_REVISOR
+USUARIO ||--o{ USUARIO_ROL
+
+legend bottom
+  PK = clave primaria, FK = clave foránea. Las tablas en gris pertenecen a otro grupo.
+  ID_EMPRESA (FK a EMPRESA) e ID_USUARIO (FK a USUARIO) figuran como columnas FK y no se dibujan
+  como líneas para no saturar el diagrama (ver RELACIONES.md).
+endlegend
+@enduml

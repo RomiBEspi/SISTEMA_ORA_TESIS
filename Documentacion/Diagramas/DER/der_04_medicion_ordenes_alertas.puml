@@ -1,0 +1,95 @@
+@startuml der_04_medicion_ordenes_alertas
+title DER 04 - Medición, órdenes y alertas del nodo
+left to right direction
+skinparam linetype ortho
+skinparam shadowing false
+skinparam dpi 130
+skinparam nodesep 40
+skinparam ranksep 60
+
+entity LECTURA {
+  +ID_LECTURA : PK
+  ID_EMPRESA : FK
+  ID_NODO : FK
+  ID_DISPOSITIVO : FK
+  ID_CALIBRACION : FK
+  CONTADOR_MENSAJE
+  LITROS_ACUMULADOS
+  CONSUMO_INTERVALO_L
+  CONSUMO_CORREGIDO_L
+  REINICIO_CONTADOR
+  ESTADO_VALVULA
+  RSSI_DBM
+  SNR_DB
+  BATERIA_MV
+  VERSION_FIRMWARE
+  FECHA_MEDICION
+  FECHA_RECEPCION
+  MOTIVO_CORRECCION
+  ID_USUARIO_CORRECCION : FK
+  FECHA_CORRECCION
+}
+
+entity ORDEN_NODO {
+  +ID_ORDEN : PK
+  ID_EMPRESA : FK
+  ID_NODO : FK
+  ID_EVENTO : FK
+  ID_USUARIO : FK
+  TIPO
+  ORIGEN
+  CONTADOR_ORDEN
+  ESTADO
+  INTENTOS
+  FECHA_CREACION
+  FECHA_ENVIO
+  FECHA_CONFIRMACION
+  ESTADO_VALVULA_CONFIRMADO
+  ID_LECTURA_CONFIRMACION : FK
+  MOTIVO_FALLA
+}
+
+entity TIPO_ALERTA {
+  +ID_TIPO_ALERTA : PK
+  CODIGO
+  NOMBRE
+  SEVERIDAD
+}
+
+entity ALERTA_NODO {
+  +ID_ALERTA : PK
+  ID_EMPRESA : FK
+  ID_NODO : FK
+  ID_TIPO_ALERTA : FK
+  ID_LECTURA : FK
+  ESTADO
+  OCURRENCIAS
+  DETALLE
+  FECHA_DETECCION
+  FECHA_ULTIMA
+  ID_USUARIO_ATENCION : FK
+  FECHA_RESOLUCION
+  OBSERVACION
+}
+
+entity CALIBRACION #E0E0E0
+entity NODO #E0E0E0
+entity DISPOSITIVO #E0E0E0
+entity EVENTO_SERVICIO #E0E0E0
+
+CALIBRACION |o--o{ LECTURA
+DISPOSITIVO ||--o{ LECTURA
+EVENTO_SERVICIO |o--o{ ORDEN_NODO
+LECTURA |o--o{ ALERTA_NODO
+LECTURA |o--o{ ORDEN_NODO
+NODO ||--o{ ALERTA_NODO
+NODO ||--o{ LECTURA
+NODO ||--o{ ORDEN_NODO
+TIPO_ALERTA ||--o{ ALERTA_NODO
+
+legend bottom
+  PK = clave primaria, FK = clave foránea. Las tablas en gris pertenecen a otro grupo.
+  ID_EMPRESA (FK a EMPRESA) e ID_USUARIO (FK a USUARIO) figuran como columnas FK y no se dibujan
+  como líneas para no saturar el diagrama (ver RELACIONES.md).
+endlegend
+@enduml

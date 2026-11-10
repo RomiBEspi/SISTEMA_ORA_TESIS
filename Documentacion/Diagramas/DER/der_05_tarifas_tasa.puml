@@ -1,0 +1,71 @@
+@startuml der_05_tarifas_tasa
+title DER 05 - Tarifas y tasa retributiva
+left to right direction
+skinparam linetype ortho
+skinparam shadowing false
+skinparam dpi 130
+skinparam nodesep 40
+skinparam ranksep 60
+
+entity TIPO_CARGO {
+  +ID_TIPO_CARGO : PK
+  CODIGO
+  NOMBRE
+  UNIDAD
+  SUJETO_TASA
+  ESTADO
+}
+
+entity TARIFA {
+  +ID_TARIFA : PK
+  ID_EMPRESA : FK
+  ID_USUARIO : FK
+  CONSUMO_PRESUNTO_M3
+  CONSUMO_BASE_M3
+  ESTADO
+  RESOLUCION_ERSSAN
+  FECHA_APROBACION
+  FECHA_VIGENCIA_DESDE
+  FECHA_VIGENCIA_HASTA
+  OBSERVACION
+  FECHA_CREACION
+}
+
+entity TARIFA_CARGO {
+  +ID_TARIFA : PK, FK
+  +ID_TIPO_CARGO : PK, FK
+  ID_EMPRESA : FK
+  VALOR_GS
+}
+
+entity TASA_RETRIBUTIVA {
+  +ID_TASA : PK
+  ID_REGIMEN : FK
+  ID_TIPO_PRESTADORA : FK
+  CONEXIONES_UMBRAL
+  PORCENTAJE
+  RESOLUCION_ERSSAN
+  ESTADO
+  FECHA_VIGENCIA_DESDE
+  FECHA_VIGENCIA_HASTA
+  ID_USUARIO : FK
+  OBSERVACION
+  FECHA_CREACION
+}
+
+entity COMPROBANTE #E0E0E0
+entity REGIMEN_PRESTACION #E0E0E0
+entity TIPO_PRESTADORA #E0E0E0
+
+REGIMEN_PRESTACION ||--o{ TASA_RETRIBUTIVA
+TARIFA ||--o{ COMPROBANTE
+TARIFA ||--o{ TARIFA_CARGO
+TIPO_CARGO ||--o{ TARIFA_CARGO
+TIPO_PRESTADORA ||--o{ TASA_RETRIBUTIVA
+
+legend bottom
+  PK = clave primaria, FK = clave foránea. Las tablas en gris pertenecen a otro grupo.
+  ID_EMPRESA (FK a EMPRESA) e ID_USUARIO (FK a USUARIO) figuran como columnas FK y no se dibujan
+  como líneas para no saturar el diagrama (ver RELACIONES.md).
+endlegend
+@enduml
