@@ -1,0 +1,45 @@
+@startuml
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #333333
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+  BackgroundColor<<Sistema>> #DCE9F7
+  BackgroundColor<<Nodo>> #DDF3DD
+  BackgroundColor<<Externo>> #FCE8D5
+}
+skinparam rectangle {
+  BackgroundColor #FAFAFA
+  BorderColor #666666
+}
+
+actor "Sistema" as SIS <<Sistema>>
+actor "Administrador de\nplataforma" as PLT <<Humano>>
+
+rectangle "CU-032 Respaldar base de datos" {
+  usecase "CU-032\nRespaldar base\nde datos\n(RNF-11)" as MAIN
+  usecase "Exportar la base\n(exportación lógica programada)" as S1
+  usecase "Verificar integridad\ndel archivo" as S2
+  usecase "Guardar el respaldo\nen ubicación separada" as S3
+  usecase "Restaurar en una segunda base\ny comparar" as S4
+  usecase "Registrar resultado\nen la bitácora de la base" as S5
+  usecase "Avisar al administrador\nde plataforma ante falla" as S6
+}
+
+SIS -- MAIN
+PLT -- MAIN
+
+MAIN .> S1 : <<include>>
+MAIN .> S2 : <<include>>
+MAIN .> S3 : <<include>>
+MAIN .> S4 : <<include>>
+MAIN .> S5 : <<include>>
+S6 .> MAIN : <<extend>>
+
+@enduml

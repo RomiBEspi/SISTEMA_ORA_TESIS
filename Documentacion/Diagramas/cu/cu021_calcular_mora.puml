@@ -1,0 +1,45 @@
+@startuml
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #333333
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+  BackgroundColor<<Sistema>> #DCE9F7
+  BackgroundColor<<Nodo>> #DDF3DD
+  BackgroundColor<<Externo>> #FCE8D5
+}
+skinparam rectangle {
+  BackgroundColor #FAFAFA
+  BorderColor #666666
+}
+
+actor "Sistema" as SIS <<Sistema>>
+
+rectangle "CU-021 Calcular mora" {
+  usecase "CU-021\nCalcular mora\n(RF-21)" as MAIN
+  usecase "Identificar comprobantes\nvencidos con saldo" as S1
+  usecase "Calcular días de mora" as S2
+  usecase "Marcar conexión En mora\ny registrar el evento" as S3
+  usecase "Calcular interés moratorio\ny gastos de cobro\n(según parámetros)" as S4
+  usecase "Registrar aviso previo\n(mora alcanza el límite)" as S5
+  usecase "CU-027\nEnviar notificaciones\n(RF-24)" as CU027 #EEEEEE
+  usecase "CU-022\nRegistrar intimación\nprevia al corte\n(RF-22)" as CU022 #EEEEEE
+}
+
+SIS -- MAIN
+
+MAIN .> S1 : <<include>>
+MAIN .> S2 : <<include>>
+MAIN .> S3 : <<include>>
+MAIN .> S4 : <<include>>
+S5 .> MAIN : <<extend>>
+MAIN .> CU027 : <<include>>
+CU022 .> MAIN : <<extend>>
+
+@enduml

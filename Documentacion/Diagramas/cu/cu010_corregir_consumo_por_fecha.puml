@@ -1,0 +1,43 @@
+@startuml
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #333333
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+  BackgroundColor<<Sistema>> #DCE9F7
+  BackgroundColor<<Nodo>> #DDF3DD
+  BackgroundColor<<Externo>> #FCE8D5
+}
+skinparam rectangle {
+  BackgroundColor #FAFAFA
+  BorderColor #666666
+}
+
+actor "Administrador" as ADM <<Humano>>
+
+rectangle "CU-010 Corregir consumo por fecha" {
+  usecase "CU-010\nCorregir consumo\npor fecha\n(RF-11)" as MAIN
+  usecase "Ingresar consumo corregido\ny motivo" as S1
+  usecase "Conservar el valor original" as S2
+  usecase "Registrar usuario y fecha\nde la corrección" as S3
+  usecase "Registrar auditoría\nde cambios\n(sección 1.5.3)" as AUD
+  usecase "CU-003\nIniciar sesión\n(RF-02)" as CU003 #EEEEEE
+  usecase "CU-009\nConsultar consumo\n(RF-10)" as CU009 #EEEEEE
+}
+
+ADM -- MAIN
+
+MAIN .> S1 : <<include>>
+MAIN .> S2 : <<include>>
+MAIN .> S3 : <<include>>
+MAIN .> AUD : <<include>>
+MAIN .> CU003 : <<include>>
+MAIN .> CU009 : <<include>>
+
+@enduml

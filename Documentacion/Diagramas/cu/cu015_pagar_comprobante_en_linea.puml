@@ -1,0 +1,49 @@
+@startuml
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #333333
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+  BackgroundColor<<Sistema>> #DCE9F7
+  BackgroundColor<<Nodo>> #DDF3DD
+  BackgroundColor<<Externo>> #FCE8D5
+}
+skinparam rectangle {
+  BackgroundColor #FAFAFA
+  BorderColor #666666
+}
+
+actor "Usuario final" as USR <<Humano>>
+actor "Pasarela\nde pagos" as PAY <<Externo>>
+
+rectangle "CU-015 Pagar comprobante en línea" {
+  usecase "CU-015\nPagar comprobante\nen línea\n(RF-16)" as MAIN
+  usecase "Seleccionar comprobantes\ncon saldo" as S1
+  usecase "Indicar monto\n(total o parcial)" as S2
+  usecase "Crear pedido de pago\ncon el proveedor de la prestadora" as S3
+  usecase "Redirigir a la pasarela\nde pagos" as S4
+  usecase "Informar pasarela no disponible\no pago rechazado" as S5
+  usecase "CU-003\nIniciar sesión\n(RF-02)" as CU003 #EEEEEE
+  usecase "CU-014\nConsultar comprobantes\n(RF-15)" as CU014 #EEEEEE
+  usecase "CU-030\nConfigurar\nla prestadora\n(RF-28; RF-16, 24)" as CU030 #EEEEEE
+}
+
+USR -- MAIN
+MAIN -- PAY
+
+MAIN .> S1 : <<include>>
+MAIN .> S2 : <<include>>
+MAIN .> S3 : <<include>>
+MAIN .> S4 : <<include>>
+S5 .> MAIN : <<extend>>
+MAIN .> CU003 : <<include>>
+MAIN .> CU014 : <<include>>
+MAIN .> CU030 : <<include>>
+
+@enduml

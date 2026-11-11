@@ -1,0 +1,49 @@
+@startuml
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #333333
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+  BackgroundColor<<Sistema>> #DCE9F7
+  BackgroundColor<<Nodo>> #DDF3DD
+  BackgroundColor<<Externo>> #FCE8D5
+}
+skinparam rectangle {
+  BackgroundColor #FAFAFA
+  BorderColor #666666
+}
+
+actor "Administrador" as ADM <<Humano>>
+
+rectangle "CU-017 Registrar pago en efectivo" {
+  usecase "CU-017\nRegistrar pago\nen efectivo\n(RF-17)" as MAIN
+  usecase "Buscar conexión y comprobantes\ncon saldo" as S1
+  usecase "Registrar monto, fecha\ny número de recibo" as S2
+  usecase "Confirmar pago y aplicarlo\na los comprobantes" as S3
+  usecase "Guardar el excedente\ncomo saldo a favor" as S4
+  usecase "Marcar comprobante Pagado\nsi queda cubierto" as S5
+  usecase "Registrar auditoría\nde cambios\n(sección 1.5.3)" as AUD
+  usecase "CU-003\nIniciar sesión\n(RF-02)" as CU003 #EEEEEE
+  usecase "CU-027\nEnviar notificaciones\n(RF-24)" as CU027 #EEEEEE
+  usecase "CU-025\nReactivar servicio\n(RF-23)" as CU025 #EEEEEE
+}
+
+ADM -- MAIN
+
+MAIN .> S1 : <<include>>
+MAIN .> S2 : <<include>>
+MAIN .> S3 : <<include>>
+MAIN .> S4 : <<include>>
+MAIN .> S5 : <<include>>
+MAIN .> AUD : <<include>>
+MAIN .> CU003 : <<include>>
+MAIN .> CU027 : <<include>>
+CU025 .> MAIN : <<extend>>
+
+@enduml

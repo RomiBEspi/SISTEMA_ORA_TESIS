@@ -1,0 +1,57 @@
+@startuml
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #333333
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+  BackgroundColor<<Sistema>> #DCE9F7
+  BackgroundColor<<Nodo>> #DDF3DD
+  BackgroundColor<<Externo>> #FCE8D5
+}
+skinparam rectangle {
+  BackgroundColor #FAFAFA
+  BorderColor #666666
+}
+
+actor "Sistema" as SIS <<Sistema>>
+actor "Administrador" as ADM <<Humano>>
+actor "Nodo de medición\n(LoRa32 + caudalímetro\n+ electroválvula)" as NOD <<Nodo>>
+
+rectangle "CU-023 Ejecutar corte del servicio" {
+  usecase "CU-023\nEjecutar corte\ndel servicio\n(RF-22)" as MAIN
+  usecase "Buscar cortes programados" as S1
+  usecase "Verificar intimación vencida,\nsaldo y plan de pago" as S2
+  usecase "Generar orden de cierre" as S3
+  usecase "Registrar el corte con el nodo\ny el medio; estado Cortado" as S4
+  usecase "Registrar corte manual\n(plan Básico)" as S5
+  usecase "Registrar aviso al ERSSAN\n(fecha y constancia)" as S6
+  usecase "Reintentar y alertar si el\nnodo no confirma" as S7
+  usecase "CU-026\nEjecutar orden de\nla electroválvula\n(RF-22, 23)" as CU026 #EEEEEE
+  usecase "CU-027\nEnviar notificaciones\n(RF-24)" as CU027 #EEEEEE
+  usecase "CU-022\nRegistrar intimación\nprevia al corte\n(RF-22)" as CU022 #EEEEEE
+  usecase "CU-024\nAnular corte\nmanualmente\n(RF-22)" as CU024 #EEEEEE
+}
+
+SIS -- MAIN
+ADM -- MAIN
+MAIN -- NOD
+
+MAIN .> S1 : <<include>>
+MAIN .> S2 : <<include>>
+MAIN .> S3 : <<include>>
+MAIN .> S4 : <<include>>
+S5 .> MAIN : <<extend>>
+S6 .> MAIN : <<extend>>
+S7 .> MAIN : <<extend>>
+MAIN .> CU026 : <<include>>
+MAIN .> CU027 : <<include>>
+MAIN .> CU022 : <<include>>
+CU024 .> MAIN : <<extend>>
+
+@enduml

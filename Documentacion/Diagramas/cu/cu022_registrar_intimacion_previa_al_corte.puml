@@ -1,0 +1,53 @@
+@startuml
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #333333
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+  BackgroundColor<<Sistema>> #DCE9F7
+  BackgroundColor<<Nodo>> #DDF3DD
+  BackgroundColor<<Externo>> #FCE8D5
+}
+skinparam rectangle {
+  BackgroundColor #FAFAFA
+  BorderColor #666666
+}
+
+actor "Administrador" as ADM <<Humano>>
+actor "Usuario final" as USR <<Humano>>
+
+rectangle "CU-022 Registrar intimación previa al corte" {
+  usecase "CU-022\nRegistrar intimación\nprevia al corte\n(RF-22)" as MAIN
+  usecase "Verificar deuda y\nmora mínima" as S1
+  usecase "Emitir intimación\n(telegrama colacionado o nota)" as S2
+  usecase "Registrar constancia y\nfecha de notificación" as S3
+  usecase "Calcular fecha límite\nen días hábiles" as S4
+  usecase "Registrar prórroga o\nregularización" as S5
+  usecase "Anular intimación" as S6
+  usecase "Consultar intimaciones\nrecibidas (usuario final)" as S7
+  usecase "Registrar auditoría\nde cambios\n(sección 1.5.3)" as AUD
+  usecase "CU-003\nIniciar sesión\n(RF-02)" as CU003 #EEEEEE
+  usecase "CU-021\nCalcular mora\n(RF-21)" as CU021 #EEEEEE
+}
+
+ADM -- MAIN
+USR -- MAIN
+
+MAIN .> S1 : <<include>>
+MAIN .> S2 : <<include>>
+MAIN .> S3 : <<include>>
+MAIN .> S4 : <<include>>
+S5 .> MAIN : <<extend>>
+S6 .> MAIN : <<extend>>
+S7 .> MAIN : <<extend>>
+MAIN .> AUD : <<include>>
+MAIN .> CU003 : <<include>>
+MAIN .> CU021 : <<extend>>
+
+@enduml

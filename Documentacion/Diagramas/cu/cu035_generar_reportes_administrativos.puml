@@ -1,0 +1,41 @@
+@startuml
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #333333
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+  BackgroundColor<<Sistema>> #DCE9F7
+  BackgroundColor<<Nodo>> #DDF3DD
+  BackgroundColor<<Externo>> #FCE8D5
+}
+skinparam rectangle {
+  BackgroundColor #FAFAFA
+  BorderColor #666666
+}
+
+actor "Administrador" as ADM <<Humano>>
+
+rectangle "CU-035 Generar reportes administrativos" {
+  usecase "CU-035\nGenerar reportes\nadministrativos\n(RF-32)" as MAIN
+  usecase "Seleccionar tipo de reporte\ny filtros" as S1
+  usecase "Mostrar resultado\nen pantalla" as S2
+  usecase "Exportar reporte" as S3
+  usecase "Informar filtros inválidos\no ausencia de datos" as S4
+  usecase "CU-003\nIniciar sesión\n(RF-02)" as CU003 #EEEEEE
+}
+
+ADM -- MAIN
+
+MAIN .> S1 : <<include>>
+MAIN .> S2 : <<include>>
+S3 .> MAIN : <<extend>>
+S4 .> MAIN : <<extend>>
+MAIN .> CU003 : <<include>>
+
+@enduml

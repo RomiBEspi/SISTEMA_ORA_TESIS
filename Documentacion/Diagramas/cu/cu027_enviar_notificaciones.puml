@@ -1,0 +1,73 @@
+@startuml
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #333333
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+  BackgroundColor<<Sistema>> #DCE9F7
+  BackgroundColor<<Nodo>> #DDF3DD
+  BackgroundColor<<Externo>> #FCE8D5
+}
+skinparam rectangle {
+  BackgroundColor #FAFAFA
+  BorderColor #666666
+}
+actor "Sistema" as SIS <<Sistema>>
+actor "Usuario final" as USR <<Humano>>
+
+rectangle "CU-027 Enviar notificaciones" {
+  usecase "CU-027\nEnviar notificaciones\n(RF-24)" as MAIN
+  usecase "Notificar aprobación o\nrechazo de cuenta" as N1
+  usecase "Notificar comprobante\nemitido" as N2
+  usecase "Notificar pago recibido" as N3
+  usecase "Notificar deuda acumulada" as N4
+  usecase "Notificar aviso previo\ny corte" as N5
+  usecase "Notificar reactivación\ndel servicio" as N6
+  usecase "Enviar por correo, SMS y\nWhatsApp a la vez" as S1
+  usecase "Registrar el envío\nde cada canal" as S2
+  usecase "Marcar recibida si al menos\nun canal está confirmado" as S3
+  usecase "Omitir el canal sin destino" as S4
+  usecase "Reintentar el envío\nde un canal fallido" as S5
+  usecase "CU-002\nAutorizar documentos\ny aprobar usuario" as CU002 #EEEEEE
+  usecase "CU-006\nGestionar conexiones" as CU006 #EEEEEE
+  usecase "CU-013\nGenerar comprobante\nmensual" as CU013 #EEEEEE
+  usecase "CU-016\nRegistrar pago confirmado\npor la pasarela" as CU016 #EEEEEE
+  usecase "CU-017\nRegistrar pago\nen efectivo" as CU017 #EEEEEE
+  usecase "CU-021\nCalcular mora" as CU021 #EEEEEE
+  usecase "CU-023\nEjecutar corte\ndel servicio" as CU023 #EEEEEE
+  usecase "CU-025\nReactivar servicio" as CU025 #EEEEEE
+}
+
+SIS -- MAIN
+MAIN -- USR
+
+N1 --|> MAIN
+N2 --|> MAIN
+N3 --|> MAIN
+N4 --|> MAIN
+N5 --|> MAIN
+N6 --|> MAIN
+
+MAIN .> S1 : <<include>>
+MAIN .> S2 : <<include>>
+MAIN .> S3 : <<include>>
+S4 .> MAIN : <<extend>>
+S5 .> MAIN : <<extend>>
+
+CU002 .> N1 : <<include>>
+CU006 .> N2 : <<include>>
+CU013 .> N2 : <<include>>
+CU016 .> N3 : <<include>>
+CU017 .> N3 : <<include>>
+CU021 .> N4 : <<include>>
+CU021 .> N5 : <<include>>
+CU023 .> N5 : <<include>>
+CU025 .> N6 : <<include>>
+
+@enduml

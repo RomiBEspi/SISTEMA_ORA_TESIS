@@ -1,0 +1,49 @@
+@startuml
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #333333
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+  BackgroundColor<<Sistema>> #DCE9F7
+  BackgroundColor<<Nodo>> #DDF3DD
+  BackgroundColor<<Externo>> #FCE8D5
+}
+skinparam rectangle {
+  BackgroundColor #FAFAFA
+  BorderColor #666666
+}
+
+actor "Sistema" as SIS <<Sistema>>
+
+rectangle "CU-013 Generar comprobante mensual" {
+  usecase "CU-013\nGenerar comprobante\nmensual\n(RF-14)" as MAIN
+  usecase "Seleccionar conexiones activas\nsin comprobante del período" as S1
+  usecase "Obtener consumo del período" as S2
+  usecase "Calcular cargo fijo y cargo variable\nsobre el consumo excedente" as S3
+  usecase "Discriminar la tasa retributiva\n(si corresponde)" as S4
+  usecase "Emitir comprobante\n(estado Emitido) y vencimiento" as S5
+  usecase "Aplicar el saldo a favor" as S6
+  usecase "Facturar solo el cargo fijo\ny generar alerta\n(sin lecturas)" as S7
+  usecase "CU-021\nCalcular mora\n(RF-21)" as CU021 #EEEEEE
+  usecase "CU-027\nEnviar notificaciones\n(RF-24)" as CU027 #EEEEEE
+}
+
+SIS -- MAIN
+
+MAIN .> S1 : <<include>>
+MAIN .> S2 : <<include>>
+MAIN .> S3 : <<include>>
+MAIN .> S4 : <<include>>
+MAIN .> S5 : <<include>>
+MAIN .> S6 : <<include>>
+S7 .> MAIN : <<extend>>
+MAIN .> CU021 : <<include>>
+MAIN .> CU027 : <<include>>
+
+@enduml

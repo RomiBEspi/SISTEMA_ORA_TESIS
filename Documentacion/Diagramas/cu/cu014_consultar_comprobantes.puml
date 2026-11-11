@@ -1,0 +1,45 @@
+@startuml
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #333333
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+  BackgroundColor<<Sistema>> #DCE9F7
+  BackgroundColor<<Nodo>> #DDF3DD
+  BackgroundColor<<Externo>> #FCE8D5
+}
+skinparam rectangle {
+  BackgroundColor #FAFAFA
+  BorderColor #666666
+}
+
+actor "Usuario final" as USR <<Humano>>
+actor "Administrador" as ADM <<Humano>>
+
+rectangle "CU-014 Consultar comprobantes" {
+  usecase "CU-014\nConsultar comprobantes\n(RF-15)" as MAIN
+  usecase "Seleccionar conexión" as S1
+  usecase "Ingresar rango de fechas" as S2
+  usecase "Buscar comprobantes" as S3
+  usecase "Mostrar resultados\ny saldo a favor" as S4
+  usecase "Acceso denegado" as S5
+  usecase "CU-003\nIniciar sesión\n(RF-02)" as CU003 #EEEEEE
+}
+
+USR -- MAIN
+ADM -- MAIN
+
+MAIN .> S1 : <<include>>
+MAIN .> S2 : <<include>>
+MAIN .> S3 : <<include>>
+MAIN .> S4 : <<include>>
+S5 .> MAIN : <<extend>>
+MAIN .> CU003 : <<include>>
+
+@enduml

@@ -1,0 +1,47 @@
+@startuml
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #333333
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+  BackgroundColor<<Sistema>> #DCE9F7
+  BackgroundColor<<Nodo>> #DDF3DD
+  BackgroundColor<<Externo>> #FCE8D5
+}
+skinparam rectangle {
+  BackgroundColor #FAFAFA
+  BorderColor #666666
+}
+
+actor "Administrador" as ADM <<Humano>>
+
+rectangle "CU-033 Gestionar egresos y beneficiarios" {
+  usecase "CU-033\nGestionar egresos\ny beneficiarios\n(RF-30)" as MAIN
+  usecase "Registrar beneficiario\ny categoría" as S1
+  usecase "Crear egreso en borrador\n(con detalle opcional)" as S2
+  usecase "Cargar cuotas\ncon su vencimiento" as S3
+  usecase "Confirmar egreso\n(estado Pendiente)" as S4
+  usecase "Registrar pago de cada cuota" as S5
+  usecase "Anular egreso\n(motivo obligatorio)" as S6
+  usecase "Registrar auditoría\nde cambios\n(sección 1.5.3)" as AUD
+  usecase "CU-003\nIniciar sesión\n(RF-02)" as CU003 #EEEEEE
+}
+
+ADM -- MAIN
+
+MAIN .> S1 : <<include>>
+MAIN .> S2 : <<include>>
+MAIN .> S3 : <<include>>
+MAIN .> S4 : <<include>>
+MAIN .> S5 : <<include>>
+S6 .> MAIN : <<extend>>
+MAIN .> AUD : <<include>>
+MAIN .> CU003 : <<include>>
+
+@enduml

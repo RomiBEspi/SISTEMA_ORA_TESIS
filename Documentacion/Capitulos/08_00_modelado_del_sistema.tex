@@ -1,0 +1,337 @@
+\chapter{Modelado del Sistema} % 							------------------------------	CAPITULO 4 
+%\addcontentsline{toc}{chapter}{Modelado del Sistema}
+
+\section{Diseño de base de datos}
+En vista que el \gls{der} del proyecto contempla 57 tablas y 118 claves, se planteó dividir el diagrama general en grupos que reflejen escenarios particulares del proyecto, resultando en los siguientes grupos: 
+\begin{itemize}
+	\item DER 01 - Empresas, regímenes y planes (figura \ref{fig:der_01}).
+	\item DER 02 - Personas, usuarios, roles y documentos (figura \ref{fig:der_02}).
+	\item DER 03 - Conexiones, dispositivos, pasarelas y nodos (figura \ref{fig:der_03}).
+	\item DER 04 - Medición, órdenes y alertas del nodo (figura \ref{fig:der_04}).
+	\item DER 05 - Tarifas y tasa retributiva (figura \ref{fig:der_05}).
+	\item DER 06 - Comprobantes y pagos (figura \ref{fig:der_06}).
+	\item DER 07 - Pago online (pasarelas de pago) (figura \ref{fig:der_07}).
+	\item DER 08 - Mora, intimación y corte (figura \ref{fig:der_08}).
+	\item DER 09 - Planes de pago del moroso (figura \ref{fig:der_09}).
+	\item DER 10 - Parámetros, calendario y auditoría (figura \ref{fig:der_10}).
+	\item DER 11 - Notificaciones (figura \ref{fig:der_11}).
+	\item DER 12 - Egresos de la prestadora (figura \ref{fig:der_12}).
+\end{itemize}
+
+
+% DER GENEERAL --------------------------------------------------------------------------------------------------------------------------------------
+\begin{figure}[H]
+	\centering
+	\caption{Diagrama Entidad-Relación del sistema.}
+	\includegraphics[width=0.60\textwidth]{Diagramas/DER/der_00_general.pdf}
+	\begin{flushleft}
+		\footnotesize
+		\textit{Nota.} Se expresa el diagrama general sin sus respectivos atributos con el objetivo de entender la relación existente entre todas las tablas que componen al proyecto, viéndose de una forma simplificada para su fácil lectura.  
+		\textit{Fuente.} Elaboración propia.
+	\end{flushleft}
+	\label{fig:der_00_general}
+\end{figure}
+
+
+% DER GENEERAL DEPENDENCIAS ---------------------------------------------------------------------------------------------------------------------------
+\begin{figure}[H]
+	\centering
+	\caption{Diagrama Entidad-Relación del sistema por grupo.}
+	\includegraphics[width=1.05\textwidth]{Diagramas/DER/der_00_mapa_de_grupos.pdf}
+	\begin{flushleft}
+		\footnotesize
+		\textit{Nota.} Este diagrama tiene como objetivo exponer de forma simple y sencilla las dependencias entre los grupos de tablas definidos para el proyecto.  
+		\textit{Fuente.} Elaboración propia.
+	\end{flushleft}
+	\label{fig:der_00_mapa}
+\end{figure}
+
+% DER 01 --------------------------------------------------------------------------------------------------------------------------------------
+\begin{figure}[H]
+	\centering
+	\caption{DER 01 - Empresas, regímenes y planes.}
+	\includegraphics[width=0.95\textwidth]{Diagramas/DER/der_01_empresas_planes.pdf}
+	\begin{flushleft}
+		\footnotesize
+		%\textit{Nota.} .  
+		\textit{Fuente.} Elaboración propia.
+	\end{flushleft}
+	\label{fig:der_01}
+\end{figure}
+
+% DER 02 --------------------------------------------------------------------------------------------------------------------------------------
+\begin{figure}[H]
+	\centering
+	\caption{DER 02 - Personas, usuarios, roles y documentos.}
+	\includegraphics[width=0.85\textwidth]{Diagramas/DER/der_02_personas_acceso.pdf}
+	\begin{flushleft}
+		\footnotesize
+		%\textit{Nota.} .  
+		\textit{Fuente.} Elaboración propia.
+	\end{flushleft}
+	\label{fig:der_02}
+\end{figure}
+
+% DER 03 --------------------------------------------------------------------------------------------------------------------------------------
+\begin{figure}[H]
+	\centering
+	\caption{DER 03 - Conexiones, dispositivos, pasarelas y nodos.}
+	\includegraphics[width=0.70\textwidth]{Diagramas/DER/der_03_conexiones_dispositivos.pdf}
+	\begin{flushleft}
+		\footnotesize
+		%\textit{Nota.} .  
+		\textit{Fuente.} Elaboración propia.
+	\end{flushleft}
+	\label{fig:der_03}
+\end{figure}
+
+% DER 04 --------------------------------------------------------------------------------------------------------------------------------------
+\begin{figure}[H]
+	\centering
+	\caption{DER 04 - Medición, órdenes y alertas del nodos.}
+	\includegraphics[width=0.85\textwidth]{Diagramas/DER/der_04_medicion_ordenes_alertas.pdf}
+	\begin{flushleft}
+		\footnotesize
+		%\textit{Nota.} .  
+		\textit{Fuente.} Elaboración propia.
+	\end{flushleft}
+	\label{fig:der_04}
+\end{figure}
+
+% DER 05 --------------------------------------------------------------------------------------------------------------------------------------
+\begin{figure}[H]
+	\centering
+	\caption{DER 05 - Tarifas y tasa retributiva.}
+	\includegraphics[width=0.85\textwidth]{Diagramas/DER/der_05_tarifas_tasa.pdf}
+	\begin{flushleft}
+		\footnotesize
+		%\textit{Nota.} .  
+		\textit{Fuente.} Elaboración propia.
+	\end{flushleft}
+	\label{fig:der_05}
+\end{figure}
+
+% DER 06 --------------------------------------------------------------------------------------------------------------------------------------
+\begin{figure}[H]
+	\centering
+	\caption{DER 06 - Comprobantes y pagos.}
+	\includegraphics[width=0.70\textwidth]{Diagramas/DER/der_06_comprobantes_pagos.pdf}
+	\begin{flushleft}
+		\footnotesize
+		%\textit{Nota.} .  
+		\textit{Fuente.} Elaboración propia.
+	\end{flushleft}
+	\label{fig:der_06}
+\end{figure}
+
+% DER 07 --------------------------------------------------------------------------------------------------------------------------------------
+\begin{figure}[H]
+	\centering
+	\caption{DER 07 - Pago online (pasarelas de pago).}
+	\includegraphics[width=1\textwidth]{Diagramas/DER/der_07_pago_online.pdf}
+	\begin{flushleft}
+		\footnotesize
+		%\textit{Nota.} .  
+		\textit{Fuente.} Elaboración propia.
+	\end{flushleft}
+	\label{fig:der_07}
+\end{figure}	
+
+% DER 08 --------------------------------------------------------------------------------------------------------------------------------------
+\begin{figure}[H]
+	\centering
+	\caption{DER 08 - Mora, intimación y corte.}
+	\includegraphics[width=0.85\textwidth]{Diagramas/DER/der_08_mora_intimacion_corte.pdf}
+	\begin{flushleft}
+		\footnotesize
+		%\textit{Nota.} .  
+		\textit{Fuente.} Elaboración propia.
+	\end{flushleft}
+	\label{fig:der_08}
+\end{figure}
+
+% DER 09 --------------------------------------------------------------------------------------------------------------------------------------
+\begin{figure}[H]
+	\centering
+	\caption{DER 09 - Planes de pago del moroso.}
+	\includegraphics[width=0.85\textwidth]{Diagramas/DER/der_09_planes_de_pago.pdf}
+	\begin{flushleft}
+		\footnotesize
+		%\textit{Nota.} .  
+		\textit{Fuente.} Elaboración propia.
+	\end{flushleft}
+	\label{fig:der_09}
+\end{figure}
+
+% DER 10 --------------------------------------------------------------------------------------------------------------------------------------
+\begin{figure}[H]
+	\centering
+	\caption{DER 10 - Parámetros, calendario y auditoría.}
+	\includegraphics[width=0.85\textwidth]{Diagramas/DER/der_10_parametros_calendario_auditoria.pdf}
+	\begin{flushleft}
+		\footnotesize
+		%\textit{Nota.} .  
+		\textit{Fuente.} Elaboración propia.
+	\end{flushleft}
+	\label{fig:der_10}
+\end{figure}
+
+% DER 11 --------------------------------------------------------------------------------------------------------------------------------------
+\begin{figure}[H]
+	\centering
+	\caption{DER 11 - Notificaciones.}
+	\includegraphics[width=0.85\textwidth]{Diagramas/DER/der_11_notificaciones.pdf}
+	\begin{flushleft}
+		\footnotesize
+		%\textit{Nota.} .  
+		\textit{Fuente.} Elaboración propia.
+	\end{flushleft}
+	\label{fig:der_11}
+\end{figure}
+
+% DER 12 --------------------------------------------------------------------------------------------------------------------------------------
+\begin{figure}[H]
+	\centering
+	\caption{DER 12 - Egresos de la prestadora.}
+	\includegraphics[width=0.85\textwidth]{Diagramas/DER/der_12_egresos.pdf}
+	\begin{flushleft}
+		\footnotesize
+		%\textit{Nota.} .  
+		\textit{Fuente.} Elaboración propia.
+	\end{flushleft}
+	\label{fig:der_12}
+\end{figure}
+	
+	\subsection{Diccionario de datos}
+	La base de datos tiene 57 tablas, 3 vista, 16 funciones y 65 triggers. Cada tabla se describe con el nombre de sus campos, su tipo de dato, la llave (PK es clave primaria y FK clave foránea), una breve descripción y las validaciones: \texttt{NOT NULL} indica que el campo es obligatorio (un campo sin esa marca admite nulos), \texttt{UNIQUE} que no admite valores repetidos y \texttt{CHECK} que solo acepta los valores indicados. Las claves foráneas compuestas incluyen \texttt{id\_empresa} para garantizar que los registros relacionados pertenezcan a la misma prestadora.\par\vspace{0.6em}
+	
+	% se adjunta como doc externo porque es muy grande para manejarlo en este .tex (va en anidacion)
+	\input{Capitulos/08_01_modelado_del_sistema_diccionario_datos_tablas}
+
+\section{Diseño UML}
+
+	\subsection{Mapa de procesos AS-IS}
+	\begin{figure}[H]
+		\centering
+		\caption{Flujo actual de procesos.}
+		\includegraphics[width=1.03\textwidth]{Diagramas/AS-IS_Anteproyecto_Romina_Benitez.png}
+		\begin{flushleft}
+			\footnotesize
+			\textit{Nota.} Este diagrama muestra el proceso actual que se maneja en la aguatería Pytyvora del barrio San Cayetano de la Compañía San Rafael de Luque. En el mismo se pueden observar las falencias expuestas anteriormente en cuanto a la gestión administrativos. 
+			\textit{Fuente.} Elaboración propia.
+		\end{flushleft}
+		\label{fig:as-is}
+	\end{figure}
+	
+	
+	\subsection{Mapa de procesos TO-BE}
+	\begin{figure}[H]
+		\centering
+		\caption{Flujo deseado de procesos.}
+		\includegraphics[width=1.03\textwidth]{Diagramas/TO-BE_Anteproyecto_Romina_Benitez.png}
+		\begin{flushleft}
+			\footnotesize
+			\textit{Nota.} Este diagrama muestra el proceso deseado que se pretende conseguir en la aguatería Pytyvora del barrio San Cayetano de la Compañía San Rafael de Luque. En el mismo se pueden observar las mejoras operacionales, la automatización y digitalización de los procesos en cuanto a la gestión administrativa.
+			\textit{Fuente.} Elaboración propia.
+		\end{flushleft}
+		\label{fig:to-be}
+	\end{figure}
+	
+	\subsection{Situación actual y situación deseada}
+		\subsubsection{Situación actual}
+		Actualmente el servicio se proporciona mediante la firma inicial de un contrato privado de suministro de agua potable entre la prestadora del servicio, la comisión vecinal Pytyvora del barrio San Cayetano de la Compañía San Rafael de Luque, y el usuario interesado, este último se compromete a realizar el pago inicial por conexión de la cañería a su residencia y posteriores pagos mensuales estipulados en el contrato de forma indefinida en tanto use el servicio. 
+		
+		Una vez firmado el contrato, todos los documentos pertinentes se hayan presentado y aceptado y se haya realizado el pago inicial por conexión, la prestadora del servicio envía a un plomero a la residencia del usuario para realizar la conexión del caño principal por el que se suministrará el agua potable, sin contemplar ningún medidor u forma de medición de consumo, una vez terminada la instalación principal, el usuario es el principal responsable de distribuir el agua dentro de su residencia como él lo vea pertinente. 
+		
+		Posterior a la conexión del caño que suministra el servicio, una persona designada por la prestadora se encarga de recorrer las casas de los usuarios, una por una, para el cobro mensual del servicio, encargándose de anotar los pagos en una hoja auxiliar y guardar el dinero, en caso de abonarse en efectivo. Al final del día, dicho encargado se presente con la tesorera de la prestadora para entregar los registros y pagos correspondientes para su actualización en la planilla principal y oficial de la aguatera. 
+		
+		Los pagos mensuales que el usuario abona se registran en una planilla impresa de forma manual, en la que se agrega a los usuarios nuevos a mano alzada para posteriormente, al cierre del año lectivo, se actualice la planilla por computadora y se imprima nuevamente con el registro de los nuevos usuarios para el siguiente año, si los mismos aún siguieran siendo usuarios activos del servicio. 
+		Una vez terminado el año, las planillas correspondientes se archivan y quedan a disposición de los administradores de la prestadora para la evaluación de la tasa de morosidad de los usuarios y el nivel de endeudamiento de la aguatera respecto a su gestión, lo que ha resultado en una larga lista de morosos, año tras año.
+		
+		Dos de las principales problemáticas de la gestión actual es el alto nivel de morosidad y las conexiones clandestinas existentes, debido a que la aguatería se maneja con conexiones directas, no es posible hacer un seguimiento de consumo y por tanto es imposible para los administradores saber en qué punto o residencia se encuentran las conexiones clandestinas y si las mismas se encuentran conectadas a usuarios morosos o no. 
+		Finalmente, ante la reiterada notificación de desconexión por mora a los usuarios registrados del servicio y el nulo interés de los mismos por abonar el pago correspondiente, la prestadora recurre a un plomero para el corte manual del servicio, situación que resulta desfavorable para la prestadora, ya que han registrado casos en los que el plomero enviado para la desconexión acepta sobornos por parte de los usuarios morosos para evitar el corte. Esta situación ha llevado a la aguatera a incurrir en gastos excesivos por desconexión, que no surten los efectos esperados, que el usuario cubra su deuda con la prestadora con el fin de volver a contar con el servicio.
+	
+		\subsubsection{Situación deseada}
+		Ante la problemática presentada, se plantea la utilización de una electroválvula conectada a una placa programable para la obtención de datos de consumo por hogar, la cual enviará los datos a un sistema centralizado que se encargará de calcular las tarifas para cada usuario, de la misma manera permitirá llevar registro y obtener reportes de la gestión para la toma acertada de decisiones a futuro.
+		
+		De esta forma, la firma del contrato y la contratación de un plomero seguirá siendo necesaria en un principio para la conexión inicial del caño y el sistema de medición automatizado en la residencia del usuario. Posteriormente el sistema IoT será el encargado de tomar los datos de consumo que se registren y enviarlos al sistema centralizado que se encargará de calcular a cuántos guaraníes equivale el mismo al culminar el mes, de esa forma el monto abonado por cada usuario será proporcional a la suma del monto fijo base establecido por la \gls{erssan} y a los litro en metros cúbicos superiores a la base establecida por reglamento. 
+		
+		Si bien, en un principio el cobro mensual lo realiza un encargado con un registro manual y auxiliar, el sistema automatizado y centralizado permitirá liberar los gastos correspondientes a esta práctica, debido a que los usuarios serán capaces de realizar sus pagos mediante la integración de una red de pagos directamente desde el celular, no obstante, el registro de pagos en efectivos mediante bocas de cobranzas no quedará completamente obsoleto. 
+		
+		En cuanto al corte del suministro a los usuarios morosos, que involucra el mayor gasto operativo para la aguatera, la incorporación de la electroválvula permitirá realizar cortes automáticos en cuanto se detecte cierto periodo de endeudamiento de los usuarios, lo que facilitará la gestión administrativa al no tener que lidiar con casos de sobornos a los plomeros ya que los mismos no serán necesarios para el corte del servicio, así mismo, la prestadora no tendrá que esperar a la actualización de fin de año para saber la tasa de endeudamiento de los usuarios, puesto que el sistema permitirá obtener reportes mensuales que expresen la situación administrativa actualizada, de la misma forma, los usuarios no tendrán más opción que recurrir al pago de su deuda o una negociación con plan de pago para la reactivación del servicio. 
+	
+	\subsection{Diagrama de contexto del sistema}
+	\begin{figure}[H]
+		\centering
+		\caption{Diagrama que expresa el contexto operacional de la solución planteada.}
+		\includegraphics[width=0.99\textwidth]{Diagramas/Diagrama_Contexto__Anteproyecto_Romina_Benitez.png}
+		\begin{flushleft}
+			\footnotesize
+			\textit{Nota.} Este diagrama busca simplificar la solución planteada, de tal forma que al observarla sea posible comprender la interacción de cada módulo del sistema en su contexto clave.
+			\textit{Fuente.} Elaboración propia.
+		\end{flushleft}
+		\label{fig:diagrama_contexto}
+	\end{figure}
+	
+	\subsection{Diagramas de caso de uso}
+	Con el objetivo de especificar cada caso de la forma más clara posible se establece una clasificación de actores para el proyecto (ver tabla \ref{tab:clasificacion_actores}).
+	\begin{longtable}{
+			@{}
+			>{\RaggedRight\arraybackslash}p{0.21\textwidth}
+			>{\RaggedRight\arraybackslash}p{0.31\textwidth}
+			>{\RaggedRight\arraybackslash}p{0.43\textwidth}
+			@{}
+		}
+		\caption{Clasificación de actores para casos de uso.}
+		\label{tab:clasificacion_actores} \\
+		
+		\hline
+		\textbf{Tipo} & \textbf{Actor} & \textbf{Qué es}\\ \hline
+		\endfirsthead
+		\multicolumn{3}{c}{
+			\tablename\ \thetable\ (continuación)
+		} \\[0.3em]
+		\hline
+		\textbf{Tipo} & \textbf{Actor} & \textbf{Qué es}\\ \hline
+		\endhead
+		\hline
+		\multicolumn{3}{r}{Continúa en la siguiente página}
+		\endfoot
+		
+		\hline
+		\endlastfoot
+		Humano & Usuario final & Abonado (en el anteproyecto, "Usuario").\\ \hline
+		Humano & Administrador & Miembro administrativo de la prestadora.\\ \hline
+		Humano & Administrador de plataforma & Área técnica (solo en CU-004 y CU-027).\\ \hline
+		Sistema & Sistema & Oracle APEX, base de datos, API y Raspberry Pi 5; procesos programados.\\ \hline
+		Nodo & Nodo de medición & Heltec LoRa32 V3 + caudalímetro + electroválvula.\\ \hline
+		Externo & Pasarela de pagos & Servicio de terceros.\\ \hline
+		
+	\end{longtable}
+	\begin{flushleft}
+		%\textit{Nota.}
+		\textit{Fuente.} Elaboración propia.
+	\end{flushleft}
+	
+	% se adjunta como doc externo porque es muy grande para manejarlo en este .tex (va anidado)
+	\input{Capitulos/08_02_2_casos_de_uso}
+	
+	\subsection{Diagrama de secuencia}
+	
+	
+	\subsection{Diagrama de Actividades}
+	
+	\subsection{Diagrama de Componentes}
+	
+	\subsection{Diagrama de Despliegue}
+	
+	\subsection{Diagrama de Clases}
+	
+	\subsection{Matriz de trazabilidad}
+	
+\section{Sistema implementado}
+
+\section{Arquitectura de solución lógica, física y de seguridad del sistema}
+
+\section{Pruebas y validación}
+

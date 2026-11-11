@@ -1,0 +1,2008 @@
+% CU 01 -------------------------------------------------------------------------------------------------------------------------
+\begin{figure}[H]
+	\centering
+	\caption{Caso de uso 001 - Registrar usuario.}
+	\includegraphics[width=0.5\textwidth]{Diagramas/casos_de_uso/cu001_registrar_usuario.pdf}
+	\begin{flushleft}
+		\footnotesize
+		%\textit{Nota.}
+		\textit{Fuente.} Elaboración propia.
+	\end{flushleft}
+	\label{fig:cu_01}
+\end{figure}
+\begin{longtable}{
+		@{}
+		>{\RaggedRight\arraybackslash}p{0.17\textwidth}
+		>{\RaggedRight\arraybackslash}p{0.81\textwidth}
+		@{}
+	}
+	\caption{Especificación del caso de uso CU-001 (figura \ref{fig:cu_01})}
+	\label{tab:especificacion_cu_01} \\
+	
+	\hline
+	\textbf{Caso de Uso} & \textbf{CU-001 Registrar usuario}\\ \hline
+	\endfirsthead
+	\multicolumn{2}{c}{
+		\tablename\ \thetable\ (continuación)
+	} \\[0.3em]
+	\hline
+	\textbf{Caso de Uso} & \textbf{CU-001 Registrar usuario}\\ \hline
+	\endhead
+	\hline
+	\multicolumn{2}{r}{Continúa en la siguiente página}
+	\endfoot
+	
+	\hline
+	\endlastfoot
+	%f1
+	\textbf{Actor} & Usuario final\\ \hline
+	
+	%f2
+	\textbf{Descripción} & Permite a una persona solicitar su cuenta dentro de la plataforma. La solicitud queda pendiente hasta su aprobación (CU-002).\\ \hline
+	
+	%f3
+	\textbf{Pre-condiciones} &
+	\begin{itemize}
+		\item No debe existir un usuario registrado con la misma cédula de identidad paraguaya.
+		\item La persona dispone de un correo electrónico o número de teléfono para recibir notificaciones.
+	\end{itemize}\\ \hline
+	
+	%f4
+	\textbf{Flujo de pasos} & 
+	\begin{enumerate}
+		\item Desde el botón ``Ingresar'', selecciona ``Crear cuenta nueva''.
+		\item Completa los campos solicitados (datos personales, contacto y contraseña).
+		\item El sistema valida el formato de los datos y que la cédula no esté registrada.
+		\item El sistema almacena el registro con estado ``Pendiente'' y lo vincula a un registro de persona.
+		\item El sistema informa que la solicitud queda a la espera de aprobación.
+	\end{enumerate}\\ \hline
+	
+	%f5
+	\textbf{Post-condiciones} & 
+	\begin{itemize}
+		\item Existe una solicitud de usuario con estado ``Pendiente''.
+		\item El usuario no puede iniciar sesión hasta que el administrador la apruebe (CU-002).
+	\end{itemize}\\ \hline
+	
+	%f6
+	\textbf{Excepciones} & 
+	\begin{itemize}
+		\item Cédula ya registrada: el sistema rechaza la solicitud e informa el motivo.
+		\item Datos incompletos o con formato inválido: el sistema indica los campos a corregir.
+	\end{itemize}\\ \hline
+	\textbf{Requerimientos asociados} & RF-01, RF-07, RF-08; RNF-04, RNF-09\\ \hline
+	
+\end{longtable}
+\begin{flushleft}
+	%\textit{Nota.}
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}		
+
+% CU 02 ----------------------------------------------------------------------------------------------------------------------------
+\begin{figure}[H]
+	\centering
+	\caption{Caso de uso 002 - Autorizar documentos y aprobar usuario.}
+	\includegraphics[width=0.5\textwidth]{Diagramas/casos_de_uso/cu002_autorizar_documentos_y_aprobar_usuario.pdf}
+	\begin{flushleft}
+		\footnotesize
+		%\textit{Nota.}
+		\textit{Fuente.} Elaboración propia.
+	\end{flushleft}
+	\label{fig:cu_02}
+\end{figure}
+\begin{longtable}{
+		@{}
+		>{\RaggedRight\arraybackslash}p{0.17\textwidth}
+		>{\RaggedRight\arraybackslash}p{0.81\textwidth}
+		@{}
+	}
+	\caption{Especificación del caso de uso CU-002 (figura \ref{fig:cu_02})}
+	\label{tab:especificacion_cu_02} \\
+	
+	\hline
+	\textbf{Caso de Uso} & \textbf{CU-002 Autorizar documentos y aprobar usuario}\\ \hline
+	\endfirsthead
+	\multicolumn{2}{c}{
+		\tablename\ \thetable\ (continuación)
+	} \\[0.3em]
+	\hline
+	\textbf{Caso de Uso} & \textbf{CU-002 Autorizar documentos y aprobar usuario}\\ \hline
+	\endhead
+	\hline
+	\multicolumn{2}{r}{Continúa en la siguiente página}
+	\endfoot
+	
+	\hline
+	\endlastfoot
+	%f1
+	\textbf{Actor} & Administrador\\ \hline
+	
+	%f2
+	\textbf{Descripción} & Permite verificar la documentación de una solicitud de usuario nuevo y aprobarla o rechazarla.\\ \hline
+	
+	%f3
+	\textbf{Pre-condiciones} & 
+	\begin{itemize}
+		\item Existe una solicitud de usuario en estado ``Pendiente''.
+		\item El usuario presentó y firmó todos los documentos y contratos pertinentes.
+		\item El administrador inició sesión (CU-004).
+	\end{itemize}\\ \hline
+	
+	%f4
+	\textbf{Flujo de pasos} & 
+	\begin{enumerate}
+		\item En ``Usuarios pendientes'' busca la solicitud del usuario.
+		\item Desde ``Documentaciones y legalizaciones'' controla que la carga de documentos esté completa.
+		\item Selecciona ``Autorizar'' si verifica todos los documentos.
+		\item Selecciona ``Aprobar'' para aprobar la solicitud.
+		\item El sistema cambia el estado a ``Activo'' y habilita el inicio de sesión.
+		\item El sistema notifica al usuario por correo o teléfono (CU-022).
+	\end{enumerate}\\ \hline
+	
+	%f5
+	\textbf{Post-condiciones} & 
+	\begin{itemize}
+		\item El usuario queda en estado ``Activo'' y habilitado para iniciar sesión.
+		\item La decisión queda registrada en la bitácora de auditoría.
+	\end{itemize}\\ \hline
+	
+	%f6
+	\textbf{Excepciones} & 
+	\begin{itemize}
+		\item Documentación incompleta: el administrador rechaza la solicitud indicando el motivo; el sistema notifica al usuario y no lo habilita.
+	\end{itemize}\\ \hline
+	
+	%f7
+	\textbf{Requerimientos asociados} & RF-03, RF-30; RNF-05\\ \hline
+	
+\end{longtable}
+\begin{flushleft}
+	%\textit{Nota.}
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}	
+
+% CU 03 ----------------------------------------------------------------------------------------------------------------------------------
+\begin{figure}[H]
+	\centering
+	\caption{Caso de uso 003 - Ver histórico de comprobantes digitales.}
+	\includegraphics[width=0.5\textwidth]{Diagramas/casos_de_uso/cu003_ver_historico_de_comprobantes_digitales.pdf}
+	\begin{flushleft}
+		\footnotesize
+		%\textit{Nota.}
+		\textit{Fuente.} Elaboración propia.
+	\end{flushleft}
+	\label{fig:cu_03}
+\end{figure}
+\begin{longtable}{
+		@{}
+		>{\RaggedRight\arraybackslash}p{0.17\textwidth}
+		>{\RaggedRight\arraybackslash}p{0.81\textwidth}
+		@{}
+	}
+	\caption{Especificación del caso de uso CU-003 (figura \ref{fig:cu_03})}
+	\label{tab:especificacion_cu_03} \\
+	
+	\hline
+	\textbf{Caso de Uso} & \textbf{CU-003 Ver histórico de comprobantes digitales}\\ \hline
+	\endfirsthead
+	\multicolumn{2}{c}{
+		\tablename\ \thetable\ (continuación)
+	} \\[0.3em]
+	\hline
+	\textbf{Caso de Uso} & \textbf{CU-003 Ver histórico de comprobantes digitales}\\ \hline
+	\endhead
+	\hline
+	\multicolumn{2}{r}{Continúa en la siguiente página}
+	\endfoot
+	
+	\hline
+	\endlastfoot
+	%f1
+	\textbf{Actor} & Usuario final; Administrador\\ \hline
+	
+	%f2
+	\textbf{Descripción} & Permite consultar los comprobantes digitales emitidos, filtrados por un rango de fechas. El usuario ve los propios; el administrador, los de los usuarios de su prestadora.\\ \hline
+	
+	%f3
+	\textbf{Pre-condiciones} & 
+	\begin{itemize}
+		\item El actor inició sesión (CU-004).
+		\item El usuario final solo accede a sus propios comprobantes.
+	\end{itemize}\\ \hline
+	
+	%f4
+	\textbf{Flujo de pasos} & 
+	\begin{enumerate}
+		\item Selecciona ``Mis comprobantes'' en el menú (el administrador elige ``Comprobantes'' y el usuario).
+		\item Ingresa un rango de fechas y presiona ``Buscar''.
+		\item El sistema procesa la solicitud.
+		\item El sistema muestra número, período, consumo, importe, vencimiento y estado de pago de cada comprobante.
+	\end{enumerate}\\ \hline
+	
+	%f5
+	\textbf{Post-condiciones} & 
+	\begin{itemize}
+		\item Se visualizan los comprobantes del rango indicado.
+	\end{itemize}\\ \hline
+	
+	%f6
+	\textbf{Excepciones} & 
+	\begin{itemize}
+		\item Sin sesión o sin permisos: acceso denegado.
+		\item Rango sin resultados: el sistema informa que no hay comprobantes.
+	\end{itemize}\\ \hline
+	
+	%f7
+	\textbf{Requerimientos asociados} & RF-20; RNF-01, RNF-05, RNF-06\\ \hline
+	
+\end{longtable}
+\begin{flushleft}
+	%\textit{Nota.}
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+% CU 04 -------------------------------------------------------------------------------------------------------------------------------------
+\begin{figure}[H]
+	\centering
+	\caption{Caso de uso 004 - Iniciar sesión.}
+	\includegraphics[width=0.5\textwidth]{Diagramas/casos_de_uso/cu004_iniciar_sesion.pdf}
+	\begin{flushleft}
+		\footnotesize
+		%\textit{Nota.}
+		\textit{Fuente.} Elaboración propia.
+	\end{flushleft}
+	\label{fig:cu_04}
+\end{figure}
+\begin{longtable}{
+		@{}
+		>{\RaggedRight\arraybackslash}p{0.17\textwidth}
+		>{\RaggedRight\arraybackslash}p{0.81\textwidth}
+		@{}
+	}
+	\caption{Especificación del caso de uso CU-004 (figura \ref{fig:cu_04})}
+	\label{tab:especificacion_cu_04} \\
+	
+	\hline
+	\textbf{Caso de Uso} & \textbf{CU-004 Iniciar sesión}\\ \hline
+	\endfirsthead
+	\multicolumn{2}{c}{
+		\tablename\ \thetable\ (continuación)
+	} \\[0.3em]
+	\hline
+	\textbf{Caso de Uso} & \textbf{CU-004 Iniciar sesión}\\ \hline
+	\endhead
+	\hline
+	\multicolumn{2}{r}{Continúa en la siguiente página}
+	\endfoot
+	
+	\hline
+	\endlastfoot
+	%f1
+	\textbf{Actor} & Usuario final; Administrador; Administrador de plataforma\\ \hline
+	
+	%f2
+	\textbf{Descripción} & Permite autenticarse con usuario y contraseña para acceder a las funciones que corresponden a su rol.\\ \hline
+	
+	%f3
+	\textbf{Pre-condiciones} & 
+	\begin{itemize}
+		\item El usuario está en estado ``Activo''.
+	\end{itemize}\\ \hline
+	
+	%f4
+	\textbf{Flujo de pasos} & 
+	\begin{enumerate}
+		\item Selecciona ``Ingresar'' e introduce usuario y contraseña.
+		\item El sistema valida las credenciales (contraseña almacenada con hash).
+		\item El sistema verifica el estado y el rol del usuario.
+		\item El sistema crea la sesión y muestra el menú según el rol.
+	\end{enumerate}\\ \hline
+	
+	%f5
+	\textbf{Post-condiciones} & 
+	\begin{itemize}
+		\item Sesión activa con los permisos del rol del usuario.
+	\end{itemize}\\ \hline
+	
+	%f6
+	\textbf{Excepciones} & 
+	\begin{itemize}
+		\item Credenciales inválidas: el sistema muestra un mensaje genérico y no abre sesión.
+		\item Usuario pendiente o desactivado: no puede ingresar.
+		\item Sesión expirada: el sistema solicita autenticarse nuevamente.
+	\end{itemize}\\ \hline
+	
+	%f7
+	\textbf{Requerimientos asociados} & RF-02; RNF-04, RNF-05\\ \hline
+	
+\end{longtable}
+\begin{flushleft}
+	%\textit{Nota.}
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+% CU 05 ------------------------------------------------------------------------------------------------------------------------------
+\begin{figure}[H]
+	\centering
+	\caption{Caso de uso 005 - Gestionar usuarios y roles.}
+	\includegraphics[width=0.5\textwidth]{Diagramas/casos_de_uso/cu005_gestionar_usuarios_y_roles.pdf}
+	\begin{flushleft}
+		\footnotesize
+		%\textit{Nota.}
+		\textit{Fuente.} Elaboración propia.
+	\end{flushleft}
+	\label{fig:cu_05}
+\end{figure}
+\begin{longtable}{
+		@{}
+		>{\RaggedRight\arraybackslash}p{0.17\textwidth}
+		>{\RaggedRight\arraybackslash}p{0.81\textwidth}
+		@{}
+	}
+	\caption{Especificación del caso de uso CU-005 (figura \ref{fig:cu_05})}
+	\label{tab:especificacion_cu_05} \\
+	
+	\hline
+	\textbf{Caso de Uso} & \textbf{CU-005 Gestionar usuarios y roles}\\ \hline
+	\endfirsthead
+	\multicolumn{2}{c}{
+		\tablename\ \thetable\ (continuación)
+	} \\[0.3em]
+	\hline
+	\textbf{Caso de Uso} & \textbf{CU-005 Gestionar usuarios y roles}\\ \hline
+	\endhead
+	\hline
+	\multicolumn{2}{r}{Continúa en la siguiente página}
+	\endfoot
+	
+	\hline
+	\endlastfoot
+	%f1
+	\textbf{Actor} & Administrador\\ \hline
+	
+	\textbf{Descripción} & Permite crear usuarios de forma administrativa, modificar sus datos, asignarles un rol y desactivarlos.\\ \hline
+	
+	\textbf{Pre-condiciones} & 
+	\begin{itemize}
+		\item El administrador inició sesión (CU-004).
+	\end{itemize}\\ \hline
+	
+	\textbf{Flujo de pasos} & 
+	\begin{enumerate}
+		\item Accede a ``Usuarios''.
+		\item Elige la operación: crear usuario, modificar datos, asignar rol o desactivar usuario.
+		\item Ingresa o modifica los datos requeridos.
+		\item El sistema valida los datos, guarda el cambio y lo registra en la bitácora de auditoría.
+	\end{enumerate}\\ \hline
+	
+	\textbf{Post-condiciones} & 
+	\begin{itemize}
+		\item El cambio queda aplicado y auditado.
+		\item Un usuario desactivado no puede iniciar sesión.
+	\end{itemize}\\ \hline
+	
+	\textbf{Excepciones} & 
+	\begin{itemize}
+		\item Cédula duplicada o datos inválidos: el sistema rechaza el cambio e informa el motivo.
+		\item Usuario inexistente: el sistema informa que no se encontró el registro.
+	\end{itemize}\\ \hline
+	
+	\textbf{Requerimientos asociados} & RF-01, RF-03, RF-04, RF-05; RNF-05\\ \hline
+\end{longtable}
+\begin{flushleft}
+	%\textit{Nota.}
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+% CU 06 ---------------------------------------------------------------------------------------------------------------------------------------
+\begin{figure}[H]
+	\centering
+	\caption{Caso de uso 006 - Gestionar personas.}
+	\includegraphics[width=0.5\textwidth]{Diagramas/casos_de_uso/cu006_gestionar_personas.pdf}
+	\begin{flushleft}
+		\footnotesize
+		%\textit{Nota.}
+		\textit{Fuente.} Elaboración propia.
+	\end{flushleft}
+	\label{fig:cu_06}
+\end{figure}
+\begin{longtable}{
+		@{}
+		>{\RaggedRight\arraybackslash}p{0.17\textwidth}
+		>{\RaggedRight\arraybackslash}p{0.81\textwidth}
+		@{}
+	}
+	\caption{Especificación del caso de uso CU-006 (figura \ref{fig:cu_06})}
+	\label{tab:especificacion_cu_06} \\
+	
+	\hline
+	\textbf{Caso de Uso} & \textbf{CU-006 Gestionar personas}\\ \hline
+	\endfirsthead
+	\multicolumn{2}{c}{
+		\tablename\ \thetable\ (continuación)
+	} \\[0.3em]
+	\hline
+	\textbf{Caso de Uso} & \textbf{CU-006 Gestionar personas}\\ \hline
+	\endhead
+	\hline
+	\multicolumn{2}{r}{Continúa en la siguiente página}
+	\endfoot
+	
+	\hline
+	\endlastfoot
+	%f1
+	\textbf{Actor} & Administrador\\ \hline
+	
+	\textbf{Descripción} & Permite registrar y mantener los datos de las personas en una tabla centralizada, asignarles un usuario y cambiar su rol sin duplicar su registro.\\ \hline
+	
+	\textbf{Pre-condiciones} & 
+	\begin{itemize}
+		\item El administrador inició sesión (CU-004).
+	\end{itemize}\\ \hline
+	
+	\textbf{Flujo de pasos} & 
+	\begin{enumerate}
+		\item Accede a ``Personas''.
+		\item Registra una persona, actualiza sus datos, la asigna a un usuario o cambia su rol.
+		\item El sistema valida los datos, evita duplicados por cédula y guarda el cambio.
+		\item El sistema registra el cambio en la bitácora de auditoría.
+		\item El administrador puede consultar la lista de personas registradas.
+	\end{enumerate}\\ \hline
+	
+	\textbf{Post-condiciones} & 
+	\begin{itemize}
+		\item La persona queda registrada o actualizada una sola vez, con su rol vigente.
+	\end{itemize}\\ \hline
+	
+	\textbf{Excepciones} & 
+	\begin{itemize}
+		\item Persona ya registrada: el sistema propone usar el registro existente.
+		\item Datos inválidos: el sistema indica los campos a corregir.
+	\end{itemize}\\ \hline
+	
+	\textbf{Requerimientos asociados} & RF-07, RF-08, RF-09, RF-10, RF-11\\ \hline
+\end{longtable}
+\begin{flushleft}
+	%\textit{Nota.}
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+% CU 07 ---------------------------------------------------------------------------------------------------------------------------
+\begin{figure}[H]
+	\centering
+	\caption{Caso de uso 007 - Gestionar nodos y medidores.}
+	\includegraphics[width=0.5\textwidth]{Diagramas/casos_de_uso/cu007_gestionar_nodos_y_medidores.pdf}
+	\begin{flushleft}
+		\footnotesize
+		%\textit{Nota.}
+		\textit{Fuente.} Elaboración propia.
+	\end{flushleft}
+	\label{fig:cu_07}
+\end{figure}
+\begin{longtable}{
+		@{}
+		>{\RaggedRight\arraybackslash}p{0.17\textwidth}
+		>{\RaggedRight\arraybackslash}p{0.81\textwidth}
+		@{}
+	}
+	\caption{Especificación del caso de uso CU-007 (figura \ref{fig:cu_07})}
+	\label{tab:especificacion_cu_07} \\
+	
+	\hline
+	\textbf{Caso de Uso} & \textbf{CU-007 Gestionar nodos y medidores}\\ \hline
+	\endfirsthead
+	\multicolumn{2}{c}{
+		\tablename\ \thetable\ (continuación)
+	} \\[0.3em]
+	\hline
+	\textbf{Caso de Uso} & \textbf{CU-007 Gestionar nodos y medidores}\\ \hline
+	\endhead
+	\hline
+	\multicolumn{2}{r}{Continúa en la siguiente página}
+	\endfoot
+	
+	\hline
+	\endlastfoot
+	%f1
+	\textbf{Actor} & Administrador\\ \hline
+	
+	\textbf{Descripción} & Permite registrar los nodos de medición, asociarlos a un usuario, registrar su calibración y activarlos o desactivarlos. El caudalímetro del prototipo no sustituye a un medidor homologado.\\ \hline
+	
+	\textbf{Pre-condiciones} & 
+	\begin{itemize}
+		\item El administrador inició sesión (CU-004).
+		\item El usuario existe y está activo.
+		\item El nodo está instalado físicamente en el domicilio.
+	\end{itemize}\\ \hline
+	
+	\textbf{Flujo de pasos} & 
+	\begin{enumerate}
+		\item Accede a ``Nodos y medidores'' y selecciona ``Registrar nodo''.
+		\item Ingresa el identificador del nodo, su clave única, el domicilio y el factor de calibración.
+		\item Asocia el nodo al usuario.
+		\item El sistema guarda el nodo con estado ``Activo''.
+		\item Opcionalmente registra una calibración contra un volumen patrón.
+	\end{enumerate}\\ \hline
+	
+	\textbf{Post-condiciones} & 
+	\begin{itemize}
+		\item El nodo queda registrado y asociado; sus lecturas se atribuyen al usuario.
+	\end{itemize}\\ \hline
+	
+	\textbf{Excepciones} & 
+	\begin{itemize}
+		\item Identificador de nodo ya registrado: el sistema rechaza el alta.
+		\item Usuario inexistente o inactivo: el sistema no permite la asociación.
+	\end{itemize}\\ \hline
+	
+	\textbf{Requerimientos asociados} & RF-06; riesgos R04 y R08\\ \hline
+\end{longtable}
+\begin{flushleft}
+	%\textit{Nota.}
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+% CU 08 --------------------------------------------------------------------------------------------------------------------------
+\begin{figure}[H]
+	\centering
+	\caption{Caso de uso 008 - Gestionar tarifa.}
+	\includegraphics[width=0.5\textwidth]{Diagramas/casos_de_uso/cu008_gestionar_tarifa.pdf}
+	\begin{flushleft}
+		\footnotesize
+		%\textit{Nota.}
+		\textit{Fuente.} Elaboración propia.
+	\end{flushleft}
+	\label{fig:cu_08}
+\end{figure}
+\begin{longtable}{
+		@{}
+		>{\RaggedRight\arraybackslash}p{0.17\textwidth}
+		>{\RaggedRight\arraybackslash}p{0.81\textwidth}
+		@{}
+	}
+	\caption{Especificación del caso de uso CU-008 (figura \ref{fig:cu_08})}
+	\label{tab:especificacion_cu_08} \\
+	
+	\hline
+	\textbf{Caso de Uso} & \textbf{CU-008 Gestionar tarifa}\\ \hline
+	\endfirsthead
+	\multicolumn{2}{c}{
+		\tablename\ \thetable\ (continuación)
+	} \\[0.3em]
+	\hline
+	\textbf{Caso de Uso} & \textbf{CU-008 Gestionar tarifa}\\ \hline
+	\endhead
+	\hline
+	\multicolumn{2}{r}{Continúa en la siguiente página}
+	\endfoot
+	
+	\hline
+	\endlastfoot
+	%f1
+	\textbf{Actor} & Administrador\\ \hline
+	
+	\textbf{Descripción} & Permite definir y actualizar la tarifa en guaraníes por unidad de volumen que se usa para calcular los comprobantes.\\ \hline
+	
+	\textbf{Pre-condiciones} & 
+	\begin{itemize}
+		\item El administrador inició sesión (CU-004).
+		\item La tarifa a cargar cuenta con la aprobación previa del ERSSAN.
+	\end{itemize}\\ \hline
+	
+	\textbf{Flujo de pasos} & 
+	\begin{enumerate}
+		\item Accede a ``Tarifas''.
+		\item Ingresa el valor de la tarifa y su fecha de vigencia.
+		\item El sistema valida los datos y guarda la nueva tarifa; la anterior pasa al histórico.
+		\item El sistema registra el cambio en la bitácora de auditoría.
+	\end{enumerate}\\ \hline
+	
+	\textbf{Post-condiciones} & 
+	\begin{itemize}
+		\item Existe una tarifa vigente que se aplicará a los comprobantes desde su fecha de vigencia.
+	\end{itemize}\\ \hline
+	
+	\textbf{Excepciones} & 
+	\begin{itemize}
+		\item Valor no numérico o menor o igual a cero: el sistema rechaza el dato.
+		\item Los comprobantes ya emitidos no se modifican.
+	\end{itemize}\\ \hline
+	
+	\textbf{Requerimientos asociados} & RF-17\\ \hline
+\end{longtable}
+\begin{flushleft}
+	%\textit{Nota.}
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+% CU 09 -----------------------------------------------------------------------------------------------------------------------------------
+\begin{figure}[H]
+	\centering
+	\caption{Caso de uso 009 - Registrar lectura de consumo}
+	\includegraphics[width=0.5\textwidth]{Diagramas/casos_de_uso/cu009_registrar_lectura_de_consumo.pdf}
+	\begin{flushleft}
+		\footnotesize
+		%\textit{Nota.}
+		\textit{Fuente.} Elaboración propia.
+	\end{flushleft}
+	\label{fig:cu_09}
+\end{figure}
+\begin{longtable}{
+		@{}
+		>{\RaggedRight\arraybackslash}p{0.17\textwidth}
+		>{\RaggedRight\arraybackslash}p{0.81\textwidth}
+		@{}
+	}
+	\caption{Especificación del caso de uso CU-009 (figura \ref{fig:cu_09})}
+	\label{tab:especificacion_cu_09} \\
+	
+	\hline
+	\textbf{Caso de Uso} & \textbf{CU-009 Registrar lectura de consumo}\\ \hline
+	\endfirsthead
+	\multicolumn{2}{c}{
+		\tablename\ \thetable\ (continuación)
+	} \\[0.3em]
+	\hline
+	\textbf{Caso de Uso} & \textbf{CU-009 Registrar lectura de consumo}\\ \hline
+	\endhead
+	\hline
+	\multicolumn{2}{r}{Continúa en la siguiente página}
+	\endfoot
+	
+	\hline
+	\endlastfoot
+	%f1
+	\textbf{Actor} & Nodo de medición\\ \hline
+	
+	\textbf{Descripción} & El nodo transmite el volumen medido y el sistema lo recibe, lo valida y lo almacena asociado al usuario.\\ \hline
+	
+	\textbf{Pre-condiciones} & 
+	\begin{itemize}
+		\item El nodo está registrado y activo (CU-007).
+		\item Hay enlace LoRa entre el nodo y la pasarela local, y la pasarela tiene conexión con el sistema.
+	\end{itemize}\\ \hline
+	\textbf{Flujo de pasos} & 
+	\begin{enumerate}
+		\item El nodo mide el caudal con el caudalímetro y acumula el volumen.
+		\item El nodo transmite por LoRa su identificador, el volumen, la marca de tiempo y un contador de mensaje.
+		\item La pasarela local recibe el paquete y lo envía a la API.
+		\item El sistema valida el identificador, el contador de mensaje y el formato.
+		\item El sistema almacena la lectura asociada al usuario.
+		\item El sistema confirma la recepción al nodo.
+	\end{enumerate}\\ \hline
+	
+	\textbf{Post-condiciones} & 
+	\begin{itemize}
+		\item La lectura queda almacenada y disponible para consulta y facturación.
+	\end{itemize}\\ \hline
+	
+	\textbf{Excepciones} & 
+	\begin{itemize}
+		\item Sin enlace LoRa o sin internet: el nodo conserva las lecturas y las reenvía al recuperar el enlace.
+		\item Identificador desconocido o paquete repetido: el sistema descarta el paquete y registra el evento.
+	\end{itemize}\\ \hline
+	
+	\textbf{Requerimientos asociados} & RF-12, RF-13; riesgos R02 y R04\\ \hline
+\end{longtable}
+\begin{flushleft}
+	%\textit{Nota.}
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+% CU 10 -----------------------------------------------------------------------------------------------------------------------------------
+\begin{figure}[H]
+	\centering
+	\caption{Caso de uso 010 - Consultar consumo.}
+	\includegraphics[width=0.5\textwidth]{Diagramas/casos_de_uso/cu010_consultar_consumo.pdf}
+	\begin{flushleft}
+		\footnotesize
+		%\textit{Nota.}
+		\textit{Fuente.} Elaboración propia.
+	\end{flushleft}
+	\label{fig:cu_10}
+\end{figure}
+\begin{longtable}{
+		@{}
+		>{\RaggedRight\arraybackslash}p{0.17\textwidth}
+		>{\RaggedRight\arraybackslash}p{0.81\textwidth}
+		@{}
+	}
+	\caption{Especificación del caso de uso CU-010 (figura \ref{fig:cu_10})}
+	\label{tab:especificacion_cu_10} \\
+	
+	\hline
+	\textbf{Caso de Uso} & \textbf{CU-010 Consultar consumo}\\ \hline
+	\endfirsthead
+	\multicolumn{2}{c}{
+		\tablename\ \thetable\ (continuación)
+	} \\[0.3em]
+	\hline
+	\textbf{Caso de Uso} & \textbf{CU-010 Consultar consumo}\\ \hline
+	\endhead
+	\hline
+	\multicolumn{2}{r}{Continúa en la siguiente página}
+	\endfoot
+	
+	\hline
+	\endlastfoot
+	%f1
+	\textbf{Actor} & Usuario final; Administrador\\ \hline
+	
+	\textbf{Descripción} & Permite visualizar el consumo registrado de un usuario por período.\\ \hline
+	
+	\textbf{Pre-condiciones} & 
+	\begin{itemize}
+		\item El actor inició sesión (CU-004).
+		\item El usuario tiene un nodo asociado (CU-007).
+	\end{itemize}\\ \hline
+	
+	\textbf{Flujo de pasos} & 
+	\begin{enumerate}
+		\item Selecciona ``Consumo'' (el administrador elige además el usuario).
+		\item Indica el período o el rango de fechas.
+		\item El sistema muestra las lecturas y el consumo acumulado.
+	\end{enumerate}\\ \hline
+	
+	\textbf{Post-condiciones} & 
+	\begin{itemize}
+		\item Se visualiza el consumo del usuario para el período indicado.
+	\end{itemize}\\ \hline
+	
+	\textbf{Excepciones} & 
+	\begin{itemize}
+		\item Sin permisos: acceso denegado.
+		\item Sin lecturas en el período: el sistema informa que no hay datos.
+	\end{itemize}\\ \hline
+	
+	\textbf{Requerimientos asociados} & RF-14; RNF-05, RNF-06\\ \hline
+\end{longtable}
+\begin{flushleft}
+	%\textit{Nota.}
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+% CU 11 ------------------------------------------------------------------------------------------------------------------------------
+\begin{figure}[H]
+	\centering
+	\caption{Caso de uso 011 - Corregir consumo por fecha.}
+	\includegraphics[width=0.5\textwidth]{Diagramas/casos_de_uso/cu011_corregir_consumo_por_fecha.pdf}
+	\begin{flushleft}
+		\footnotesize
+		%\textit{Nota.}
+		\textit{Fuente.} Elaboración propia.
+	\end{flushleft}
+	\label{fig:cu_11}
+\end{figure}
+\begin{longtable}{
+		@{}
+		>{\RaggedRight\arraybackslash}p{0.17\textwidth}
+		>{\RaggedRight\arraybackslash}p{0.81\textwidth}
+		@{}
+	}
+	\caption{Especificación del caso de uso CU-011 (figura \ref{fig:cu_11})}
+	\label{tab:especificacion_cu_11} \\
+	
+	\hline
+	\textbf{Caso de Uso} & \textbf{CU-011 Corregir consumo por fecha}\\ \hline
+	\endfirsthead
+	\multicolumn{2}{c}{
+		\tablename\ \thetable\ (continuación)
+	} \\[0.3em]
+	\hline
+	\textbf{Caso de Uso} & \textbf{CU-011 Corregir consumo por fecha}\\ \hline
+	\endhead
+	\hline
+	\multicolumn{2}{r}{Continúa en la siguiente página}
+	\endfoot
+	
+	\hline
+	\endlastfoot
+	%f1
+	\textbf{Actor} & Administrador\\ \hline
+	
+	\textbf{Descripción} & Permite corregir el consumo registrado en una fecha determinada (por ejemplo, ante una falla del nodo), conservando el registro de auditoría.\\ \hline
+	
+	\textbf{Pre-condiciones} & 
+	\begin{itemize}
+		\item El administrador inició sesión (CU-004).
+		\item Existe un registro de consumo para la fecha a corregir.
+	\end{itemize}\\ \hline
+	
+	\textbf{Flujo de pasos} & 
+	\begin{enumerate}
+		\item Consulta el consumo del usuario y selecciona la fecha a corregir (CU-010).
+		\item Ingresa el nuevo valor y el motivo de la corrección.
+		\item El sistema valida el dato y actualiza el registro.
+		\item El sistema guarda el valor anterior y el motivo en la bitácora de auditoría.
+	\end{enumerate}\\ \hline
+	
+	\textbf{Post-condiciones} & 
+	\begin{itemize}
+		\item El consumo de la fecha queda actualizado y la modificación auditada.
+	\end{itemize}\\ \hline
+	
+	\textbf{Excepciones} & 
+	\begin{itemize}
+		\item Valor negativo o no numérico: el sistema rechaza el dato.
+		\item Fecha sin registro de consumo: el sistema informa que no hay nada que corregir.
+	\end{itemize}\\ \hline
+	
+	\textbf{Requerimientos asociados} & RF-15; sección 1.5.3 (auditoría)\\ \hline
+\end{longtable}
+\begin{flushleft}
+	%\textit{Nota.}
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+% CU 12 -----------------------------------------------------------------------------------------------------------------------------------
+\begin{figure}[H]
+	\centering
+	\caption{Caso de uso 012 - Generar comprobante mensual.}
+	\includegraphics[width=0.5\textwidth]{Diagramas/casos_de_uso/cu012_generar_comprobante_mensual.pdf}
+	\begin{flushleft}
+		\footnotesize
+		%\textit{Nota.}
+		\textit{Fuente.} Elaboración propia.
+	\end{flushleft}
+	\label{fig:cu_12}
+\end{figure}
+\begin{longtable}{
+		@{}
+		>{\RaggedRight\arraybackslash}p{0.17\textwidth}
+		>{\RaggedRight\arraybackslash}p{0.81\textwidth}
+		@{}
+	}
+	\caption{Especificación del caso de uso CU-012 (figura \ref{fig:cu_12})}
+	\label{tab:especificacion_cu_12} \\
+	
+	\hline
+	\textbf{Caso de Uso} & \textbf{CU-012 Generar comprobante mensual}\\ \hline
+	\endfirsthead
+	\multicolumn{2}{c}{
+		\tablename\ \thetable\ (continuación)
+	} \\[0.3em]
+	\hline
+	\textbf{Caso de Uso} & \textbf{CU-012 Generar comprobante mensual}\\ \hline
+	\endhead
+	\hline
+	\multicolumn{2}{r}{Continúa en la siguiente página}
+	\endfoot
+	
+	\hline
+	\endlastfoot
+	%f1
+	\textbf{Actor} & Sistema\\ \hline
+	
+	\textbf{Descripción} & Al cierre de cada período, el sistema calcula el consumo en guaraníes con la tarifa vigente y emite el comprobante pendiente de pago de cada usuario.\\ \hline
+	
+	\textbf{Pre-condiciones} & 
+	\begin{itemize}
+		\item Existen lecturas del período (CU-009).
+		\item Existe una tarifa vigente (CU-008).
+		\item El usuario está activo y tiene un nodo asociado.
+	\end{itemize}\\ \hline
+	
+	\textbf{Flujo de pasos} & 
+	\begin{enumerate}
+		\item Al cierre del mes se inicia el proceso programado.
+		\item El sistema obtiene el consumo total del período de cada usuario.
+		\item Convierte el volumen a guaraníes con la tarifa vigente.
+		\item Emite el comprobante con número, período, consumo, importe y fecha de vencimiento.
+		\item Registra el comprobante con estado ``Pendiente de pago''.
+		\item Notifica al usuario (CU-022).
+	\end{enumerate}\\ \hline
+	
+	\textbf{Post-condiciones} & 
+	\begin{itemize}
+		\item Cada usuario tiene un comprobante pendiente de pago del período.
+		\item El histórico de comprobantes queda actualizado.
+	\end{itemize}\\ \hline
+	
+	\textbf{Excepciones} & 
+	\begin{itemize}
+		\item Sin lecturas en el período: se registra consumo cero y se genera una alerta (CU-025).
+		\item Sin tarifa vigente: el proceso se detiene y se avisa al administrador.
+	\end{itemize}\\ \hline
+	
+	\textbf{Requerimientos asociados} & RF-17, RF-18, RF-19\\ \hline
+\end{longtable}
+\begin{flushleft}
+	%\textit{Nota.}
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+% CU 13 ----------------------------------------------------------------------------------------------------------------------------------
+\begin{figure}[H]
+	\centering
+	\caption{Caso de uso 013 - Pagar comprobante.}
+	\includegraphics[width=0.5\textwidth]{Diagramas/casos_de_uso/cu013_pagar_comprobante.pdf}
+	\begin{flushleft}
+		\footnotesize
+		%\textit{Nota.}
+		\textit{Fuente.} Elaboración propia.
+	\end{flushleft}
+	\label{fig:cu_13}
+\end{figure}
+\begin{longtable}{
+		@{}
+		>{\RaggedRight\arraybackslash}p{0.17\textwidth}
+		>{\RaggedRight\arraybackslash}p{0.81\textwidth}
+		@{}
+	}
+	\caption{Especificación del caso de uso CU-013 (figura \ref{fig:cu_13})}
+	\label{tab:especificacion_cu_13} \\
+	
+	\hline
+	\textbf{Caso de Uso} & \textbf{CU-013 Pagar comprobante}\\ \hline
+	\endfirsthead
+	\multicolumn{2}{c}{
+		\tablename\ \thetable\ (continuación)
+	} \\[0.3em]
+	\hline
+	\textbf{Caso de Uso} & \textbf{CU-013 Pagar comprobante}\\ \hline
+	\endhead
+	\hline
+	\multicolumn{2}{r}{Continúa en la siguiente página}
+	\endfoot
+	
+	\hline
+	\endlastfoot
+	%f1
+	\textbf{Actor} & Usuario final; Pasarela de pagos\\ \hline
+	
+	\textbf{Descripción} & Permite al usuario iniciar el pago de un comprobante pendiente a través de la pasarela de pagos.\\ \hline
+	
+	\textbf{Pre-condiciones} & 
+	\begin{itemize}
+		\item El usuario inició sesión (CU-004).
+		\item Existe un comprobante pendiente o vencido.
+	\end{itemize}\\ \hline
+	
+	\textbf{Flujo de pasos} & 
+	\begin{enumerate}
+		\item Desde ``Mis comprobantes'', selecciona el comprobante pendiente.
+		\item Presiona ``Pagar''.
+		\item El sistema redirige a la pasarela con la referencia y el monto del comprobante.
+		\item El usuario completa el pago en la pasarela.
+		\item La pasarela informa el resultado al sistema (CU-014).
+	\end{enumerate}\\ \hline
+	
+	\textbf{Post-condiciones} & 
+	\begin{itemize}
+		\item El pago queda iniciado; su estado final lo confirma el CU-014.
+	\end{itemize}\\ \hline
+	
+	\textbf{Excepciones} & 
+	\begin{itemize}
+		\item Pasarela no disponible: el sistema informa e invita a reintentar más tarde.
+		\item Pago cancelado o rechazado: el comprobante permanece pendiente.
+	\end{itemize}\\ \hline
+	
+	\textbf{Requerimientos asociados} & RF-21, RF-22, RF-23; sección 1.5.2\\ \hline
+\end{longtable}
+\begin{flushleft}
+	%\textit{Nota.}
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+% CU 14 -------------------------------------------------------------------------------------------------------------------------------------
+\begin{figure}[H]
+	\centering
+	\caption{Caso de uso 014 - Registrar pago confirmado}
+	\includegraphics[width=0.5\textwidth]{Diagramas/casos_de_uso/cu014_registrar_pago_confirmado.pdf}
+	\begin{flushleft}
+		\footnotesize
+		%\textit{Nota.}
+		\textit{Fuente.} Elaboración propia.
+	\end{flushleft}
+	\label{fig:cu_14}
+\end{figure}
+\begin{longtable}{
+		@{}
+		>{\RaggedRight\arraybackslash}p{0.17\textwidth}
+		>{\RaggedRight\arraybackslash}p{0.81\textwidth}
+		@{}
+	}
+	\caption{Especificación del caso de uso CU-014 (figura \ref{fig:cu_14})}
+	\label{tab:especificacion_cu_14} \\
+	
+	\hline
+	\textbf{Caso de Uso} & \textbf{CU-014 Registrar pago confirmado}\\ \hline
+	\endfirsthead
+	\multicolumn{2}{c}{
+		\tablename\ \thetable\ (continuación)
+	} \\[0.3em]
+	\hline
+	\textbf{Caso de Uso} & \textbf{CU-014 Registrar pago confirmado}\\ \hline
+	\endhead
+	\hline
+	\multicolumn{2}{r}{Continúa en la siguiente página}
+	\endfoot
+	
+	\hline
+	\endlastfoot
+	%f1
+	\textbf{Actor} & Pasarela de pagos\\ \hline
+	
+	\textbf{Descripción} & El sistema registra la confirmación de pago enviada por la pasarela y actualiza el estado del comprobante.\\ \hline
+	
+	\textbf{Pre-condiciones} & 
+	\begin{itemize}
+		\item Existe un pago iniciado (CU-013).
+		\item El webhook de la pasarela está configurado con su clave de firma.
+	\end{itemize}\\ \hline
+	
+	\textbf{Flujo de pasos} & 
+	\begin{enumerate}
+		\item La pasarela envía la confirmación del pago (webhook).
+		\item El sistema verifica la firma de la notificación.
+		\item El sistema comprueba que el pago no esté ya registrado.
+		\item Registra el pago y marca el comprobante como ``Pagado''.
+		\item Si el servicio estaba cortado, inicia la reactivación (CU-020).
+		\item Notifica al usuario (CU-022).
+	\end{enumerate}\\ \hline
+	
+	\textbf{Post-condiciones} & 
+	\begin{itemize}
+		\item El pago queda registrado y el comprobante pagado.
+		\item La deuda del usuario queda actualizada.
+	\end{itemize}\\ \hline
+	
+	\textbf{Excepciones} & 
+	\begin{itemize}
+		\item Firma inválida: el sistema descarta la notificación y registra el evento.
+		\item Pago duplicado: el sistema lo ignora.
+		\item Comprobante inexistente: el pago queda para conciliación.
+	\end{itemize}\\ \hline
+	
+	\textbf{Requerimientos asociados} & RF-21, RF-26; riesgo R09\\ \hline
+\end{longtable}
+\begin{flushleft}
+	%\textit{Nota.}
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+% CU 15 ---------------------------------------------------------------------------------------------------------------------------------
+\begin{figure}[H]
+	\centering
+	\caption{Caso de uso 015 - Registrar pago en efectivo.}
+	\includegraphics[width=0.5\textwidth]{Diagramas/casos_de_uso/cu015_registrar_pago_en_efectivo.pdf}
+	\begin{flushleft}
+		\footnotesize
+		%\textit{Nota.}
+		\textit{Fuente.} Elaboración propia.
+	\end{flushleft}
+	\label{fig:cu_15}
+\end{figure}
+\begin{longtable}{
+		@{}
+		>{\RaggedRight\arraybackslash}p{0.17\textwidth}
+		>{\RaggedRight\arraybackslash}p{0.81\textwidth}
+		@{}
+	}
+	\caption{Especificación del caso de uso CU-015 (figura \ref{fig:cu_15})}
+	\label{tab:especificacion_cu_15} \\
+	
+	\hline
+	\textbf{Caso de Uso} & \textbf{CU-015 Registrar pago en efectivo}\\ \hline
+	\endfirsthead
+	\multicolumn{2}{c}{
+		\tablename\ \thetable\ (continuación)
+	} \\[0.3em]
+	\hline
+	\textbf{Caso de Uso} & \textbf{CU-015 Registrar pago en efectivo}\\ \hline
+	\endhead
+	\hline
+	\multicolumn{2}{r}{Continúa en la siguiente página}
+	\endfoot
+	
+	\hline
+	\endlastfoot
+	%f1
+	\textbf{Actor} & Administrador\\ \hline
+	
+	\textbf{Descripción} & Permite registrar un pago recibido en efectivo (boca de cobranza o cobrador) para mantener actualizado el estado de cuenta del usuario.\\ \hline
+	
+	\textbf{Pre-condiciones} & 
+	\begin{itemize}
+		\item El administrador inició sesión (CU-004).
+		\item El usuario tiene un comprobante pendiente.
+	\end{itemize}\\ \hline
+	
+	\textbf{Flujo de pasos} & 
+	\begin{enumerate}
+		\item Busca al usuario y el comprobante pendiente.
+		\item Registra el monto, la fecha, el medio ``Efectivo'' y el número de recibo.
+		\item El sistema marca el comprobante como ``Pagado'' y actualiza el estado del usuario.
+		\item Si el servicio estaba cortado, inicia la reactivación (CU-020).
+		\item El sistema registra la operación en la bitácora y notifica al usuario (CU-022).
+	\end{enumerate}\\ \hline
+	
+	\textbf{Post-condiciones} & 
+	\begin{itemize}
+		\item El pago queda registrado y el comprobante pagado.
+	\end{itemize}\\ \hline
+	
+	\textbf{Excepciones} & 
+	\begin{itemize}
+		\item Comprobante ya pagado: el sistema rechaza el registro duplicado.
+		\item Datos incompletos: el sistema indica los campos a completar.
+	\end{itemize}\\ \hline
+	
+	\textbf{Requerimientos asociados} & RF-21, RF-22\\ \hline
+\end{longtable}
+\begin{flushleft}
+	%\textit{Nota.}
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+% CU 16 --------------------------------------------------------------------------------------------------------------------------------------
+\begin{figure}[H]
+	\centering
+	\caption{Caso de uso 016 - Consultar historial de pagos.}
+	\includegraphics[width=0.5\textwidth]{Diagramas/casos_de_uso/cu016_consultar_historial_de_pagos.pdf}
+	\begin{flushleft}
+		\footnotesize
+		%\textit{Nota.}
+		\textit{Fuente.} Elaboración propia.
+	\end{flushleft}
+	\label{fig:cu_16}
+\end{figure}
+\begin{longtable}{
+		@{}
+		>{\RaggedRight\arraybackslash}p{0.17\textwidth}
+		>{\RaggedRight\arraybackslash}p{0.81\textwidth}
+		@{}
+	}
+	\caption{Especificación del caso de uso CU-016 (figura \ref{fig:cu_16})}
+	\label{tab:especificacion_cu_16} \\
+	
+	\hline
+	\textbf{Caso de Uso} & \textbf{CU-016 Consultar historial de pagos}\\ \hline
+	\endfirsthead
+	\multicolumn{2}{c}{
+		\tablename\ \thetable\ (continuación)
+	} \\[0.3em]
+	\hline
+	\textbf{Caso de Uso} & \textbf{CU-016 Consultar historial de pagos}\\ \hline
+	\endhead
+	\hline
+	\multicolumn{2}{r}{Continúa en la siguiente página}
+	\endfoot
+	
+	\hline
+	\endlastfoot
+	%f1
+	\textbf{Actor} & Usuario final; Administrador\\ \hline
+	
+	\textbf{Descripción} & Permite consultar los pagos registrados, filtrados por un rango de fechas.\\ \hline
+	
+	\textbf{Pre-condiciones} & 
+	\begin{itemize}
+		\item El actor inició sesión (CU-004).
+		\item El usuario final solo accede a sus propios pagos.
+	\end{itemize}\\ \hline
+	
+	\textbf{Flujo de pasos} & 
+	\begin{enumerate}
+		\item Selecciona ``Historial de pagos'' (el administrador elige además el usuario).
+		\item Ingresa un rango de fechas y presiona ``Buscar''.
+		\item El sistema muestra fecha, monto, medio de pago y comprobante de cada pago.
+	\end{enumerate}\\ \hline
+	
+	\textbf{Post-condiciones} & 
+	\begin{itemize}
+		\item Se visualizan los pagos del rango indicado.
+	\end{itemize}\\ \hline
+	
+	\textbf{Excepciones} & 
+	\begin{itemize}
+		\item Sin permisos: acceso denegado.
+		\item Rango sin resultados: el sistema informa que no hay pagos.
+	\end{itemize}\\ \hline
+	
+	\textbf{Requerimientos asociados} & RF-23; RNF-05, RNF-06\\ \hline
+\end{longtable}
+\begin{flushleft}
+	%\textit{Nota.}
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+% CU 17 ---------------------------------------------------------------------------------------------------------------------------------------
+\begin{figure}[H]
+	\centering
+	\caption{Caso de uso 017 - Calcular mora.}
+	\includegraphics[width=0.5\textwidth]{Diagramas/casos_de_uso/cu017_calcular_mora.pdf}
+	\begin{flushleft}
+		\footnotesize
+		%\textit{Nota.}
+		\textit{Fuente.} Elaboración propia.
+	\end{flushleft}
+	\label{fig:cu_17}
+\end{figure}
+\begin{longtable}{
+		@{}
+		>{\RaggedRight\arraybackslash}p{0.17\textwidth}
+		>{\RaggedRight\arraybackslash}p{0.81\textwidth}
+		@{}
+	}
+	\caption{Especificación del caso de uso CU-017 (figura \ref{fig:cu_17})}
+	\label{tab:especificacion_cu_17} \\
+	
+	\hline
+	\textbf{Caso de Uso} & \textbf{CU-017 Calcular mora}\\ \hline
+	\endfirsthead
+	\multicolumn{2}{c}{
+		\tablename\ \thetable\ (continuación)
+	} \\[0.3em]
+	\hline
+	\textbf{Caso de Uso} & \textbf{CU-017 Calcular mora}\\ \hline
+	\endhead
+	\hline
+	\multicolumn{2}{r}{Continúa en la siguiente página}
+	\endfoot
+	
+	\hline
+	\endlastfoot
+	%f1
+	\textbf{Actor} & Sistema\\ \hline
+	
+	\textbf{Descripción} & Determina los comprobantes vencidos sin pago, calcula los días de mora y actualiza el estado del usuario.\\ \hline
+	
+	\textbf{Pre-condiciones} & 
+	\begin{itemize}
+		\item Existen comprobantes emitidos con fecha de vencimiento.
+	\end{itemize}\\ \hline
+	
+	\textbf{Flujo de pasos} & 
+	\begin{enumerate}
+		\item Se inicia el proceso programado diario.
+		\item El sistema identifica los comprobantes vencidos sin pago.
+		\item Calcula los días de mora de cada usuario.
+		\item Cambia el estado del usuario a ``En mora'' y notifica la deuda (CU-022).
+		\item Si la mora supera 92 días, envía el aviso previo de corte e inicia el plazo de gracia de 10 días.
+	\end{enumerate}\\ \hline
+	
+	\textbf{Post-condiciones} & 
+	\begin{itemize}
+		\item Los estados de mora quedan actualizados y los avisos enviados.
+	\end{itemize}\\ \hline
+	
+	\textbf{Excepciones} & 
+	\begin{itemize}
+		\item Pago registrado antes del cálculo: el usuario no pasa a mora.
+		\item Error en el proceso: se registra en la bitácora y se reintenta.
+	\end{itemize}\\ \hline
+	
+	\textbf{Requerimientos asociados} & RF-24, RF-25, RF-29; sección 2.7.3\\ \hline
+\end{longtable}
+\begin{flushleft}
+	%\textit{Nota.}
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+% CU 18 ------------------------------------------------------------------------------------------------------------------------------------
+\begin{figure}[H]
+	\centering
+	\caption{Caso de uso 018 - Ejecutar corte del servicio.}
+	\includegraphics[width=0.5\textwidth]{Diagramas/casos_de_uso/cu018_ejecutar_corte_del_servicio.pdf}
+	\begin{flushleft}
+		\footnotesize
+		%\textit{Nota.}
+		\textit{Fuente.} Elaboración propia.
+	\end{flushleft}
+	\label{fig:cu_18}
+\end{figure}
+\begin{longtable}{
+		@{}
+		>{\RaggedRight\arraybackslash}p{0.17\textwidth}
+		>{\RaggedRight\arraybackslash}p{0.81\textwidth}
+		@{}
+	}
+	\caption{Especificación del caso de uso CU-018 (figura \ref{fig:cu_18})}
+	\label{tab:especificacion_cu_18} \\
+	
+	\hline
+	\textbf{Caso de Uso} & \textbf{CU-018 Ejecutar corte del servicio}\\ \hline
+	\endfirsthead
+	\multicolumn{2}{c}{
+		\tablename\ \thetable\ (continuación)
+	} \\[0.3em]
+	\hline
+	\textbf{Caso de Uso} & \textbf{CU-018 Ejecutar corte del servicio}\\ \hline
+	\endhead
+	\hline
+	\multicolumn{2}{r}{Continúa en la siguiente página}
+	\endfoot
+	
+	\hline
+	\endlastfoot
+	%f1
+	\textbf{Actor} & Sistema; Nodo de medición\\ \hline
+	
+	\textbf{Descripción} & El sistema ordena el cierre de la electroválvula de un usuario cuya mora superó el plazo establecido.\\ \hline
+	
+	\textbf{Pre-condiciones} & 
+	\begin{itemize}
+		\item El usuario tiene más de 92 días de mora y recibió el aviso previo de corte.
+		\item Venció el plazo de gracia de 10 días sin pago.
+		\item El administrador no anuló el corte (CU-019).
+	\end{itemize}\\ \hline
+	
+	\textbf{Flujo de pasos} & 
+	\begin{enumerate}
+		\item El sistema verifica las condiciones de corte.
+		\item Genera la orden de cierre y la envía al nodo (CU-021).
+		\item El nodo cierra la electroválvula y confirma.
+		\item El sistema cambia el estado a ``Servicio cortado'' y registra el evento.
+		\item Notifica al usuario (CU-022).
+	\end{enumerate}\\ \hline
+	
+	\textbf{Post-condiciones} & 
+	\begin{itemize}
+		\item La electroválvula queda cerrada, el estado es ``Servicio cortado'' y el evento está registrado.
+	\end{itemize}\\ \hline
+	
+	\textbf{Excepciones} & 
+	\begin{itemize}
+		\item Corte anulado por el administrador: no se envía la orden.
+		\item El nodo no confirma: el sistema reintenta y alerta al administrador (CU-025); el estado no cambia hasta recibir la confirmación.
+	\end{itemize}\\ \hline
+	
+	\textbf{Requerimientos asociados} & RF-25, RF-29; sección 2.7.3; riesgo R01\\ \hline
+\end{longtable}
+\begin{flushleft}
+	%\textit{Nota.}
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+% CU 19 ------------------------------------------------------------------------------------------------------------------------------------
+\begin{figure}[H]
+	\centering
+	\caption{Caso de uso 019 - Anular corte manualmente.}
+	\includegraphics[width=0.5\textwidth]{Diagramas/casos_de_uso/cu019_anular_corte_manualmente.pdf}
+	\begin{flushleft}
+		\footnotesize
+		%\textit{Nota.}
+		\textit{Fuente.} Elaboración propia.
+	\end{flushleft}
+	\label{fig:cu_19}
+\end{figure}
+\begin{longtable}{
+		@{}
+		>{\RaggedRight\arraybackslash}p{0.17\textwidth}
+		>{\RaggedRight\arraybackslash}p{0.81\textwidth}
+		@{}
+	}
+	\caption{Especificación del caso de uso CU-019 (figura \ref{fig:cu_19})}
+	\label{tab:especificacion_cu_19} \\
+	
+	\hline
+	\textbf{Caso de Uso} & \textbf{CU-019 Anular corte manualmente}\\ \hline
+	\endfirsthead
+	\multicolumn{2}{c}{
+		\tablename\ \thetable\ (continuación)
+	} \\[0.3em]
+	\hline
+	\textbf{Caso de Uso} & \textbf{CU-019 Anular corte manualmente}\\ \hline
+	\endhead
+	\hline
+	\multicolumn{2}{r}{Continúa en la siguiente página}
+	\endfoot
+	
+	\hline
+	\endlastfoot
+	%f1
+	\textbf{Actor} & Administrador\\ \hline
+	
+	\textbf{Descripción} & Permite anular un corte pendiente antes de que se ejecute.\\ \hline
+	
+	\textbf{Pre-condiciones} & 
+	\begin{itemize}
+		\item El administrador inició sesión (CU-004).
+		\item Existe un corte pendiente de ejecución.
+	\end{itemize}\\ \hline
+	
+	\textbf{Flujo de pasos} & 
+	\begin{enumerate}
+		\item Accede a ``Cortes pendientes'' y selecciona al usuario.
+		\item Indica el motivo de la anulación y confirma.
+		\item El sistema cancela el corte y mantiene el estado ``En mora''.
+		\item El sistema registra la anulación en la bitácora de auditoría.
+	\end{enumerate}\\ \hline
+	
+	\textbf{Post-condiciones} & 
+	\begin{itemize}
+		\item El corte no se ejecuta.
+	\end{itemize}\\ \hline
+	
+	\textbf{Excepciones} & 
+	\begin{itemize}
+		\item Corte ya ejecutado: el sistema informa que no puede anularse.
+	\end{itemize}\\ \hline
+	
+	\textbf{Requerimientos asociados} & Sección 2.7.3; riesgo R01\\ \hline
+\end{longtable}
+\begin{flushleft}
+	%\textit{Nota.}
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+% CU 20 ---------------------------------------------------------------------------------------------------------------------------------------
+\begin{figure}[H]
+	\centering
+	\caption{Caso de uso 020 - Reactivar servicio.}
+	\includegraphics[width=0.5\textwidth]{Diagramas/casos_de_uso/cu020_reactivar_servicio.pdf}
+	\begin{flushleft}
+		\footnotesize
+		%\textit{Nota.}
+		\textit{Fuente.} Elaboración propia.
+	\end{flushleft}
+	\label{fig:cu_20}
+\end{figure}
+\begin{longtable}{
+		@{}
+		>{\RaggedRight\arraybackslash}p{0.17\textwidth}
+		>{\RaggedRight\arraybackslash}p{0.81\textwidth}
+		@{}
+	}
+	\caption{Especificación del caso de uso CU-020 (figura \ref{fig:cu_20})}
+	\label{tab:especificacion_cu_20} \\
+	
+	\hline
+	\textbf{Caso de Uso} & \textbf{CU-020 Reactivar servicio}\\ \hline
+	\endfirsthead
+	\multicolumn{2}{c}{
+		\tablename\ \thetable\ (continuación)
+	} \\[0.3em]
+	\hline
+	\textbf{Caso de Uso} & \textbf{CU-020 Reactivar servicio}\\ \hline
+	\endhead
+	\hline
+	\multicolumn{2}{r}{Continúa en la siguiente página}
+	\endfoot
+	
+	\hline
+	\endlastfoot
+	%f1
+	\textbf{Actor} & Sistema; Nodo de medición\\ \hline
+	
+	\textbf{Descripción} & Tras detectar el pago de la deuda, el sistema ordena la apertura de la electroválvula y restablece el servicio.\\ \hline
+	
+	\textbf{Pre-condiciones} & 
+	\begin{itemize}
+		\item El servicio del usuario está cortado.
+		\item El pago de la deuda está registrado (CU-014 o CU-015).
+	\end{itemize}\\ \hline
+	
+	\textbf{Flujo de pasos} & 
+	\begin{enumerate}
+		\item El sistema detecta el pago de la deuda.
+		\item Genera la orden de apertura y la envía al nodo (CU-021).
+		\item El nodo abre la electroválvula y confirma.
+		\item El sistema cambia el estado a ``Activo'' y registra el evento.
+		\item Notifica la reactivación al usuario (CU-022).
+	\end{enumerate}\\ \hline
+	
+	\textbf{Post-condiciones} & 
+	\begin{itemize}
+		\item La electroválvula queda abierta, el usuario en estado ``Activo'' y el evento registrado.
+	\end{itemize}\\ \hline
+	
+	\textbf{Excepciones} & 
+	\begin{itemize}
+		\item El nodo no confirma: el sistema reintenta y alerta al administrador (CU-025).
+	\end{itemize}\\ \hline
+	
+	\textbf{Requerimientos asociados} & RF-26, RF-30; riesgo R01\\ \hline
+\end{longtable}
+\begin{flushleft}
+	%\textit{Nota.}
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+% CU 21 -------------------------------------------------------------------------------------------------------------------------------------
+\begin{figure}[H]
+	\centering
+	\caption{Caso de uso 021 - Ejecutar orden de la electroválvula.}
+	\includegraphics[width=0.5\textwidth]{Diagramas/casos_de_uso/cu021_ejecutar_orden_de_la_electrovalvula.pdf}
+	\begin{flushleft}
+		\footnotesize
+		%\textit{Nota.}
+		\textit{Fuente.} Elaboración propia.
+	\end{flushleft}
+	\label{fig:cu_21}
+\end{figure}
+\begin{longtable}{
+		@{}
+		>{\RaggedRight\arraybackslash}p{0.17\textwidth}
+		>{\RaggedRight\arraybackslash}p{0.81\textwidth}
+		@{}
+	}
+	\caption{Especificación del caso de uso CU-021 (figura \ref{fig:cu_21})}
+	\label{tab:especificacion_cu_21} \\
+	
+	\hline
+	\textbf{Caso de Uso} & \textbf{CU-021 Ejecutar orden de la electroválvula}\\ \hline
+	\endfirsthead
+	\multicolumn{2}{c}{
+		\tablename\ \thetable\ (continuación)
+	} \\[0.3em]
+	\hline
+	\textbf{Caso de Uso} & \textbf{CU-021 Ejecutar orden de la electroválvula}\\ \hline
+	\endhead
+	\hline
+	\multicolumn{2}{r}{Continúa en la siguiente página}
+	\endfoot
+	
+	\hline
+	\endlastfoot
+	%f1
+	\textbf{Actor} & Nodo de medición\\ \hline
+	
+	\textbf{Descripción} & El nodo recibe la orden de cerrar o abrir, acciona la electroválvula y confirma el estado resultante.\\ \hline
+	
+	\textbf{Pre-condiciones} & 
+	\begin{itemize}
+		\item El nodo está registrado y activo (CU-007).
+		\item Hay enlace LoRa con la pasarela local.
+	\end{itemize}\\ \hline
+	
+	\textbf{Flujo de pasos} & 
+	\begin{enumerate}
+		\item El nodo recibe la orden por LoRa.
+		\item Verifica que la orden corresponde a su identificador y que no está repetida.
+		\item Acciona la electroválvula (cierra o abre).
+		\item Comprueba el estado resultante.
+		\item Envía la confirmación al sistema.
+	\end{enumerate}\\ \hline
+	
+	\textbf{Post-condiciones} & 
+	\begin{itemize}
+		\item La electroválvula queda en el estado ordenado y el sistema informado.
+	\end{itemize}\\ \hline
+	
+	\textbf{Excepciones} & 
+	\begin{itemize}
+		\item Orden inválida o repetida: el nodo la ignora e informa.
+		\item Falla del actuador: el nodo informa la falla (CU-025).
+		\item Sin enlace: la orden queda pendiente hasta recuperar la comunicación.
+	\end{itemize}\\ \hline
+	
+	\textbf{Requerimientos asociados} & RF-25, RF-29; riesgos R04 y R07\\ \hline
+\end{longtable}
+\begin{flushleft}
+	%\textit{Nota.}
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+% CU 22 ---------------------------------------------------------------------------------------------------------------------------------------
+\begin{figure}[H]
+	\centering
+	\caption{Caso de uso 022 - Enviar notificaciones.}
+	\includegraphics[width=0.5\textwidth]{Diagramas/casos_de_uso/cu022_enviar_notificaciones.pdf}
+	\begin{flushleft}
+		\footnotesize
+		%\textit{Nota.}
+		\textit{Fuente.} Elaboración propia.
+	\end{flushleft}
+	\label{fig:cu_22}
+\end{figure}
+\begin{longtable}{
+		@{}
+		>{\RaggedRight\arraybackslash}p{0.17\textwidth}
+		>{\RaggedRight\arraybackslash}p{0.81\textwidth}
+		@{}
+	}
+	\caption{Especificación del caso de uso CU-022 (figura \ref{fig:cu_22})}
+	\label{tab:especificacion_cu_22} \\
+	
+	\hline
+	\textbf{Caso de Uso} & \textbf{CU-022 Enviar notificaciones}\\ \hline
+	\endfirsthead
+	\multicolumn{2}{c}{
+		\tablename\ \thetable\ (continuación)
+	} \\[0.3em]
+	\hline
+	\textbf{Caso de Uso} & \textbf{CU-022 Enviar notificaciones}\\ \hline
+	\endhead
+	\hline
+	\multicolumn{2}{r}{Continúa en la siguiente página}
+	\endfoot
+	
+	\hline
+	\endlastfoot
+	%f1
+	\textbf{Actor} & Sistema; Usuario final\\ \hline
+	
+	\textbf{Descripción} & Envía al usuario avisos sobre la aprobación de su cuenta, pagos, deuda, aviso previo de corte, corte y reactivación.\\ \hline
+	
+	\textbf{Pre-condiciones} & 
+	\begin{itemize}
+		\item Ocurrió un evento que dispara la notificación.
+		\item El usuario tiene un correo o teléfono válido.
+	\end{itemize}\\ \hline
+	
+	\textbf{Flujo de pasos} & 
+	\begin{enumerate}
+		\item Un caso de uso dispara el evento de notificación.
+		\item El sistema selecciona la plantilla del mensaje.
+		\item Completa el mensaje con los datos del usuario.
+		\item Lo envía por el canal registrado.
+		\item Registra el envío con fecha, canal y resultado.
+	\end{enumerate}\\ \hline
+	
+	\textbf{Post-condiciones} & 
+	\begin{itemize}
+		\item La notificación queda enviada y registrada.
+	\end{itemize}\\ \hline
+	
+	\textbf{Excepciones} & 
+	\begin{itemize}
+		\item Contacto inválido o fallo de envío: el sistema registra el fallo y reintenta, sin bloquear el proceso que lo originó.
+	\end{itemize}\\ \hline
+	
+	\textbf{Requerimientos asociados} & RF-27, RF-28, RF-29, RF-30\\ \hline
+\end{longtable}
+\begin{flushleft}
+	%\textit{Nota.}
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+% CU 23 ------------------------------------------------------------------------------------------------------------------------------------------
+\begin{figure}[H]
+	\centering
+	\caption{Caso de uso 023 - Generar reportes administrativos.}
+	\includegraphics[width=0.5\textwidth]{Diagramas/casos_de_uso/cu023_generar_reportes_administrativos.pdf}
+	\begin{flushleft}
+		\footnotesize
+		%\textit{Nota.}
+		\textit{Fuente.} Elaboración propia.
+	\end{flushleft}
+	\label{fig:cu_23}
+\end{figure}
+\begin{longtable}{
+		@{}
+		>{\RaggedRight\arraybackslash}p{0.17\textwidth}
+		>{\RaggedRight\arraybackslash}p{0.81\textwidth}
+		@{}
+	}
+	\caption{Especificación del caso de uso CU-023 (figura \ref{fig:cu_23})}
+	\label{tab:especificacion_cu_23} \\
+	
+	\hline
+	\textbf{Caso de Uso} & \textbf{CU-023 Generar reportes administrativos}\\ \hline
+	\endfirsthead
+	\multicolumn{2}{c}{
+		\tablename\ \thetable\ (continuación)
+	} \\[0.3em]
+	\hline
+	\textbf{Caso de Uso} & \textbf{CU-023 Generar reportes administrativos}\\ \hline
+	\endhead
+	\hline
+	\multicolumn{2}{r}{Continúa en la siguiente página}
+	\endfoot
+	
+	\hline
+	\endlastfoot
+	%f1
+	\textbf{Actor} & Administrador\\ \hline
+	
+	\textbf{Descripción} & Permite generar reportes filtrables de usuarios, consumo, comprobantes, pagos, mora y cortes, para la gestión de la prestadora y los informes requeridos por el ERSSAN.\\ \hline
+	
+	\textbf{Pre-condiciones} & 
+	\begin{itemize}
+		\item El administrador inició sesión (CU-004).
+	\end{itemize}\\ \hline
+	
+	\textbf{Flujo de pasos} & 
+	\begin{enumerate}
+		\item Accede a ``Reportes''.
+		\item Selecciona el tipo de reporte y los filtros (período, usuario, estado).
+		\item El sistema procesa la solicitud y muestra el resultado en pantalla.
+		\item Opcionalmente exporta el reporte.
+	\end{enumerate}\\ \hline
+	
+	\textbf{Post-condiciones} & 
+	\begin{itemize}
+		\item El reporte queda visualizado o exportado.
+	\end{itemize}\\ \hline
+	
+	\textbf{Excepciones} & 
+	\begin{itemize}
+		\item Filtros inválidos: el sistema indica el error.
+		\item Sin resultados: el sistema informa que no hay datos.
+	\end{itemize}\\ \hline
+\end{longtable}
+\begin{flushleft}
+	%\textit{Nota.}
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+% CU 24 -------------------------------------------------------------------------------------------------------------------------------------
+\begin{figure}[H]
+	\centering
+	\caption{Caso de uso 024 - Consultar bitácora de auditoría.}
+	\includegraphics[width=0.5\textwidth]{Diagramas/casos_de_uso/cu024_consultar_bitacora_de_auditoria.pdf}
+	\begin{flushleft}
+		\footnotesize
+		%\textit{Nota.}
+		\textit{Fuente.} Elaboración propia.
+	\end{flushleft}
+	\label{fig:cu_24}
+\end{figure}
+\begin{longtable}{
+		@{}
+		>{\RaggedRight\arraybackslash}p{0.17\textwidth}
+		>{\RaggedRight\arraybackslash}p{0.81\textwidth}
+		@{}
+	}
+	\caption{Especificación del caso de uso CU-024 (figura \ref{fig:cu_24})}
+	\label{tab:especificacion_cu_24} \\
+	
+	\hline
+	\textbf{Caso de Uso} & \textbf{CU-024 Consultar bitácora de auditoría}\\ \hline
+	\endfirsthead
+	\multicolumn{2}{c}{
+		\tablename\ \thetable\ (continuación)
+	} \\[0.3em]
+	\hline
+	\textbf{Caso de Uso} & \textbf{CU-024 Consultar bitácora de auditoría}\\ \hline
+	\endhead
+	\hline
+	\multicolumn{2}{r}{Continúa en la siguiente página}
+	\endfoot
+	
+	\hline
+	\endlastfoot
+	%f1
+	\textbf{Actor} & Administrador\\ \hline
+	
+	\textbf{Descripción} & Permite consultar el registro de cambios sobre los datos y de los eventos de corte y reactivación.\\ \hline
+	
+	\textbf{Pre-condiciones} & 
+	\begin{itemize}
+		\item El administrador inició sesión (CU-004) y tiene permiso de auditoría.
+	\end{itemize}\\ \hline
+	
+	\textbf{Flujo de pasos} & 
+	\begin{enumerate}
+		\item Accede a ``Auditoría''.
+		\item Filtra por fecha, usuario o tipo de evento.
+		\item El sistema muestra quién hizo cada cambio, qué cambió y cuándo.
+	\end{enumerate}\\ \hline
+	
+	\textbf{Post-condiciones} & 
+	\begin{itemize}
+		\item Se visualizan los registros de auditoría (solo lectura).
+	\end{itemize}\\ \hline
+	
+	\textbf{Excepciones} & 
+	\begin{itemize}
+		\item Sin permisos: acceso denegado.
+		\item Sin resultados: el sistema informa que no hay registros.
+	\end{itemize}\\ \hline
+	
+	\textbf{Requerimientos asociados} & sección 1.5.3\\ \hline
+\end{longtable}
+\begin{flushleft}
+	%\textit{Nota.}
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+% CU 25 -------------------------------------------------------------------------------------------------------------------------------
+\begin{figure}[H]
+	\centering
+	\caption{Caso de uso 025 - Monitorear estado de los nodos.}
+	\includegraphics[width=0.5\textwidth]{Diagramas/casos_de_uso/cu025_monitorear_estado_de_los_nodos.pdf}
+	\begin{flushleft}
+		\footnotesize
+		%\textit{Nota.}
+		\textit{Fuente.} Elaboración propia.
+	\end{flushleft}
+	\label{fig:cu_25}
+\end{figure}
+\begin{longtable}{
+		@{}
+		>{\RaggedRight\arraybackslash}p{0.17\textwidth}
+		>{\RaggedRight\arraybackslash}p{0.81\textwidth}
+		@{}
+	}
+	\caption{Especificación del caso de uso CU-025 (figura \ref{fig:cu_25})}
+	\label{tab:especificacion_cu_25} \\
+	
+	\hline
+	\textbf{Caso de Uso} & \textbf{CU-025 Monitorear estado de los nodos}\\ \hline
+	\endfirsthead
+	\multicolumn{2}{c}{
+		\tablename\ \thetable\ (continuación)
+	} \\[0.3em]
+	\hline
+	\textbf{Caso de Uso} & \textbf{CU-025 Monitorear estado de los nodos}\\ \hline
+	\endhead
+	\hline
+	\multicolumn{2}{r}{Continúa en la siguiente página}
+	\endfoot
+	
+	\hline
+	\endlastfoot
+	%f1
+	\textbf{Actor} & Nodo de medición; Administrador\\ \hline
+	
+	\textbf{Descripción} & El nodo informa su estado y el sistema detecta anomalías (ausencia de datos, consumo cero anormal, sensor desconectado, falta de confirmación) y las presenta como alertas al administrador.\\ \hline
+	
+	\textbf{Pre-condiciones} & 
+	\begin{itemize}
+		\item Hay nodos registrados y activos (CU-007).
+	\end{itemize}\\ \hline
+	
+	\textbf{Flujo de pasos} & 
+	\begin{enumerate}
+		\item El nodo envía periódicamente su estado junto con las lecturas.
+		\item El sistema compara el estado recibido con las reglas de detección.
+		\item Si detecta una anomalía, genera una alerta.
+		\item El administrador consulta el tablero de alertas.
+		\item Registra la atención de la alerta.
+	\end{enumerate}\\ \hline
+	
+	\textbf{Post-condiciones} & 
+	\begin{itemize}
+		\item Las alertas quedan registradas con su estado de atención.
+	\end{itemize}\\ \hline
+	
+	\textbf{Excepciones} & 
+	\begin{itemize}
+		\item Sin comunicación con el nodo: el sistema genera una alerta por ausencia de datos.
+	\end{itemize}\\ \hline
+	
+	\textbf{Requerimientos asociados} & RF-16; riesgos R02, R07 y R11\\ \hline
+\end{longtable}
+\begin{flushleft}
+	%\textit{Nota.}
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+% CU 26 ---------------------------------------------------------------------------------------------------------------------------------
+\begin{figure}[H]
+	\centering
+	\caption{Caso de uso 026 - Respaldar base de datos.}
+	\includegraphics[width=0.5\textwidth]{Diagramas/casos_de_uso/cu026_respaldar_base_de_datos.pdf}
+	\begin{flushleft}
+		\footnotesize
+		%\textit{Nota.}
+		\textit{Fuente.} Elaboración propia.
+	\end{flushleft}
+	\label{fig:cu_26}
+\end{figure}
+\begin{longtable}{
+		@{}
+		>{\RaggedRight\arraybackslash}p{0.17\textwidth}
+		>{\RaggedRight\arraybackslash}p{0.81\textwidth}
+		@{}
+	}
+	\caption{Especificación del caso de uso CU-026 (figura \ref{fig:cu_26})}
+	\label{tab:especificacion_cu_26} \\
+	
+	\hline
+	\textbf{Caso de Uso} & \textbf{CU-026 Respaldar base de datos}\\ \hline
+	\endfirsthead
+	\multicolumn{2}{c}{
+		\tablename\ \thetable\ (continuación)
+	} \\[0.3em]
+	\hline
+	\textbf{Caso de Uso} & \textbf{CU-026 Respaldar base de datos}\\ \hline
+	\endhead
+	\hline
+	\multicolumn{2}{r}{Continúa en la siguiente página}
+	\endfoot
+	
+	\hline
+	\endlastfoot
+	%f1
+	\textbf{Actor} & Sistema\\ \hline
+	
+	\textbf{Descripción} & Realiza copias de seguridad periódicas de la base de datos y verifica su integridad.\\ \hline
+	
+	\textbf{Pre-condiciones} & 
+	\begin{itemize}
+		\item La programación de respaldos está configurada.
+		\item Hay espacio de almacenamiento disponible.
+	\end{itemize}\\ \hline
+	
+	\textbf{Flujo de pasos} & 
+	\begin{enumerate}
+		\item En el horario programado se inicia el respaldo.
+		\item El sistema genera la copia de la base de datos.
+		\item Verifica la integridad de la copia.
+		\item La almacena en una ubicación separada.
+		\item Registra el resultado en la bitácora.
+	\end{enumerate}\\ \hline
+	
+	\textbf{Post-condiciones} & 
+	\begin{itemize}
+		\item Existe una copia reciente disponible para restauración.
+	\end{itemize}\\ \hline
+	
+	\textbf{Excepciones} & 
+	\begin{itemize}
+		\item Falla del respaldo: el sistema registra el error y alerta al administrador.
+	\end{itemize}\\ \hline
+	
+	\textbf{Requerimientos asociados} & RNF-11; riesgo R12\\ \hline
+\end{longtable}
+\begin{flushleft}
+	%\textit{Nota.}
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+% CU 27 -----------------------------------------------------------------------------------------------------------------------------
+\begin{figure}[H]
+	\centering
+	\caption{Caso de uso 027 - Gestionar prestadoras.}
+	\includegraphics[width=0.5\textwidth]{Diagramas/casos_de_uso/cu027_gestionar_prestadoras.pdf}
+	\begin{flushleft}
+		\footnotesize
+		%\textit{Nota.}
+		\textit{Fuente.} Elaboración propia.
+	\end{flushleft}
+	\label{fig:cu_27}
+\end{figure}
+\begin{longtable}{
+		@{}
+		>{\RaggedRight\arraybackslash}p{0.17\textwidth}
+		>{\RaggedRight\arraybackslash}p{0.81\textwidth}
+		@{}
+	}
+	\caption{Especificación del caso de uso CU-027 (figura \ref{fig:cu_27})}
+	\label{tab:especificacion_cu_27} \\
+	
+	\hline
+	\textbf{Caso de Uso} & \textbf{CU-027 Gestionar prestadoras}\\ \hline
+	\endfirsthead
+	\multicolumn{2}{c}{
+		\tablename\ \thetable\ (continuación)
+	} \\[0.3em]
+	\hline
+	\textbf{Caso de Uso} & \textbf{CU-027 Gestionar prestadoras}\\ \hline
+	\endhead
+	\hline
+	\multicolumn{2}{r}{Continúa en la siguiente página}
+	\endfoot
+	
+	\hline
+	\endlastfoot
+	%f1
+	\textbf{Actor} & Administrador de plataforma\\ \hline
+	
+	\textbf{Descripción} & Permite registrar las prestadoras con un identificador de empresa propio, de modo que sus datos queden aislados, y crear su administrador inicial. Es opcional si el alcance se limita a una sola prestadora.\\ \hline
+	
+	\textbf{Pre-condiciones} & 
+	\begin{itemize}
+		\item El administrador de plataforma inició sesión (CU-004).
+	\end{itemize}\\ \hline
+	
+	\textbf{Flujo de pasos} & 
+	\begin{enumerate}
+		\item Accede a ``Prestadoras'' y selecciona ``Registrar''.
+		\item Ingresa el nombre, el tipo (junta de saneamiento, comisión vecinal o aguatería privada) y los datos de contacto.
+		\item El sistema genera el identificador de empresa.
+		\item Crea el usuario administrador inicial de la prestadora.
+		\item El sistema confirma el alta.
+	\end{enumerate}\\ \hline
+	
+	\textbf{Post-condiciones} & 
+	\begin{itemize}
+		\item La prestadora queda registrada con sus datos aislados por identificador de empresa.
+	\end{itemize}\\ \hline
+	
+	\textbf{Excepciones} & 
+	\begin{itemize}
+		\item Prestadora ya registrada: el sistema rechaza el alta.
+	\end{itemize}\\ \hline
+	
+	\textbf{Requerimientos asociados} & RF-31 a RF-34; RNF-06, RNF-12\\ \hline
+\end{longtable}
+\begin{flushleft}
+	%\textit{Nota.}
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}

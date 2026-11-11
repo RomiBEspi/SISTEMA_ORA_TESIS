@@ -1,0 +1,49 @@
+@startuml
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #333333
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+  BackgroundColor<<Sistema>> #DCE9F7
+  BackgroundColor<<Nodo>> #DDF3DD
+  BackgroundColor<<Externo>> #FCE8D5
+}
+skinparam rectangle {
+  BackgroundColor #FAFAFA
+  BorderColor #666666
+}
+
+actor "Administrador" as ADM <<Humano>>
+
+rectangle "CU-012 Gestionar tarifa" {
+  usecase "CU-012\nGestionar tarifa\n(RF-13)" as MAIN
+  usecase "Crear tarifa pendiente\nde aprobación" as S1
+  usecase "Definir consumo base incluido\nen el cargo fijo" as S2
+  usecase "Cargar cargo fijo\n(obligatorio)" as S3
+  usecase "Cargar cargo variable por m³\n(opcional, plan Estándar)" as S4
+  usecase "Cargar cargo de conexión\n(opcional, pago único)" as S5
+  usecase "Aprobar con la resolución\ndel ERSSAN" as S6
+  usecase "Reemplazar la tarifa vigente" as S7
+  usecase "Registrar auditoría\nde cambios\n(sección 1.5.3)" as AUD
+  usecase "CU-003\nIniciar sesión\n(RF-02)" as CU003 #EEEEEE
+}
+
+ADM -- MAIN
+
+MAIN .> S1 : <<include>>
+MAIN .> S2 : <<include>>
+MAIN .> S3 : <<include>>
+S4 .> MAIN : <<extend>>
+S5 .> MAIN : <<extend>>
+MAIN .> S6 : <<include>>
+MAIN .> S7 : <<include>>
+MAIN .> AUD : <<include>>
+MAIN .> CU003 : <<include>>
+
+@enduml

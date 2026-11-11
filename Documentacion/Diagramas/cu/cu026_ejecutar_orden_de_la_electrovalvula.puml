@@ -1,0 +1,47 @@
+@startuml
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #333333
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+  BackgroundColor<<Sistema>> #DCE9F7
+  BackgroundColor<<Nodo>> #DDF3DD
+  BackgroundColor<<Externo>> #FCE8D5
+}
+skinparam rectangle {
+  BackgroundColor #FAFAFA
+  BorderColor #666666
+}
+
+actor "Nodo de medición\n(LoRa32 + caudalímetro\n+ electroválvula)" as NOD <<Nodo>>
+
+rectangle "CU-026 Ejecutar orden de la electroválvula" {
+  usecase "CU-026\nEjecutar orden de\nla electroválvula\n(RF-22, 23)" as MAIN
+  usecase "Recibir orden por LoRa" as S1
+  usecase "Validar identificador y\nque no esté repetida" as S2
+  usecase "Accionar electroválvula\n(cerrar o abrir)" as S3
+  usecase "Comprobar estado resultante" as S4
+  usecase "Enviar confirmación\nal sistema" as S5
+  usecase "Informar orden inválida\no falla del actuador" as S6
+  usecase "CU-023\nEjecutar corte\ndel servicio\n(RF-22)" as CU023 #EEEEEE
+  usecase "CU-025\nReactivar servicio\n(RF-23)" as CU025 #EEEEEE
+}
+
+MAIN -- NOD
+
+MAIN .> S1 : <<include>>
+MAIN .> S2 : <<include>>
+MAIN .> S3 : <<include>>
+MAIN .> S4 : <<include>>
+MAIN .> S5 : <<include>>
+S6 .> MAIN : <<extend>>
+CU023 .> MAIN : <<include>>
+CU025 .> MAIN : <<include>>
+
+@enduml

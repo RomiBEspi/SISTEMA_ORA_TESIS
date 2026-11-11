@@ -1,0 +1,57 @@
+@startuml
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #333333
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+  BackgroundColor<<Sistema>> #DCE9F7
+  BackgroundColor<<Nodo>> #DDF3DD
+  BackgroundColor<<Externo>> #FCE8D5
+}
+skinparam rectangle {
+  BackgroundColor #FAFAFA
+  BorderColor #666666
+}
+
+actor "Sistema" as SIS <<Sistema>>
+actor "Pasarela\nde pagos" as PAY <<Externo>>
+
+rectangle "CU-016 Registrar pago confirmado por la pasarela" {
+  usecase "CU-016\nRegistrar pago confirmado\npor la pasarela\n(RF-16, 17)" as MAIN
+  usecase "Verificar firma y registrar\nla traza del evento" as S1
+  usecase "Comprobar que la referencia\nno esté registrada" as S2
+  usecase "Confirmar pago y aprobar\nel pedido" as S3
+  usecase "Aplicar el pago a los\ncomprobantes de la conexión" as S4
+  usecase "Guardar el excedente\ncomo saldo a favor" as S5
+  usecase "Marcar comprobante Pagado\nsi queda cubierto" as S6
+  usecase "Registrar el pago en conciliación\n(no calza con un comprobante)" as S7
+  usecase "Activar conexión\n(comprobante de conexión pagado)" as S8
+  usecase "CU-015\nPagar comprobante\nen línea\n(RF-16)" as CU015 #EEEEEE
+  usecase "CU-018\nConciliar pagos\n(RF-18)" as CU018 #EEEEEE
+  usecase "CU-027\nEnviar notificaciones\n(RF-24)" as CU027 #EEEEEE
+  usecase "CU-025\nReactivar servicio\n(RF-23)" as CU025 #EEEEEE
+}
+
+SIS -- MAIN
+MAIN -- PAY
+
+MAIN .> S1 : <<include>>
+MAIN .> S2 : <<include>>
+MAIN .> S3 : <<include>>
+MAIN .> S4 : <<include>>
+MAIN .> S5 : <<include>>
+MAIN .> S6 : <<include>>
+S7 .> MAIN : <<extend>>
+S8 .> MAIN : <<extend>>
+CU015 .> MAIN : <<include>>
+CU018 .> MAIN : <<extend>>
+MAIN .> CU027 : <<include>>
+CU025 .> MAIN : <<extend>>
+
+@enduml
