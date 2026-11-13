@@ -485,7 +485,7 @@ Con los criterios definidos es posible establecer los principales riesgos que en
 	Pérdida de datos por ausencia de respaldo &
 	2 & 5 & 10 (Alto) &
 	Copias de seguridad periódicas de la base de datos (RNF-11) y prueba de restauración &
-	5 \\
+	5 \\ \hline
 	
 	R13 & Dependencia de proveedores externos de mensajería (SMS y WhatsApp): caída del servicio, costo por mensaje o cambio de condiciones & 3 & 2 & 6 (Medio) & Envío simultáneo por los tres canales (basta uno confirmado), reintentos y registro del resultado por canal, revisión de condiciones y costos del proveedor, y posibilidad de desactivar un canal sin afectar el proceso & 3 \\ \hline
 	
@@ -494,6 +494,7 @@ Con los criterios definidos es posible establecer los principales riesgos que en
 	\textit{Nota.} P = probabilidad, I = impacto. Fase corresponde al plan de actividades de la sección 3.11.
 	\textit{Fuente.} Elaboración propia.
 \end{flushleft}
+
 De los trece riesgos identificados, ninguno alcanza el nivel crítico, ocho se ubican en nivel alto y cinco en nivel medio. Los más relevantes son el corte indebido del suministro (R01) y el acceso no autorizado (R05). El primero es especialmente sensible porque el servicio de agua potable debe prestarse bajo los principios de continuidad y regularidad establecidos en el reglamento de la Ley N° 1614/2000 (ver 2.4.1.3); por ello el sistema prioriza la notificación previa y la posibilidad de intervención manual antes de ejecutar cualquier corte. Los riesgos de nivel alto deberán mitigarse antes de la puesta en producción (Fase 5), y su efectividad se verificará en las pruebas y validación del capítulo 4.
 
 \section{Modelo toma de decisiones}
@@ -559,7 +560,7 @@ Las decisiones tecnológicas del proyecto se tomaron con una matriz de decisión
 	Justificación de los puntajes más relevantes:
 	\begin{itemize}
 		\item Alcance y consumo: LoRa es una tecnología de largo alcance y bajo consumo, orientada a redes LPWAN, y es el tipo de red que la CONATEL contempla en la banda de 918 a 928 MHz (Comisión Nacional de Telecomunicaciones, 2020).
-		\item Costo recurrente y dependencia: la comunicación celular implica un plan o SIM por dispositivo y depende de un operador, mientras que el Wi-Fi depende de la red de cada usuario. %[Verificar con operadores locales la cobertura y el costo de NB-IoT en Luque.]
+		\item Costo recurrente y dependencia: la comunicación celular implica un plan o SIM por dispositivo y depende de un operador, mientras que el Wi-Fi depende de la red de cada usuario. % Verificar con operadores locales la cobertura y el costo de NB-IoT en Luque.
 		\item Marco normativo: LoRa opera en una banda compartida y secundaria, sin derecho a reclamar interferencias, por eso recibe 4 y no 5. Este punto se trata como riesgo R03 en la sección 2.6.
 	\end{itemize}
 	
@@ -628,7 +629,7 @@ Las decisiones tecnológicas del proyecto se tomaron con una matriz de decisión
 		\item Se genera el comprobante mensual y se fija su fecha de vencimiento.
 		\item Si no hay pago al vencimiento, el usuario pasa a estado de mora y se le notifica la deuda (RF-24).
 		\item Si la mora supera 92 días, se envía un aviso previo de corte (RF-24).
-		\item Si transcurre un plazo de gracia de 10 días sin pago, el sistema ordena el cierre de la electroválvula.
+		\item Si transcurre un plazo de gracia de 15 días sin pago, el sistema ordena el cierre de la electroválvula.
 		\item Al registrarse el pago, el sistema ordena la reapertura y notifica al usuario (RF-23, RF-24).
 	\end{itemize}
 	

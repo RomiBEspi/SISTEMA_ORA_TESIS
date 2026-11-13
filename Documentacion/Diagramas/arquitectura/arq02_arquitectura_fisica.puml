@@ -1,0 +1,70 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #333333
+skinparam nodesep 30
+skinparam ranksep 45
+skinparam node {
+  BorderColor #333333
+}
+skinparam cloud {
+  BackgroundColor #FAFAFA
+  BorderColor #666666
+}
+skinparam rectangle {
+  BackgroundColor #FAFAFA
+  BorderColor #666666
+}
+title ARQ-02 Arquitectura física y zonas de red
+legend bottom
+  <back:#DCE9F7>      </back> Sistema   <back:#DDF3DD>      </back> Nodo   <back:#FCE8D5>      </back> Externo   <back:#FFF3B0>      </back> Por confirmar
+endlegend
+
+rectangle "Zona de usuarios" as ZU {
+  node "Equipo del usuario final,\nadministrador o administrador\nde plataforma\n(navegador web moderno)" as PC #FFFFFF
+}
+
+cloud "Zona de nube: Oracle Cloud (Free Tier)" as ZN {
+  node "Autonomous Database (ORACLOUDATP)\nOracle APEX + ORDS (HTTPS 443)\nOracle Database: 57 tablas,\nfunciones, disparadores y trabajos" as ADB #DCE9F7
+  node "Almacenamiento de respaldos\n(exportación lógica)" as BKP #FFF3B0
+  node "Segunda base\n(prueba de restauración)" as DB2 #FFF3B0
+}
+
+rectangle "Zona local: punto de cobertura de la comunidad" as ZL {
+  node "Raspberry Pi 5 (8 GB)\nBCM2712, 4 núcleos a 2,4 GHz\nEthernet Gigabit y Wi-Fi\n+ receptor LoRa" as RPI #FFF3B0
+}
+
+rectangle "Zona de campo: domicilio del usuario" as ZC {
+  node "Gabinete IP65/IP67 con fuente" as GAB #DDF3DD {
+    node "Heltec WiFi LoRa 32 V3\nESP32-S3 + SX1262\n863-928 MHz, 21 dBm" as HEL #DDF3DD
+    node "Caudalímetro" as CAU #DDF3DD
+    node "Electroválvula" as EVA #DDF3DD
+  }
+}
+
+cloud "Zona externa" as ZE {
+  node "Pasarela de pagos\n(contratada por la prestadora)" as PAY #FCE8D5
+  node "Canales de envío\ncorreo, SMS y WhatsApp" as CAN #FCE8D5
+}
+
+PC -[hidden]right-> PAY
+PAY -[hidden]right-> CAN
+PC -[hidden]down-> ADB
+ADB -[hidden]right-> BKP
+BKP -[hidden]right-> DB2
+ADB -[hidden]down-> RPI
+RPI -[hidden]down-> HEL
+CAU -[hidden]right-> HEL
+HEL -[hidden]right-> EVA
+
+PC -[norank]-> ADB : HTTPS 443 (TLS)
+RPI -[norank]-> ADB : HTTPS 443 (TLS)\nlecturas y estado;\nórdenes (entrega por confirmar)
+HEL -[norank]-> RPI : LoRa 918-928 MHz\ncifrado, contador de mensaje
+CAU -[norank]-> HEL : pulsos
+HEL -[norank]-> EVA : señal de control
+ADB -[norank]-> PAY : redirección\nHTTPS 443
+PAY -[norank]-> ADB : confirmación POST\nHTTPS con token
+ADB -[norank]-> CAN : HTTPS / SMTP
+ADB -[norank]-> BKP : exportación lógica
+BKP -[norank]-> DB2 : restauración de prueba
+@enduml

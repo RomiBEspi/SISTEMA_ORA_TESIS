@@ -1,0 +1,133 @@
+@startuml
+skinparam linetype polyline
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam nodesep 60
+skinparam ranksep 80
+skinparam ArrowColor #333333
+skinparam ArrowFontSize 13
+skinparam rectangle {
+  BorderColor #333333
+}
+title CLS-00 General: 57 clases en 8 módulos (la cifra de cada línea es el número de asociaciones entre módulos)
+' Cada módulo es un recuadro con sus clases; los enlaces ocultos los ubican en una cuadrícula de 3 columnas.
+' Se excluyen las asociaciones con Empresa y Usuario, que casi todas las clases tienen.
+rectangle M01 #E3EEF9 [
+**CLS-01 Prestadoras, usuarios y acceso**
+----
+TipoPrestadora
+RegimenPrestacion
+Empresa
+PlanServicio
+Suscripcion
+Persona
+Usuario
+Rol
+Permiso
+UsuarioRol
+RolPermiso
+TipoDocumento
+DocumentoUsuario
+]
+rectangle M02 #E3F3E3 [
+**CLS-02 Conexiones, dispositivos y nodos**
+----
+Conexion
+Nodo
+TipoDispositivo
+Dispositivo
+Pasarela
+NodoDispositivo
+PasarelaDispositivo
+Calibracion
+]
+rectangle M03 #FAE3E3 [
+**CLS-03 Medición, órdenes y alertas del nodo**
+----
+Lectura
+OrdenNodo
+TipoAlerta
+AlertaNodo
+]
+rectangle M04 #EDE3F6 [
+**CLS-04 Tarifas y comprobantes**
+----
+TipoCargo
+Tarifa
+TarifaCargo
+TasaRetributiva
+Comprobante
+DetalleComprobante
+]
+rectangle M05 #DDF1EE [
+**CLS-05 Pagos y pago en línea**
+----
+Pago
+PagoAplicacion
+PagoConciliacion
+PedidoPago
+EventoPago
+ConfigPagoEmpresa
+ProveedorPago
+]
+rectangle M06 #FFF6C2 [
+**CLS-06 Mora, intimación, planes de pago y parámetros**
+----
+EventoServicio
+Intimacion
+PlanPago
+PlanPagoCuota
+PlanPagoComprobante
+Feriado
+Parametro
+ParametroEmpresa
+]
+rectangle M07 #DDEFFB [
+**CLS-07 Notificaciones y auditoría**
+----
+TipoNotificacion
+PlantillaNotificacion
+Notificacion
+NotificacionEnvio
+AuditoriaAplicativo
+AuditoriaDb
+]
+rectangle M08 #FFE3C2 [
+**CLS-08 Egresos de la prestadora**
+----
+CategoriaEgreso
+Beneficiario
+Egreso
+EgresoCuota
+DetalleEgreso
+]
+
+M04 -[hidden]right-> M01
+M01 -[hidden]right-> M07
+M06 -[hidden]right-> M02
+M02 -[hidden]right-> M03
+M05 -[hidden]right-> M08
+M04 -[hidden]down-> M06
+M01 -[hidden]down-> M02
+M07 -[hidden]down-> M03
+M06 -[hidden]down-> M05
+M02 -[hidden]down-> M08
+
+M01 -[norank]- M02 : 1
+M01 -[norank]- M04 : 3
+M01 -[norank]- M07 : 1
+M02 -[norank]- M03 : 5
+M02 -[norank]- M04 : 1
+M02 -[norank]- M05 : 3
+M02 -[norank]- M06 : 6
+M02 -[norank]- M08 : 1
+M03 -[norank]- M06 : 1
+M04 -[norank]- M05 : 1
+M04 -[norank]- M06 : 2
+M05 -[norank]- M06 : 1
+
+legend bottom
+  Casi todas las clases incluyen id_empresa (RNF-06) y se relacionan con Usuario; esas asociaciones no se dibujan.
+  Cada módulo se detalla en su diagrama de clases (CLS-01 a CLS-08).
+endlegend
+@enduml

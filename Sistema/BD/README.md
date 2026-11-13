@@ -25,7 +25,7 @@ creados explicitamente, ademas de los que Oracle crea para claves primarias y UN
 | `generar_puml.py` | cualquiera | Genera los diagramas ER (`der/*.puml`) leyendo `01_esquema.sql` |
 | `generar_auditoria.py` | cualquiera | Genera los triggers de auditoria leyendo `01_esquema.sql` (la lista de tablas auditadas esta dentro del programa) |
 | `der/` | - | 14 diagramas ER (`.puml` y `.png`): el general, un mapa de dependencias entre grupos y 12 grupos de 2 a 8 tablas; ademas `RELACIONES.md`, que lista las 118 claves foraneas y los diagramas donde aparece cada una |
-| `pasos_ejecutados/` | AGUATERA | Scripts de cada paso (11E-0 a 11M) con sus pruebas, tal como se ejecutaron sobre la base real |
+| `pasos_ejecutados/` | AGUATERA | Scripts de cada paso (11E-0 a 11M y 12B) con sus pruebas, tal como se ejecutaron sobre la base real |
 | `cobertura_requerimientos_bd.md` | - | Analisis de la tesis frente a la base: que cubre y que falta |
 | `analisis_ley1614_tasa_retributiva.md` | - | Analisis de la Ley 1614, el Decreto 18.880 y los reglamentos: tasa retributiva, plazos y otros hallazgos legales |
 | `integracion_bancard_vpos.md` | - | Investigacion de la pasarela de pago Bancard vPOS: proceso, operaciones, reglas y como conectarla con Oracle |
@@ -143,3 +143,8 @@ Una tabla nueva debe sumarse a un grupo en la lista `GRUPOS` del programa; si fa
   `generar_auditoria.py` y el script resultante.
 * `PAGO.MEDIO_PAGO` admite hoy `EFECTIVO` y `PASARELA`; si se suman transferencia o QR por el
   sistema de pagos instantaneos del BCP, hay que extender esa lista.
+
+* **Respaldos:** el Always Free no permite restaurar la base desde la consola. El respaldo es una exportacion
+  del esquema a un bucket de Object Storage (`pasos_ejecutados/12B_1` a `12B_3`) y se prueba restaurandolo en un
+  esquema aparte (`12B_4` a `12B_7`). Ese respaldo no incluye la aplicacion APEX ni los servicios REST, que se
+  exportan aparte cuando existan. Nunca guardar el token de OCI en un archivo del paquete.

@@ -1,0 +1,54 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam sequenceMessageAlign left
+skinparam maxMessageSize 150
+skinparam NoteTextAlignment left
+skinparam ArrowColor #333333
+skinparam ParticipantBorderColor #333333
+skinparam ParticipantBackgroundColor #FFFFFF
+skinparam ActorBorderColor #333333
+skinparam ActorBackgroundColor #FFFFFF
+skinparam DatabaseBorderColor #333333
+skinparam NoteBackgroundColor #FFF3B0
+skinparam NoteBorderColor #999999
+autonumber
+legend bottom
+  <back:#DCE9F7>      </back> Sistema     <back:#DDF3DD>      </back> Nodo     <back:#FCE8D5>      </back> Externo
+endlegend
+title SEC-10 Registro y pago de un egreso en cuotas, y balance (CU-033, CU-034)
+
+actor "Administrador" as ADM
+participant "Aplicación\nOracle APEX" as APX #DCE9F7
+database "Base de datos\nOracle" as BD #DCE9F7
+
+== Registro del egreso (CU-033) ==
+ADM -> APX : Registra o elige el beneficiario y la categoría
+ADM -> APX : Crea el egreso: comprobante del proveedor, descripción,\nmonto total y cantidad de cuotas (detalle opcional)
+APX -> BD : Guardar el egreso en estado "Borrador"
+ADM -> APX : Carga las cuotas con su importe y su vencimiento
+APX -> BD : Validar que las cuotas y el detalle sumen el monto total\ny que no superen el máximo de cuotas
+alt las sumas no coinciden o se supera el máximo
+  BD --> APX : Rechaza el egreso
+  APX --> ADM : Informa el motivo
+else datos válidos
+  ADM -> APX : Confirma el egreso
+  APX -> BD : Egreso "Pendiente": el monto y las cuotas ya no se modifican
+end
+
+== Pago de una cuota ==
+ADM -> APX : Registra el pago: fecha, medio y número de recibo
+APX -> BD : Cuota "Pagada"
+opt no quedan cuotas pendientes
+  BD -> BD : Egreso "Pagado"
+end
+opt anulación (sin cuotas pagadas)
+  ADM -> APX : Anula las cuotas pendientes y el egreso con su motivo
+  APX -> BD : Egreso "Anulado" con motivo, usuario y fecha
+end
+
+== Consulta y balance (CU-034) ==
+ADM -> APX : Elige el período, la categoría o el beneficiario
+APX -> BD : Obtener egresos pagados y por vencer,\ny pagos confirmados del período
+APX --> ADM : Muestra los egresos, destaca las cuotas vencidas\ny presenta el balance de ingresos y egresos
+@enduml

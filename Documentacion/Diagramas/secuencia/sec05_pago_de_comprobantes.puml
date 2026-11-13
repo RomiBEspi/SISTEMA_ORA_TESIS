@@ -1,0 +1,66 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam sequenceMessageAlign left
+skinparam maxMessageSize 150
+skinparam NoteTextAlignment left
+skinparam ArrowColor #333333
+skinparam ParticipantBorderColor #333333
+skinparam ParticipantBackgroundColor #FFFFFF
+skinparam ActorBorderColor #333333
+skinparam ActorBackgroundColor #FFFFFF
+skinparam DatabaseBorderColor #333333
+skinparam NoteBackgroundColor #FFF3B0
+skinparam NoteBorderColor #999999
+autonumber
+legend bottom
+  <back:#DCE9F7>      </back> Sistema     <back:#DDF3DD>      </back> Nodo     <back:#FCE8D5>      </back> Externo
+endlegend
+title SEC-05 Pago de comprobantes en línea y en efectivo (CU-015, CU-016, CU-017, CU-018, CU-027)
+
+actor "Usuario final" as USR
+actor "Administrador" as ADM
+participant "Aplicación\nOracle APEX" as APX #DCE9F7
+participant "Pasarela\nde pagos" as PAY #FCE8D5
+participant "API REST\n(ORDS)" as API #DCE9F7
+database "Base de datos\nOracle" as BD #DCE9F7
+
+== Pago en línea (CU-015) ==
+USR -> APX : Selecciona los comprobantes con saldo e indica el monto
+APX -> BD : Crear el pedido de pago "Creado" con el proveedor\nque configuró la prestadora
+alt proveedor no activo o pasarela no disponible
+  APX --> USR : Informa e invita a reintentar más tarde
+else pedido creado
+  APX -> PAY : Redirigir con los datos del pedido
+  USR -> PAY : Completa el pago
+  alt pago cancelado, rechazado o vencido
+    PAY --> USR : Informa el resultado
+    note right of PAY : El pedido queda cancelado, rechazado o\nexpirado; los comprobantes mantienen su saldo.
+  else pago aprobado
+    PAY -> API : Notificación de confirmación con firma (CU-016)
+    API -> BD : Verificar la firma y guardar el evento en la traza de pagos
+    alt firma inválida o referencia ya registrada
+      BD -> BD : Descartar o ignorar la notificación
+    else no calza con un comprobante
+      BD -> BD : Registrar el pago en conciliación con su motivo (CU-018)
+    else pago nuevo
+      BD -> BD : Pedido "Aprobado" y pago "Confirmado" (medio PASARELA)
+    end
+  end
+end
+
+== Pago en efectivo (CU-017) ==
+ADM -> APX : Registra monto, fecha y número de recibo del pago
+APX -> BD : Confirmar el pago (medio EFECTIVO)
+
+== Aplicación del pago confirmado ==
+BD -> BD : Aplicar el pago a uno o varios comprobantes de la conexión;\nel excedente queda como saldo a favor
+BD -> BD : Comprobante "Pagado" cuando las aplicaciones cubren su total
+opt el comprobante es de conexión
+  BD -> BD : La conexión pasa a "Activa" (CU-006)
+end
+opt la conexión estaba cortada
+  BD -> BD : Evaluar la reactivación (ver SEC-08)
+end
+BD --> USR : Notificación PAGO_RECIBIDO por correo, SMS y WhatsApp (CU-027)
+@enduml

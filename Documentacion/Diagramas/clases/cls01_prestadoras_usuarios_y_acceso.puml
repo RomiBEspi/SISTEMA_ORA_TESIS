@@ -1,0 +1,149 @@
+@startuml
+skinparam linetype polyline
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam classAttributeIconSize 0
+skinparam nodesep 70
+skinparam ranksep 70
+skinparam ArrowColor #333333
+skinparam ArrowFontSize 12
+skinparam class {
+  BackgroundColor #E3EEF9
+  BorderColor #333333
+}
+hide empty members
+hide circle
+title CLS-01 Prestadoras, usuarios y acceso (13 clases)
+legend bottom
+  Se muestran los atributos principales; el detalle completo está en el diccionario de datos (sección 4.1.1).
+  Todas las clases, salvo los catálogos, incluyen id_empresa (RNF-06). Las clases en gris están en otro diagrama.
+endlegend
+
+class TipoPrestadora {
+  + codigo
+  + nombre
+  + estado
+}
+class RegimenPrestacion {
+  + codigo
+  + nombre
+  + base_legal
+  + revision_tarifaria_anios
+}
+class Empresa {
+  + id_empresa
+  + nombre
+  + ruc
+  + estado
+  + es_sistema
+  --
+  + registrar()
+  + inactivar()
+  + reactivar()
+}
+class PlanServicio {
+  + codigo
+  + nombre
+  + incluye_medicion
+  + incluye_dashboards
+  + estado
+}
+class Suscripcion {
+  + fecha_inicio
+  + fecha_fin
+  + motivo
+  --
+  + asignarPlan()
+  + cerrar()
+}
+class Persona {
+  + cedula
+  + nombre
+  + apellido
+  + telefono
+  + email
+  + estado
+  --
+  + registrar()
+  + actualizar()
+}
+class Usuario {
+  + nombre_usuario
+  + email
+  + estado
+  + intentos_fallidos
+  + ultimo_acceso
+  --
+  + iniciarSesion()
+  + aprobar()
+  + desactivar()
+}
+class Rol {
+  + nombre
+  + descripcion
+}
+class Permiso {
+  + codigo
+  + nombre
+}
+class UsuarioRol {
+  + fecha_asignacion
+  --
+  + asignar()
+}
+class RolPermiso
+class TipoDocumento {
+  + codigo
+  + nombre
+  + obligatorio
+  + estado
+}
+class DocumentoUsuario {
+  + nombre_archivo
+  + tipo_mime
+  + estado
+  + motivo_rechazo
+  + fecha_presentacion
+  --
+  + presentar()
+  + aprobar()
+  + rechazar()
+}
+
+' --- Cuadrícula de máximo 3 columnas (enlaces ocultos) ---
+Persona -[hidden]right-> Usuario
+Usuario -[hidden]right-> DocumentoUsuario
+TipoPrestadora -[hidden]right-> Empresa
+Empresa -[hidden]right-> TipoDocumento
+Suscripcion -[hidden]right-> RegimenPrestacion
+RegimenPrestacion -[hidden]right-> Rol
+PlanServicio -[hidden]right-> RolPermiso
+RolPermiso -[hidden]right-> UsuarioRol
+Persona -[hidden]down-> TipoPrestadora
+Usuario -[hidden]down-> Empresa
+DocumentoUsuario -[hidden]down-> TipoDocumento
+TipoPrestadora -[hidden]down-> Suscripcion
+Empresa -[hidden]down-> RegimenPrestacion
+TipoDocumento -[hidden]down-> Rol
+Suscripcion -[hidden]down-> PlanServicio
+RegimenPrestacion -[hidden]down-> RolPermiso
+Rol -[hidden]down-> UsuarioRol
+PlanServicio -[hidden]down-> Permiso
+
+' --- Asociaciones (una por clave foránea) ---
+Empresa "1" -[norank]- "*" Persona : id_empresa
+Empresa "1" -[norank]- "*" Suscripcion : id_empresa
+Empresa "1" -[norank]- "*" TipoDocumento : id_empresa
+Empresa "1" -[norank]- "*" Usuario : id_empresa
+Persona "1" -[norank]- "0..1" Usuario : id_persona
+PlanServicio "1" -[norank]- "*" Suscripcion : id_plan
+RegimenPrestacion "1" -[norank]- "*" Empresa : id_regimen
+TipoDocumento "1" -[norank]- "*" DocumentoUsuario : id_tipo_documento
+TipoPrestadora "1" -[norank]- "*" Empresa : id_tipo_prestadora
+Usuario "1" -[norank]- "*" DocumentoUsuario : id_usuario
+Usuario "0..1" -[norank]- "*" DocumentoUsuario : id_usuario_revisor
+Usuario "*" -[norank]- "*" Rol
+(Usuario, Rol) .. UsuarioRol
+Rol "*" -[norank]- "*" Permiso
+(Rol, Permiso) .. RolPermiso
+@enduml

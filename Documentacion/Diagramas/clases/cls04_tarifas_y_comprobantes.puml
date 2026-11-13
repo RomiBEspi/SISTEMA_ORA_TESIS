@@ -1,0 +1,104 @@
+@startuml
+skinparam linetype polyline
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam classAttributeIconSize 0
+skinparam nodesep 70
+skinparam ranksep 70
+skinparam ArrowColor #333333
+skinparam ArrowFontSize 12
+skinparam class {
+  BackgroundColor #EDE3F6
+  BorderColor #333333
+}
+hide empty members
+hide circle
+title CLS-04 Tarifas y comprobantes (6 clases)
+legend bottom
+  Se muestran los atributos principales; el detalle completo está en el diccionario de datos (sección 4.1.1).
+  Todas las clases, salvo los catálogos, incluyen id_empresa (RNF-06). Las clases en gris están en otro diagrama.
+endlegend
+
+class TipoCargo {
+  + codigo
+  + nombre
+  + unidad
+  + sujeto_tasa
+}
+class Tarifa {
+  + consumo_base_m3
+  + consumo_presunto_m3
+  + estado
+  + resolucion_erssan
+  + fecha_vigencia_desde
+  + fecha_vigencia_hasta
+  --
+  + crear()
+  + aprobar()
+}
+class TarifaCargo {
+  + valor_gs
+  --
+  + cargar()
+}
+class TasaRetributiva {
+  + porcentaje
+  + estado
+  + resolucion_erssan
+  + fecha_vigencia_desde
+  --
+  + cargar()
+}
+class Comprobante {
+  + numero
+  + tipo
+  + periodo
+  + consumo_m3
+  + consumo_presunto
+  + monto_total_gs
+  + tasa_retributiva_gs
+  + estado
+  + fecha_emision
+  + fecha_vencimiento
+  --
+  + emitir()
+  + anular()
+  + saldo()
+}
+class DetalleComprobante {
+  + concepto
+  + descripcion
+  + cantidad
+  + precio_unitario_gs
+  + subtotal_gs
+}
+class Conexion <<CLS-02>> #E0E0E0
+class Persona <<CLS-01>> #E0E0E0
+class RegimenPrestacion <<CLS-01>> #E0E0E0
+class TipoPrestadora <<CLS-01>> #E0E0E0
+
+' --- Cuadrícula de máximo 3 columnas (enlaces ocultos) ---
+DetalleComprobante -[hidden]right-> Tarifa
+Tarifa -[hidden]right-> TarifaCargo
+Comprobante -[hidden]right-> Conexion
+Conexion -[hidden]right-> TipoCargo
+Persona -[hidden]right-> TasaRetributiva
+TasaRetributiva -[hidden]right-> RegimenPrestacion
+DetalleComprobante -[hidden]down-> Comprobante
+Tarifa -[hidden]down-> Conexion
+TarifaCargo -[hidden]down-> TipoCargo
+Comprobante -[hidden]down-> Persona
+Conexion -[hidden]down-> TasaRetributiva
+TipoCargo -[hidden]down-> RegimenPrestacion
+Persona -[hidden]down-> TipoPrestadora
+
+' --- Asociaciones (una por clave foránea) ---
+Comprobante "1" -[norank]- "*" DetalleComprobante : id_comprobante
+Conexion "1" -[norank]- "*" Comprobante : id_conexion
+Persona "1" -[norank]- "*" Comprobante : id_persona
+RegimenPrestacion "1" -[norank]- "*" TasaRetributiva : id_regimen
+Tarifa "1" -[norank]- "*" Comprobante : id_tarifa
+Tarifa "1" -[norank]- "*" TarifaCargo : id_tarifa
+TipoCargo "1" -[norank]- "*" TarifaCargo : id_tipo_cargo
+TipoPrestadora "1" -[norank]- "*" TasaRetributiva : id_tipo_prestadora
+@enduml

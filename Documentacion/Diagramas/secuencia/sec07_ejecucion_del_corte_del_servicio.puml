@@ -1,0 +1,52 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam sequenceMessageAlign left
+skinparam maxMessageSize 150
+skinparam NoteTextAlignment left
+skinparam ArrowColor #333333
+skinparam ParticipantBorderColor #333333
+skinparam ParticipantBackgroundColor #FFFFFF
+skinparam ActorBorderColor #333333
+skinparam ActorBackgroundColor #FFFFFF
+skinparam DatabaseBorderColor #333333
+skinparam NoteBackgroundColor #FFF3B0
+skinparam NoteBorderColor #999999
+autonumber
+legend bottom
+  <back:#DCE9F7>      </back> Sistema     <back:#DDF3DD>      </back> Nodo     <back:#FCE8D5>      </back> Externo
+endlegend
+title SEC-07 Ejecución del corte del servicio (CU-023, CU-024, CU-026, CU-027)
+
+database "Base de datos\nOracle" as BD #DCE9F7
+participant "API REST\n(ORDS)" as API #DCE9F7
+participant "Pasarela local\n(Raspberry Pi 5)" as GW #DCE9F7
+participant "Nodo de medición\n(LoRa32 + caudalímetro\n+ electroválvula)" as NOD #DDF3DD
+actor "Administrador" as ADM
+participant "Aplicación\nOracle APEX" as APX #DCE9F7
+
+BD -> BD : Al vencer el plazo de la intimación sin pago, programar el evento CORTE
+opt el administrador anula el corte (CU-024)
+  ADM -> APX : Anula el corte indicando el motivo
+  APX -> BD : Evento "Anulado"; la conexión sigue "En mora"
+end
+BD -> BD : Verificar intimación notificada con plazo vencido, saldo\npendiente y que no haya plan de pago vigente y al día
+alt plan Estándar (con nodo)
+  BD -> API : Orden de cierre para el nodo
+  API -> GW : Orden de cierre
+  GW -> NOD : Orden por LoRa (CU-026)
+  NOD -> NOD : Cierra la electroválvula
+  NOD --> GW : Confirmación con el estado de la válvula
+  GW --> API : Confirmación
+  API -> BD : Orden "Confirmada"; corte "Ejecutado"\n(medio AUTOMATICO, con el nodo)
+  note over NOD, BD : Sin confirmación el sistema reintenta, la orden queda\n"Fallida" o "Expirada" y se abre una alerta.
+else plan Básico (sin nodo)
+  APX -> ADM : Avisa que el corte llegó a su fecha
+  ADM -> APX : Realiza el corte en terreno y lo registra
+  APX -> BD : Corte "Ejecutado" (medio MANUAL, sin nodo)
+end
+BD -> BD : Conexión "Cortado"
+note over BD : Se notifica el corte al usuario por correo, SMS y WhatsApp (CU-027).
+ADM -> APX : Registra el aviso del corte al ERSSAN (fecha y constancia)
+APX -> BD : Guardar la fecha y la constancia en el evento de corte
+@enduml

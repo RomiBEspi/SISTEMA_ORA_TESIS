@@ -1,0 +1,115 @@
+@startuml
+skinparam linetype polyline
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam classAttributeIconSize 0
+skinparam nodesep 70
+skinparam ranksep 70
+skinparam ArrowColor #333333
+skinparam ArrowFontSize 12
+skinparam class {
+  BackgroundColor #DDF1EE
+  BorderColor #333333
+}
+hide empty members
+hide circle
+title CLS-05 Pagos y pago en línea (7 clases)
+legend bottom
+  Se muestran los atributos principales; el detalle completo está en el diccionario de datos (sección 4.1.1).
+  Todas las clases, salvo los catálogos, incluyen id_empresa (RNF-06). Las clases en gris están en otro diagrama.
+endlegend
+
+class Pago {
+  + monto_gs
+  + medio_pago
+  + referencia_externa
+  + estado
+  + fecha_pago
+  + fecha_confirmacion
+  --
+  + registrar()
+  + confirmar()
+  + revertir()
+}
+class PagoAplicacion {
+  + monto_aplicado_gs
+  + monto_tasa_gs
+  + origen
+  + estado
+  + fecha_aplicacion
+  --
+  + aplicar()
+  + revertir()
+}
+class PagoConciliacion {
+  + referencia_externa
+  + monto_gs
+  + motivo
+  + estado
+  + observacion
+  --
+  + resolver()
+}
+class PedidoPago {
+  + monto_gs
+  + moneda
+  + estado
+  + fecha_limite
+  + numero_ticket
+  --
+  + crear()
+  + aprobar()
+}
+class EventoPago {
+  + direccion
+  + operacion
+  + token_valido
+  + resultado
+  + fecha_evento
+  --
+  + registrar()
+}
+class ConfigPagoEmpresa {
+  + ambiente
+  + es_principal
+  + estado
+  + url_base
+  --
+  + configurar()
+}
+class ProveedorPago {
+  + codigo
+  + nombre
+  + version_api
+  + estado
+}
+class Comprobante <<CLS-04>> #E0E0E0
+class Conexion <<CLS-02>> #E0E0E0
+
+' --- Cuadrícula de máximo 3 columnas (enlaces ocultos) ---
+ProveedorPago -[hidden]right-> ConfigPagoEmpresa
+ConfigPagoEmpresa -[hidden]right-> EventoPago
+PagoAplicacion -[hidden]right-> Conexion
+Conexion -[hidden]right-> PedidoPago
+Comprobante -[hidden]right-> PagoConciliacion
+PagoConciliacion -[hidden]right-> Pago
+ProveedorPago -[hidden]down-> PagoAplicacion
+ConfigPagoEmpresa -[hidden]down-> Conexion
+EventoPago -[hidden]down-> PedidoPago
+PagoAplicacion -[hidden]down-> Comprobante
+Conexion -[hidden]down-> PagoConciliacion
+PedidoPago -[hidden]down-> Pago
+
+' --- Asociaciones (una por clave foránea) ---
+Comprobante "1" -[norank]- "*" PagoAplicacion : id_comprobante + id_conexion
+Conexion "1" -[norank]- "*" Pago : id_conexion
+Conexion "1" -[norank]- "*" PagoAplicacion : id_conexion
+Conexion "1" -[norank]- "*" PedidoPago : id_conexion
+ConfigPagoEmpresa "0..1" -[norank]- "*" EventoPago : id_config
+ConfigPagoEmpresa "1" -[norank]- "*" PedidoPago : id_config
+Pago "1" -[norank]- "*" PagoAplicacion : id_pago + id_conexion
+Pago "0..1" -[norank]- "*" PagoConciliacion : id_pago
+Pago "0..1" -[norank]- "*" PedidoPago : id_pago + id_conexion
+PedidoPago "0..1" -[norank]- "*" EventoPago : id_pedido
+ProveedorPago "1" -[norank]- "*" ConfigPagoEmpresa : id_proveedor
+@enduml

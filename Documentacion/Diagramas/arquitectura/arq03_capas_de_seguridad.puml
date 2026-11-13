@@ -1,0 +1,50 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #333333
+skinparam nodesep 20
+skinparam ranksep 18
+skinparam rectangle {
+  BorderColor #555555
+}
+skinparam card {
+  BorderColor #AAAAAA
+  BackgroundColor #FFFFFF
+}
+title ARQ-03 Capas de seguridad del sistema (defensa en profundidad)
+legend bottom
+  Los controles de cada capa se detallan en las tablas de la sección 4.4.3.
+endlegend
+
+actor "Usuarios\n(usuario final, administrador\ny administrador de plataforma)" as USR
+rectangle "Integraciones\nNodo: cifrado LoRa, identificador y clave\npor dispositivo, contador de mensaje y de orden\nPasarela de pagos: token, idempotencia y conciliación" as INT #FCE8D5
+
+rectangle "Capa 1. Perímetro y transporte" as C1 #F4F4F4 {
+  card "HTTPS (TLS) en todos los accesos\nsin datos sensibles en la dirección web\nsalida de la base solo por el puerto 443" as T1
+  rectangle "Capa 2. Identidad y sesión" as C2 #E3EEF9 {
+    card "Usuario y contraseña con hash\nestados de cuenta e intentos fallidos\nsesión con expiración · proceso_sistema sin acceso" as T2
+    rectangle "Capa 3. Autorización y rutas" as C3 #E3F3E3 {
+      card "3 roles disjuntos y 42 permisos\nesquemas de autorización por página,\nregión y botón · protección del estado de sesión" as T3
+      rectangle "Capa 4. Aplicación y entradas" as C4 #FFF6C2 {
+        card "Variables de enlace y escape de salidas\nvalidación de formato\nrestricciones y 33 reglas de la base" as T4
+        rectangle "Capa 5. Datos" as C5 #FAE3E3 {
+          card "Aislamiento por id_empresa (118 claves foráneas)\nclaves de pago cifradas · bitácoras de solo inserción\nrespaldos con prueba de restauración" as T5
+          rectangle "Capa 6. Auditoría y respuesta" as C6 #EDE3F6 {
+            card "Auditoría por campo y de DDL · alertas\ncorrecciones con motivo" as T6
+          }
+        }
+      }
+    }
+  }
+}
+
+USR -[hidden]right-> INT
+USR -[hidden]down-> T1
+T1 -[hidden]down-> T2
+T2 -[hidden]down-> T3
+T3 -[hidden]down-> T4
+T4 -[hidden]down-> T5
+T5 -[hidden]down-> T6
+USR -[norank]-> T1 : acceso
+INT -[norank]-> T1 : lecturas y\nconfirmaciones
+@enduml

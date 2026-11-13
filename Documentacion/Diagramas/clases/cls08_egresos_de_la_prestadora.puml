@@ -1,0 +1,80 @@
+@startuml
+skinparam linetype polyline
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam classAttributeIconSize 0
+skinparam nodesep 70
+skinparam ranksep 70
+skinparam ArrowColor #333333
+skinparam ArrowFontSize 12
+skinparam class {
+  BackgroundColor #FFE3C2
+  BorderColor #333333
+}
+hide empty members
+hide circle
+title CLS-08 Egresos de la prestadora (5 clases)
+legend bottom
+  Se muestran los atributos principales; el detalle completo está en el diccionario de datos (sección 4.1.1).
+  Todas las clases, salvo los catálogos, incluyen id_empresa (RNF-06). Las clases en gris están en otro diagrama.
+endlegend
+
+class CategoriaEgreso {
+  + codigo
+  + nombre
+  + estado
+}
+class Beneficiario {
+  + nombre
+  + documento
+  + tipo
+  + estado
+  --
+  + registrar()
+}
+class Egreso {
+  + numero_comprobante
+  + fecha_comprobante
+  + descripcion
+  + monto_total_gs
+  + cantidad_cuotas
+  + estado
+  --
+  + registrar()
+  + confirmar()
+  + anular()
+}
+class EgresoCuota {
+  + nro_cuota
+  + fecha_vencimiento
+  + monto_gs
+  + estado
+  + fecha_pago
+  + medio_pago
+  --
+  + pagar()
+}
+class DetalleEgreso {
+  + descripcion
+  + cantidad
+  + precio_unitario_gs
+  + subtotal_gs
+}
+class Conexion <<CLS-02>> #E0E0E0
+
+' --- Cuadrícula de máximo 3 columnas (enlaces ocultos) ---
+CategoriaEgreso -[hidden]right-> DetalleEgreso
+DetalleEgreso -[hidden]right-> Conexion
+EgresoCuota -[hidden]right-> Egreso
+Egreso -[hidden]right-> Beneficiario
+CategoriaEgreso -[hidden]down-> EgresoCuota
+DetalleEgreso -[hidden]down-> Egreso
+Conexion -[hidden]down-> Beneficiario
+
+' --- Asociaciones (una por clave foránea) ---
+Beneficiario "1" -[norank]- "*" Egreso : id_beneficiario
+CategoriaEgreso "1" -[norank]- "*" Egreso : id_categoria_egreso
+Conexion "0..1" -[norank]- "*" Egreso : id_conexion
+Egreso "1" -[norank]- "*" DetalleEgreso : id_egreso
+Egreso "1" -[norank]- "*" EgresoCuota : id_egreso
+@enduml

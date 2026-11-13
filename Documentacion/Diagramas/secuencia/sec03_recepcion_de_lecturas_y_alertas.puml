@@ -1,0 +1,54 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam sequenceMessageAlign left
+skinparam maxMessageSize 150
+skinparam NoteTextAlignment left
+skinparam ArrowColor #333333
+skinparam ParticipantBorderColor #333333
+skinparam ParticipantBackgroundColor #FFFFFF
+skinparam ActorBorderColor #333333
+skinparam ActorBackgroundColor #FFFFFF
+skinparam DatabaseBorderColor #333333
+skinparam NoteBackgroundColor #FFF3B0
+skinparam NoteBorderColor #999999
+autonumber
+legend bottom
+  <back:#DCE9F7>      </back> Sistema     <back:#DDF3DD>      </back> Nodo     <back:#FCE8D5>      </back> Externo
+endlegend
+title SEC-03 Recepción de lecturas y detección de alertas (CU-008, CU-011)
+
+participant "Nodo de medición\n(LoRa32 + caudalímetro\n+ electroválvula)" as NOD #DDF3DD
+participant "Pasarela local\n(Raspberry Pi 5)" as GW #DCE9F7
+participant "API REST\n(ORDS)" as API #DCE9F7
+database "Base de datos\nOracle" as BD #DCE9F7
+actor "Administrador" as ADM
+participant "Aplicación\nOracle APEX" as APX #DCE9F7
+
+== Medición y envío (CU-008) ==
+NOD -> NOD : Mide el caudal y acumula el volumen
+NOD -> GW : Paquete LoRa: identificador, litros acumulados, marca de tiempo,\ncontador de mensaje y estado (válvula, señal, batería y firmware)
+GW -> API : Envía el paquete por HTTPS (REST)
+API -> BD : Validar el nodo, el contador de mensaje y el formato
+alt nodo desconocido, contador repetido o paquete inválido
+  BD -> BD : Descartar el paquete y abrir una alerta del tipo correspondiente
+else paquete válido
+  BD -> BD : Aplicar la calibración vigente, calcular el consumo del intervalo\ny almacenar la lectura con el estado del nodo
+  API --> GW : Confirmación de recepción
+  GW --> NOD : Confirmación
+end
+opt sin enlace LoRa o sin internet
+  note over NOD, GW : El nodo conserva las lecturas y las\nreenvía al recuperar el enlace.
+end
+
+== Detección de anomalías y atención (CU-011) ==
+BD -> BD : Comparar el estado recibido con las reglas de detección
+opt se detecta una anomalía
+  BD -> BD : Abrir una alerta o sumar una ocurrencia a la que está abierta
+end
+BD -> BD : Proceso programado: buscar nodos sin comunicación\ny abrir la alerta correspondiente
+ADM -> APX : Consulta el tablero de seguimiento de nodos y de alertas
+APX -> BD : Obtener último estado, señal, batería y alertas de cada nodo
+ADM -> APX : Reconoce y resuelve la alerta con una observación
+APX -> BD : Alerta "Reconocida" y luego "Resuelta", con usuario y fecha
+@enduml

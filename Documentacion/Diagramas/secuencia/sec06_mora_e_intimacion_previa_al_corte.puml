@@ -1,0 +1,57 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam sequenceMessageAlign left
+skinparam maxMessageSize 150
+skinparam NoteTextAlignment left
+skinparam ArrowColor #333333
+skinparam ParticipantBorderColor #333333
+skinparam ParticipantBackgroundColor #FFFFFF
+skinparam ActorBorderColor #333333
+skinparam ActorBackgroundColor #FFFFFF
+skinparam DatabaseBorderColor #333333
+skinparam NoteBackgroundColor #FFF3B0
+skinparam NoteBorderColor #999999
+autonumber
+legend bottom
+  <back:#DCE9F7>      </back> Sistema     <back:#DDF3DD>      </back> Nodo     <back:#FCE8D5>      </back> Externo
+endlegend
+title SEC-06 Mora e intimación previa al corte (CU-021, CU-022, CU-027)
+
+participant "Proceso\nprogramado" as JOB #DCE9F7
+database "Base de datos\nOracle" as BD #DCE9F7
+actor "Usuario final" as USR
+actor "Administrador" as ADM
+participant "Aplicación\nOracle APEX" as APX #DCE9F7
+
+== Mora (CU-021) ==
+JOB -> BD : Marcar "Vencido" los comprobantes con saldo cuyo vencimiento pasó
+BD -> BD : Calcular los días de mora, marcar la conexión "En mora"\ny registrar el evento MORA; calcular interés y gastos si corresponde
+BD --> USR : Notificación DEUDA_ACUMULADA por correo, SMS y WhatsApp (CU-027)
+alt plan de pago vigente y al día
+  note over BD : No se registra aviso de corte.
+else la mora alcanza el límite fijado por la prestadora
+  BD -> BD : Registrar el evento AVISO_CORTE
+  BD --> USR : Notificación AVISO_CORTE (CU-027)
+end
+
+== Intimación (CU-022) ==
+ADM -> APX : Emite la intimación (telegrama colacionado o nota)\ncon la deuda, los recargos y los costos
+APX -> BD : Verificar deuda y mora mínima; registrar la intimación\n"Emitida" con su plazo en días hábiles
+alt falta el calendario de feriados del año o el plazo es menor que el exigido
+  BD --> APX : Rechaza la intimación
+  APX --> ADM : Informa el motivo
+else intimación válida
+  ADM -> APX : Registra la constancia y la fecha de notificación al usuario
+  APX -> BD : Intimación "Notificada"; calcular la fecha límite\nsin sábados, domingos ni feriados
+end
+alt el usuario paga o acuerda un plan de pago
+  ADM -> APX : Cierra la intimación como "Regularizada"
+  APX -> BD : Intimación "Regularizada"
+else vence el plazo sin pago
+  note over BD : Se programa el corte (ver SEC-07).
+end
+opt consulta del usuario final
+  USR -> APX : Consulta las intimaciones que recibió
+end
+@enduml

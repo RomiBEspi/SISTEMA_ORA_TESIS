@@ -1,0 +1,73 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam componentStyle rectangle
+skinparam ArrowColor #333333
+skinparam nodesep 25
+skinparam ranksep 35
+skinparam component {
+  BorderColor #333333
+}
+skinparam rectangle {
+  BackgroundColor #FAFAFA
+  BorderColor #666666
+}
+title ARQ-01 Arquitectura lógica en capas
+legend bottom
+  <back:#DCE9F7>      </back> Sistema   <back:#DDF3DD>      </back> Nodo   <back:#FCE8D5>      </back> Externo   <back:#FFF3B0>      </back> Por construir o por confirmar
+endlegend
+
+rectangle "1. Capa de presentación" as L1 {
+  component "Navegador web\n(interfaz responsiva)" as WEB #DCE9F7
+  component "Aplicación Oracle APEX\n(páginas, formularios, tarjetas,\npestañas y ventanas modales)" as APX #DCE9F7
+}
+
+rectangle "2. Capa de aplicación" as L2 {
+  component "Módulos funcionales\n(CU-001 a CU-035)" as MOD #DCE9F7
+  component "Servicios REST (ORDS)\nlecturas y confirmación\nde pagos" as API #FFF3B0
+  component "Procesos programados\nfacturación, mora,\nórdenes y respaldos" as JOB #FFF3B0
+  component "Módulo de\nnotificaciones" as NOT #DCE9F7
+  component "Adaptador de pago\n(pasarela o simulador)" as ADP #FFF3B0
+}
+
+rectangle "3. Capa de datos (Oracle Database)" as L3 {
+  database "57 tablas en 12 grupos\n(negocio y catálogos)" as TAB #DCE9F7
+  component "Reglas y cálculos\n33 disparadores y 16 funciones" as REG #DCE9F7
+  component "Auditoría automática\n31 disparadores, pr_auditar\ny auditoría de DDL" as AUD #DCE9F7
+  component "Vistas: notificaciones,\nseguimiento del nodo\ny auditoría" as VIS #DCE9F7
+}
+
+rectangle "4. Capa de campo e integración" as L4 {
+  component "Nodo de medición\n(LoRa32 V3, caudalímetro\ny electroválvula)" as NOD #DDF3DD
+  component "Pasarela local\n(Raspberry Pi 5)" as GW #FFF3B0
+  component "Pasarela de pagos" as PAY #FCE8D5
+  component "Canales de envío\n(correo, SMS y WhatsApp)" as CAN #FCE8D5
+}
+
+WEB -[hidden]right-> APX
+MOD -[hidden]right-> API
+API -[hidden]right-> JOB
+NOT -[hidden]right-> ADP
+TAB -[hidden]right-> REG
+AUD -[hidden]right-> VIS
+NOD -[hidden]right-> GW
+PAY -[hidden]right-> CAN
+MOD -[hidden]down-> NOT
+TAB -[hidden]down-> AUD
+NOD -[hidden]down-> PAY
+WEB -[hidden]down-> MOD
+NOT -[hidden]down-> TAB
+AUD -[hidden]down-> NOD
+
+WEB -[norank]-> APX : HTTPS
+APX -[norank]-> MOD
+MOD -[norank]-> TAB : SQL
+API -[norank]-> TAB : SQL
+JOB -[norank]-> TAB : PL/SQL
+REG -[norank]..> TAB
+AUD -[norank]..> TAB
+GW -[norank]-> API : HTTPS
+NOD -[norank]-> GW : LoRa
+ADP -[norank]-> PAY : HTTPS
+NOT -[norank]-> CAN : tres canales
+@enduml

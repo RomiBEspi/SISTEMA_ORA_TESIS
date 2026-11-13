@@ -1,0 +1,52 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam sequenceMessageAlign left
+skinparam maxMessageSize 150
+skinparam NoteTextAlignment left
+skinparam ArrowColor #333333
+skinparam ParticipantBorderColor #333333
+skinparam ParticipantBackgroundColor #FFFFFF
+skinparam ActorBorderColor #333333
+skinparam ActorBackgroundColor #FFFFFF
+skinparam DatabaseBorderColor #333333
+skinparam NoteBackgroundColor #FFF3B0
+skinparam NoteBorderColor #999999
+autonumber
+legend bottom
+  <back:#DCE9F7>      </back> Sistema     <back:#DDF3DD>      </back> Nodo     <back:#FCE8D5>      </back> Externo
+endlegend
+title SEC-09 Plan de pago del moroso (CU-020, CU-016, CU-017)
+
+actor "Administrador" as ADM
+actor "Usuario final" as USR
+participant "Aplicación\nOracle APEX" as APX #DCE9F7
+database "Base de datos\nOracle" as BD #DCE9F7
+
+ADM -> APX : Elige la conexión y los comprobantes con saldo que incluirá en el plan
+ADM -> APX : Define la entrega, la cantidad de cuotas y el interés
+APX -> BD : Crear el plan "Borrador" con sus cuotas iguales
+alt los términos superan los límites de la prestadora
+  BD --> APX : Rechaza: la entrega es menor que la exigida,\nhay más cuotas que el máximo o el interés es mayor al permitido
+  APX --> ADM : Informa el motivo
+else términos válidos
+  ADM -> APX : Confirma el plan
+  APX -> BD : Plan "Pendiente" hasta que se pague la entrega
+  USR -> APX : Paga la entrega (pago en línea o en efectivo, SEC-05)
+  APX -> BD : Registrar el pago de la entrega
+  BD -> BD : El plan pasa a "Vigente": la conexión no puede cortarse\nmientras el plan esté al día
+  loop cada cuota
+    USR -> APX : Paga la cuota (SEC-05)
+    APX -> BD : Cuota "Pagada"
+  end
+  alt se pagan todas las cuotas
+    BD -> BD : Plan "Cumplido"
+  else una cuota vence sin pagarse
+    ADM -> APX : Declara el plan "Incumplido"
+    APX -> BD : La conexión vuelve al ciclo de mora (SEC-06)
+  end
+end
+opt consulta del usuario final
+  USR -> APX : Consulta su plan de pago y sus cuotas
+end
+@enduml

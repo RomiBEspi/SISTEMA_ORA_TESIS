@@ -1,0 +1,52 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam sequenceMessageAlign left
+skinparam maxMessageSize 150
+skinparam NoteTextAlignment left
+skinparam ArrowColor #333333
+skinparam ParticipantBorderColor #333333
+skinparam ParticipantBackgroundColor #FFFFFF
+skinparam ActorBorderColor #333333
+skinparam ActorBackgroundColor #FFFFFF
+skinparam DatabaseBorderColor #333333
+skinparam NoteBackgroundColor #FFF3B0
+skinparam NoteBorderColor #999999
+autonumber
+legend bottom
+  <back:#DCE9F7>      </back> Sistema     <back:#DDF3DD>      </back> Nodo     <back:#FCE8D5>      </back> Externo
+endlegend
+title SEC-01 Registro y aprobación de usuario (CU-001, CU-002, CU-027)
+
+actor "Usuario final" as USR
+actor "Administrador" as ADM
+participant "Aplicación\nOracle APEX" as APX #DCE9F7
+database "Base de datos\nOracle" as BD #DCE9F7
+participant "Módulo de\nnotificaciones" as NOT #DCE9F7
+
+== Solicitud de cuenta (CU-001) ==
+USR -> APX : Crea la cuenta: elige su prestadora, completa sus datos\ny adjunta los documentos que se exigen
+APX -> BD : Validar formato, cédula única y nombre de usuario único
+alt datos inválidos, cédula o usuario ya registrados
+  APX --> USR : Indica los campos a corregir o el motivo del rechazo
+else datos válidos
+  APX -> BD : Guardar la persona y el usuario "Pendiente";\ncada documento queda "Presentado"
+  APX --> USR : Informa que la solicitud queda a la espera de aprobación
+end
+
+== Revisión y decisión (CU-002) ==
+ADM -> APX : Abre "Usuarios pendientes" y revisa los documentos
+APX -> BD : Marcar cada documento "Aprobado" o "Rechazado"\n(el rechazo exige el motivo)
+alt todos los documentos obligatorios aprobados
+  ADM -> APX : Selecciona "Aprobar"
+  APX -> BD : Usuario "Activo" con el rol de usuario final
+  BD -> NOT : Notificación CUENTA_APROBADA
+else falta un documento obligatorio o fue rechazado
+  ADM -> APX : Selecciona "Rechazar"
+  APX -> BD : Conservar el motivo de cada documento rechazado
+  BD -> NOT : Notificación CUENTA_RECHAZADA
+  note right of BD : El usuario sigue "Pendiente" hasta\ncorregir y volver a presentar\nlos documentos.
+end
+NOT --> USR : Avisa la decisión por correo, SMS y WhatsApp a la vez (CU-027)
+note over BD : La auditoría de cada cambio se registra\nautomáticamente en la base de datos.
+@enduml

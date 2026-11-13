@@ -1,0 +1,89 @@
+@startuml
+skinparam linetype polyline
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam classAttributeIconSize 0
+skinparam nodesep 70
+skinparam ranksep 70
+skinparam ArrowColor #333333
+skinparam ArrowFontSize 12
+skinparam class {
+  BackgroundColor #DDEFFB
+  BorderColor #333333
+}
+hide empty members
+hide circle
+title CLS-07 Notificaciones y auditoría (6 clases)
+legend bottom
+  Se muestran los atributos principales; el detalle completo está en el diccionario de datos (sección 4.1.1).
+  Todas las clases, salvo los catálogos, incluyen id_empresa (RNF-06). Las clases en gris están en otro diagrama.
+endlegend
+
+class TipoNotificacion {
+  + codigo
+  + nombre
+  + estado
+}
+class PlantillaNotificacion {
+  + canal
+  + asunto
+  + cuerpo
+  + estado
+  --
+  + editar()
+}
+class Notificacion {
+  + entidad_origen
+  + id_origen
+  + fecha_creacion
+  --
+  + crear()
+}
+class NotificacionEnvio {
+  + canal
+  + destino
+  + estado
+  + intentos
+  + fecha_envio
+  + fecha_entrega
+  --
+  + enviar()
+  + reintentar()
+}
+class AuditoriaAplicativo {
+  + accion
+  + entidad
+  + id_registro
+  + valor_anterior
+  + valor_nuevo
+  + fecha_hora
+  --
+  + registrar()
+}
+class AuditoriaDb {
+  + usuario_db
+  + evento
+  + objeto_afectado
+  + resultado
+  + fecha_hora
+  --
+  + registrar()
+}
+class Persona <<CLS-01>> #E0E0E0
+
+' --- Cuadrícula de máximo 3 columnas (enlaces ocultos) ---
+NotificacionEnvio -[hidden]right-> PlantillaNotificacion
+PlantillaNotificacion -[hidden]right-> AuditoriaAplicativo
+Notificacion -[hidden]right-> TipoNotificacion
+TipoNotificacion -[hidden]right-> AuditoriaDb
+NotificacionEnvio -[hidden]down-> Notificacion
+PlantillaNotificacion -[hidden]down-> TipoNotificacion
+AuditoriaAplicativo -[hidden]down-> AuditoriaDb
+Notificacion -[hidden]down-> Persona
+
+' --- Asociaciones (una por clave foránea) ---
+Notificacion "1" -[norank]- "*" NotificacionEnvio : id_notificacion
+Persona "1" -[norank]- "*" Notificacion : id_persona
+TipoNotificacion "1" -[norank]- "*" Notificacion : id_tipo_notificacion
+TipoNotificacion "1" -[norank]- "*" PlantillaNotificacion : id_tipo_notificacion
+@enduml

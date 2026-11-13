@@ -1,0 +1,88 @@
+@startuml
+skinparam linetype polyline
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam classAttributeIconSize 0
+skinparam nodesep 70
+skinparam ranksep 70
+skinparam ArrowColor #333333
+skinparam ArrowFontSize 12
+skinparam class {
+  BackgroundColor #FAE3E3
+  BorderColor #333333
+}
+hide empty members
+hide circle
+title CLS-03 Medición, órdenes y alertas del nodo (4 clases)
+legend bottom
+  Se muestran los atributos principales; el detalle completo está en el diccionario de datos (sección 4.1.1).
+  Todas las clases, salvo los catálogos, incluyen id_empresa (RNF-06). Las clases en gris están en otro diagrama.
+endlegend
+
+class Lectura {
+  + contador_mensaje
+  + litros_acumulados
+  + consumo_intervalo_l
+  + consumo_corregido_l
+  + estado_valvula
+  + fecha_medicion
+  --
+  + registrar()
+  + corregir()
+}
+class OrdenNodo {
+  + tipo
+  + origen
+  + estado
+  + contador_orden
+  + intentos
+  + fecha_envio
+  + fecha_confirmacion
+  --
+  + enviar()
+  + confirmar()
+}
+class TipoAlerta {
+  + codigo
+  + nombre
+  + severidad
+}
+class AlertaNodo {
+  + estado
+  + ocurrencias
+  + fecha_deteccion
+  + fecha_resolucion
+  + observacion
+  --
+  + abrir()
+  + reconocer()
+  + resolver()
+}
+class Calibracion <<CLS-02>> #E0E0E0
+class Dispositivo <<CLS-02>> #E0E0E0
+class EventoServicio <<CLS-06>> #E0E0E0
+class Nodo <<CLS-02>> #E0E0E0
+
+' --- Cuadrícula de máximo 3 columnas (enlaces ocultos) ---
+Calibracion -[hidden]right-> TipoAlerta
+TipoAlerta -[hidden]right-> AlertaNodo
+Dispositivo -[hidden]right-> Lectura
+Lectura -[hidden]right-> Nodo
+EventoServicio -[hidden]right-> OrdenNodo
+Calibracion -[hidden]down-> Dispositivo
+TipoAlerta -[hidden]down-> Lectura
+AlertaNodo -[hidden]down-> Nodo
+Dispositivo -[hidden]down-> EventoServicio
+Lectura -[hidden]down-> OrdenNodo
+
+' --- Asociaciones (una por clave foránea) ---
+Calibracion "0..1" -[norank]- "*" Lectura : id_calibracion
+Dispositivo "1" -[norank]- "*" Lectura : id_dispositivo
+EventoServicio "0..1" -[norank]- "*" OrdenNodo : id_evento + id_nodo
+Lectura "0..1" -[norank]- "*" AlertaNodo : id_lectura
+Lectura "0..1" -[norank]- "*" OrdenNodo : id_lectura_confirmacion
+Nodo "1" -[norank]- "*" AlertaNodo : id_nodo
+Nodo "1" -[norank]- "*" Lectura : id_nodo
+Nodo "1" -[norank]- "*" OrdenNodo : id_nodo
+TipoAlerta "1" -[norank]- "*" AlertaNodo : id_tipo_alerta
+@enduml

@@ -1,0 +1,70 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam componentStyle uml2
+skinparam ArrowColor #333333
+skinparam nodesep 30
+skinparam ranksep 45
+skinparam component {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+  BackgroundColor<<Sistema>> #DCE9F7
+  BackgroundColor<<Externo>> #FCE8D5
+  BackgroundColor<<Confirmar>> #FFF3B0
+}
+skinparam package {
+  BackgroundColor #FAFAFA
+  BorderColor #666666
+}
+skinparam rectangle {
+  BackgroundColor #FAFAFA
+  BorderColor #666666
+}
+title CMP-01 Componentes de la plataforma central
+legend bottom
+  <back:#DCE9F7>      </back> Sistema   <back:#FCE8D5>      </back> Externo   <back:#FFF3B0>      </back> Por confirmar
+endlegend
+
+component "Navegador web\n(usuario final, administrador\ny administrador de plataforma)" as WEB
+
+package "Plataforma central (Oracle)" {
+  rectangle "Aplicación Oracle APEX" as APEX {
+    component "Acceso, personas\ny usuarios\n(CU-001 a CU-005)" as M1 <<Sistema>>
+    component "Conexiones, nodos\ny alertas\n(CU-006 a CU-011)" as M2 <<Sistema>>
+    component "Tarifas y\ncomprobantes\n(CU-012 a CU-014)" as M3 <<Sistema>>
+    component "Pagos y planes\nde pago\n(CU-015 a CU-020)" as M4 <<Sistema>>
+    component "Mora, intimación\ny corte\n(CU-021 a CU-026)" as M5 <<Sistema>>
+    component "Prestadoras y\nconfiguración\n(CU-028 a CU-030)" as M6 <<Sistema>>
+    component "Egresos\n(CU-033, CU-034)" as M7 <<Sistema>>
+    component "Auditoría y\nreportes\n(CU-031, CU-035)" as M8 <<Sistema>>
+  }
+  component "API REST (ORDS)" as API <<Confirmar>>
+  component "Procesos programados\n(facturación, mora, órdenes\ny respaldos)" as JOB <<Confirmar>>
+  component "Módulo de\nnotificaciones\n(CU-027)" as NOTM <<Sistema>>
+  database "Oracle Database\n(57 tablas, funciones,\ndisparadores y auditoría)" as DB
+}
+
+component "Pasarela de pagos" as PAY <<Externo>>
+component "Canales de envío\n(correo, SMS y WhatsApp)" as CAN <<Externo>>
+component "Pasarela local\n(ver CMP-02)" as GW <<Confirmar>>
+
+M1 -[hidden]right-> M2
+M3 -[hidden]right-> M4
+M5 -[hidden]right-> M6
+M7 -[hidden]right-> M8
+M1 -[hidden]down-> M3
+M3 -[hidden]down-> M5
+M5 -[hidden]down-> M7
+API -[hidden]right-> JOB
+JOB -[hidden]right-> NOTM
+WEB --> APEX : HTTPS
+APEX --> DB : SQL
+API --> DB : SQL
+JOB --> DB : PL/SQL
+JOB --> NOTM
+M4 --> PAY : redirección\ndel pago
+PAY --> API : confirmación\nfirmada
+NOTM --> CAN : tres canales\na la vez
+GW --> API : lecturas y estado\n(HTTPS / REST)
+API --> GW : órdenes de corte\ny reactivación
+@enduml

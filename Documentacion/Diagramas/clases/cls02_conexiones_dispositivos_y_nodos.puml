@@ -1,0 +1,116 @@
+@startuml
+skinparam linetype polyline
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam classAttributeIconSize 0
+skinparam nodesep 70
+skinparam ranksep 70
+skinparam ArrowColor #333333
+skinparam ArrowFontSize 12
+skinparam class {
+  BackgroundColor #E3F3E3
+  BorderColor #333333
+}
+hide empty members
+hide circle
+title CLS-02 Conexiones, dispositivos y nodos (8 clases)
+legend bottom
+  Se muestran los atributos principales; el detalle completo está en el diccionario de datos (sección 4.1.1).
+  Todas las clases, salvo los catálogos, incluyen id_empresa (RNF-06). Las clases en gris están en otro diagrama.
+endlegend
+
+class Conexion {
+  + codigo
+  + direccion
+  + estado_servicio
+  + estado
+  --
+  + registrar()
+  + activar()
+  + inactivar()
+}
+class Nodo {
+  + codigo
+  + latitud
+  + longitud
+  + estado
+  + ultimo_contador_orden
+  --
+  + registrar()
+  + activar()
+  + desactivar()
+}
+class TipoDispositivo {
+  + codigo
+  + nombre
+}
+class Dispositivo {
+  + modelo
+  + numero_serie
+  + id_lora
+  + estado
+  --
+  + registrar()
+}
+class Pasarela {
+  + nombre
+  + ubicacion
+  + estado
+  + ultimo_contacto
+  --
+  + registrar()
+}
+class NodoDispositivo {
+  + fecha_inicio
+  + fecha_fin
+  + motivo
+  --
+  + asignar()
+  + cerrar()
+}
+class PasarelaDispositivo {
+  + fecha_inicio
+  + fecha_fin
+  + motivo
+  --
+  + asignar()
+  + cerrar()
+}
+class Calibracion {
+  + fecha_calibracion
+  + volumen_patron_l
+  + volumen_medido_l
+  + factor_calibracion
+  + estado
+  --
+  + registrar()
+}
+class Persona <<CLS-01>> #E0E0E0
+
+' --- Cuadrícula de máximo 3 columnas (enlaces ocultos) ---
+Conexion -[hidden]right-> Nodo
+Nodo -[hidden]right-> Pasarela
+Persona -[hidden]right-> NodoDispositivo
+NodoDispositivo -[hidden]right-> PasarelaDispositivo
+TipoDispositivo -[hidden]right-> Dispositivo
+Dispositivo -[hidden]right-> Calibracion
+Conexion -[hidden]down-> Persona
+Nodo -[hidden]down-> NodoDispositivo
+Pasarela -[hidden]down-> PasarelaDispositivo
+Persona -[hidden]down-> TipoDispositivo
+NodoDispositivo -[hidden]down-> Dispositivo
+PasarelaDispositivo -[hidden]down-> Calibracion
+
+' --- Asociaciones (una por clave foránea) ---
+Conexion "1" -[norank]- "*" Nodo : id_conexion
+Dispositivo "1" -[norank]- "*" Calibracion : id_dispositivo
+Dispositivo "1" -[norank]- "*" NodoDispositivo : id_dispositivo
+Dispositivo "1" -[norank]- "*" NodoDispositivo : id_dispositivo + id_tipo_dispositivo
+Dispositivo "1" -[norank]- "*" PasarelaDispositivo : id_dispositivo
+Dispositivo "1" -[norank]- "*" PasarelaDispositivo : id_dispositivo + id_tipo_dispositivo
+Nodo "1" -[norank]- "*" NodoDispositivo : id_nodo
+Pasarela "1" -[norank]- "*" Nodo : id_pasarela
+Pasarela "1" -[norank]- "*" PasarelaDispositivo : id_pasarela
+Persona "1" -[norank]- "*" Conexion : id_persona
+TipoDispositivo "1" -[norank]- "*" Dispositivo : id_tipo_dispositivo
+@enduml

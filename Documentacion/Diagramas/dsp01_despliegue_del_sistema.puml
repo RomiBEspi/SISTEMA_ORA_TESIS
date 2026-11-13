@@ -1,0 +1,73 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam ArrowColor #333333
+skinparam nodesep 25
+skinparam ranksep 40
+skinparam node {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+skinparam cloud {
+  BackgroundColor #FAFAFA
+  BorderColor #666666
+}
+skinparam database {
+  BackgroundColor #DCE9F7
+  BorderColor #333333
+}
+title DSP-01 Diagrama de despliegue del sistema
+legend bottom
+  <back:#DCE9F7>      </back> Sistema   <back:#DDF3DD>      </back> Nodo   <back:#FCE8D5>      </back> Externo   <back:#FFF3B0>      </back> Por confirmar
+endlegend
+
+node "Domicilio del usuario" as DOM #FAFAFA {
+  node "Gabinete con protección IP65/IP67" as GAB #DDF3DD {
+    node "Heltec WiFi LoRa 32 V3\n(ESP32-S3 + SX1262)" as HEL <<dispositivo>> #DDF3DD
+    node "Caudalímetro" as CAU <<sensor>> #DDF3DD
+    node "Electroválvula" as EVA <<actuador>> #DDF3DD
+  }
+}
+
+node "Punto de cobertura de la comunidad" as SEDE #FAFAFA {
+  node "Raspberry Pi 5 (8 GB)\n+ receptor LoRa" as RPI <<dispositivo>> #FFF3B0 {
+    artifact "Servicio de pasarela local" as GW
+  }
+}
+
+cloud "Oracle Cloud (Free Tier)" as OCI {
+  node "Servidor de aplicaciones" as APP <<Oracle>> #DCE9F7 {
+    artifact "Aplicación Oracle APEX" as APEX
+    artifact "API REST (ORDS)" as ORDS
+  }
+  database "Oracle Database\n(57 tablas, funciones,\ndisparadores, auditoría\ny procesos programados)" as DB
+  database "Segunda base\n(prueba de restauración)" as DB2 #FFF3B0
+  node "Almacenamiento de respaldos" as BKP #FFF3B0
+}
+
+node "Equipo del usuario o administrador" as PC #FAFAFA {
+  artifact "Navegador web" as WEB
+}
+
+cloud "Pasarela de pagos\n(tercero)" as PAY #FCE8D5
+cloud "Canales de envío\n(correo, SMS y WhatsApp)" as CAN #FCE8D5
+
+CAU -[hidden]down-> HEL
+HEL -[hidden]down-> EVA
+APEX -[hidden]down-> ORDS
+DB -[hidden]down-> BKP
+BKP -[hidden]down-> DB2
+CAU --> HEL : pulsos
+HEL --> EVA : señal de control
+HEL <..> RPI : LoRa\n918-928 MHz
+RPI --> ORDS : HTTPS / internet
+ORDS --> RPI : órdenes de corte\ny reactivación
+WEB --> APEX : HTTPS / internet
+APEX --> DB : SQL
+ORDS --> DB : SQL
+DB --> BKP : exportación lógica\nprogramada
+BKP --> DB2 : restauración\nde prueba
+PAY --> ORDS : confirmación HTTPS
+APEX --> PAY : redirección HTTPS
+APEX --> CAN : notificaciones
+@enduml

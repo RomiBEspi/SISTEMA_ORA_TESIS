@@ -1,0 +1,130 @@
+@startuml
+skinparam linetype polyline
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam classAttributeIconSize 0
+skinparam nodesep 70
+skinparam ranksep 70
+skinparam ArrowColor #333333
+skinparam ArrowFontSize 12
+skinparam class {
+  BackgroundColor #FFF6C2
+  BorderColor #333333
+}
+hide empty members
+hide circle
+title CLS-06 Mora, intimación, planes de pago y parámetros (8 clases)
+legend bottom
+  Se muestran los atributos principales; el detalle completo está en el diccionario de datos (sección 4.1.1).
+  Todas las clases, salvo los catálogos, incluyen id_empresa (RNF-06). Las clases en gris están en otro diagrama.
+endlegend
+
+class EventoServicio {
+  + tipo
+  + estado
+  + medio
+  + dias_mora
+  + fecha_programada
+  + fecha_ejecucion
+  + fecha_notif_erssan
+  --
+  + registrar()
+  + ejecutar()
+  + anular()
+}
+class Intimacion {
+  + medio
+  + numero_constancia
+  + deuda_acumulada_gs
+  + plazo_dias
+  + fecha_emision
+  + fecha_notificacion
+  + estado
+  --
+  + emitir()
+  + notificar()
+  + cerrar()
+}
+class PlanPago {
+  + deuda_total_gs
+  + entrega_pct
+  + saldo_financiado_gs
+  + cantidad_cuotas
+  + interes_anual_pct
+  + estado
+  --
+  + confirmar()
+  + declararIncumplido()
+}
+class PlanPagoCuota {
+  + nro_cuota
+  + tipo
+  + fecha_vencimiento
+  + monto_gs
+  + estado
+  --
+  + pagar()
+}
+class PlanPagoComprobante {
+  + saldo_incluido_gs
+  + plan_activo
+}
+class Feriado {
+  + fecha
+  + descripcion
+  + confirmado
+  --
+  + cargar()
+}
+class Parametro {
+  + codigo
+  + nombre
+  + unidad
+  + valor_defecto
+  + valor_minimo
+  + valor_maximo
+}
+class ParametroEmpresa {
+  + valor
+  + fecha_modificacion
+  --
+  + fijarValor()
+}
+class Comprobante <<CLS-04>> #E0E0E0
+class Conexion <<CLS-02>> #E0E0E0
+class Nodo <<CLS-02>> #E0E0E0
+class Pago <<CLS-05>> #E0E0E0
+
+' --- Cuadrícula de máximo 3 columnas (enlaces ocultos) ---
+Pago -[hidden]right-> PlanPago
+PlanPago -[hidden]right-> PlanPagoCuota
+PlanPagoComprobante -[hidden]right-> Conexion
+Conexion -[hidden]right-> Intimacion
+Comprobante -[hidden]right-> EventoServicio
+EventoServicio -[hidden]right-> Parametro
+Feriado -[hidden]right-> Nodo
+Nodo -[hidden]right-> ParametroEmpresa
+Pago -[hidden]down-> PlanPagoComprobante
+PlanPago -[hidden]down-> Conexion
+PlanPagoCuota -[hidden]down-> Intimacion
+PlanPagoComprobante -[hidden]down-> Comprobante
+Conexion -[hidden]down-> EventoServicio
+Intimacion -[hidden]down-> Parametro
+Comprobante -[hidden]down-> Feriado
+EventoServicio -[hidden]down-> Nodo
+Parametro -[hidden]down-> ParametroEmpresa
+
+' --- Asociaciones (una por clave foránea) ---
+Comprobante "1" -[norank]- "*" EventoServicio : id_comprobante + id_conexion
+Comprobante "1" -[norank]- "*" PlanPagoComprobante : id_comprobante + id_conexion
+Conexion "1" -[norank]- "*" EventoServicio : id_conexion
+Conexion "1" -[norank]- "*" Intimacion : id_conexion
+Conexion "1" -[norank]- "*" PlanPago : id_conexion
+Conexion "1" -[norank]- "*" PlanPagoComprobante : id_conexion
+Conexion "1" -[norank]- "*" PlanPagoCuota : id_conexion
+Nodo "0..1" -[norank]- "*" EventoServicio : id_nodo + id_conexion
+Pago "0..1" -[norank]- "*" PlanPagoCuota : id_pago + id_conexion
+Parametro "1" -[norank]- "*" ParametroEmpresa : id_parametro
+PlanPago "1" -[norank]- "*" PlanPagoComprobante : id_plan_pago + id_conexion
+PlanPago "1" -[norank]- "*" PlanPagoCuota : id_plan_pago + id_conexion
+@enduml

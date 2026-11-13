@@ -1,0 +1,48 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam componentStyle uml2
+skinparam ArrowColor #333333
+skinparam nodesep 40
+skinparam ranksep 45
+skinparam component {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+  BackgroundColor<<Sistema>> #DCE9F7
+  BackgroundColor<<Nodo>> #DDF3DD
+  BackgroundColor<<Confirmar>> #FFF3B0
+}
+skinparam package {
+  BackgroundColor #FAFAFA
+  BorderColor #666666
+}
+title CMP-02 Componentes de la medición en campo
+legend bottom
+  <back:#DCE9F7>      </back> Sistema   <back:#DDF3DD>      </back> Nodo   <back:#FFF3B0>      </back> Por confirmar
+endlegend
+
+package "Nodo de medición" {
+  component "Caudalímetro" as CAU <<Nodo>>
+  component "Firmware del nodo\n(Heltec LoRa32 V3)" as FW <<Nodo>>
+  component "Electroválvula" as EVA <<Nodo>>
+}
+
+package "Pasarela local (Raspberry Pi 5)" {
+  component "Receptor LoRa" as RX <<Confirmar>>
+  component "Servicio de pasarela\n(API local y buffer)" as GW <<Confirmar>>
+}
+
+component "API REST (ORDS)" as API <<Confirmar>>
+component "Oracle Database\n(lecturas, órdenes\ny alertas)" as DB <<Sistema>>
+
+CAU -[hidden]down-> FW
+FW -[hidden]down-> EVA
+RX -[hidden]down-> GW
+CAU --> FW : pulsos
+FW --> EVA : orden de\nabrir o cerrar
+FW <--> RX : LoRa\n918-928 MHz
+RX --> GW
+GW --> API : lecturas y estado\n(HTTPS / REST)
+API --> GW : órdenes de corte\ny reactivación
+API --> DB : SQL
+@enduml

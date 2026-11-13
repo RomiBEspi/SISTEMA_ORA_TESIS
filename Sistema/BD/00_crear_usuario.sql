@@ -10,7 +10,7 @@
 --      AGUATERA_PRUEBA en este archivo.
 -- =====================================================================
 
-create user aguatera identified by "CAMBIAR_POR_TU_CLAVE"
+create user aguatera identified by "Service_Aqu4"
   default tablespace data
   quota unlimited on data;
 
