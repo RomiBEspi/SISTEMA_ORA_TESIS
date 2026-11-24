@@ -216,10 +216,24 @@ values ('PLAN_PAGO_CUOTAS_MAX', 'Cuotas maximas del plan de pago',
         'Cantidad maxima de cuotas mensuales en que se financia el saldo de la deuda (limites provisorios).',
         'CUOTAS', 12, 1, 60);
 
+-- Monitoreo de nodos y ordenes (Paso 13A)
+insert into parametro (codigo, nombre, descripcion, unidad, valor_defecto, valor_minimo, valor_maximo)
+values ('MINUTOS_SIN_COMUNICACION', 'Minutos sin comunicacion del nodo',
+        'Minutos sin recibir lecturas de un nodo activo para considerarlo sin comunicacion y generar la alerta.',
+        'MINUTOS', 120, 15, 1440);
+insert into parametro (codigo, nombre, descripcion, unidad, valor_defecto, valor_minimo, valor_maximo)
+values ('HORAS_CONSUMO_CERO', 'Horas con consumo cero',
+        'Horas seguidas sin consumo en un nodo que si comunica, para generar la alerta de consumo cero anormal.',
+        'HORAS', 48, 1, 720);
+insert into parametro (codigo, nombre, descripcion, unidad, valor_defecto, valor_minimo, valor_maximo)
+values ('MINUTOS_CONFIRMACION_ORDEN', 'Minutos para confirmar una orden',
+        'Minutos que una orden al nodo puede esperar sin confirmarse antes de darse por fallida o expirada.',
+        'MINUTOS', 30, 5, 1440);
+
 -- Proveedores de pago online (catalogo de la plataforma)
 insert into proveedor_pago (codigo, nombre, version_api, observacion)
-values ('BANCARD_VPOS', 'Bancard vPOS 2.0', '0.3 (guia publica); pendiente la 1.22',
-        'Pasarela de pago de Bancard, red Infonet. El ambiente de pruebas usa el puerto 8888: requiere un relevo por el 443.');
+values ('BANCARD_VPOS', 'Bancard vPOS 2.0', '0.3 (guia tecnica Single Buy 1.25.1)',
+        'Pasarela de pago de Bancard, red Infonet. Produccion por el 443; el ambiente de pruebas usa el puerto 8888 y requiere un relevo. Cada prestadora se afilia con su propio codigo de comercio y sus claves.');
 insert into proveedor_pago (codigo, nombre, version_api, observacion)
 values ('SIMULADOR', 'Simulador de pasarela de pago', '0.3',
         'Solo para desarrollo y pruebas. No se puede configurar en produccion.');

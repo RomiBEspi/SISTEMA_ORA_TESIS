@@ -1,0 +1,47 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 11
+skinparam ArrowColor #333333
+skinparam ActivityBorderColor #333333
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityDiamondBackgroundColor #FFFFFF
+skinparam ActivityDiamondBorderColor #333333
+skinparam SwimlaneBorderColor #666666
+skinparam SwimlaneTitleFontStyle bold
+skinparam wrapWidth 330
+skinparam ActivityBackgroundColor<<ref>> #FFF3B0
+|#DDF3DD|Nodo de medición|
+|#DCE9F7|Sistema|
+|Administrador|
+|#DDF3DD|Nodo de medición|
+start
+:Mide el caudal y
+acumula el volumen;
+:Transmite por LoRa el paquete:
+identificador, litros, marca de tiempo,
+contador de mensaje y estado
+(válvula, señal, batería y firmware);
+|#DCE9F7|Sistema|
+:Recibe el paquete en la pasarela
+local y lo envía a la API;
+if (¿Nodo conocido y contador\nde mensaje no repetido?) then (sí)
+  :Aplica la calibración vigente y
+  calcula el consumo del intervalo;
+  :Almacena la lectura con
+  el estado del nodo;
+  :Confirma la recepción al nodo;
+  if (¿El estado indica\nuna anomalía?) then (sí)
+    :Abre una alerta o suma una
+    ocurrencia a la que está abierta;
+    |Administrador|
+    :Consulta el tablero de alertas, reconoce
+    y resuelve la alerta con una observación;
+  else (no)
+  endif
+else (no)
+  :Descarta el paquete
+  y abre una alerta;
+endif
+stop
+@enduml

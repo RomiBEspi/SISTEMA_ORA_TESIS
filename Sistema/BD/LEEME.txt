@@ -1,0 +1,12 @@
+AGUATERA - paquete de instalacion desde cero (solo SQL)
+
+Orden:
+ 1. Como ADMIN:      00_crear_usuario.sql   (reemplazar CAMBIAR_POR_TU_CLAVE; para el esquema de prueba, AGUATERA por AGUATERA_PRUEBA)
+ 2. Como AGUATERA:   instalar_aguatera.sql  (ejecuta 01 a 06, 08, 09, 11 y 10 en orden)
+ 3. Como ADMIN:      07_comparar_instalacion.sql  (compara contra otro esquema; ver README del proyecto)
+ 4. Solo en el esquema real, como AGUATERA: 12_ords_servicios.sql y 13_ords_seguridad.sql (servicios REST)
+
+despues_de_instalar/  : scripts de la carga de datos reales de Pytyvora (16B_1 a 16B_3, en ese orden),
+                        la medicion de rendimiento (15A) y la rotacion del secreto REST (13b). No son parte de la instalacion.
+pruebas_procesos/     : las 10 pruebas que llama 11_pruebas_procesos.sql
+Esperado al terminar instalar_aguatera.sql: 57 tablas, 266 indices, 65 triggers, 9 paquetes, 9 cuerpos, 7 vistas, 0 invalidos.

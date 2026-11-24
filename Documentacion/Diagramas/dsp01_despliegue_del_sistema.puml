@@ -18,7 +18,7 @@ skinparam database {
 }
 title DSP-01 Diagrama de despliegue del sistema
 legend bottom
-  <back:#DCE9F7>      </back> Sistema   <back:#DDF3DD>      </back> Nodo   <back:#FCE8D5>      </back> Externo   <back:#FFF3B0>      </back> Por confirmar
+  |<#DCE9F7> Implementado |<#DDF3DD> Nodo (hardware) |<#FCE8D5> Externo |<#FFF3B0> Pendiente o prototipo sin integrar |
 endlegend
 
 node "Domicilio del usuario" as DOM #FAFAFA {
@@ -37,8 +37,8 @@ node "Punto de cobertura de la comunidad" as SEDE #FAFAFA {
 
 cloud "Oracle Cloud (Free Tier)" as OCI {
   node "Servidor de aplicaciones" as APP <<Oracle>> #DCE9F7 {
-    artifact "Aplicación Oracle APEX" as APEX
-    artifact "API REST (ORDS)" as ORDS
+    artifact "Aplicación Oracle APEX\n(pendiente)" as APEX #FFF3B0
+    artifact "API REST (ORDS)\n(lecturas y órdenes)" as ORDS
   }
   database "Oracle Database\n(57 tablas, funciones,\ndisparadores, auditoría\ny procesos programados)" as DB
   database "Segunda base\n(prueba de restauración)" as DB2 #FFF3B0
@@ -50,7 +50,7 @@ node "Equipo del usuario o administrador" as PC #FAFAFA {
 }
 
 cloud "Pasarela de pagos\n(tercero)" as PAY #FCE8D5
-cloud "Canales de envío\n(correo, SMS y WhatsApp)" as CAN #FCE8D5
+cloud "Canales de envío\n(correo y WhatsApp)" as CAN #FCE8D5
 
 CAU -[hidden]down-> HEL
 HEL -[hidden]down-> EVA
@@ -60,8 +60,7 @@ BKP -[hidden]down-> DB2
 CAU --> HEL : pulsos
 HEL --> EVA : señal de control
 HEL <..> RPI : LoRa\n918-928 MHz
-RPI --> ORDS : HTTPS / internet
-ORDS --> RPI : órdenes de corte\ny reactivación
+RPI --> ORDS : HTTPS / internet\nlecturas y estado;\nconsulta de órdenes
 WEB --> APEX : HTTPS / internet
 APEX --> DB : SQL
 ORDS --> DB : SQL

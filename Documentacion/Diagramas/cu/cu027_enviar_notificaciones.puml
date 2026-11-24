@@ -29,7 +29,7 @@ rectangle "CU-027 Enviar notificaciones" {
   usecase "Notificar deuda acumulada" as N4
   usecase "Notificar aviso previo\ny corte" as N5
   usecase "Notificar reactivación\ndel servicio" as N6
-  usecase "Enviar por correo, SMS y\nWhatsApp a la vez" as S1
+  usecase "Enviar por correo y\nWhatsApp a la vez" as S1
   usecase "Registrar el envío\nde cada canal" as S2
   usecase "Marcar recibida si al menos\nun canal está confirmado" as S3
   usecase "Omitir el canal sin destino" as S4

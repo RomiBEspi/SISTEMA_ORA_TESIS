@@ -13,10 +13,6 @@ skinparam DatabaseBorderColor #333333
 skinparam NoteBackgroundColor #FFF3B0
 skinparam NoteBorderColor #999999
 autonumber
-legend bottom
-  <back:#DCE9F7>      </back> Sistema     <back:#DDF3DD>      </back> Nodo     <back:#FCE8D5>      </back> Externo
-endlegend
-title SEC-06 Mora e intimación previa al corte (CU-021, CU-022, CU-027)
 
 participant "Proceso\nprogramado" as JOB #DCE9F7
 database "Base de datos\nOracle" as BD #DCE9F7
@@ -26,11 +22,11 @@ participant "Aplicación\nOracle APEX" as APX #DCE9F7
 
 == Mora (CU-021) ==
 JOB -> BD : Marcar "Vencido" los comprobantes con saldo cuyo vencimiento pasó
-BD -> BD : Calcular los días de mora, marcar la conexión "En mora"\ny registrar el evento MORA; calcular interés y gastos si corresponde
-BD --> USR : Notificación DEUDA_ACUMULADA por correo, SMS y WhatsApp (CU-027)
+BD -> BD : Calcular los días de mora, marcar la conexión "En mora"\ny registrar el evento MORA; calcular interés y gastos\nsolo si la prestadora los cobra (por defecto, no)
+BD --> USR : Notificación DEUDA_ACUMULADA por correo y WhatsApp (CU-027)
 alt plan de pago vigente y al día
   note over BD : No se registra aviso de corte.
-else la mora alcanza el límite fijado por la prestadora
+else la mora alcanza el límite de aviso (92 días por defecto)
   BD -> BD : Registrar el evento AVISO_CORTE
   BD --> USR : Notificación AVISO_CORTE (CU-027)
 end
@@ -43,7 +39,7 @@ alt falta el calendario de feriados del año o el plazo es menor que el exigido
   APX --> ADM : Informa el motivo
 else intimación válida
   ADM -> APX : Registra la constancia y la fecha de notificación al usuario
-  APX -> BD : Intimación "Notificada"; calcular la fecha límite\nsin sábados, domingos ni feriados
+  APX -> BD : Intimación "Notificada"; calcular la fecha límite: 15 días hábiles,\nsin sábados, domingos ni feriados
 end
 alt el usuario paga o acuerda un plan de pago
   ADM -> APX : Cierra la intimación como "Regularizada"

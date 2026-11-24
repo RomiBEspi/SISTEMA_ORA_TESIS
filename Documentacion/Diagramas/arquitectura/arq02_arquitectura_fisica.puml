@@ -17,7 +17,7 @@ skinparam rectangle {
 }
 title ARQ-02 Arquitectura física y zonas de red
 legend bottom
-  <back:#DCE9F7>      </back> Sistema   <back:#DDF3DD>      </back> Nodo   <back:#FCE8D5>      </back> Externo   <back:#FFF3B0>      </back> Por confirmar
+  |<#DCE9F7> Implementado |<#DDF3DD> Nodo (hardware) |<#FCE8D5> Externo |<#FFF3B0> Pendiente o prototipo sin integrar |
 endlegend
 
 rectangle "Zona de usuarios" as ZU {
@@ -44,7 +44,7 @@ rectangle "Zona de campo: domicilio del usuario" as ZC {
 
 cloud "Zona externa" as ZE {
   node "Pasarela de pagos\n(contratada por la prestadora)" as PAY #FCE8D5
-  node "Canales de envío\ncorreo, SMS y WhatsApp" as CAN #FCE8D5
+  node "Canales de envío\ncorreo y WhatsApp" as CAN #FCE8D5
 }
 
 PC -[hidden]right-> PAY
@@ -58,7 +58,7 @@ CAU -[hidden]right-> HEL
 HEL -[hidden]right-> EVA
 
 PC -[norank]-> ADB : HTTPS 443 (TLS)
-RPI -[norank]-> ADB : HTTPS 443 (TLS)\nlecturas y estado;\nórdenes (entrega por confirmar)
+RPI -[norank]-> ADB : HTTPS 443 (TLS)\nlecturas y estado;\nconsulta de órdenes pendientes
 HEL -[norank]-> RPI : LoRa 918-928 MHz\ncifrado, contador de mensaje
 CAU -[norank]-> HEL : pulsos
 HEL -[norank]-> EVA : señal de control

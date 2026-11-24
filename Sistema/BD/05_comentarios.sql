@@ -12,7 +12,7 @@ set define off
 comment on table tipo_prestadora       is 'Catalogo de tipos de prestadora que maneja el ERSSAN (JS, AP, OTROS, ESSAP, CV).';
 comment on table regimen_prestacion    is 'Catalogo de regimenes de prestacion: permisionario o concesionario (Ley 1614/2000).';
 comment on table empresa               is 'Prestadora del servicio. Todo dato de negocio se aisla por ID_EMPRESA. La fila con ES_SISTEMA = S representa a la plataforma.';
-comment on table persona               is 'Persona registrada en una prestadora (tabla centralizada). La cedula es unica por empresa.';
+comment on table persona               is 'Persona registrada en una prestadora (tabla centralizada). La cedula es opcional (se completa despues) y, cuando existe, es unica por empresa.';
 comment on table rol                   is 'Roles de acceso: USUARIO_FINAL, ADMINISTRADOR y ADMIN_PLATAFORMA.';
 comment on table permiso               is 'Catalogo de permisos del sistema, derivados de los casos de uso.';
 comment on table rol_permiso           is 'Permisos que tiene cada rol.';
@@ -68,3 +68,25 @@ comment on table pedido_pago            is 'Cada intento de pago online de una c
 comment on table evento_pago            is 'Traza de todo lo que se envia y recibe del proveedor de pago online. Es de solo insercion.';
 
 prompt 05_comentarios.sql terminado
+
+comment on column conexion.direccion is 'Direccion en texto para comprobantes y avisos. Se arma con la calle, la manzana y el lote.';
+comment on column conexion.calle     is 'Calle del domicilio de la conexion (para agrupar reportes de mora por calle).';
+comment on column conexion.nro_casa  is 'Numero de casa dentro de la calle. No es unico.';
+comment on column conexion.manzana   is 'Manzana del domicilio.';
+comment on column conexion.lote      is 'Lote del domicilio (puede llevar letra, por ejemplo 6-B).';
+comment on column persona.cedula     is 'Cedula de identidad. Opcional: puede completarse despues de la carga inicial.';
+
+comment on column config_pago_empresa.url_confirmacion is 'URL publica que Bancard invoca (single_buy_confirm). Es la misma que se carga en el perfil de la aplicacion del portal de comercios.';
+comment on column config_pago_empresa.url_retorno      is 'return_url de single_buy: adonde vuelve el usuario al terminar el pago (tambien si la tarjeta es rechazada). Obligatoria para Bancard.';
+comment on column config_pago_empresa.url_cancelacion  is 'cancel_url de single_buy: adonde vuelve el usuario si cancela. Opcional: Bancard usa la de retorno.';
+comment on column pedido_pago.id_pedido                is 'Numero interno del pedido. Es el shop_process_id que se envia a Bancard (entero de hasta 15 digitos, unico).';
+comment on column pedido_pago.id_externo               is 'Identificador del proceso que devuelve el proveedor (process_id de Bancard, hasta 20 caracteres).';
+comment on column pedido_pago.descripcion              is 'Descripcion del pago. Bancard muestra solo los primeros 20 caracteres.';
+comment on column pedido_pago.codigo_respuesta         is 'Codigo de respuesta del proveedor (response_code de Bancard: 2 caracteres, 00 = aprobada). No se muestra al usuario.';
+comment on column pedido_pago.codigo_autorizacion      is 'Codigo de autorizacion (authorization_number). No se muestra al usuario.';
+comment on column pedido_pago.tipo_medio               is 'Tipo de medio de pago informado por el proveedor (credit, debit, account_debit).';
+comment on column pedido_pago.origen_tarjeta           is 'L = tarjeta local, I = internacional (card_source de Bancard). Dato de seguridad: no se muestra al usuario.';
+comment on column pedido_pago.indice_riesgo            is 'Indice de riesgo de 0 a 9 (risk_index de Bancard; 0 = no disponible). Dato de seguridad: no se muestra al usuario.';
+comment on column pedido_pago.tipo_reversa             is 'Como se revirtio un pedido aprobado: ROLLBACK (automatico del mismo dia), ANULACION (pedido manual a Bancard) o CONTRACARGO.';
+comment on column pedido_pago.datos_adicionales        is 'JSON con el resto de lo que informa el proveedor (respuesta extendida, marca de la tarjeta, factura electronica). Nunca guarda datos de la tarjeta.';
+

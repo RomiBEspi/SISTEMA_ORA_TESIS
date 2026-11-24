@@ -1,5 +1,5 @@
-% Diccionario de datos - actualizado al Paso 11M: 57 tablas en 12 grupos (los mismos del DER), 3 vistas,
-% 16 funciones, 2 procedimientos y 65 triggers. Se genera a partir de 01_esquema.sql.
+% Diccionario de datos - actualizado al Paso 13 (consolidacion): 57 tablas en 12 grupos (los mismos del DER), 7 vistas,
+% 9 paquetes, 16 funciones, 2 procedimientos y 65 triggers. Las tablas se generan a partir de 01_esquema.sql; las vistas y paquetes, de 09_procesos.sql.
 % ===== 4.1.1.1 Empresas, regímenes y planes =====
 \begin{longtable}{
 	@{}
@@ -322,7 +322,7 @@ id\_\allowbreak{}persona & Numérico & PK & Identificador de la persona. & Autoi
 id\_\allowbreak{}empresa & Numérico & FK & Prestadora a la que pertenece el registro (aislamiento por empresa, RNF-06). & NOT NULL. Referencia a empresa. \\ \hline
 nombre & Varchar(100) &  & Nombres de la persona. & NOT NULL. \\ \hline
 apellido & Varchar(100) &  & Apellidos de la persona. & NOT NULL. \\ \hline
-cedula & Varchar(20) &  & Número de cédula de identidad. Único dentro de la prestadora. & NOT NULL. \\ \hline
+cedula & Varchar(20) &  & Número de cédula de identidad. Es opcional (se completa después de la carga inicial); cuando existe, es único dentro de la prestadora. &  \\ \hline
 telefono & Varchar(30) &  & Teléfono de contacto. &  \\ \hline
 email & Varchar(120) &  & Correo electrónico. &  \\ \hline
 direccion & Varchar(250) &  & Domicilio de la persona. &  \\ \hline
@@ -331,7 +331,7 @@ fecha\_\allowbreak{}creacion & Fecha &  & Fecha en que se creó el registro. & N
 fecha\_\allowbreak{}modificacion & Fecha &  & Fecha de la última modificación del registro. &  \\ \hline
 \end{longtable}
 \begin{flushleft}
-	\textit{Nota.} Reglas de la tabla: (1) la combinación (id\_\allowbreak{}empresa, cedula) es única. Triggers: trg\_\allowbreak{}aud\_\allowbreak{}persona: Registra cada alta, cambio o baja en la auditoría de la aplicación (una fila por columna cambiada).
+	\textit{Nota.} Reglas de la tabla: (1) la cédula, cuando se informa, es única dentro de la prestadora (índice único funcional). Triggers: trg\_\allowbreak{}aud\_\allowbreak{}persona: Registra cada alta, cambio o baja en la auditoría de la aplicación (una fila por columna cambiada).
 	\textit{Fuente.} Elaboración propia.
 \end{flushleft}
 
@@ -757,6 +757,10 @@ id\_\allowbreak{}empresa & Numérico & FK & Prestadora a la que pertenece el reg
 id\_\allowbreak{}persona & Numérico & FK & Persona titular de la conexión. & NOT NULL. Referencia a persona. \\ \hline
 codigo & Varchar(30) &  & Código de la conexión. Único por empresa. & NOT NULL. \\ \hline
 direccion & Varchar(250) &  & Domicilio donde se presta el servicio. & NOT NULL. \\ \hline
+calle & Varchar(60) &  & Calle del domicilio de la conexión; permite agrupar los reportes de mora por calle. &  \\ \hline
+nro\_\allowbreak{}casa & Varchar(10) &  & Número de casa dentro de la calle. No es único. &  \\ \hline
+manzana & Varchar(10) &  & Manzana del domicilio. &  \\ \hline
+lote & Varchar(10) &  & Lote del domicilio; puede llevar letra (por ejemplo 6-B). &  \\ \hline
 estado\_\allowbreak{}servicio & Varchar(10) &  & Estado del servicio de agua: activo, en mora o cortado. & NOT NULL. CHECK (ACTIVO, EN\_\allowbreak{}MORA, CORTADO). Default: ACTIVO. \\ \hline
 estado & Varchar(10) &  & Estado de la conexión como cuenta de servicio. & NOT NULL. CHECK (PENDIENTE, ACTIVA, INACTIVA). Default: PENDIENTE. \\ \hline
 fecha\_\allowbreak{}creacion & Fecha &  & Fecha en que se creó el registro. & NOT NULL. Default: fecha actual. \\ \hline
@@ -2051,8 +2055,10 @@ ambiente & Varchar(10) &  & PRUEBA o PRODUCCION. & NOT NULL. CHECK (PRUEBA, PROD
 clave\_\allowbreak{}publica & Varchar(100) &  & Clave pública (identificador del comercio) que entrega el proveedor. &  \\ \hline
 clave\_\allowbreak{}privada\_\allowbreak{}cifrada & RAW(512) &  & Clave privada del comercio, guardada cifrada; nunca se muestra ni se registra en la auditoría. &  \\ \hline
 url\_\allowbreak{}base & Varchar(300) &  & Dirección base del servicio del proveedor (o del relevo, en el ambiente de pruebas de Bancard). & NOT NULL. \\ \hline
-url\_\allowbreak{}confirmacion & Varchar(300) &  & Dirección pública a la que el proveedor envía las confirmaciones (informativa). &  \\ \hline
-minutos\_\allowbreak{}espera & Numérico(3) &  & Minutos que se espera la confirmación antes de consultar y revertir (10 por defecto). & NOT NULL. Default: 10. \\ \hline
+url\_\allowbreak{}confirmacion & Varchar(300) &  & Dirección pública a la que el proveedor envía las confirmaciones; es la misma que se carga en el perfil de la aplicación del proveedor. &  \\ \hline
+url\_\allowbreak{}retorno & Varchar(255) &  & Dirección a la que vuelve el usuario al terminar el pago, también si la tarjeta es rechazada (return\_url de Bancard). &  \\ \hline
+url\_\allowbreak{}cancelacion & Varchar(255) &  & Dirección a la que vuelve el usuario si cancela el pago; si falta, el proveedor usa la de retorno. &  \\ \hline
+minutos\_\allowbreak{}espera & Numérico(3) &  & Minutos que se espera la confirmación antes de consultar y revertir (10 por defecto). & NOT NULL. CHECK (entre 1 y 120). Default: 10. \\ \hline
 estado & Varchar(8) &  & ACTIVA o INACTIVA. & NOT NULL. CHECK (ACTIVA, INACTIVA). Default: ACTIVA. \\ \hline
 es\_\allowbreak{}principal & Varchar(1) &  & S si es el proveedor que se ofrece al usuario; solo uno por prestadora. & NOT NULL. CHECK (S, N). CHECK (N' or estado = 'ACTIVA). Default: N. \\ \hline
 id\_\allowbreak{}usuario & Numérico & FK & Usuario que registró la configuración. & NOT NULL. Referencia a usuario. \\ \hline
@@ -2113,7 +2119,7 @@ id\_\allowbreak{}config & Numérico & FK & Configuración de pago utilizada. & N
 id\_\allowbreak{}usuario & Numérico & FK & Usuario que inició el pago. & NOT NULL. Referencia a usuario. \\ \hline
 monto\_\allowbreak{}gs & Numérico(14,0) &  & Monto a pagar, en guaraníes; no incluye comisiones para el usuario. & NOT NULL. \\ \hline
 moneda & Varchar(3) &  & Siempre PYG (guaraníes). & NOT NULL. CHECK (PYG). Default: PYG. \\ \hline
-descripcion & Varchar(100) &  & Descripción que se envía al proveedor. &  \\ \hline
+descripcion & Varchar(100) &  & Descripción del pago; el proveedor muestra solo los primeros 20 caracteres. &  \\ \hline
 estado & Varchar(10) &  & Estado del pedido: CREADO, EN\_\allowbreak{}PROCESO, APROBADO, RECHAZADO, CANCELADO, EXPIRADO, FALLIDO o REVERTIDO. Nace CREADO. & NOT NULL. CHECK (CREADO, EN\_\allowbreak{}PROCESO, APROBADO, RECHAZADO, CANCELADO, EXPIRADO, FALLIDO, REVERTIDO). Default: CREADO. \\ \hline
 id\_\allowbreak{}externo & Varchar(100) &  & Identificador del proceso en el proveedor (process\_\allowbreak{}id). &  \\ \hline
 fecha\_\allowbreak{}creacion & Fecha y hora &  & Fecha y hora en que se creó el pedido. & NOT NULL. Default: fecha y hora actuales. \\ \hline
@@ -2123,6 +2129,10 @@ codigo\_\allowbreak{}respuesta & Varchar(10) &  & Código de respuesta del prove
 descripcion\_\allowbreak{}respuesta & Varchar(200) &  & Descripción de la respuesta del proveedor. &  \\ \hline
 codigo\_\allowbreak{}autorizacion & Varchar(30) &  & Código de autorización de la transacción. &  \\ \hline
 numero\_\allowbreak{}ticket & Varchar(30) &  & Número de ticket de la transacción. &  \\ \hline
+tipo\_\allowbreak{}medio & Varchar(20) &  & Tipo de medio de pago informado por el proveedor (credit, debit o account\_debit). &  \\ \hline
+origen\_\allowbreak{}tarjeta & Varchar(1) &  & L si la tarjeta es local, I si es internacional. Dato de seguridad que no se muestra al usuario. & CHECK (L, I). \\ \hline
+indice\_\allowbreak{}riesgo & Numérico(1) &  & Índice de riesgo de la transacción de 0 a 9 (0 = no disponible). Dato de seguridad que no se muestra al usuario. & CHECK (entre 0 y 9). \\ \hline
+tipo\_\allowbreak{}reversa & Varchar(12) &  & Cómo se revirtió un pedido aprobado: ROLLBACK (automático del mismo día), ANULACION (pedido manual al proveedor) o CONTRACARGO. & CHECK (ROLLBACK, ANULACION, CONTRACARGO), solo con el pedido revertido. \\ \hline
 id\_\allowbreak{}pago & Numérico & FK & Pago confirmado que se generó al aprobarse el pedido. & Referencia a pago. UNIQUE. \\ \hline
 motivo\_\allowbreak{}cierre & Varchar(250) &  & Motivo del cierre (obligatorio si el pedido falla, se cancela, expira o se revierte). &  \\ \hline
 datos\_\allowbreak{}adicionales & CLOB &  & Datos propios del proveedor en formato JSON (campos que varían según la guía de cada uno). &  \\ \hline
@@ -2556,7 +2566,7 @@ id\_\allowbreak{}parametro & Numérico & PK & Identificador del parámetro. & Au
 codigo & Varchar(40) &  & Código del parámetro, por ejemplo DIAS\_\allowbreak{}MORA\_\allowbreak{}CORTE. & NOT NULL. UNIQUE. \\ \hline
 nombre & Varchar(120) &  & Nombre del parámetro. & NOT NULL. \\ \hline
 descripcion & Varchar(250) &  & Qué controla el parámetro. &  \\ \hline
-unidad & Varchar(15) &  & Unidad del valor: días, porcentaje o guaraníes. & NOT NULL. CHECK (DIAS, PORCENTAJE, GUARANIES, CUOTAS). \\ \hline
+unidad & Varchar(15) &  & Unidad del valor: días, porcentaje, guaraníes, cuotas, minutos u horas. & NOT NULL. CHECK (DIAS, PORCENTAJE, GUARANIES, CUOTAS, MINUTOS, HORAS). \\ \hline
 valor\_\allowbreak{}defecto & Numérico(12,2) &  & Valor que se usa si la prestadora no fija uno propio. & NOT NULL. \\ \hline
 valor\_\allowbreak{}minimo & Numérico(12,2) &  & Valor mínimo permitido. & NOT NULL. \\ \hline
 valor\_\allowbreak{}maximo & Numérico(12,2) &  & Valor máximo permitido. & NOT NULL. \\ \hline
@@ -3482,7 +3492,238 @@ motivo & Varchar(250) &  & Motivo del cambio, cuando la tabla lo exige. &  \\ \h
 ip & Varchar(45) &  & Dirección de la sesión que hizo el cambio. &  \\ \hline
 \end{longtable}
 \begin{flushleft}
-	\textit{Nota.} Consulta de la auditoría de la aplicación con el nombre del usuario de cada cambio. Es la base de la pantalla del CU-024: se filtra por fecha, usuario, entidad o acción.
+	\textit{Nota.} Consulta de la auditoría de la aplicación con el nombre del usuario de cada cambio. Es la base de la pantalla del CU-031: se filtra por fecha, usuario, entidad o acción.
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+\begin{longtable}{
+	@{}
+	>{\RaggedRight\arraybackslash}p{0.16\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.13\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.07\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.26\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.27\textwidth}
+	@{}
+}
+\caption{Diccionario de datos de la vista v\_\allowbreak{}mes\_\allowbreak{}empresa}
+\label{tab:dd_v_mes_empresa} \\
+
+\hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endfirsthead
+
+\multicolumn{5}{c}{
+	\tablename\ \thetable\ (continuación)
+} \\[0.3em]
+\hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{5}{r}{Continúa en la siguiente página}
+\endfoot
+
+\hline
+\endlastfoot
+
+id\_\allowbreak{}empresa & Numérico &  & Prestadora. &  \\ \hline
+mes & Fecha &  & Primer día del mes. & Desde el primer movimiento de la prestadora (comprobante, pago o egreso) hasta el mes actual. \\ \hline
+\end{longtable}
+\begin{flushleft}
+	\textit{Nota.} Calendario mensual de cada prestadora. Es la base de las tres vistas de reportes: garantiza que cada mes aparezca una sola vez, aunque no haya habido movimientos.
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+\begin{longtable}{
+	@{}
+	>{\RaggedRight\arraybackslash}p{0.16\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.13\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.07\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.26\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.27\textwidth}
+	@{}
+}
+\caption{Diccionario de datos de la vista v\_\allowbreak{}erssan\_\allowbreak{}anexo\_\allowbreak{}xvi}
+\label{tab:dd_v_erssan_xvi} \\
+
+\hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endfirsthead
+
+\multicolumn{5}{c}{
+	\tablename\ \thetable\ (continuación)
+} \\[0.3em]
+\hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{5}{r}{Continúa en la siguiente página}
+\endfoot
+
+\hline
+\endlastfoot
+
+id\_\allowbreak{}empresa & Numérico &  & Prestadora. &  \\ \hline
+anio & Numérico &  & Año del informe. & Columna calculada. \\ \hline
+mes & Numérico &  & Mes del informe (1 a 12). & Columna calculada. \\ \hline
+conexiones\_\allowbreak{}con\_\allowbreak{}micromedicion & Numérico &  & Conexiones facturadas con consumo medido mayor que cero. & Columna calculada. \\ \hline
+conexiones\_\allowbreak{}directas\_\allowbreak{}sin\_\allowbreak{}micromedicion & Numérico &  & Conexiones facturadas con consumo presunto, sin medición. & Columna calculada. \\ \hline
+conexiones\_\allowbreak{}medidor\_\allowbreak{}trancado & Numérico &  & Conexiones con consumo medido igual a cero. & Columna calculada. \\ \hline
+conexiones\_\allowbreak{}medidor\_\allowbreak{}enterrado & Numérico &  & Conexiones con medidor enterrado. & Siempre 0: el sistema no registra ese dato. \\ \hline
+conexiones\_\allowbreak{}cortadas & Numérico &  & Conexiones cuyo último evento ejecutado hasta fin de mes fue un corte y que no se facturaron ese mes. & Columna calculada. \\ \hline
+total\_\allowbreak{}conexiones & Numérico &  & Suma de los cuatro grupos anteriores. & Columna calculada. \\ \hline
+volumen\_\allowbreak{}total\_\allowbreak{}facturado\_\allowbreak{}m3 & Numérico &  & Metros cúbicos facturados en el mes (medidos y presuntos). & Columna calculada. \\ \hline
+volumen\_\allowbreak{}total\_\allowbreak{}micromedido\_\allowbreak{}m3 & Numérico &  & Metros cúbicos facturados con medición. & Columna calculada. \\ \hline
+conexiones\_\allowbreak{}habilitadas\_\allowbreak{}alcantarillado & Numérico &  & Conexiones habilitadas para alcantarillado. & Vacío: dato no registrado. \\ \hline
+conexiones\_\allowbreak{}facturadas\_\allowbreak{}alcantarillado & Numérico &  & Conexiones facturadas por alcantarillado. & Vacío: dato no registrado. \\ \hline
+\end{longtable}
+\begin{flushleft}
+	\textit{Nota.} Información comercial mensual del Anexo XVI del Reglamento de Calidad. El mes de un comprobante es el de su fecha de emisión. Las columnas vacías corresponden a datos que el sistema no registra.
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+\begin{longtable}{
+	@{}
+	>{\RaggedRight\arraybackslash}p{0.16\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.13\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.07\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.26\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.27\textwidth}
+	@{}
+}
+\caption{Diccionario de datos de la vista v\_\allowbreak{}erssan\_\allowbreak{}anexo\_\allowbreak{}xvii}
+\label{tab:dd_v_erssan_xvii} \\
+
+\hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endfirsthead
+
+\multicolumn{5}{c}{
+	\tablename\ \thetable\ (continuación)
+} \\[0.3em]
+\hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{5}{r}{Continúa en la siguiente página}
+\endfoot
+
+\hline
+\endlastfoot
+
+id\_\allowbreak{}empresa & Numérico &  & Prestadora. &  \\ \hline
+anio & Numérico &  & Año del informe. & Columna calculada. \\ \hline
+mes & Numérico &  & Mes del informe (1 a 12). & Columna calculada. \\ \hline
+numero\_\allowbreak{}total\_\allowbreak{}empleados & Numérico &  & Cantidad de empleados. & Vacío: dato no registrado. \\ \hline
+servicios\_\allowbreak{}personales\_\allowbreak{}administrativo\_\allowbreak{}gs & Numérico &  & Gasto en personal administrativo. & Vacío: dato no registrado. \\ \hline
+costos\_\allowbreak{}totales\_\allowbreak{}comercializacion\_\allowbreak{}gs & Numérico &  & Costos de comercialización. & Vacío: dato no registrado. \\ \hline
+total\_\allowbreak{}gastos\_\allowbreak{}operaciones\_\allowbreak{}gs & Numérico &  & Gastos de operación del mes: conservación, energía eléctrica y generales. & Columna calculada. No incluye el depósito de la tasa retributiva. \\ \hline
+remuneraciones\_\allowbreak{}ordinarias\_\allowbreak{}gs & Numérico &  & Remuneraciones ordinarias. & Vacío: dato no registrado. \\ \hline
+remuneraciones\_\allowbreak{}extraordinarias\_\allowbreak{}gs & Numérico &  & Remuneraciones extraordinarias. & Vacío: dato no registrado. \\ \hline
+cargas\_\allowbreak{}sociales\_\allowbreak{}gs & Numérico &  & Cargas sociales. & Vacío: dato no registrado. \\ \hline
+combustibles\_\allowbreak{}lubricantes\_\allowbreak{}gs & Numérico &  & Combustibles y lubricantes. & Vacío: dato no registrado. \\ \hline
+gastos\_\allowbreak{}conservacion\_\allowbreak{}reparacion\_\allowbreak{}gs & Numérico &  & Egresos de las categorías MANO\_OBRA e INSUMOS\_PLOMERIA. & Columna calculada. \\ \hline
+depreciacion\_\allowbreak{}gs & Numérico &  & Depreciación. & Vacío: dato no registrado. \\ \hline
+productos\_\allowbreak{}quimicos\_\allowbreak{}gs & Numérico &  & Productos químicos. & Vacío: dato no registrado. \\ \hline
+energia\_\allowbreak{}electrica\_\allowbreak{}gs & Numérico &  & Egresos de la categoría ENERGIA\_ANDE. & Columna calculada. \\ \hline
+gastos\_\allowbreak{}generales\_\allowbreak{}gs & Numérico &  & Egresos de las categorías INSUMOS\_OFICINA y OTROS. & Columna calculada. \\ \hline
+total\_\allowbreak{}ingresos\_\allowbreak{}operaciones\_\allowbreak{}gs & Numérico &  & Ventas de agua más otros ingresos de explotación. & Columna calculada. \\ \hline
+ventas\_\allowbreak{}de\_\allowbreak{}agua\_\allowbreak{}gs & Numérico &  & Total de los comprobantes mensuales emitidos en el mes menos la tasa retributiva incluida. & Columna calculada. \\ \hline
+tasa\_\allowbreak{}alcantarillado\_\allowbreak{}gs & Numérico &  & Tasa de alcantarillado. & Siempre 0: la prestadora no factura alcantarillado. \\ \hline
+otros\_\allowbreak{}ingresos\_\allowbreak{}explotacion\_\allowbreak{}gs & Numérico &  & Comprobantes de cargo de conexión del mes menos la tasa retributiva. & Columna calculada. \\ \hline
+cuentas\_\allowbreak{}facturadas\_\allowbreak{}gs & Numérico &  & Total facturado en el mes (comprobantes no anulados). & Columna calculada. \\ \hline
+cuentas\_\allowbreak{}cobradas\_\allowbreak{}gs & Numérico &  & Pagos confirmados con fecha de pago en el mes. & Columna calculada. \\ \hline
+cuentas\_\allowbreak{}por\_\allowbreak{}cobrar\_\allowbreak{}acumuladas\_\allowbreak{}gs & Numérico &  & Saldo a fin de mes: lo facturado hasta ese mes menos lo aplicado hasta ese mes. & Columna calculada. \\ \hline
+inversion\_\allowbreak{}presupuestada\_\allowbreak{}gs & Numérico &  & Inversión presupuestada. & Vacío: dato no registrado. \\ \hline
+inversion\_\allowbreak{}realizada\_\allowbreak{}gs & Numérico &  & Inversión realizada. & Vacío: dato no registrado. \\ \hline
+\end{longtable}
+\begin{flushleft}
+	\textit{Nota.} Información administrativa y financiera mensual del Anexo XVII. El mes de un comprobante es el de su emisión y el de un cobro el de su fecha de pago. La tasa retributiva va incluida en el total de cada comprobante, por eso las ventas de agua se calculan restándola. El depósito de la tasa al ERSSAN no se cuenta como gasto de operación.
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+\begin{longtable}{
+	@{}
+	>{\RaggedRight\arraybackslash}p{0.16\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.13\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.07\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.26\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.27\textwidth}
+	@{}
+}
+\caption{Diccionario de datos de la vista v\_\allowbreak{}tasa\_\allowbreak{}retributiva}
+\label{tab:dd_v_tasa} \\
+
+\hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endfirsthead
+
+\multicolumn{5}{c}{
+	\tablename\ \thetable\ (continuación)
+} \\[0.3em]
+\hline
+\textbf{Nombre del campo} &
+	\textbf{Tipo de dato} &
+	\textbf{Llave} &
+	\textbf{Breve descripción del campo} &
+	\textbf{Validación / Notas} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{5}{r}{Continúa en la siguiente página}
+\endfoot
+
+\hline
+\endlastfoot
+
+id\_\allowbreak{}empresa & Numérico &  & Prestadora. &  \\ \hline
+anio & Numérico &  & Año. & Columna calculada. \\ \hline
+mes & Numérico &  & Mes (1 a 12). & Columna calculada. \\ \hline
+tasa\_\allowbreak{}facturada\_\allowbreak{}gs & Numérico &  & Tasa retributiva incluida en los comprobantes emitidos en el mes. & Columna calculada. \\ \hline
+tasa\_\allowbreak{}cobrada\_\allowbreak{}gs & Numérico &  & Parte de la tasa contenida en los pagos aplicados en el mes. & Columna calculada. \\ \hline
+tasa\_\allowbreak{}depositada\_\allowbreak{}gs & Numérico &  & Cuotas pagadas en el mes de egresos de la categoría TASA\_ERSSAN. & Columna calculada. \\ \hline
+saldo\_\allowbreak{}por\_\allowbreak{}depositar\_\allowbreak{}gs & Numérico &  & Tasa cobrada menos tasa depositada, acumulada hasta el mes. & Columna calculada. \\ \hline
+\end{longtable}
+\begin{flushleft}
+	\textit{Nota.} Base de la declaración jurada de la tasa retributiva. Muestra la tasa facturada y la cobrada, para que la prestadora y el ERSSAN definan sobre cuál de las dos se calcula el depósito.
 	\textit{Fuente.} Elaboración propia.
 \end{flushleft}
 
@@ -3544,6 +3785,152 @@ pr\_\allowbreak{}auditar\_\allowbreak{}db & p\_\allowbreak{}evento, p\_\allowbre
 \end{longtable}
 \begin{flushleft}
 	\textit{Nota.} Las funciones de reglas calculan saldos, saldo a favor, tasa retributiva, estado de los planes de pago y plazos en días hábiles; las de auditoría identifican quién hizo cada cambio y le dan formato. Los procedimientos registran los cambios de datos y de estructura.
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+\begin{longtable}{
+	@{}
+	>{\RaggedRight\arraybackslash}p{0.17\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.23\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.15\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.38\textwidth}
+	@{}
+}
+\caption{Paquetes de procesos de la base de datos}
+\label{tab:dd_paquetes} \\
+
+\hline
+\textbf{Subprograma} &
+	\textbf{Parámetros} &
+	\textbf{Devuelve} &
+	\textbf{Qué hace} \\
+\hline
+\endfirsthead
+
+\multicolumn{4}{c}{
+	\tablename\ \thetable\ (continuación)
+} \\[0.3em]
+\hline
+\textbf{Subprograma} &
+	\textbf{Parámetros} &
+	\textbf{Devuelve} &
+	\textbf{Qué hace} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{4}{r}{Continúa en la siguiente página}
+\endfoot
+
+\hline
+\endlastfoot
+
+\multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.93\textwidth+6\tabcolsep\relax}}{\textbf{pkg\_\allowbreak{}nodo}. Recepción de lecturas del nodo (CU-008, CU-011). No confirma la transacción: lo hace quien lo llama.} \\ \hline
+recibir\_\allowbreak{}lectura & empresa, código del nodo, contador, litros acumulados, fecha de medición, estado de la válvula, señal, batería, firmware & resultado, motivo, id de lectura & Valida el paquete y calcula el consumo del intervalo. Resultado ACEPTADA, REPETIDA\_IDEMPOTENTE o DESCARTADA. Detecta reenvíos, reinicios del contador y lecturas fuera de orden; confirma las órdenes de la válvula y resuelve las alertas. \\ \hline
+descartar\_\allowbreak{}paquete & empresa, código del nodo, motivo, detalle & (procedimiento) & Registra un paquete descartado y, si el nodo existe y el paquete es inválido, genera la alerta. \\ \hline
+\multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.93\textwidth+6\tabcolsep\relax}}{\textbf{pkg\_\allowbreak{}facturacion}. Emisión de comprobantes (CU-013).} \\ \hline
+consumo\_\allowbreak{}periodo & conexión, periodo & consumo en m3, indicador de consumo presunto & Suma las lecturas del mes; si el plan no mide o no hay lecturas, usa el consumo presunto de la tarifa. \\ \hline
+tarifa\_\allowbreak{}vigente & empresa, periodo & NUMBER & Devuelve la tarifa aprobada que rige en el periodo. \\ \hline
+emitir\_\allowbreak{}comprobante & conexión, periodo, fecha de emisión & id de comprobante & Emite el comprobante mensual: cargo fijo y excedente sobre la base, tasa retributiva incluida, vencimiento y detalle. \\ \hline
+emitir\_\allowbreak{}conexion & conexión, fecha de emisión & id de comprobante & Emite el comprobante del cargo de conexión (pago único). \\ \hline
+emitir\_\allowbreak{}periodo & empresa, periodo, fecha de emisión & emitidos, omitidos, errores, detalle & Emite el periodo a todas las conexiones activas. Se puede repetir sin duplicar; una conexión con error no frena a las demás. \\ \hline
+\multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.93\textwidth+6\tabcolsep\relax}}{\textbf{pkg\_\allowbreak{}pagos}. Registro e imputación de pagos (CU-016, CU-017, CU-019).} \\ \hline
+registrar\_\allowbreak{}pago & conexión, monto, medio, referencia, observación & id de pago & El pago en efectivo nace confirmado y recibe número de recibo; el de pasarela nace pendiente y exige referencia. \\ \hline
+confirmar\_\allowbreak{}pago & pago & (procedimiento) & Confirma un pago pendiente. \\ \hline
+imputar\_\allowbreak{}pago & pago & aplicado, saldo a favor & Aplica el pago del comprobante más antiguo al más nuevo (art. 78, inciso 5, del Reglamento de Calidad); la tasa se cobra primero. El excedente queda como saldo a favor. \\ \hline
+aplicar\_\allowbreak{}saldo\_\allowbreak{}a\_\allowbreak{}favor & conexión & aplicado & Aplica el saldo a favor a los comprobantes con saldo. \\ \hline
+anular\_\allowbreak{}pago & pago, motivo & (procedimiento) & Revierte las aplicaciones y reabre los comprobantes. Exige motivo. \\ \hline
+deuda\_\allowbreak{}conexion & conexión & NUMBER & Suma los saldos de los comprobantes no anulados de la conexión. \\ \hline
+\multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.93\textwidth+6\tabcolsep\relax}}{\textbf{pkg\_\allowbreak{}mora}. Cálculo de la mora e intimación previa al corte (CU-021, CU-022).} \\ \hline
+deuda\_\allowbreak{}vencida\_\allowbreak{}gs & conexión & NUMBER & Deuda vencida y sin cubrir por un pago ni por un plan de pago al día. \\ \hline
+actualizar\_\allowbreak{}mora & empresa & vencidos, eventos de mora, conexiones en mora & Pasa a VENCIDO los comprobantes que corresponde, registra el evento MORA y marca la conexión EN\_MORA. \\ \hline
+generar\_\allowbreak{}avisos\_\allowbreak{}corte & empresa & avisos & Registra el aviso previo de corte al alcanzar los días de mora del parámetro DIAS\_MORA\_CORTE. \\ \hline
+emitir\_\allowbreak{}intimacion & conexión, medio, constancia, fecha & id de intimación & Emite la intimación con la deuda, los cargos de desconexión y reconexión y el plazo. \\ \hline
+registrar\_\allowbreak{}notificacion\_\allowbreak{}intimacion & intimación, fecha de notificación, fecha de recepción & (procedimiento) & Registra la notificación; el plazo corre desde ella. \\ \hline
+fecha\_\allowbreak{}limite\_\allowbreak{}intimacion & intimación & DATE & Último día del plazo, en días hábiles, o la prórroga si es posterior. \\ \hline
+regularizar\_\allowbreak{}conexiones & empresa & normalizadas, intimaciones cerradas & Devuelve a ACTIVO las conexiones sin deuda y cierra su intimación. \\ \hline
+\multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.93\textwidth+6\tabcolsep\relax}}{\textbf{pkg\_\allowbreak{}corte}. Corte y reactivación del servicio (CU-023 a CU-026).} \\ \hline
+deuda\_\allowbreak{}sin\_\allowbreak{}cubrir\_\allowbreak{}gs & conexión & NUMBER & Deuda de la conexión sin contar lo cubierto por un plan de pago al día. \\ \hline
+programar\_\allowbreak{}cortes & empresa & cortes, errores & Programa el corte de las conexiones con intimación notificada, plazo vencido y deuda. Con nodo genera una orden CERRAR; sin nodo, un corte manual. \\ \hline
+programar\_\allowbreak{}reactivaciones & empresa & reactivaciones, errores & Programa la reactivación de las conexiones cortadas que ya no deben. \\ \hline
+marcar\_\allowbreak{}orden\_\allowbreak{}enviada & orden & (procedimiento) & La pasarela local tomó la orden para enviarla al nodo. \\ \hline
+ejecutar\_\allowbreak{}manual & evento & (procedimiento) & Ejecuta un corte o una reactivación manual (sin nodo). \\ \hline
+completar\_\allowbreak{}eventos & empresa & completados & Cierra los eventos cuyo nodo confirmó la orden. \\ \hline
+expirar\_\allowbreak{}ordenes & empresa & expiradas & Vence las órdenes sin confirmar a tiempo (parámetro MINUTOS\_CONFIRMACION\_ORDEN), marca el evento FALLIDO y genera la alerta. \\ \hline
+anular\_\allowbreak{}corte & evento, motivo & (procedimiento) & Anula un corte pendiente. Exige motivo. \\ \hline
+registrar\_\allowbreak{}aviso\_\allowbreak{}erssan & evento, fecha de notificación, constancia & (procedimiento) & Registra el aviso al ERSSAN sobre un corte ejecutado. \\ \hline
+\multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.93\textwidth+6\tabcolsep\relax}}{\textbf{pkg\_\allowbreak{}plan\_\allowbreak{}pago}. Planes de pago del moroso (CU-020).} \\ \hline
+crear\_\allowbreak{}plan & conexión, entrega en porcentaje, cantidad de cuotas, interés anual, fecha de la primera cuota, días para la entrega & id de plan & Agrupa la deuda en un plan con entrega y cuotas. Queda PENDIENTE hasta pagar la entrega. \\ \hline
+pagar\_\allowbreak{}cuota & plan, pago & tipo, número de cuota & Aplica un pago confirmado a la próxima cuota; con la entrega el plan pasa a VIGENTE y con la última a CUMPLIDO. \\ \hline
+verificar\_\allowbreak{}incumplimientos & empresa & incumplidos, anulados & Declara INCUMPLIDO el plan con una cuota vencida sin pagar y anula el plan cuya entrega no se pagó a tiempo. \\ \hline
+anular\_\allowbreak{}plan & plan, motivo & (procedimiento) & Anula un plan que todavía no está vigente. Exige motivo. \\ \hline
+\multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.93\textwidth+6\tabcolsep\relax}}{\textbf{pkg\_\allowbreak{}notificacion}. Notificaciones por correo y WhatsApp (CU-027).} \\ \hline
+crear & empresa, persona, tipo, entidad de origen, id de origen, valores & id de notificación & Crea la notificación y un envío por canal con la plantilla. No repite el mismo hecho y tipo. Sin dato de contacto, el envío queda OMITIDO. \\ \hline
+notificar\_\allowbreak{}comprobante & comprobante & id de notificación & Notifica la emisión de un comprobante. \\ \hline
+notificar\_\allowbreak{}pago & pago & id de notificación & Notifica un pago confirmado, con el monto y el saldo. \\ \hline
+notificar\_\allowbreak{}evento & evento & id de notificación & Notifica la mora, el aviso de corte, el corte o la reactivación. \\ \hline
+generar\_\allowbreak{}pendientes & empresa, días hacia atrás & creadas & Crea las notificaciones de los hechos recientes que aún no tienen. \\ \hline
+marcar\_\allowbreak{}envio & envío, estado, id del proveedor, error & (procedimiento) & Registra el resultado del envío: ENVIADO, ENTREGADO o FALLIDO. \\ \hline
+reintentar\_\allowbreak{}fallidos & empresa, intentos máximos & reencolados & Vuelve a encolar los envíos fallidos con menos intentos que el máximo. \\ \hline
+\multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.93\textwidth+6\tabcolsep\relax}}{\textbf{pkg\_\allowbreak{}pago\_\allowbreak{}online}. Pago en línea mediante pasarela (CU-015, CU-016, CU-018). Hoy solo funciona con el simulador.} \\ \hline
+crear\_\allowbreak{}pedido & conexión, monto, descripción, configuración & id de pedido & Crea el pedido EN\_PROCESO y registra la traza saliente. \\ \hline
+recibir\_\allowbreak{}confirmacion & configuración, id externo, código de respuesta, monto, autorización, ticket, indicador de token válido, cuerpo & resultado & Procesa la respuesta del proveedor. Resultado APROBADO, RECHAZADO, IGNORADO, CONCILIAR o YA\_PROCESADO. Es idempotente; el pago aprobado de un pedido cerrado o desconocido pasa a conciliación. \\ \hline
+simular\_\allowbreak{}respuesta & pedido, resultado simulado & resultado de la confirmación & Solo en el ambiente de pruebas: genera la respuesta que enviaría el proveedor. \\ \hline
+expirar\_\allowbreak{}pedidos & empresa & expirados & Vence los pedidos sin respuesta a tiempo. \\ \hline
+cancelar\_\allowbreak{}pedido & pedido, motivo & (procedimiento) & Cancela un pedido. Exige motivo. \\ \hline
+revertir\_\allowbreak{}pedido & pedido, motivo & (procedimiento) & Revierte un pedido aprobado y anula su pago. Exige motivo. \\ \hline
+\multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.93\textwidth+6\tabcolsep\relax}}{\textbf{pkg\_\allowbreak{}proceso\_\allowbreak{}diario}. Corrida diaria (CU-013, CU-021, CU-023, CU-025, CU-027).} \\ \hline
+ejecutar\_\allowbreak{}empresa & empresa & resumen, errores & Ejecuta los doce pasos en orden; cada paso es independiente: si uno falla se deshace solo ese y siguen los demás. \\ \hline
+ejecutar\_\allowbreak{}todas & (ninguno) & (procedimiento) & Recorre las prestadoras activas, menos la de la plataforma, y confirma cada una. Es lo que invoca el trabajo programado JOB\_PROCESO\_DIARIO. \\ \hline
+\end{longtable}
+\begin{flushleft}
+	\textit{Nota.} Los paquetes no confirman la transacción: lo hace quien los invoca (la aplicación, el servicio REST o el trabajo programado). Cada uno se verifica con su propia suite de pruebas (sección 4.5).
+	\textit{Fuente.} Elaboración propia.
+\end{flushleft}
+
+\begin{longtable}{
+	@{}
+	>{\RaggedRight\arraybackslash}p{0.20\textwidth}
+	>{\RaggedRight\arraybackslash}p{0.74\textwidth}
+	@{}
+}
+\caption{Códigos de error propios de la base de datos}
+\label{tab:dd_errores} \\
+
+\hline
+\textbf{Códigos ORA} &
+	\textbf{Origen} \\
+\hline
+\endfirsthead
+
+\multicolumn{2}{c}{
+	\tablename\ \thetable\ (continuación)
+} \\[0.3em]
+\hline
+\textbf{Códigos ORA} &
+	\textbf{Origen} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{2}{r}{Continúa en la siguiente página}
+\endfoot
+
+\hline
+\endlastfoot
+
+20001 a 20068 & Triggers de reglas de negocio y validaciones de la base (tabla \ref{tab:dd_triggers}). \\ \hline
+20070 a 20073 & Facturación: conexión no activa, periodo sin cerrar, tarifa no aprobada, comprobante ya emitido. \\ \hline
+20080 a 20083 & Pagos: monto o medio inválido, pago no confirmado, referencia repetida, pasarela sin referencia. \\ \hline
+20090 a 20092 & Mora: intimación abierta, conexión inexistente, intimación ya notificada. \\ \hline
+20100 y 20101 & Corte: motivo faltante y estado no permitido. \\ \hline
+20110 a 20113 & Planes de pago: datos inválidos, pago no utilizable, estado no permitido. \\ \hline
+20120 y 20121 & Notificaciones: tipo, persona o pago inválido; envío en estado final. \\ \hline
+20130 a 20133 & Pago en línea: proveedor sin adaptador, pedido en estado no permitido, datos inválidos. \\ \hline
+20140 & Proceso diario: la corrida terminó con pasos fallidos; el mensaje los lista. \\ \hline
+\end{longtable}
+\begin{flushleft}
+	\textit{Nota.} Los mensajes de error se devuelven en español y se muestran tal cual a la aplicación.
 	\textit{Fuente.} Elaboración propia.
 \end{flushleft}
 

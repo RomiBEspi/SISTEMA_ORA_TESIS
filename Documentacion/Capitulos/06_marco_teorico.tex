@@ -290,7 +290,7 @@ A continuación, se presenta el sustento legal y normativo que regula la impleme
 	
 \section{Análisis de factibilidad}
 La viabilidad general de la propuesta se evalúa a través de una matriz multidimensional de factibilidad, el procedimiento constituye una salvaguarda que valida si los procesos manuales de administración y la captura de datos de medidores de consumo de agua planteados es sostenible técnica, económica, operativa y legalmente antes de iniciar el ciclo formal de modelado y construcción de software y hardware.
-	\subsection{Factibilidad Técnica}
+	\subsection{Factibilidad técnica}
 	La solución se apoya en componentes de hardware y software disponibles en el mercado y con documentación oficial accesible.
 	
 	En el hardware, la Raspberry Pi 5 de 8 GB cuenta con un procesador Broadcom BCM2712 de cuatro núcleos a 2,4 GHz, memoria LPDDR4X, conectividad Wi-Fi y Ethernet Gigabit, y un conector estándar de 40 pines GPIO para controlar componentes electrónicos \parencite{raspberrypi5}. Esto le permite actuar como pasarela local entre los nodos de medición y la base de datos. Por su parte, el Heltec WiFi LoRa 32 V3 integra un microcontrolador ESP32-S3 y un transceptor LoRa SX1262 con frecuencias de 863 a 928 MHz, e incluye soporte para Arduino, PlatformIO, ESP-IDF y MicroPython (Heltec Automation, 2026). Este rango de frecuencias abarca la banda de 918 a 928 MHz que la Comisión Nacional de Telecomunicaciones (2020) destina a redes de área amplia de baja potencia (LPWAN), lo que respalda su uso en el país.
@@ -299,21 +299,88 @@ La viabilidad general de la propuesta se evalúa a través de una matriz multidi
 	
 	Como limitaciones técnicas se reconocen: el Heltec V3 no cuenta con PSRAM externa, por lo que el uso simultáneo de Bluetooth y Wi-Fi debe evitarse o evaluarse; y el rendimiento esperado (50 usuarios concurrentes, 5 transacciones por segundo y 90\% de disponibilidad) se validará mediante las pruebas funcionales del capítulo 4.
 	
-	\subsection{Factibilidad Económica}
-	
+	\subsection{Factibilidad económica y financiera}
+		\label{sec:factibilidad_financiera}
+		Esta dimensión evalúa si el sistema puede construirse y, sobre todo, sostenerse con los recursos que genera el propio servicio. Se analiza en dos niveles, que el Capítulo III desarrolla con cifras: el presupuesto del prototipo, que valoriza lo necesario para construirlo y validarlo durante 2026 (Sección~\ref{sec:presupuesto}), y la viabilidad económica del despliegue, que estima si el sistema recupera su costo a lo largo de diez años, primero en una prestadora (Sección~\ref{sec:viabilidad}) y luego desde el punto de vista de una administradora que presta el servicio a varias (Sección~\ref{sec:administradora}). Este apartado fija los criterios y las condiciones regulatorias con que se interpretan esos resultados; el cálculo y sus supuestos se presentan solo en el Capítulo III.
+		
+		\subsubsection{Criterios de evaluación}
+		La factibilidad económica se refiere a si los beneficios del sistema superan a sus costos, y la factibilidad financiera, a si los flujos de cada año permiten sostenerlo y definen quién los asume. Para una prestadora, el beneficio no proviene de vender un producto, sino de dos efectos: el mayor recaudo, porque avisar, registrar y cortar a tiempo eleva la proporción de meses facturados que efectivamente se cobran, y el costo evitado de los cortes y reconexiones manuales cuando estos se automatizan.
+		
+		Para juzgar si ese beneficio justifica el costo se emplean tres criterios: el retorno sobre la inversión (ROI), que compara la ganancia neta con el costo total dentro del horizonte; el año en que la inversión acumulada se recupera; y la sensibilidad del resultado a los supuestos con menor respaldo empírico, en particular la cobranza que logra el sistema y el costo de la base de datos. Como la plataforma tiene costos fijos (base de datos, sitio, administración), el resultado depende de cuántas conexiones los reparten, lo que explica que el análisis se repita con varias prestadoras y con distintas escalas.
+		
+		\subsubsection{Condiciones del régimen tarifario}
+		Los ingresos de una prestadora están regulados, de modo que la factibilidad financiera depende también de lo que el régimen tarifario permite cobrar y recuperar. Se consideran las siguientes disposiciones:
+		\begin{itemize}
+			\item \textbf{Tarifas como precios máximos, con aprobación previa.} Las tarifas son precios máximos que se fijan con la aprobación previa del ERSSAN (art.~2), y toda tarifa nueva requiere esa aprobación antes de aplicarse y debe informarse a los usuarios (art.~44) \parencite{erssanReglamentoTarifarioPermisionarios}. La Ley N.° 1614/2000 reconoce al prestador la facultad de proponer tarifas y de cobrar los montos que resulten de los cuadros tarifarios aprobados (art.~32, incisos f y g) \parencite{ley1614}. Por ello, el precio mensual que una administradora cobre a las prestadoras no es un valor vigente: es un tope que debe presentarse para aprobación como parte del cargo fijo.
+			\item \textbf{Costos reconocidos en la tarifa.} El costo de administración y comercialización incluye la micromedición, la facturación, la cobranza y los gastos generales (art.~33, inciso b), y el cargo fijo se calcula por conexión y por mes a partir del costo marginal de la función administrativa-comercial (arts.~37 y 38) \parencite{erssanReglamentoTarifarioPermisionarios}. En esa categoría encaja el costo de operar el sistema.
+			\item \textbf{Vigencia y revisión de la tarifa.} Los cuadros tarifarios tienen una duración ordinaria de tres años (art.~20), pueden revisarse en forma extraordinaria ante una variación significativa de los costos o nuevas prestaciones (art.~21) y se indexan cuando el polinomio acumulado supera el 3\,\% (art.~49) \parencite{erssanReglamentoTarifarioPermisionarios}. El análisis del Capítulo III no incorpora estos ajustes: mantiene la cuota constante.
+			\item \textbf{Horizonte de evaluación.} Para los permisionarios, el costo marginal de largo plazo se calcula con un horizonte de evaluación y de proyección de demanda de diez años (arts.~30 y 31) \parencite{erssanReglamentoTarifarioPermisionarios}, que es el horizonte adoptado en el análisis. Para los concesionarios, el horizonte es igual al plazo del contrato de concesión (arts.~31 y 32) \parencite{erssanReglamentoTarifarioConcesionarios}, de modo que el método se aplica con ese plazo en lugar de los diez años.
+			\item \textbf{Mora, corte y reposición.} Ante la mora, el permisionario solo puede aplicar como máximo la tasa de interés activa nominal promedio informada por el Banco Central del Paraguay, y los gastos de gestión y recupero extrajudicial no pueden superar el 2\,\% de la deuda (art.~62). El corte y la reposición del suministro a usuarios morosos son prestaciones cuya tarifa se fija en los estudios tarifarios sobre costos eficientes (art.~61) \parencite{erssanReglamentoTarifarioPermisionarios}. El corte solo procede con un retraso mínimo de tres facturas y un preaviso de quince días por telegrama colacionado (art.~81) \parencite{erssanReglamentoCalidadPermisionarios}. En consecuencia, el beneficio del sistema proviene de cobrar a tiempo el cargo ya vigente y de evitar costos de corte, no de recargos por mora.
+			\item \textbf{Conexión a costo del usuario.} Los usuarios deben conectarse al servicio a su costo (art.~36, inciso a) \parencite{ley1614}, y el cargo de conexión incluye el costo del medidor y su instalación (art.~64) \parencite{erssanReglamentoTarifarioPermisionarios}. Sobre esa base se plantea que cada usuario pague su nodo y que la prestadora lo cobre. Esta asimilación del nodo al cargo de conexión debe confirmarse con el ERSSAN, porque el caudalímetro del prototipo no es un medidor homologado (Sección~\ref{sec:factibilidad_legal}).
+		\end{itemize}
+		
+		\subsubsection{Síntesis frente al análisis del Capítulo III}
+		La Tabla~\ref{tab:sintesis_factibilidad} resume la lectura de factibilidad de cada condición evaluada en el Capítulo III. Las cifras provienen de ese capítulo y no se recalculan aquí.
+		
+			\begin{table}[htbp]
+				\centering
+				\caption{Síntesis de la factibilidad económica y financiera}
+				\label{tab:sintesis_factibilidad}
+				\footnotesize
+				\begin{tabularx}{\textwidth}{
+						>{\RaggedRight\arraybackslash}p{0.25\textwidth}
+						>{\RaggedRight\arraybackslash}X
+						>{\RaggedRight\arraybackslash}p{0.27\textwidth}
+					}
+					\hline
+					\textbf{Condición evaluada} &
+					\textbf{Resultado} &
+					\textbf{Lectura} \\
+					\hline
+					
+					Prototipo (Sección~\ref{sec:presupuesto})
+					& Presupuesto de 20.604.150 Gs. Software a 0 Gs. por usar código abierto y Oracle Always Free
+					& Factible para el alcance de un prototipo \\ \hline
+					
+					Una prestadora con Oracle Always Free (Sección~\ref{sec:viabilidad})
+					& ROI a 10 años de 67,9\,\% en el plan Básico y 72,7\,\% en el Estándar, con recuperación en el año 6
+					& Factible, Always Free no permite respaldos ni restauración automática, pero se gestiona con scrips propios (Data Pump con restauración)  \\ \hline
+					
+					Una prestadora con Oracle de pago (Sección~\ref{sec:viabilidad})
+					& ROI de -36,4\,\% en el plan Básico y -14,2\,\% en el Estándar
+					& No factible si una sola prestadora asume la base de datos \\ \hline
+					
+					Oracle de pago compartido entre 3 prestadoras (Sección~\ref{sec:viabilidad})
+					& ROI de 8,5\,\% en el plan Básico y 29,2\,\% en el Estándar
+					& Factible desde 3 prestadoras \\ \hline
+					
+					Administradora con precio fijo de 7.500 Gs. por conexión al mes (Sección~\ref{sec:administradora})
+					& ROI de -43,0\,\% (Básico) y -41,5\,\% (Estándar) con 1 prestadora; 0,4\,\% y 3,8\,\% con 3; 37,0\,\% y 42,6\,\% con 10
+					& Factible desde 3 prestadoras; depende de captar prestadoras y de la aprobación tarifaria del precio \\ \hline
+				\end{tabularx}
+				
+				\vspace{0.3cm}
+				\begin{flushleft}
+					\textit{Nota.} ROI a 10 años, en guaraníes constantes y sin descuento.\\
+					\textit{Fuente.} Elaboración propia, con base en el Capítulo III.
+				\end{flushleft}
+			\end{table}
+		
+		La factibilidad económica del despliegue no es incondicional. Depende de que la cobranza suba del 46,4\,\% actual al objetivo de 73\,\% que se adopta como supuesto, de que la base de datos de pago se reparta entre varias prestadoras, de que el ERSSAN apruebe el precio del servicio dentro del cargo fijo, y, en el plan Estándar, de que los usuarios puedan pagar su nodo (395.000 Gs., cerca de veinte cuotas mensuales actuales). Estas condiciones se tratan como supuestos y limitaciones en el Capítulo III.
 	
 	\subsection{Factibilidad Operativa (recursos, habilidades)}
-	Esta dimensión evalúa si los actores involucrados pueden adoptar el sistema sin cambios drásticos en su forma de trabajo. Las entrevistas con el representante del ERSSAN y con los administradores de la comisión vecinal Pytyvora evidenciaron que la gestión actual depende de procesos manuales (ver Capítulo I). El sistema responde a esa necesidad mediante una interfaz web responsiva, pensada para usuarios sin conocimientos técnicos (RNF-07 y RNF-09), que automatiza la captura del consumo, el cálculo en guaraníes y la generación de comprobantes, y que mantiene al administrador en control de las decisiones de corte. El volumen previsto (más de 100 usuarios registrados) es compatible con la capacidad de las prestadoras de Luque. 
+	Esta dimensión evalúa si los actores involucrados pueden adoptar el sistema sin cambios drásticos en su forma de trabajo. Las entrevistas con el representante del ERSSAN y con los administradores de la comisión vecinal Pytyvora evidenciaron que la gestión actual depende de procesos manuales (ver Capítulo I). El sistema responde a esa necesidad mediante una interfaz web responsiva, pensada para usuarios sin conocimientos técnicos (RNF-07 y RNF-09), que automatiza la captura del consumo, el cálculo en guaraníes y la generación de comprobantes, y que mantiene al administrador en control de las decisiones de corte. El volumen previsto (100 usuarios registrados) es compatible con la capacidad de las prestadoras de Luque. 
 	%[Agregar el resultado de la encuesta a usuarios (Grupo 3) sobre aceptación de comprobantes digitales, cuando esté disponible.]
 	
 	\subsection{Factibilidad Legal y Ética}
 	El sistema se enmarca en la normativa descrita en la sección 2.4: la Ley N° 1614/2000 y su reglamento para la prestación del servicio, la Ley de comercio electrónico y de factura electrónica para los comprobantes digitales, y la normativa de protección de datos personales para el tratamiento de la información de los usuarios. Para la comunicación inalámbrica se opera dentro de la banda de 918 a 928 MHz, de uso compartido y secundario. Existen dos condicionantes que se declaran de forma transparente:
 	\begin{itemize}
+		\label{sec:factibilidad_legal}
 		\item Los medidores destinados a transacciones comerciales requieren aprobación de modelo y contrastación bajo la tutela del INTN, por lo que el caudalímetro del prototipo no sustituye a un medidor homologado.
 		\item La integración con una pasarela de pagos de terceros queda sujeta a los requisitos del proveedor elegido.
 	\end{itemize}
 
-Se concluye que el proyecto es técnicamente factible para el alcance de un prototipo.
+Se concluye que el proyecto es técnicamente factible para el alcance de un prototipo y que su despliegue es económicamente factible bajo las condiciones del apartado~\ref{sec:factibilidad_financiera}, con las dos salvedades legales declaradas en la Sección~\ref{sec:factibilidad_legal}.
 
 \section{Matriz de riesgos TI / Seguridad}
 La matriz de riesgos identifica las amenazas que podrían afectar el funcionamiento, la seguridad y la continuidad del sistema, estima su criticidad y define las medidas de control correspondientes. Se utiliza un enfoque cualitativo de probabilidad por impacto, con escalas de 1 a 5. Como referencia metodológica se considera la norma ISO/IEC 27005 sobre gestión de riesgos de seguridad de la información mencionada anteriormente.
@@ -487,7 +554,7 @@ Con los criterios definidos es posible establecer los principales riesgos que en
 	Copias de seguridad periódicas de la base de datos (RNF-11) y prueba de restauración &
 	5 \\ \hline
 	
-	R13 & Dependencia de proveedores externos de mensajería (SMS y WhatsApp): caída del servicio, costo por mensaje o cambio de condiciones & 3 & 2 & 6 (Medio) & Envío simultáneo por los tres canales (basta uno confirmado), reintentos y registro del resultado por canal, revisión de condiciones y costos del proveedor, y posibilidad de desactivar un canal sin afectar el proceso & 3 \\ \hline
+	R13 & Dependencia de proveedores externos de mensajería (WhatsApp y correo): caída del servicio, costo por mensaje o cambio de condiciones & 3 & 2 & 6 (Medio) & Envío simultáneo por los dos canales (basta uno confirmado), reintentos y registro del resultado por canal, revisión de condiciones y costos del proveedor, y posibilidad de desactivar un canal sin afectar el proceso & 3 \\ \hline
 	
 \end{longtable}
 \begin{flushleft}
@@ -560,7 +627,7 @@ Las decisiones tecnológicas del proyecto se tomaron con una matriz de decisión
 	Justificación de los puntajes más relevantes:
 	\begin{itemize}
 		\item Alcance y consumo: LoRa es una tecnología de largo alcance y bajo consumo, orientada a redes LPWAN, y es el tipo de red que la CONATEL contempla en la banda de 918 a 928 MHz (Comisión Nacional de Telecomunicaciones, 2020).
-		\item Costo recurrente y dependencia: la comunicación celular implica un plan o SIM por dispositivo y depende de un operador, mientras que el Wi-Fi depende de la red de cada usuario. % Verificar con operadores locales la cobertura y el costo de NB-IoT en Luque.
+		\item Costo recurrente y dependencia: la comunicación celular implica un plan o SIM por dispositivo y depende de un operador, mientras que el Wi-Fi depende de la red de cada usuario.
 		\item Marco normativo: LoRa opera en una banda compartida y secundaria, sin derecho a reclamar interferencias, por eso recibe 4 y no 5. Este punto se trata como riesgo R03 en la sección 2.6.
 	\end{itemize}
 	

@@ -1,0 +1,48 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 11
+skinparam ArrowColor #333333
+skinparam ActivityBorderColor #333333
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityDiamondBackgroundColor #FFFFFF
+skinparam ActivityDiamondBorderColor #333333
+skinparam SwimlaneBorderColor #666666
+skinparam SwimlaneTitleFontStyle bold
+skinparam wrapWidth 330
+skinparam ActivityBackgroundColor<<ref>> #FFF3B0
+|Usuario final|
+|#DCE9F7|Sistema|
+|Administrador|
+|Usuario final|
+start
+:Selecciona "Crear cuenta nueva"
+y elige su prestadora;
+repeat
+  |Usuario final|
+  :Completa sus datos y adjunta
+  los documentos exigidos;
+  |#DCE9F7|Sistema|
+  :Valida el formato, la cédula única
+  y el nombre de usuario único;
+repeat while (¿Datos inválidos?) is (sí, el usuario corrige\nlos campos indicados) not (no)
+|#DCE9F7|Sistema|
+:Guarda la persona y el usuario "Pendiente"
+y los documentos "Presentado";
+|Administrador|
+:Revisa cada documento y lo aprueba
+o lo rechaza indicando el motivo;
+if (¿Todos los documentos\nobligatorios aprobados?) then (sí)
+  |#DCE9F7|Sistema|
+  :Usuario "Activo" con el rol
+  de usuario final;
+else (no)
+  |#DCE9F7|Sistema|
+  :Conserva los motivos,
+  el usuario sigue "Pendiente";
+endif
+:Notifica la decisión por correo
+y WhatsApp;
+:Registra la decisión en la auditoría;
+stop
+@enduml

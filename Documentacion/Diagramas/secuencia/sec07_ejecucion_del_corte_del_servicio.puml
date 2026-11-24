@@ -14,9 +14,8 @@ skinparam NoteBackgroundColor #FFF3B0
 skinparam NoteBorderColor #999999
 autonumber
 legend bottom
-  <back:#DCE9F7>      </back> Sistema     <back:#DDF3DD>      </back> Nodo     <back:#FCE8D5>      </back> Externo
+  |<#DCE9F7> Sistema |<#DDF3DD> Nodo de medición |
 endlegend
-title SEC-07 Ejecución del corte del servicio (CU-023, CU-024, CU-026, CU-027)
 
 database "Base de datos\nOracle" as BD #DCE9F7
 participant "API REST\n(ORDS)" as API #DCE9F7
@@ -32,21 +31,24 @@ opt el administrador anula el corte (CU-024)
 end
 BD -> BD : Verificar intimación notificada con plazo vencido, saldo\npendiente y que no haya plan de pago vigente y al día
 alt plan Estándar (con nodo)
-  BD -> API : Orden de cierre para el nodo
-  API -> GW : Orden de cierre
+  BD -> BD : Generar la orden CERRAR "Pendiente" para el nodo\n(con su contador de orden)
+  GW -> API : Consulta periódica de órdenes pendientes\n(HTTPS, OAuth2)
+  API -> BD : Obtener las órdenes pendientes del nodo
+  BD --> API : Orden de cierre
+  API --> GW : Orden de cierre (queda "Enviada")
   GW -> NOD : Orden por LoRa (CU-026)
   NOD -> NOD : Cierra la electroválvula
-  NOD --> GW : Confirmación con el estado de la válvula
-  GW --> API : Confirmación
-  API -> BD : Orden "Confirmada"; corte "Ejecutado"\n(medio AUTOMATICO, con el nodo)
-  note over NOD, BD : Sin confirmación el sistema reintenta, la orden queda\n"Fallida" o "Expirada" y se abre una alerta.
+  NOD --> GW : Confirma con el estado de la válvula
+  GW -> API : Envía el estado de la válvula (HTTPS)
+  API -> BD : Registrar el estado: orden "Confirmada";\ncorte "Ejecutado" (medio AUTOMATICO, con el nodo)
+  note over NOD, BD : Sin confirmación a tiempo la orden se reintenta y, vencido su tiempo,\nqueda "Expirada" ("Fallida" si falla el actuador); el corte queda "Fallido"\ny se abre una alerta.
 else plan Básico (sin nodo)
   APX -> ADM : Avisa que el corte llegó a su fecha
   ADM -> APX : Realiza el corte en terreno y lo registra
   APX -> BD : Corte "Ejecutado" (medio MANUAL, sin nodo)
 end
 BD -> BD : Conexión "Cortado"
-note over BD : Se notifica el corte al usuario por correo, SMS y WhatsApp (CU-027).
+note over BD : Se notifica el corte al usuario por correo y WhatsApp (CU-027).
 ADM -> APX : Registra el aviso del corte al ERSSAN (fecha y constancia)
 APX -> BD : Guardar la fecha y la constancia en el evento de corte
 @enduml

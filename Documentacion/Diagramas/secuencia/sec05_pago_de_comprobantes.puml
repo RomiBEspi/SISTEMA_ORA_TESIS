@@ -14,9 +14,8 @@ skinparam NoteBackgroundColor #FFF3B0
 skinparam NoteBorderColor #999999
 autonumber
 legend bottom
-  <back:#DCE9F7>      </back> Sistema     <back:#DDF3DD>      </back> Nodo     <back:#FCE8D5>      </back> Externo
+  |<#DCE9F7> Sistema |<#FCE8D5> Externo |
 endlegend
-title SEC-05 Pago de comprobantes en línea y en efectivo (CU-015, CU-016, CU-017, CU-018, CU-027)
 
 actor "Usuario final" as USR
 actor "Administrador" as ADM
@@ -62,5 +61,5 @@ end
 opt la conexión estaba cortada
   BD -> BD : Evaluar la reactivación (ver SEC-08)
 end
-BD --> USR : Notificación PAGO_RECIBIDO por correo, SMS y WhatsApp (CU-027)
+BD --> USR : Notificación PAGO_RECIBIDO por correo y WhatsApp (CU-027)
 @enduml

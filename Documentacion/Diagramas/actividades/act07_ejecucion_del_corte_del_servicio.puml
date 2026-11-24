@@ -1,0 +1,52 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 11
+skinparam ArrowColor #333333
+skinparam ActivityBorderColor #333333
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityDiamondBackgroundColor #FFFFFF
+skinparam ActivityDiamondBorderColor #333333
+skinparam SwimlaneBorderColor #666666
+skinparam SwimlaneTitleFontStyle bold
+skinparam wrapWidth 330
+skinparam ActivityBackgroundColor<<ref>> #FFF3B0
+|#DCE9F7|Sistema|
+|#DDF3DD|Nodo de medición|
+|Administrador|
+|#DCE9F7|Sistema|
+start
+:Viene de ACT-06: corte
+programado para su fecha;<<ref>>
+|Administrador|
+if (¿Anula el corte?) then (sí)
+  :Anula el corte con su motivo
+  (la conexión sigue "En mora");
+  stop
+else (no)
+endif
+|#DCE9F7|Sistema|
+if (¿Plan Estándar\n(con nodo)?) then (sí)
+  :Envía la orden de cierre
+  al nodo;
+  |#DDF3DD|Nodo de medición|
+  :Cierra la electroválvula y confirma
+  con el estado de la válvula;
+else (no, plan Básico)
+  |Administrador|
+  :Realiza el corte en terreno
+  y lo registra;
+endif
+|#DCE9F7|Sistema|
+:Registra el corte "Ejecutado"
+(medio AUTOMATICO o MANUAL);
+:Conexión "Cortado" y
+notificación del corte;
+|Administrador|
+:Registra el aviso del corte
+al ERSSAN (fecha y constancia);
+|#DCE9F7|Sistema|
+:Si se paga la deuda, continúa
+en ACT-08 (reactivación);<<ref>>
+stop
+@enduml

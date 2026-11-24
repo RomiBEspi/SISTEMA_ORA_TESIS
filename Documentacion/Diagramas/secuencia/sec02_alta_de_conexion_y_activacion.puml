@@ -13,10 +13,6 @@ skinparam DatabaseBorderColor #333333
 skinparam NoteBackgroundColor #FFF3B0
 skinparam NoteBorderColor #999999
 autonumber
-legend bottom
-  <back:#DCE9F7>      </back> Sistema     <back:#DDF3DD>      </back> Nodo     <back:#FCE8D5>      </back> Externo
-endlegend
-title SEC-02 Alta de conexión y activación por pago (CU-006, CU-016, CU-017, CU-027)
 
 actor "Administrador" as ADM
 actor "Usuario final" as USR
@@ -35,7 +31,7 @@ else conexión nueva
   alt la tarifa vigente tiene cargo de conexión
     BD -> BD : Emitir un comprobante de tipo CONEXION en estado "Emitido"
     BD -> NOT : Notificación COMPROBANTE_EMITIDO
-    NOT --> USR : Avisa por correo, SMS y WhatsApp (CU-027)
+    NOT --> USR : Avisa por correo y WhatsApp (CU-027)
     ref over USR, BD : Pago del comprobante de conexión (SEC-05)
     BD -> BD : El comprobante queda "Pagado": la conexión pasa a "Activa"
   else la tarifa no tiene cargo de conexión

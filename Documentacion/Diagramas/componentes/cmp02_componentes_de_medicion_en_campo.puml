@@ -8,9 +8,9 @@ skinparam ranksep 45
 skinparam component {
   BackgroundColor #FFFFFF
   BorderColor #333333
-  BackgroundColor<<Sistema>> #DCE9F7
+  BackgroundColor<<Implementado>> #DCE9F7
   BackgroundColor<<Nodo>> #DDF3DD
-  BackgroundColor<<Confirmar>> #FFF3B0
+  BackgroundColor<<Pendiente>> #FFF3B0
 }
 skinparam package {
   BackgroundColor #FAFAFA
@@ -18,7 +18,7 @@ skinparam package {
 }
 title CMP-02 Componentes de la medición en campo
 legend bottom
-  <back:#DCE9F7>      </back> Sistema   <back:#DDF3DD>      </back> Nodo   <back:#FFF3B0>      </back> Por confirmar
+  |<#DCE9F7> Implementado |<#DDF3DD> Nodo (hardware) |<#FCE8D5> Externo |<#FFF3B0> Pendiente o prototipo sin integrar |
 endlegend
 
 package "Nodo de medición" {
@@ -28,12 +28,12 @@ package "Nodo de medición" {
 }
 
 package "Pasarela local (Raspberry Pi 5)" {
-  component "Receptor LoRa" as RX <<Confirmar>>
-  component "Servicio de pasarela\n(API local y buffer)" as GW <<Confirmar>>
+  component "Receptor LoRa\n(prototipo)" as RX <<Pendiente>>
+  component "Servicio de pasarela\n(API local y buffer)" as GW <<Pendiente>>
 }
 
-component "API REST (ORDS)" as API <<Confirmar>>
-component "Oracle Database\n(lecturas, órdenes\ny alertas)" as DB <<Sistema>>
+component "API REST (ORDS)\n(lecturas y órdenes)" as API <<Implementado>>
+component "Oracle Database\n(lecturas, órdenes\ny alertas)" as DB <<Implementado>>
 
 CAU -[hidden]down-> FW
 FW -[hidden]down-> EVA
@@ -42,7 +42,6 @@ CAU --> FW : pulsos
 FW --> EVA : orden de\nabrir o cerrar
 FW <--> RX : LoRa\n918-928 MHz
 RX --> GW
-GW --> API : lecturas y estado\n(HTTPS / REST)
-API --> GW : órdenes de corte\ny reactivación
+GW --> API : envía lecturas y estado;\nconsulta órdenes de corte\ny reactivación (HTTPS / REST)
 API --> DB : SQL
 @enduml

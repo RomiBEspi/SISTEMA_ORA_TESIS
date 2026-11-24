@@ -14,14 +14,13 @@ skinparam NoteBackgroundColor #FFF3B0
 skinparam NoteBorderColor #999999
 autonumber
 legend bottom
-  <back:#DCE9F7>      </back> Sistema     <back:#DDF3DD>      </back> Nodo     <back:#FCE8D5>      </back> Externo
+  |<#DCE9F7> Sistema |<#FCE8D5> Externo |
 endlegend
-title SEC-04 Generación del comprobante mensual (CU-013, CU-027)
 
 participant "Proceso\nprogramado" as JOB #DCE9F7
 database "Base de datos\nOracle" as BD #DCE9F7
 participant "Módulo de\nnotificaciones" as NOT #DCE9F7
-participant "Canales de envío\n(correo, SMS y\nWhatsApp)" as CAN #FCE8D5
+participant "Canales de envío\n(correo y\nWhatsApp)" as CAN #FCE8D5
 actor "Usuario final" as USR
 
 JOB -> BD : Al cierre del mes, seleccionar las conexiones "Activas"\nsin comprobante mensual del período
@@ -32,11 +31,11 @@ loop por cada conexión
   else la conexión no tiene lecturas
     BD -> BD : Facturar solo el cargo fijo, marcar el consumo presunto\ny abrir una alerta de nodo sin comunicación
   end
-  BD -> BD : Calcular la tasa retributiva (si corresponde) y el interés\ny los gastos de cobro (si la prestadora los cobra)
+  BD -> BD : Calcular la tasa retributiva (si corresponde; va incluida en el total,\nno se suma); interés y gastos de cobro solo si la prestadora los cobra (por defecto, no)
   BD -> BD : Emitir el comprobante "Emitido" con su detalle, el total\ny el vencimiento (cierre + plazo de pago de la prestadora)
   BD -> BD : Aplicar el saldo a favor de la conexión, si lo tiene
   BD -> NOT : Notificación COMPROBANTE_EMITIDO
-  NOT -> CAN : Enviar por correo, SMS y WhatsApp a la vez
+  NOT -> CAN : Enviar por correo y WhatsApp a la vez
   CAN --> USR : Aviso del comprobante emitido
 end
 note over BD : Una conexión no recibe dos comprobantes\nmensuales del mismo período.

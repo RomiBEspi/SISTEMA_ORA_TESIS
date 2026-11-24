@@ -1,0 +1,55 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 11
+skinparam ArrowColor #333333
+skinparam ActivityBorderColor #333333
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityDiamondBackgroundColor #FFFFFF
+skinparam ActivityDiamondBorderColor #333333
+skinparam SwimlaneBorderColor #666666
+skinparam SwimlaneTitleFontStyle bold
+skinparam wrapWidth 330
+skinparam ActivityBackgroundColor<<ref>> #FFF3B0
+|#DCE9F7|Sistema|
+|Usuario final|
+|Administrador|
+|#FCE8D5|Pasarela de pagos|
+|#DCE9F7|Sistema|
+start
+:Viene de ACT-04: comprobante
+"Emitido" y notificado;<<ref>>
+|Usuario final|
+:Recibe el comprobante;
+if (¿Paga antes del\nvencimiento?) then (sí)
+  if (¿Medio de pago?) then (en línea)
+    |#FCE8D5|Pasarela de pagos|
+    :Procesa el pago y notifica
+    la confirmación firmada;
+  else (en efectivo)
+    |Administrador|
+    :Registra el pago: monto,
+    fecha y número de recibo;
+  endif
+  |#DCE9F7|Sistema|
+  :Registra el pago "Confirmado"
+  (en línea, tras verificar la firma);
+  :Aplica el pago a los comprobantes de la conexión,
+  el excedente queda como saldo a favor;
+  if (¿Las aplicaciones\ncubren el total?) then (sí)
+    :Comprobante "Pagado";
+  else (no)
+    :El comprobante
+    mantiene su saldo;
+  endif
+  :Notifica el pago recibido;
+  stop
+else (no)
+  |#DCE9F7|Sistema|
+  :Sin pago al vencimiento:
+  el proceso diario lo trata como mora;
+  :Continúa en ACT-06
+  (mora e intimación);<<ref>>
+  stop
+endif
+@enduml

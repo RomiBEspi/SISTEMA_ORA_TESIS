@@ -2,23 +2,528 @@
 %\addcontentsline{toc}{chapter}{Resultados}
 
 \section{Presentación de resultados}
+Los resultados se presentan en tres planos: lo construido y verificado a la fecha, la situación de partida de la prestadora de estudio, que sirve de línea base, y el estado de medición de los indicadores definidos en la sección 1.5. La base de datos ya contiene los 100 usuarios reales de la prestadora con su historial de facturación y pagos, pero el sistema todavía no opera en producción (falta la aplicación y la instalación de los nodos), por lo que los indicadores que dependen de la operación (morosidad, cobranza, cortes automáticos) se informan con su línea base, su meta y la forma de medirlos, y no con un valor final.
+
+	\subsection{Resultados de la construcción}
+	La tabla \ref{tab:res_construccion} resume los productos obtenidos. Todas las cifras provienen de la base de datos real y se reproducen con los scripts de instalación (sección 4.3.2).
+
+	{\footnotesize
+		\begin{longtable}{
+				@{}
+				>{\RaggedRight\arraybackslash}p{0.24\textwidth}
+				>{\RaggedRight\arraybackslash}p{0.48\textwidth}
+				>{\RaggedRight\arraybackslash}p{0.22\textwidth}
+				@{}
+			}
+			\caption{Productos obtenidos a la fecha}
+			\label{tab:res_construccion} \\
+			
+			\hline
+			\textbf{Producto} &
+			\textbf{Resultado} &
+			\textbf{Verificación}\\ \hline
+			\endfirsthead
+			\multicolumn{3}{c}{
+				\tablename\ \thetable\ (continuación)
+			} \\[0.3em]
+			\hline
+			\textbf{Producto} &
+			\textbf{Resultado} &
+			\textbf{Verificación}\\ \hline
+			\endhead
+			\hline
+			\multicolumn{3}{r}{Continúa en la siguiente página}
+			\endfoot
+			
+			\hline
+			\endlastfoot
+			Modelo de datos & 57 tablas en 12 grupos, 118 claves foráneas, 265 índices, 65 disparadores (33 de reglas, 31 de auditoría y 1 de cambios de estructura) y 16 funciones & 89 pruebas de humo correctas\\ \hline
+			Procesos de negocio & 9 paquetes de PL/SQL: lecturas del nodo, facturación, pagos, mora, corte y reactivación, planes de pago, notificaciones, pago en línea y proceso diario & 193 pruebas correctas\\ \hline
+			Proceso diario & Corrida automática a las 2:00 con doce pasos independientes y repetibles sin duplicados & 16 pruebas correctas y ejecución programada comprobada\\ \hline
+			Servicios REST & Esquema publicado con OAuth2 y dos servicios para la pasarela local (recepción de lecturas y entrega de órdenes), con un cliente por prestadora & 9 pruebas con curl correctas\\ \hline
+			Reportes & 7 vistas, entre ellas los Anexos XVI y XVII del ERSSAN y la declaración de la tasa retributiva & 13 pruebas correctas y revisión con los datos reales (sección \ref{sec:res_reportes})\\ \hline
+			Carga de datos reales & 100 usuarios, 1.588 comprobantes y 599 pagos de la prestadora de estudio, cargados con los procesos del propio sistema & Coincide con la planilla de deudores (tabla \ref{tab:res_carga})\\ \hline
+			Reproducibilidad & La base se reconstruye desde cero con los scripts, con el mismo resultado & 19 consultas de comparación sin diferencias\\ \hline
+			Documentación & Diccionario de datos de las 57 tablas, 7 vistas, 9 paquetes, 16 funciones y 65 disparadores & Contrastado con el esquema\\ \hline
+			
+		\end{longtable}
+		\begin{flushleft}
+			\textit{Nota.} Resultados al 22 de noviembre de 2026.
+			\textit{Fuente.} Elaboración propia.
+		\end{flushleft}
+	}
+
+	\subsection{Funcionamiento ilustrado con casos de prueba}
+	Los siguientes casos, tomados de las pruebas automáticas, muestran el comportamiento del sistema con datos de la prestadora de estudio.
+
+	\begin{longtable}{
+			@{}
+			>{\RaggedRight\arraybackslash}p{0.20\textwidth}
+			>{\RaggedRight\arraybackslash}p{0.44\textwidth}
+			>{\RaggedRight\arraybackslash}p{0.30\textwidth}
+			@{}
+		}
+		\caption{Casos de funcionamiento verificados}
+		\label{tab:res_casos} \\
+
+		\hline
+		\textbf{Proceso} &
+		\textbf{Situación} &
+		\textbf{Resultado del sistema}\\ \hline
+		\endfirsthead
+		\multicolumn{3}{c}{
+			\tablename\ \thetable\ (continuación)
+		} \\[0.3em]
+		\hline
+		\textbf{Proceso} &
+		\textbf{Situación} &
+		\textbf{Resultado del sistema}\\ \hline
+		\endhead
+		\hline
+		\multicolumn{3}{r}{Continúa en la siguiente página}
+		\endfoot
+
+		\hline
+		\endlastfoot
+		Facturación con consumo & Una conexión consume 18 m\textsuperscript{3}; la base es de 15 m\textsuperscript{3}, el cargo fijo de 20.000 Gs. y el excedente de 1.500 Gs. por m\textsuperscript{3} & Total de 24.500 Gs.: 20.000 de cargo fijo y 3 × 1.500 de excedente, en dos líneas de detalle\\ \hline
+		Facturación sin consumo & Una conexión consume 12 m\textsuperscript{3}, por debajo de la base & Solo el cargo fijo de 20.000 Gs., en una línea\\ \hline
+		Facturación sin lecturas & El nodo no envió lecturas en el mes & Se factura el consumo presunto de 15 m\textsuperscript{3} y el comprobante queda marcado como presunto\\ \hline
+		Imputación de un pago & Una conexión debe tres meses y paga 30.000 Gs. & Se cubre primero el mes más antiguo, la tasa de cada comprobante se cobra primero y el resto se aplica al siguiente\\ \hline
+		Pago mayor a la deuda & Se pagan 40.000 Gs. y la deuda es de 30.000 Gs. & Se aplican 30.000 Gs. y 10.000 Gs. quedan como saldo a favor, que se aplica al siguiente comprobante que se emita\\ \hline
+		Plan de pago & Una conexión con 80.000 Gs. de deuda pide un plan con entrega del 30 \% y 4 cuotas & Entrega de 24.000 Gs. y cuotas por el saldo de 56.000 Gs.; el plan pasa a vigente al pagar la entrega\\ \hline
+		Corte sin intimación & Se intenta cortar a una conexión morosa sin intimación notificada & El sistema lo rechaza con un error de regla de negocio\\ \hline
+		Pago repetido de la pasarela & La pasarela confirma dos veces el mismo pago & El segundo aviso se reconoce como ya procesado y no se cobra dos veces\\ \hline
+
+	\end{longtable}
+	\begin{flushleft}
+		\textit{Nota.} Corresponden a las pruebas F1, F2, F3, P1, P2, E6 y G6, y al disparador que exige la intimación previa al corte.
+		\textit{Fuente.} Elaboración propia.
+	\end{flushleft}
+
+	\subsection{Línea base de la prestadora}
+	La situación de partida, descrita en la sección 3.14.1, es la medida contra la que se compararán los resultados de la operación: la comisión vecinal de Pytyvora tiene 100 usuarios, de los cuales 35 están al día y 65 registran mora; la cobranza de enero a octubre de 2026 fue del 46,4 \% de los meses facturados; la deuda acumulada, valorizada a la cuota actual de 20.000 Gs. por mes, asciende a 19.780.000 Gs.; 56 usuarios tienen más de tres meses de mora y son candidatos a corte. Estos datos provienen de la planilla de deudores de la prestadora y ya fueron cargados al sistema, como se describe en la sección siguiente.
+
+	\subsection{Carga de los datos reales de la prestadora}
+	Los datos de la planilla de deudores se cargaron en la base de datos con los mismos procesos que usa el sistema en su operación, y no con inserciones directas, de modo que cada comprobante, pago y aplicación pasó por las reglas y los disparadores de validación. Las reglas acordadas con la prestadora fueron las siguientes: la planilla cuenta los meses adeudados por año con corte a diciembre de 2026; los meses impagos de cada año son los últimos (dos meses adeudados en 2026 significan noviembre y diciembre); un año con cero meses adeudados está pagado por completo; y la fecha de alta de cada usuario es el primero de enero del primer año en que registra deuda (o el primero de enero de 2026 si no debe años anteriores). Con esos criterios se registró la tarifa vigente de 20.000 Gs. mensuales, con la Resolución ERSSAN N.º 536/2021, aplicada desde el inicio del historial (enero de 2024); se cargaron los 100 usuarios con su calle, número de casa, manzana y lote; se emitieron los comprobantes mensuales hasta septiembre de 2026 y se registraron como pagos en efectivo los meses que la planilla da por pagados. El comprobante de octubre lo emitió la corrida diaria real del sistema, que además marcó como vencidos los comprobantes impagos, registró 924 eventos de mora y 56 avisos previos de corte; por último se registraron los 35 pagos de octubre de los usuarios que no tienen deuda. La tabla \ref{tab:res_carga} compara el resultado con la planilla.
+
+	\begin{longtable}{
+			@{}
+			>{\RaggedRight\arraybackslash}p{0.42\textwidth}
+			>{\RaggedRight\arraybackslash}p{0.24\textwidth}
+			>{\RaggedRight\arraybackslash}p{0.24\textwidth}
+			@{}
+		}
+		\caption{Comparación entre la planilla de deudores y el sistema tras la carga}
+		\label{tab:res_carga} \\
+
+		\hline
+		\textbf{Concepto} &
+		\textbf{Planilla} &
+		\textbf{Sistema}\\ \hline
+		\endfirsthead
+		\multicolumn{3}{c}{
+			\tablename\ \thetable\ (continuación)
+		} \\[0.3em]
+		\hline
+		\textbf{Concepto} &
+		\textbf{Planilla} &
+		\textbf{Sistema}\\ \hline
+		\endhead
+		\hline
+		\multicolumn{3}{r}{Continúa en la siguiente página}
+		\endfoot
+
+		\hline
+		\endlastfoot
+		Usuarios & 100 & 100\\ \hline
+		Usuarios morosos a octubre de 2026 & 65 & 65\\ \hline
+		Meses adeudados & 989 & 989\\ \hline
+		Deuda acumulada (Gs.) & 19.780.000 & 19.780.000\\ \hline
+		Usuarios con más de tres meses de mora & 56 & 56\\ \hline
+		Comprobantes emitidos / pagos registrados & No consta & 1.588 / 599\\ \hline
+
+	\end{longtable}
+	\begin{flushleft}
+		\textit{Nota.} Corte a octubre de 2026. Los 35 usuarios restantes no tienen deuda. La planilla no registra la cantidad de comprobantes ni de pagos, por lo que esa fila se informa solo para el sistema.
+		\textit{Fuente.} Elaboración propia, con datos de la planilla de deudores de la prestadora.
+	\end{flushleft}
+
+	La carga tiene tres limitaciones. Primero, la planilla indica qué meses están pagados, pero no cuándo se pagaron, por lo que los pagos históricos quedaron registrados con la fecha de la carga; los montos adeudados son correctos, pero la serie mensual de cobranza anterior a noviembre de 2026 no refleja el momento real de cada pago. Segundo, las cédulas de los usuarios no figuran en la planilla y quedan pendientes de completar (el campo es opcional por esta razón). Tercero, la planilla trae el nombre completo en un solo campo, que se dividió en nombre y apellido con una regla y algunas excepciones, por lo que conviene que la prestadora los revise. Las 1.644 notificaciones que generó la corrida inicial quedaron sin envío porque los usuarios no tienen correo ni teléfono cargados, lo que evita que se avise por mora de deudas anteriores a la implementación.
 
 	\subsection{Indicadores}
+	La tabla \ref{tab:res_indicadores} presenta los seis indicadores definidos en la sección 1.5, con la línea base, la meta y el estado de su medición. Cada indicador se calcula con consultas sobre los datos del propio sistema, de modo que se pueden obtener en cualquier momento sin trabajo manual.
+
+	\begin{longtable}{
+			@{}
+			>{\RaggedRight\arraybackslash}p{0.17\textwidth}
+			>{\RaggedRight\arraybackslash}p{0.19\textwidth}
+			>{\RaggedRight\arraybackslash}p{0.17\textwidth}
+			>{\RaggedRight\arraybackslash}p{0.17\textwidth}
+			>{\RaggedRight\arraybackslash}p{0.19\textwidth}
+			@{}
+		}
+		\caption{Indicadores: línea base, meta y estado de medición}
+		\label{tab:res_indicadores} \\
+
+		\hline
+		\textbf{Indicador} &
+		\textbf{Cómo se mide} &
+		\textbf{Línea base} &
+		\textbf{Meta} &
+		\textbf{Estado}\\ \hline
+		\endfirsthead
+		\multicolumn{5}{c}{
+			\tablename\ \thetable\ (continuación)
+		} \\[0.3em]
+		\hline
+		\textbf{Indicador} &
+		\textbf{Cómo se mide} &
+		\textbf{Línea base} &
+		\textbf{Meta} &
+		\textbf{Estado}\\ \hline
+		\endhead
+		\hline
+		\multicolumn{5}{r}{Continúa en la siguiente página}
+		\endfoot
+
+		\hline
+		\endlastfoot
+		Usuarios con consumo registrado automáticamente & Conexiones con lecturas del nodo sobre el total de conexiones activas (vista del Anexo XVI) & 0 \%: todas las conexiones son directas, sin medición & Todas las conexiones con nodo, a razón de 25 por año & Pendiente: requiere nodos instalados\\ \hline
+		Disminución de usuarios morosos & Usuarios con deuda vencida sobre el total, antes y después de la implementación (comprobantes y pagos) & 65 \% en mora; cobranza del 46,4 \% & Cobranza del 73 \% (objetivo del análisis de la sección 3.14) & Pendiente: requiere operación\\ \hline
+		Tiempo de generación de comprobantes & Tiempo desde que se emite el periodo hasta que los comprobantes quedan almacenados & Planilla manual, actualizada una vez al año & Emisión mensual completa en una sola corrida automática & Cumplida en la base: 100 comprobantes en 0,29 segundos (tabla \ref{tab:res_rendimiento})\\ \hline
+		Reducción de errores frente a los registros manuales & Comparación de las planillas históricas con los registros del sistema & Planillas con correcciones manuales y sin trazabilidad & Sin saldos erróneos ni pagos duplicados & Parcial: 65 disparadores y 282 pruebas impiden esos errores; el sistema reproduce la planilla de deudores sin diferencias (tabla \ref{tab:res_carga}); falta comparar los pagos históricos, cuyas fechas reales no están en la planilla\\ \hline
+		Usuarios concurrentes soportados & Prueba de carga con usuarios simultáneos & No aplica & 50 usuarios, 5 transacciones por segundo y máximo 3 segundos de espera & Pendiente: requiere la aplicación\\ \hline
+		Cortes ejecutados automáticamente & Cortes ejecutados por el nodo sobre los cortes programados (eventos de servicio) & 0 \%: el corte lo hace un plomero & Todos los cortes de conexiones con nodo & Lógica verificada; medición pendiente de nodos instalados\\ \hline
+
+	\end{longtable}
+	\begin{flushleft}
+		\textit{Nota.} La meta de cobranza del 73 \% es un supuesto del análisis económico, sin respaldo empírico todavía.
+		\textit{Fuente.} Elaboración propia.
+	\end{flushleft}
+
+	\subsection{Medición del rendimiento de los procesos}
+	Para medir el tiempo de los procesos automáticos se cargó, dentro de una transacción que luego se deshizo, una prestadora con 100 conexiones activas, cada una con su nodo, su caudalímetro y dos lecturas de septiembre de 2026 (18 m\textsuperscript{3} de consumo, de modo que cada comprobante cobra el cargo fijo de 20.000 Gs. y 3 m\textsuperscript{3} excedentes). Las mediciones se hicieron en la base de datos Always Free de Oracle Cloud, con una sola sesión y sin otra carga, y el tiempo se tomó con el reloj de la propia base. Los resultados se muestran en la tabla \ref{tab:res_rendimiento}.
+
+	\begin{longtable}{
+			@{}
+			>{\RaggedRight\arraybackslash}p{0.30\textwidth}
+			>{\RaggedRight\arraybackslash}p{0.12\textwidth}
+			>{\RaggedRight\arraybackslash}p{0.50\textwidth}
+			@{}
+		}
+		\caption{Tiempos de los procesos con 100 conexiones}
+		\label{tab:res_rendimiento} \\
+
+		\hline
+		\textbf{Proceso} &
+		\textbf{Tiempo} &
+		\textbf{Resultado}\\ \hline
+		\endfirsthead
+		\multicolumn{3}{c}{
+			\tablename\ \thetable\ (continuación)
+		} \\[0.3em]
+		\hline
+		\textbf{Proceso} &
+		\textbf{Tiempo} &
+		\textbf{Resultado}\\ \hline
+		\endhead
+		\hline
+		\multicolumn{3}{r}{Continúa en la siguiente página}
+		\endfoot
+
+		\hline
+		\endlastfoot
+		Emisión mensual de las 100 conexiones & 0,29 s & 100 comprobantes emitidos, sin omisiones ni errores; total de 2.450.000 Gs. (24.500 Gs. por comprobante)\\ \hline
+		Primera corrida diaria completa & 1,50 s & Emisión de 100 comprobantes, 100 eventos de mora y 200 notificaciones generadas, sin errores en ninguno de los 12 pasos\\ \hline
+		Segunda corrida diaria, el mismo día & 0,43 s & 100 comprobantes omitidos y nada duplicado: el proceso se puede repetir sin riesgo\\ \hline
+
+	\end{longtable}
+	\begin{flushleft}
+		\textit{Nota.} Medición única con datos de prueba, sin concurrencia; la resolución del reloj es de 0,01 s. La corrida diaria incluye la emisión del periodo anterior, la mora y la generación de notificaciones.
+		\textit{Fuente.} Elaboración propia.
+	\end{flushleft}
+
+	La emisión tarda cerca de 3 milisegundos por conexión. Si el tiempo creciera en proporción, algo que no se midió, una prestadora de 1.000 conexiones emitiría en unos 3 segundos; con 100 usuarios la corrida diaria completa queda muy por debajo de un minuto, lejos del límite de la ventana nocturna en la que está programada (02:00). La medición no reemplaza la prueba de carga con usuarios simultáneos (PR-02), que requiere la aplicación.
+
+	\subsection{Reportes del ERSSAN con los datos reales}
+	\label{sec:res_reportes}
+	Con los datos cargados se revisaron los Anexos XVI (conexiones y volúmenes) y XVII (ingresos, cobranza y cuentas por cobrar). La tabla \ref{tab:res_anexos} muestra los meses representativos: el primer mes con facturación de cada año y los dos últimos meses.
+
+	\begin{longtable}{
+			@{}
+			>{\RaggedRight\arraybackslash}p{0.14\textwidth}
+			>{\RaggedRight\arraybackslash}p{0.17\textwidth}
+			>{\RaggedRight\arraybackslash}p{0.16\textwidth}
+			>{\RaggedRight\arraybackslash}p{0.15\textwidth}
+			>{\RaggedRight\arraybackslash}p{0.13\textwidth}
+			>{\RaggedRight\arraybackslash}p{0.15\textwidth}
+			@{}
+		}
+		\caption{Anexos XVI y XVII del ERSSAN con los datos de la prestadora de estudio}
+		\label{tab:res_anexos} \\
+
+		\hline
+		\textbf{Mes} &
+		\textbf{Conexiones} &
+		\textbf{Volumen facturado (m\textsuperscript{3})} &
+		\textbf{Facturado (Gs.)} &
+		\textbf{Cobrado (Gs.)} &
+		\textbf{Por cobrar acumulado (Gs.)}\\ \hline
+		\endfirsthead
+		\multicolumn{6}{c}{
+			\tablename\ \thetable\ (continuación)
+		} \\[0.3em]
+		\hline
+		\textbf{Mes} &
+		\textbf{Conexiones} &
+		\textbf{Volumen facturado (m\textsuperscript{3})} &
+		\textbf{Facturado (Gs.)} &
+		\textbf{Cobrado (Gs.)} &
+		\textbf{Por cobrar acumulado (Gs.)}\\ \hline
+		\endhead
+		\hline
+		\multicolumn{6}{r}{Continúa en la siguiente página}
+		\endfoot
+
+		\hline
+		\endlastfoot
+		Feb. 2024 & 15 & 225 & 300.000 & 0 & 300.000\\ \hline
+		Feb. 2025 & 34 & 510 & 680.000 & 0 & 4.280.000\\ \hline
+		Feb. 2026 & 100 & 1.500 & 2.000.000 & 0 & 13.760.000\\ \hline
+		Oct. 2026 & 100 & 1.500 & 2.000.000 & 0 & 29.760.000\\ \hline
+		Nov. 2026 & 100 & 1.500 & 2.000.000 & 11.980.000 & 19.780.000\\ \hline
+
+	\end{longtable}
+	\begin{flushleft}
+		\textit{Nota.} El mes corresponde a la fecha de emisión del comprobante, que se emite el primer día del mes siguiente al consumo. El cobrado de noviembre de 2026 reúne los 599 pagos de la carga, que se registraron ese mes. El volumen es el consumo presunto de 15 m\textsuperscript{3} por conexión.
+		\textit{Fuente.} Elaboración propia, con datos de la base de la prestadora.
+	\end{flushleft}
+
+	Las cifras son coherentes con la planilla: las 100 conexiones son directas, sin micromedición, y no hay conexiones cortadas; el monto por cobrar de noviembre de 2026 (19.780.000 Gs.) coincide con la deuda de la línea base. Las ventas de agua son iguales a lo facturado porque no hay tasa retributiva: la prestadora tiene menos de 200 conexiones, umbral a partir del cual se aplica el 2 \% según la práctica del ERSSAN, que queda pendiente de confirmar con el ente. Las columnas de gastos del Anexo XVII están en cero porque todavía no se cargaron los egresos reales de la prestadora, y las que la base no registra (empleados, depreciación, productos químicos e inversión) quedan en blanco. Como los pagos históricos tienen la fecha de la carga, los valores de cobrado y por cobrar anteriores a noviembre de 2026 no deben leerse como la evolución real de la cobranza. Queda además por consultar al ERSSAN si el anexo se completa por mes de facturación o por mes de consumo.
 
 \section{Plan de implementación/despliegue}
+El despliegue se plantea por fases, de lo que no requiere hardware a lo que sí, para que la prestadora obtenga beneficios desde el comienzo y el riesgo se reparta en el tiempo. Sigue el esquema de la sección 3.14.3: los usuarios nuevos ingresan directamente al sistema y los existentes se migran gradualmente, a razón de 25 por año.
+
+	\subsection{Fases}
+	La tabla \ref{tab:impl_fases} describe cada fase con sus actividades y su criterio de salida.
+
+	\begin{longtable}{
+			@{}
+			>{\RaggedRight\arraybackslash}p{0.17\textwidth}
+			>{\RaggedRight\arraybackslash}p{0.45\textwidth}
+			>{\RaggedRight\arraybackslash}p{0.32\textwidth}
+			@{}
+		}
+		\caption{Fases del despliegue}
+		\label{tab:impl_fases} \\
+
+		\hline
+		\textbf{Fase} &
+		\textbf{Actividades} &
+		\textbf{Criterio de salida}\\ \hline
+		\endfirsthead
+		\multicolumn{3}{c}{
+			\tablename\ \thetable\ (continuación)
+		} \\[0.3em]
+		\hline
+		\textbf{Fase} &
+		\textbf{Actividades} &
+		\textbf{Criterio de salida}\\ \hline
+		\endhead
+		\hline
+		\multicolumn{3}{r}{Continúa en la siguiente página}
+		\endfoot
+
+		\hline
+		\endlastfoot
+		0. Preparación & Instalar la base con los scripts, cargar los datos de referencia y configurar la prestadora (tarifa con la resolución del ERSSAN, parámetros, feriados y plantillas); definir quiénes administran y con qué roles & Instalación sin objetos inválidos y 282 pruebas correctas\\ \hline
+		1. Carga de datos reales & Cargar los 100 usuarios con sus conexiones y fechas reales y la deuda histórica de la planilla; revisar los saldos con la tesorera & Saldos del sistema iguales a los de la planilla\\ \hline
+		2. Plan Básico (piloto) & Operar con comprobantes digitales, pagos en efectivo registrados, mora, notificaciones y corte manual guiado por el sistema; capacitar a los administradores y a la tesorera & Un ciclo mensual completo sin diferencias de caja\\ \hline
+		3. Pagos en línea & Contratar la pasarela, construir su adaptador, probar en el ambiente de pruebas y habilitar el pago desde el celular & Pagos de prueba conciliados sin diferencias\\ \hline
+		4. Plan Estándar (nodos) & Instalar nodos a los usuarios que los adquieran (395.000 Gs. cada uno), a razón de 25 por año, con instalación por un técnico (unas 2 horas por nodo); activar el corte y la reactivación automáticos & Lectura diaria de cada nodo y orden de la válvula confirmada en pruebas\\ \hline
+		5. Operación y mantenimiento & Proceso diario, respaldo semanal con prueba de restauración, revisión de alertas y reportes mensuales al ERSSAN & Reportes presentados antes del día 10 de cada mes\\ \hline
+
+	\end{longtable}
+	\begin{flushleft}
+		\textit{Nota.} Las fases 3 y 4 pueden realizarse en paralelo cuando sus condiciones previas estén cubiertas.
+		\textit{Fuente.} Elaboración propia.
+	\end{flushleft}
+
+	\subsection{Condiciones previas}
+	Antes de operar con datos reales deben resolverse los siguientes puntos, que no dependen del desarrollo:
+	\begin{itemize}
+		\item Decidir la base de datos de producción: el nivel gratuito de Oracle alcanza para una prestadora, pero el análisis económico muestra que una base de pago solo se justifica al compartirla entre tres o más prestadoras (sección 3.14).
+		\item Contar con la resolución del ERSSAN que aprueba la tarifa, porque el sistema no permite que rija una tarifa sin ella.
+		\item Confirmar con el ERSSAN si la tasa retributiva se aplica en 2026 a una prestadora de menos de 200 conexiones y sobre qué base se deposita.
+		\item Obtener de la pasarela de pagos el acceso al ambiente de pruebas, sus comisiones y su guía de integración.
+		\item Disponer de las cuentas de envío de correo y de WhatsApp, y de los datos de contacto de cada usuario.
+		\item Cargar los feriados móviles del año siguiente, necesarios para calcular los plazos en días hábiles.
+	\end{itemize}
+
+	\subsection{Despliegue técnico}
+	El despliegue de la base se hace con los scripts numerados (tabla \ref{tab:impl_scripts}), en este orden: crear el esquema, instalar el modelo y los catálogos, instalar los procesos y verificar que no queden objetos inválidos, correr la prueba de humo y las pruebas de procesos y, por último, crear el trabajo diario. Luego se publican los servicios REST y la aplicación de Oracle APEX. Si el despliegue se hace en otra base, la comparación del script 07 confirma que quedó idéntica a la de referencia.
+
+	\subsection{Capacitación}
+	Se prevé una capacitación breve para cada rol: el administrador de la prestadora (registro de pagos en efectivo, conexiones, planes de pago, intimaciones y reportes), la tesorera (conciliación y egresos) y los usuarios finales (consulta de comprobantes, consumo y pago en línea). Se apoya en el manual de usuario y en las pantallas de ayuda de la aplicación.
+
+	\subsection{Contingencia y retorno}
+	Antes de cada puesta en marcha se toma un respaldo de la base. Si un despliegue falla, se restaura el respaldo anterior; como las reglas residen en la base, no hay estados intermedios que corregir a mano. Durante el piloto la planilla manual se mantiene en paralelo hasta completar un ciclo sin diferencias. Los cortes automáticos arrancan solo con usuarios que tienen intimación notificada y plazo vencido, y el administrador puede anular cualquier corte pendiente.
 
 \section{Informe de impacto y costo-beneficio (mínimo estimado)}
+Esta sección presenta el mínimo estimado del impacto y de la relación costo-beneficio; el análisis completo, con sus supuestos y sensibilidades, se encuentra en las secciones 3.13 a 3.15. Se trata de una estimación previa a la operación: los valores finales se obtendrán al medir los indicadores de la tabla \ref{tab:res_indicadores}.
+
+	\subsection{Costo del proyecto}
+	El presupuesto del prototipo, para el año 2026, es de 20.604.150 Gs. (tabla \ref{tab:res_presupuesto}). El software tiene costo cero porque es de código abierto o corre en el nivel gratuito de Oracle Cloud.
+
+	\begin{longtable}{
+			@{}
+			>{\RaggedRight\arraybackslash}p{0.40\textwidth}
+			>{\RaggedRight\arraybackslash}p{0.27\textwidth}
+			>{\RaggedRight\arraybackslash}p{0.27\textwidth}
+			@{}
+		}
+		\caption{Resumen del presupuesto del prototipo}
+		\label{tab:res_presupuesto} \\
+
+		\hline
+		\textbf{Componente} &
+		\textbf{Monto (Gs.)} &
+		\textbf{Participación}\\ \hline
+		\endfirsthead
+		\multicolumn{3}{c}{
+			\tablename\ \thetable\ (continuación)
+		} \\[0.3em]
+		\hline
+		\textbf{Componente} &
+		\textbf{Monto (Gs.)} &
+		\textbf{Participación}\\ \hline
+		\endhead
+		\hline
+		\multicolumn{3}{r}{Continúa en la siguiente página}
+		\endfoot
+
+		\hline
+		\endlastfoot
+		Hardware & 5.313.240 & 25,8 \%\\ \hline
+		Software & 0 & 0,0 \%\\ \hline
+		Recursos humanos & 9.805.680 & 47,6 \%\\ \hline
+		Gastos administrativos & 4.504.080 & 21,9 \%\\ \hline
+		Subtotal & 19.623.000 & \\ \hline
+		Contingencia (5 \%) & 981.150 & \\ \hline
+		\textbf{Presupuesto total} & \textbf{20.604.150} & \\ \hline
+
+	\end{longtable}
+	\begin{flushleft}
+		\textit{Nota.} La participación se calcula sobre el presupuesto total. Los recursos humanos son costos imputados, no desembolsos.
+		\textit{Fuente.} Elaboración propia, con base en la sección 3.13.
+	\end{flushleft}
+
+	\subsection{Beneficio y relación costo-beneficio}
+	El beneficio principal es el mayor recaudo por la baja de la mora y, en el plan Estándar, el pago de plomeros que se evita. Con un horizonte de 10 años, en guaraníes constantes y una cobranza objetivo del 73 \% (frente al 46,4 \% actual), el retorno sobre la inversión es positivo con la base gratuita de Oracle y negativo con una base de pago asumida por una sola prestadora (tabla \ref{tab:res_roi}).
+
+	\begin{longtable}{
+			@{}
+			>{\RaggedRight\arraybackslash}p{0.28\textwidth}
+			>{\RaggedRight\arraybackslash}p{0.20\textwidth}
+			>{\RaggedRight\arraybackslash}p{0.22\textwidth}
+			>{\RaggedRight\arraybackslash}p{0.24\textwidth}
+			@{}
+		}
+		\caption{Retorno sobre la inversión a 10 años según la base de datos y el plan}
+		\label{tab:res_roi} \\
+
+		\hline
+		\textbf{Escenario} &
+		\textbf{Plan Básico} &
+		\textbf{Plan Estándar} &
+		\textbf{Recuperación}\\ \hline
+		\endfirsthead
+		\multicolumn{4}{c}{
+			\tablename\ \thetable\ (continuación)
+		} \\[0.3em]
+		\hline
+		\textbf{Escenario} &
+		\textbf{Plan Básico} &
+		\textbf{Plan Estándar} &
+		\textbf{Recuperación}\\ \hline
+		\endhead
+		\hline
+		\multicolumn{4}{r}{Continúa en la siguiente página}
+		\endfoot
+
+		\hline
+		\endlastfoot
+		Oracle gratuito (Always Free) & 67,9 \% & 72,7 \% & Año 6 en ambos planes\\ \hline
+		Oracle de pago, una prestadora & $-$36,4 \% & $-$14,2 \% & No recupera\\ \hline
+		Oracle de pago compartido entre 3 prestadoras & 8,5 \% & 29,2 \% & ---\\ \hline
+		Oracle de pago compartido entre 10 prestadoras & 44,2 \% & 56,8 \% & ---\\ \hline
+
+	\end{longtable}
+	\begin{flushleft}
+		\textit{Nota.} Con la base gratuita, la cobranza necesaria para que el retorno sea cero es del 62,2 \% (Básico) y del 54,3 \% (Estándar). Los nodos los paga cada usuario (395.000 Gs.), por lo que no son un costo del proyecto.
+		\textit{Fuente.} Elaboración propia, con base en la sección 3.14.
+	\end{flushleft}
+
+	El resultado depende sobre todo de la cobranza que se logre y del costo fijo de la base de datos de pago (8.739.468 Gs. por año). Desde la perspectiva de la administradora que presta el servicio a varias prestadoras, se propone un precio de 7.500 Gs. por conexión al mes, inferior al techo de 8.879 Gs. que cada prestadora gana con el sistema; con ese precio la administradora alcanza el equilibrio con tres prestadoras (sección 3.15). El sistema tiene sentido económico donde la mora es alta, como en Pytyvora, y no en prestadoras que ya cobran bien.
+
+	\subsection{Impacto esperado}
+	La tabla \ref{tab:res_impacto} contrasta la situación actual con la situación con el sistema. Son efectos esperados, que se confirmarán al medir los indicadores.
+
+	\begin{longtable}{
+			@{}
+			>{\RaggedRight\arraybackslash}p{0.18\textwidth}
+			>{\RaggedRight\arraybackslash}p{0.38\textwidth}
+			>{\RaggedRight\arraybackslash}p{0.38\textwidth}
+			@{}
+		}
+		\caption{Impacto esperado del sistema}
+		\label{tab:res_impacto} \\
+
+		\hline
+		\textbf{Dimensión} &
+		\textbf{Situación actual} &
+		\textbf{Con el sistema}\\ \hline
+		\endfirsthead
+		\multicolumn{3}{c}{
+			\tablename\ \thetable\ (continuación)
+		} \\[0.3em]
+		\hline
+		\textbf{Dimensión} &
+		\textbf{Situación actual} &
+		\textbf{Con el sistema}\\ \hline
+		\endhead
+		\hline
+		\multicolumn{3}{r}{Continúa en la siguiente página}
+		\endfoot
+
+		\hline
+		\endlastfoot
+		Cobro & Recorrido casa por casa y registro en una hoja auxiliar que se pasa a la planilla oficial & Comprobante digital, pagos en efectivo registrados en el momento y pago en línea desde el celular\\ \hline
+		Información de la mora & Se conoce al cierre del año, al archivar las planillas & Mora actualizada todos los días y reportes mensuales\\ \hline
+		Consumo & Cuota fija sin medición; no se detectan las conexiones clandestinas & Consumo medido por conexión y alertas de nodos sin comunicación o con consumo anormal\\ \hline
+		Corte del servicio & Un plomero corta manualmente, con casos de soborno y gastos que no logran el pago & Corte por orden a la electroválvula, solo con intimación notificada y plazo vencido, con registro de cada paso\\ \hline
+		Transparencia & El usuario no tiene un registro verificable de lo que pagó & El usuario consulta sus comprobantes, su consumo y sus pagos, y recibe avisos por correo y WhatsApp\\ \hline
+		Cumplimiento regulatorio & Informes al ERSSAN armados a mano & Anexos XVI y XVII y declaración de la tasa retributiva generados desde los datos\\ \hline
+		Control interno & Correcciones manuales sin rastro & Auditoría automática de cada cambio y reglas que impiden operaciones inválidas\\ \hline
+
+	\end{longtable}
+	\begin{flushleft}
+		\textit{Fuente.} Elaboración propia.
+	\end{flushleft}
+
+	\subsection{Limitaciones del análisis}
+	La cobranza objetivo del 73 \% no tiene respaldo empírico, y es un supuesto optimista para el plan Básico, que no tiene corte automático. No se incluyen impuestos, repuestos ni reposición de nodos, y la capacidad de la base de datos para más de 100 usuarios no fue verificada. El análisis se actualizará con los datos reales cuando termine el piloto.
 
 \section{Manual técnico}
 \InicioManual{MANUAL TÉCNICO}											% Inicio visual del manual
 \EnTesistrue
-%\input{Manuales/manual_tecnico/manual_tecnico}							% Contenido del manual
+\input{Manuales/manual_tecnico/manual_tecnico}							% Contenido del manual
 \FinManual{TÉCNICO}														% Fin visual del manual
 
 \section{Manual de usuario}
 \InicioManual{MANUAL DE USUARIO}										% Inicio visual del manual
 \EnTesistrue													
-%\input{Manuales/manual_de_usuario/manual_usuario}						% Contenido del manual
+\input{Manuales/manual_de_usuario/manual_usuario}						% Contenido del manual
 \FinManual{USUARIO}														% Fin visual del manual
 
 \section{Documento de operación/mantenimiento}

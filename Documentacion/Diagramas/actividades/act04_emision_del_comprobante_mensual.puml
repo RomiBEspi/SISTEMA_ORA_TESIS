@@ -1,0 +1,35 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 11
+skinparam ArrowColor #333333
+skinparam ActivityBorderColor #333333
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityDiamondBackgroundColor #FFFFFF
+skinparam ActivityDiamondBorderColor #333333
+skinparam SwimlaneBorderColor #666666
+skinparam SwimlaneTitleFontStyle bold
+skinparam wrapWidth 330
+skinparam ActivityBackgroundColor<<ref>> #FFF3B0
+|#DCE9F7|Sistema|
+start
+:Al cierre del mes selecciona las conexiones
+"Activas" sin comprobante del período;
+:Obtiene el consumo del período;
+if (¿La conexión tiene\nlecturas?) then (sí)
+  :Calcula el cargo fijo y el cargo variable
+  sobre el consumo que excede la base;
+else (no)
+  :Factura solo el cargo fijo, marca el
+  consumo presunto y abre una alerta;
+endif
+:Calcula la tasa retributiva (incluida en el total,
+no se suma); interés y gastos solo si la
+prestadora los cobra (por defecto, no);
+:Aplica el saldo a favor y emite el comprobante
+"Emitido" con su vencimiento;
+:Notifica por correo y WhatsApp;
+:Continúa en ACT-05
+(pago del comprobante);<<ref>>
+stop
+@enduml

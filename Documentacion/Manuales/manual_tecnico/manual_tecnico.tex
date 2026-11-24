@@ -1,0 +1,73 @@
+%\chapter{MANUAL TÉCNICO}
+
+% Si no se ha definido desde el documento principal,
+% asumimos que el manual se compila de forma independiente.
+\providecommand{\EnTesis}{false}
+
+\ifEnTesis
+% MODO TESIS:
+% El título principal ya existe en main.tex.
+% No crear otro capítulo ni índice.
+\else
+% MODO INDEPENDIENTE:
+\chapter{Manual técnico}
+%\tableofcontents
+\fi
+
+% ----------------------------------------
+% CONTENIDO REUTILIZABLE DEL MANUAL
+% ----------------------------------------
+
+\ifEnTesis
+% Formato cuando se incluye en la tesis
+\subsection*{Introducción}
+\else
+% Formato cuando se compila independientemente
+\section{Introducción}
+\fi
+
+Contenido de la introducción del manual.
+
+% --------------------------------------------------------------------------------------
+\ifEnTesis
+% Formato cuando se incluye en la tesis
+\subsection*{Procedimiento técnico}
+\else
+% Formato cuando se compila independientemente
+\section{Procedimiento técnico}
+\fi
+
+Contenido del procedimiento de operación.
+
+\section{Prueba de presentación de código}
+
+El siguiente fragmento muestra un ejemplo de
+lectura de consumo mediante Python:
+
+\begin{lstlisting}[
+	language=Python,
+	caption={Ejemplo de lectura de consumo},
+	label={lst:lectura-consumo}
+	]
+	def calcular_consumo(lectura_inicial, lectura_final):
+	consumo = lectura_final - lectura_inicial
+	return consumo
+	
+	resultado = calcular_consumo(1000, 1250)
+	
+	print(resultado)
+\end{lstlisting}
+
+Como se observa en el Codigo \ref{lst:lectura-consumo},
+la funcion permite calcular el consumo registrado.
+
+% --------------------------------------------------------------------------------------
+\ifEnTesis
+% Formato cuando se incluye en la tesis
+\subsection*{Mantenimiento preventivo}
+\else
+% Formato cuando se compila independientemente
+\section{Mantenimiento preventivo}
+\fi
+
+Contenido del mantenimiento preventivo.

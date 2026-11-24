@@ -986,6 +986,10 @@ begin
         'id_persona=' || fn_aud_num(:new.id_persona) || '; ' ||
         'codigo=' || :new.codigo || '; ' ||
         'direccion=' || :new.direccion || '; ' ||
+        'calle=' || :new.calle || '; ' ||
+        'nro_casa=' || :new.nro_casa || '; ' ||
+        'manzana=' || :new.manzana || '; ' ||
+        'lote=' || :new.lote || '; ' ||
         'estado_servicio=' || :new.estado_servicio || '; ' ||
         'estado=' || :new.estado,
       null, null);
@@ -996,6 +1000,10 @@ begin
         'id_persona=' || fn_aud_num(:old.id_persona) || '; ' ||
         'codigo=' || :old.codigo || '; ' ||
         'direccion=' || :old.direccion || '; ' ||
+        'calle=' || :old.calle || '; ' ||
+        'nro_casa=' || :old.nro_casa || '; ' ||
+        'manzana=' || :old.manzana || '; ' ||
+        'lote=' || :old.lote || '; ' ||
         'estado_servicio=' || :old.estado_servicio || '; ' ||
         'estado=' || :old.estado,
       null, null, null);
@@ -1019,6 +1027,22 @@ begin
     if (:old.direccion <> :new.direccion or (:old.direccion is null and :new.direccion is not null) or (:old.direccion is not null and :new.direccion is null)) then
       pr_auditar(:new.id_empresa, 'CONEXION', fn_aud_num(:new.id_conexion), 'UPDATE', 'direccion',
         :old.direccion, :new.direccion, null, null);
+    end if;
+    if (:old.calle <> :new.calle or (:old.calle is null and :new.calle is not null) or (:old.calle is not null and :new.calle is null)) then
+      pr_auditar(:new.id_empresa, 'CONEXION', fn_aud_num(:new.id_conexion), 'UPDATE', 'calle',
+        :old.calle, :new.calle, null, null);
+    end if;
+    if (:old.nro_casa <> :new.nro_casa or (:old.nro_casa is null and :new.nro_casa is not null) or (:old.nro_casa is not null and :new.nro_casa is null)) then
+      pr_auditar(:new.id_empresa, 'CONEXION', fn_aud_num(:new.id_conexion), 'UPDATE', 'nro_casa',
+        :old.nro_casa, :new.nro_casa, null, null);
+    end if;
+    if (:old.manzana <> :new.manzana or (:old.manzana is null and :new.manzana is not null) or (:old.manzana is not null and :new.manzana is null)) then
+      pr_auditar(:new.id_empresa, 'CONEXION', fn_aud_num(:new.id_conexion), 'UPDATE', 'manzana',
+        :old.manzana, :new.manzana, null, null);
+    end if;
+    if (:old.lote <> :new.lote or (:old.lote is null and :new.lote is not null) or (:old.lote is not null and :new.lote is null)) then
+      pr_auditar(:new.id_empresa, 'CONEXION', fn_aud_num(:new.id_conexion), 'UPDATE', 'lote',
+        :old.lote, :new.lote, null, null);
     end if;
     if (:old.estado_servicio <> :new.estado_servicio or (:old.estado_servicio is null and :new.estado_servicio is not null) or (:old.estado_servicio is not null and :new.estado_servicio is null)) then
       pr_auditar(:new.id_empresa, 'CONEXION', fn_aud_num(:new.id_conexion), 'UPDATE', 'estado_servicio',
@@ -1738,6 +1762,8 @@ begin
         'clave_privada_cifrada=' || '***' || '; ' ||
         'url_base=' || :new.url_base || '; ' ||
         'url_confirmacion=' || :new.url_confirmacion || '; ' ||
+        'url_retorno=' || :new.url_retorno || '; ' ||
+        'url_cancelacion=' || :new.url_cancelacion || '; ' ||
         'minutos_espera=' || fn_aud_num(:new.minutos_espera) || '; ' ||
         'estado=' || :new.estado || '; ' ||
         'es_principal=' || :new.es_principal || '; ' ||
@@ -1754,6 +1780,8 @@ begin
         'clave_privada_cifrada=' || '***' || '; ' ||
         'url_base=' || :old.url_base || '; ' ||
         'url_confirmacion=' || :old.url_confirmacion || '; ' ||
+        'url_retorno=' || :old.url_retorno || '; ' ||
+        'url_cancelacion=' || :old.url_cancelacion || '; ' ||
         'minutos_espera=' || fn_aud_num(:old.minutos_espera) || '; ' ||
         'estado=' || :old.estado || '; ' ||
         'es_principal=' || :old.es_principal || '; ' ||
@@ -1792,6 +1820,14 @@ begin
     if (:old.url_confirmacion <> :new.url_confirmacion or (:old.url_confirmacion is null and :new.url_confirmacion is not null) or (:old.url_confirmacion is not null and :new.url_confirmacion is null)) then
       pr_auditar(:new.id_empresa, 'CONFIG_PAGO_EMPRESA', fn_aud_num(:new.id_config), 'UPDATE', 'url_confirmacion',
         :old.url_confirmacion, :new.url_confirmacion, null, :new.id_usuario);
+    end if;
+    if (:old.url_retorno <> :new.url_retorno or (:old.url_retorno is null and :new.url_retorno is not null) or (:old.url_retorno is not null and :new.url_retorno is null)) then
+      pr_auditar(:new.id_empresa, 'CONFIG_PAGO_EMPRESA', fn_aud_num(:new.id_config), 'UPDATE', 'url_retorno',
+        :old.url_retorno, :new.url_retorno, null, :new.id_usuario);
+    end if;
+    if (:old.url_cancelacion <> :new.url_cancelacion or (:old.url_cancelacion is null and :new.url_cancelacion is not null) or (:old.url_cancelacion is not null and :new.url_cancelacion is null)) then
+      pr_auditar(:new.id_empresa, 'CONFIG_PAGO_EMPRESA', fn_aud_num(:new.id_config), 'UPDATE', 'url_cancelacion',
+        :old.url_cancelacion, :new.url_cancelacion, null, :new.id_usuario);
     end if;
     if (:old.minutos_espera <> :new.minutos_espera or (:old.minutos_espera is null and :new.minutos_espera is not null) or (:old.minutos_espera is not null and :new.minutos_espera is null)) then
       pr_auditar(:new.id_empresa, 'CONFIG_PAGO_EMPRESA', fn_aud_num(:new.id_config), 'UPDATE', 'minutos_espera',
@@ -1839,6 +1875,10 @@ begin
         'descripcion_respuesta=' || :new.descripcion_respuesta || '; ' ||
         'codigo_autorizacion=' || :new.codigo_autorizacion || '; ' ||
         'numero_ticket=' || :new.numero_ticket || '; ' ||
+        'tipo_medio=' || :new.tipo_medio || '; ' ||
+        'origen_tarjeta=' || :new.origen_tarjeta || '; ' ||
+        'indice_riesgo=' || fn_aud_num(:new.indice_riesgo) || '; ' ||
+        'tipo_reversa=' || :new.tipo_reversa || '; ' ||
         'id_pago=' || fn_aud_num(:new.id_pago) || '; ' ||
         'motivo_cierre=' || :new.motivo_cierre,
       :new.motivo_cierre, :new.id_usuario);
@@ -1906,6 +1946,22 @@ begin
     if (:old.numero_ticket <> :new.numero_ticket or (:old.numero_ticket is null and :new.numero_ticket is not null) or (:old.numero_ticket is not null and :new.numero_ticket is null)) then
       pr_auditar(:new.id_empresa, 'PEDIDO_PAGO', fn_aud_num(:new.id_pedido), 'UPDATE', 'numero_ticket',
         :old.numero_ticket, :new.numero_ticket, :new.motivo_cierre, :new.id_usuario);
+    end if;
+    if (:old.tipo_medio <> :new.tipo_medio or (:old.tipo_medio is null and :new.tipo_medio is not null) or (:old.tipo_medio is not null and :new.tipo_medio is null)) then
+      pr_auditar(:new.id_empresa, 'PEDIDO_PAGO', fn_aud_num(:new.id_pedido), 'UPDATE', 'tipo_medio',
+        :old.tipo_medio, :new.tipo_medio, :new.motivo_cierre, :new.id_usuario);
+    end if;
+    if (:old.origen_tarjeta <> :new.origen_tarjeta or (:old.origen_tarjeta is null and :new.origen_tarjeta is not null) or (:old.origen_tarjeta is not null and :new.origen_tarjeta is null)) then
+      pr_auditar(:new.id_empresa, 'PEDIDO_PAGO', fn_aud_num(:new.id_pedido), 'UPDATE', 'origen_tarjeta',
+        :old.origen_tarjeta, :new.origen_tarjeta, :new.motivo_cierre, :new.id_usuario);
+    end if;
+    if (:old.indice_riesgo <> :new.indice_riesgo or (:old.indice_riesgo is null and :new.indice_riesgo is not null) or (:old.indice_riesgo is not null and :new.indice_riesgo is null)) then
+      pr_auditar(:new.id_empresa, 'PEDIDO_PAGO', fn_aud_num(:new.id_pedido), 'UPDATE', 'indice_riesgo',
+        fn_aud_num(:old.indice_riesgo), fn_aud_num(:new.indice_riesgo), :new.motivo_cierre, :new.id_usuario);
+    end if;
+    if (:old.tipo_reversa <> :new.tipo_reversa or (:old.tipo_reversa is null and :new.tipo_reversa is not null) or (:old.tipo_reversa is not null and :new.tipo_reversa is null)) then
+      pr_auditar(:new.id_empresa, 'PEDIDO_PAGO', fn_aud_num(:new.id_pedido), 'UPDATE', 'tipo_reversa',
+        :old.tipo_reversa, :new.tipo_reversa, :new.motivo_cierre, :new.id_usuario);
     end if;
     if (:old.id_pago <> :new.id_pago or (:old.id_pago is null and :new.id_pago is not null) or (:old.id_pago is not null and :new.id_pago is null)) then
       pr_auditar(:new.id_empresa, 'PEDIDO_PAGO', fn_aud_num(:new.id_pedido), 'UPDATE', 'id_pago',

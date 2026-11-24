@@ -1,0 +1,47 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 11
+skinparam ArrowColor #333333
+skinparam ActivityBorderColor #333333
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityDiamondBackgroundColor #FFFFFF
+skinparam ActivityDiamondBorderColor #333333
+skinparam SwimlaneBorderColor #666666
+skinparam SwimlaneTitleFontStyle bold
+skinparam wrapWidth 330
+skinparam ActivityBackgroundColor<<ref>> #FFF3B0
+|#DCE9F7|Sistema|
+|#DDF3DD|Nodo de medición|
+|Administrador|
+|#DCE9F7|Sistema|
+start
+:Viene de ACT-05 o de ACT-07: se confirma un pago
+o queda vigente un plan de pago de una
+conexión con servicio "Cortado";<<ref>>
+if (¿Quedan comprobantes con saldo sin\ncubrir por un plan de pago vigente?) then (sí)
+  :La conexión sigue "Cortado";
+  stop
+else (no)
+endif
+:Registra el evento
+de reactivación;
+if (¿Plan Estándar\n(con nodo)?) then (sí)
+  :Envía la orden de
+  apertura al nodo;
+  |#DDF3DD|Nodo de medición|
+  :Abre la electroválvula y confirma
+  con el estado de la válvula;
+else (no, plan Básico)
+  |Administrador|
+  :Recibe el aviso y restablece
+  el servicio en terreno;
+endif
+|#DCE9F7|Sistema|
+:Registra la reactivación "Ejecutada"
+(medio AUTOMATICO o MANUAL);
+:Conexión "Activo";
+:Notifica la reactivación por
+correo y WhatsApp;
+stop
+@enduml

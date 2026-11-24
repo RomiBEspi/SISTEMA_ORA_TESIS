@@ -13,10 +13,6 @@ skinparam DatabaseBorderColor #333333
 skinparam NoteBackgroundColor #FFF3B0
 skinparam NoteBorderColor #999999
 autonumber
-legend bottom
-  <back:#DCE9F7>      </back> Sistema     <back:#DDF3DD>      </back> Nodo     <back:#FCE8D5>      </back> Externo
-endlegend
-title SEC-01 Registro y aprobación de usuario (CU-001, CU-002, CU-027)
 
 actor "Usuario final" as USR
 actor "Administrador" as ADM
@@ -47,6 +43,6 @@ else falta un documento obligatorio o fue rechazado
   BD -> NOT : Notificación CUENTA_RECHAZADA
   note right of BD : El usuario sigue "Pendiente" hasta\ncorregir y volver a presentar\nlos documentos.
 end
-NOT --> USR : Avisa la decisión por correo, SMS y WhatsApp a la vez (CU-027)
+NOT --> USR : Avisa la decisión por correo y WhatsApp a la vez (CU-027)
 note over BD : La auditoría de cada cambio se registra\nautomáticamente en la base de datos.
 @enduml

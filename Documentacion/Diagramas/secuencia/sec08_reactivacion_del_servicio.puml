@@ -14,9 +14,8 @@ skinparam NoteBackgroundColor #FFF3B0
 skinparam NoteBorderColor #999999
 autonumber
 legend bottom
-  <back:#DCE9F7>      </back> Sistema     <back:#DDF3DD>      </back> Nodo     <back:#FCE8D5>      </back> Externo
+  |<#DCE9F7> Sistema |<#DDF3DD> Nodo de medición |
 endlegend
-title SEC-08 Reactivación del servicio tras el pago (CU-025, CU-026, CU-027)
 
 database "Base de datos\nOracle" as BD #DCE9F7
 participant "API REST\n(ORDS)" as API #DCE9F7
@@ -25,27 +24,30 @@ participant "Nodo de medición\n(LoRa32 + caudalímetro\n+ electroválvula)" as 
 actor "Administrador" as ADM
 participant "Aplicación\nOracle APEX" as APX #DCE9F7
 
-note over BD : Se inicia al confirmarse un pago (SEC-05) o al quedar vigente\nun plan de pago (SEC-09) de una conexión "Cortada".
+note over BD : Se inicia al confirmarse un pago (SEC-05) o al quedar vigente\nun plan de pago (SEC-09) de una conexión con servicio "Cortado".
 BD -> BD : Verificar que no queden comprobantes con saldo\no que el plan de pago vigente cubra la deuda
 alt aún hay saldo sin cubrir
-  note over BD : La conexión sigue "Cortada"\ny no se registra la reactivación.
+  note over BD : La conexión sigue "Cortado"\ny no se registra la reactivación.
 else deuda cubierta
   BD -> BD : Registrar el evento REACTIVACION
   alt plan Estándar (con nodo)
-    BD -> API : Orden de apertura para el nodo
-    API -> GW : Orden de apertura
+    BD -> BD : Generar la orden ABRIR "Pendiente" para el nodo\n(con su contador de orden)
+    GW -> API : Consulta periódica de órdenes pendientes\n(HTTPS, OAuth2)
+    API -> BD : Obtener las órdenes pendientes del nodo
+    BD --> API : Orden de apertura
+    API --> GW : Orden de apertura (queda "Enviada")
     GW -> NOD : Orden por LoRa (CU-026)
     NOD -> NOD : Abre la electroválvula
-    NOD --> GW : Confirmación con el estado de la válvula
-    GW --> API : Confirmación
-    API -> BD : Orden "Confirmada"; reactivación "Ejecutada"\n(medio AUTOMATICO, con el nodo)
-    note over NOD, BD : Sin confirmación el sistema reintenta\ny abre una alerta.
+    NOD --> GW : Confirma con el estado de la válvula
+    GW -> API : Envía el estado de la válvula (HTTPS)
+    API -> BD : Registrar el estado: orden "Confirmada";\nreactivación "Ejecutada" (medio AUTOMATICO, con el nodo)
+    note over NOD, BD : Sin confirmación a tiempo la orden se reintenta y, vencido su tiempo,\nqueda "Expirada" ("Fallida" si falla el actuador) y se abre una alerta.
   else plan Básico (sin nodo)
     APX -> ADM : Avisa que la conexión pagó su deuda
     ADM -> APX : Restablece el servicio en terreno y lo registra
     APX -> BD : Reactivación "Ejecutada" (medio MANUAL, sin nodo)
   end
   BD -> BD : Conexión "Activo"
-  note over BD : Se notifica la reactivación al usuario por correo,\nSMS y WhatsApp (CU-027).
+  note over BD : Se notifica la reactivación al usuario por correo\ny WhatsApp (CU-027).
 end
 @enduml

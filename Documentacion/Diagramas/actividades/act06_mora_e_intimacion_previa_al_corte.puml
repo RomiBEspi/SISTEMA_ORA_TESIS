@@ -1,0 +1,48 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 11
+skinparam ArrowColor #333333
+skinparam ActivityBorderColor #333333
+skinparam ActivityBackgroundColor #FFFFFF
+skinparam ActivityDiamondBackgroundColor #FFFFFF
+skinparam ActivityDiamondBorderColor #333333
+skinparam SwimlaneBorderColor #666666
+skinparam SwimlaneTitleFontStyle bold
+skinparam wrapWidth 330
+skinparam ActivityBackgroundColor<<ref>> #FFF3B0
+|#DCE9F7|Sistema|
+|Administrador|
+|#DCE9F7|Sistema|
+start
+:Viene de ACT-05: comprobante
+sin pago al vencimiento;<<ref>>
+:Proceso diario: marca "Vencido" el comprobante
+con saldo, calcula los días de mora
+y marca la conexión "En mora";
+:Calcula interés y gastos solo si la
+prestadora los cobra (por defecto, no)
+y notifica la deuda acumulada;
+while (¿Plan al día o mora menor\nque el límite (92 días)?) is (sí)
+  :Espera al día siguiente y
+  repite el cálculo de la mora;
+endwhile (no)
+:Registra y notifica el
+aviso previo de corte;
+|Administrador|
+:Emite la intimación (telegrama colacionado
+o nota) con la deuda, los recargos y los costos;
+:Registra la constancia y la
+fecha de notificación;
+|#DCE9F7|Sistema|
+:Calcula la fecha límite: 15 días hábiles
+(sin sábados, domingos ni feriados);
+if (¿Pagó o acordó un plan\nde pago dentro del plazo?) then (sí)
+  :Intimación "Regularizada";
+else (no)
+  :Programa el corte;
+  :Continúa en ACT-07
+  (ejecución del corte);<<ref>>
+endif
+stop
+@enduml

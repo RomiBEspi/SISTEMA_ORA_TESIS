@@ -70,7 +70,7 @@ El primer representante administrativo es el Abg. Juan Leiva Bozzo, Director de 
 \end{table}
 
 	\subsection{Muestra B2B}
-	Se toma como principal muestra a la comisión vecinal Pytyvora, la cual cuanta con más de diez años de gestión tradicional, ubicada en el barrio Kurusu Ñuatí, cuarta compañía San Rafael de la ciudad de Luque. La misma cuenta con 100 usuarios activos a septiembre del año 2026 y su gestión se centra en el registro de ingresos y egresos a mano alzada por parte de la tesorera de la comisión. 
+	Se toma como principal muestra a la comisión vecinal Pytyvora, la cual cuanta con más de diez años de gestión tradicional, ubicada en el barrio San Cayetano, cuarta compañía San Rafael de la ciudad de Luque. La misma cuenta con 100 usuarios activos a septiembre del año 2026 y su gestión se centra en el registro de ingresos y egresos a mano alzada por parte de la tesorera de la comisión. 
 	
 	\subsection{Muestra B2C}
 	El estudio metodológico toma como muestra a los 100 usuarios activos a septiembre del corriente año de la comisión vecinal Pytyvora para la obtención de datos respaldatorios para la presente investigación.
@@ -451,7 +451,7 @@ Para abordar la investigación es necesario utilizar técnicas de procesamiento 
 		
 		\subsubsection{Notificaciones}
 		\begin{itemize}
-			\item RF-24: El sistema debe notificar a los usuarios, por correo, SMS y WhatsApp, los pagos hechos, las deudas acumuladas, el aviso previo y el corte del servicio, su reactivación tras el pago y la decisión sobre su solicitud de cuenta.
+			\item RF-24: El sistema debe notificar a los usuarios, por correo y WhatsApp, los pagos hechos, las deudas acumuladas, el aviso previo y el corte del servicio, su reactivación tras el pago y la decisión sobre su solicitud de cuenta.
 		\end{itemize}
 		
 		\subsubsection{Gestión de empresas}
@@ -525,7 +525,7 @@ El proyecto estará dividido en fases de desarrollo, buscando una meta determina
 cada uno de ellos:
 
 	\subsection{Fase 1: Prototipo local}
-	Meta: Poder convertir la lectura de la electroválvula en litros reales, medibles
+	Meta: Poder convertir la lectura del caudalímetro en litros reales, medibles
 	almacenados en la base de datos.
 	Involucra:
 	\begin{itemize}
@@ -614,27 +614,832 @@ En la figura \ref{fig:cronograma03} se puede observar una línea vertical roja q
 
 \section{Presupuesto}
 % [Presupuesto detallado de Hardware, Software (costo de horas de desarrollo / investigación), Gastos Administrativos, Recursos Humanos, etc.]
+\label{sec:presupuesto}
 
-Una vez abordados los puntos referentes al problema, los antecedentes y planteamientos que definen al presente proyecto, a continuación se estipulan las bases presupuestarias que justifican el prototipo del mismo y permiten estipular la viabilidad del proyecto con miras a futuras inversiones. 
-
-	\subsubsection{Gastos administrativos}
+	Una vez abordados los puntos referentes al problema, los antecedentes y planteamientos que definen al presente proyecto, a continuación se estipulan las bases presupuestarias que justifican el prototipo y permiten estimar la viabilidad económica de su despliegue.
 	
+	El presupuesto se elaboró sobre la plantilla facilitada por la universidad y corresponde exclusivamente al \textbf{prototipo}: una pasarela local (Raspberry Pi 5) y un nodo de medición. La comunicación usa dos módulos LoRa, que vinieron en un mismo kit: un emisor, en el nodo, y un receptor, conectado por USB a la Raspberry Pi, que recibe las lecturas y calcula los datos. Los montos se expresan en guaraníes (Gs.) para el periodo del año 2026 (12 meses). Cuando un precio de referencia está en dólares estadounidenses, se convierte al tipo de cambio de referencia del Banco Central del Paraguay (BCP) al 31 de agosto de 2026, de 5.903,31 Gs. por dólar. El costo de equipar a las conexiones de la prestadora no forma parte de este presupuesto: se proyecta en la sección de análisis de viabilidad (Sección~\ref{sec:viabilidad}).
+	
+	\subsubsection{Gastos administrativos}
+	Comprenden los gastos recurrentes necesarios para sostener el desarrollo y las pruebas de campo durante el periodo.
+	
+	{\footnotesize
+		\begin{longtable}{
+				@{}
+				>{\RaggedRight\arraybackslash}p{\dimexpr 0.467\textwidth-2\tabcolsep\relax}
+				>{\RaggedRight\arraybackslash}p{\dimexpr 0.390\textwidth-2\tabcolsep\relax}
+				>{\raggedleft\arraybackslash}p{\dimexpr 0.170\textwidth-2\tabcolsep\relax}
+				@{}
+			}
+			\caption{Gastos administrativos del prototipo (periodo 2026)}
+			\label{tab:presupuesto_gastos} \\
+			\hline
+			\textbf{Rubro} & \textbf{Base de cálculo (unidades $\times$ periodos $\times$ precio)} & \textbf{Total (Gs.)} \\
+			\hline
+			\endfirsthead
+			\multicolumn{3}{c}{\tablename\ \thetable\ (continuación)} \\[0.3em]
+			\hline
+			\textbf{Rubro} & \textbf{Base de cálculo (unidades $\times$ periodos $\times$ precio)} & \textbf{Total (Gs.)} \\
+			\hline
+			\endhead
+			\hline
+			\multicolumn{3}{r}{Continúa en la siguiente página}
+			\endfoot
+			\hline
+			\endlastfoot
+			Servicio de internet (plan de 200 Mbps) & 1 $\times$ 12 $\times$ 150.000 Gs. & 1.800.000 \\ \hline
+			Electricidad (equipos del prototipo y laptop) & 30 $\times$ 12 $\times$ 402 Gs. & 144.720 \\ \hline
+			Telefonía móvil (coordinación y pruebas de campo) & 1 $\times$ 12 $\times$ 55.000 Gs. & 660.000 \\ \hline
+			Hosting y dominio (.py) & 1 $\times$ 1 $\times$ 160.000 Gs. & 160.000 \\ \hline
+			Mantenimiento preventivo de equipos (insumos) & 1 $\times$ 2 $\times$ 80.000 Gs. & 160.000 \\ \hline
+			Papelería, impresiones y encuadernación de la tesis & 1 $\times$ 12 $\times$ 35.000 Gs. & 420.000 \\ \hline
+			Movilidad a la comunidad (combustible) & 2 $\times$ 12 $\times$ 31.640 Gs. & 759.360 \\ \hline
+			Materiales y refrigerio de talleres & 4 $\times$ 1 $\times$ 100.000 Gs. & 400.000 \\ \hline
+			\textbf{Total gastos administrativos} &  & \textbf{4.504.080} \\ \hline
+		\end{longtable}
+		\begin{flushleft}
+			\textit{Nota.} El consumo eléctrico se estimó a partir de la potencia de los equipos; el costo unitario incluye el IVA del 10\,\%. El combustible supone dos viajes de ida y vuelta por mes de 40 km a 10 km/L.
+			\textit{Fuente.} Elaboración propia.
+		\end{flushleft}
+	}
 	
 	\subsubsection{Recursos Humanos}
+	Se valoriza el trabajo profesional que demanda el proyecto, incluido el de la autora. Siguiendo la indicación de la tutora de tesis, el presupuesto se plantea como si el proyecto fuera ejecutado por un equipo completo. Los montos son costos imputados, no desembolsos.
 	
-	 
+	{\footnotesize
+		\begin{longtable}{
+				@{}
+				>{\RaggedRight\arraybackslash}p{\dimexpr 0.287\textwidth-2\tabcolsep\relax}
+				>{\RaggedRight\arraybackslash}p{\dimexpr 0.287\textwidth-2\tabcolsep\relax}
+				>{\raggedleft\arraybackslash}p{\dimexpr 0.160\textwidth-2\tabcolsep\relax}
+				>{\raggedleft\arraybackslash}p{\dimexpr 0.160\textwidth-2\tabcolsep\relax}
+				>{\raggedleft\arraybackslash}p{\dimexpr 0.106\textwidth-2\tabcolsep\relax}
+				@{}
+			}
+			\caption{Recursos humanos del proyecto}
+			\label{tab:presupuesto_rrhh} \\
+			\hline
+			\textbf{Rol} & \textbf{Dedicación} & \textbf{Costo unitario (Gs.)} & \textbf{Total (Gs.)} & \textbf{\%} \\
+			\hline
+			\endfirsthead
+			\multicolumn{5}{c}{\tablename\ \thetable\ (continuación)} \\[0.3em]
+			\hline
+			\textbf{Rol} & \textbf{Dedicación} & \textbf{Costo unitario (Gs.)} & \textbf{Total (Gs.)} & \textbf{\%} \\
+			\hline
+			\endhead
+			\hline
+			\multicolumn{5}{r}{Continúa en la siguiente página}
+			\endfoot
+			\hline
+			\endlastfoot
+			Coordinador/a del proyecto & 1 persona(s) $\times$ 12 mes(s) & 100.000 & 1.200.000 & 12,2\,\% \\ \hline
+			Analista de sistemas & 1 persona(s) $\times$ 12 mes(s) & 90.000 & 1.080.000 & 11,0\,\% \\ \hline
+			Desarrollador/a & 3 persona(s) $\times$ 4 mes(s) & 31.000 & 372.000 & 3,8\,\% \\ \hline
+			Diseñador/a UX/UI & 3 persona(s) $\times$ 40 hora(s) & 14.614 & 1.753.680 & 17,9\,\% \\ \hline
+			Técnico/a informático/a & 1 persona(s) $\times$ 30 hora(s) & 80.000 & 2.400.000 & 24,5\,\% \\ \hline
+			Capacitador/a & 3 persona(s) $\times$ 4 jornada(s) & 100.000 & 1.200.000 & 12,2\,\% \\ \hline
+			Personal administrativo & 1 persona(s) $\times$ 12 mes(s) & 100.000 & 1.200.000 & 12,2\,\% \\ \hline
+			Soporte y mantenimiento & 1 persona(s) $\times$ 12 mes(s) & 50.000 & 600.000 & 6,1\,\% \\ \hline
+			\textbf{Total recursos humanos} &  &  & \textbf{9.805.680} & 100,0\,\% \\ \hline
+		\end{longtable}
+		\begin{flushleft}
+			\textit{Nota.} El costo unitario se expresa por mes, hora o jornada según el rol.
+			\textit{Fuente.} Elaboración propia.
+		\end{flushleft}
+	}
+	
 	\subsubsection{Hardware}
+	El hardware del prototipo se compone de la pasarela local con su módulo LoRa receptor, el nodo de medición con su módulo LoRa emisor, su sensor y su actuador, la alimentación y protección eléctrica, y el equipo de desarrollo.
 	
-
-El proyecto se planteó en dos casos particulares en los que se plantea el uso del set de Oracle Databases en sus versiones Free y Pago	
+	{\footnotesize
+		\begin{longtable}{
+				@{}
+				>{\RaggedRight\arraybackslash}p{\dimexpr 0.404\textwidth-2\tabcolsep\relax}
+				>{\raggedleft\arraybackslash}p{\dimexpr 0.074\textwidth-2\tabcolsep\relax}
+				>{\raggedleft\arraybackslash}p{\dimexpr 0.170\textwidth-2\tabcolsep\relax}
+				>{\raggedleft\arraybackslash}p{\dimexpr 0.170\textwidth-2\tabcolsep\relax}
+				>{\RaggedRight\arraybackslash}p{\dimexpr 0.181\textwidth-2\tabcolsep\relax}
+				@{}
+			}
+			\caption{Hardware del prototipo}
+			\label{tab:presupuesto_hardware} \\
+			\hline
+			\textbf{Ítem} & \textbf{Cant.} & \textbf{Costo unitario (Gs.)} & \textbf{Total (Gs.)} & \textbf{Estado del precio} \\
+			\hline
+			\endfirsthead
+			\multicolumn{5}{c}{\tablename\ \thetable\ (continuación)} \\[0.3em]
+			\hline
+			\textbf{Ítem} & \textbf{Cant.} & \textbf{Costo unitario (Gs.)} & \textbf{Total (Gs.)} & \textbf{Estado del precio} \\
+			\hline
+			\endhead
+			\hline
+			\multicolumn{5}{r}{Continúa en la siguiente página}
+			\endfoot
+			\hline
+			\endlastfoot
+			Computadora portátil (desarrollo) & 1 & 2.500.000 & 2.500.000 & Valor declarado \\ \hline
+			Raspberry Pi 5 (pasarela local) & 1 & 1.848.240 & 1.848.240 & Cotizado \\ \hline
+			Kit de 2 módulos Heltec WiFi LoRa 32 V3 & 1 & 320.000 & 320.000 & Cotizado \\ \hline
+			Caudalímetro de efecto Hall & 1 & 45.000 & 45.000 & Estimado \\ \hline
+			Electroválvula solenoide & 1 & 70.000 & 70.000 & Estimado \\ \hline
+			Módulo relé & 1 & 15.000 & 15.000 & Estimado \\ \hline
+			Fuente 12 V para nodo & 1 & 45.000 & 45.000 & Estimado \\ \hline
+			Gabinete estanco IP65 & 1 & 60.000 & 60.000 & Estimado \\ \hline
+			Kit de cableado y electrónica auxiliar & 1 & 100.000 & 100.000 & Estimado \\ \hline
+			UPS pequeña para la Raspberry Pi & 1 & 250.000 & 250.000 & Estimado \\ \hline
+			Adaptadores y accesorios de cañería & 1 & 60.000 & 60.000 & Cotizado \\ \hline
+			\textbf{Total hardware} &  &  & \textbf{5.313.240} &  \\ \hline
+		\end{longtable}
+		\begin{flushleft}
+			\textit{Nota.} El caudalímetro de efecto Hall no es un medidor homologado; su uso se limita al prototipo.
+			\textit{Fuente.} Elaboración propia.
+		\end{flushleft}
+	}
 	
 	\subsubsection{Software}
-
+	Todo el software del prototipo es de código abierto o corre en el nivel gratuito de Oracle Cloud (Always Free), por lo que su costo en el periodo es de 0 Gs. Para operar con datos reales de cobranza se requiere la base de datos de pago, cuyo costo se analiza en la Sección~\ref{sec:viabilidad}.
 	
+	\subsubsection{Resumen del presupuesto}
+	
+	{\footnotesize
+		\begin{longtable}{
+				@{}
+				>{\RaggedRight\arraybackslash}p{\dimexpr 0.543\textwidth-2\tabcolsep\relax}
+				>{\raggedleft\arraybackslash}p{\dimexpr 0.283\textwidth-2\tabcolsep\relax}
+				>{\raggedleft\arraybackslash}p{\dimexpr 0.174\textwidth-2\tabcolsep\relax}
+				@{}
+			}
+			\caption{Resumen del presupuesto del prototipo}
+			\label{tab:presupuesto_resumen} \\
+			\hline
+			\textbf{Componente} & \textbf{Monto (Gs.)} & \textbf{Participación} \\
+			\hline
+			\endfirsthead
+			\multicolumn{3}{c}{\tablename\ \thetable\ (continuación)} \\[0.3em]
+			\hline
+			\textbf{Componente} & \textbf{Monto (Gs.)} & \textbf{Participación} \\
+			\hline
+			\endhead
+			\hline
+			\multicolumn{3}{r}{Continúa en la siguiente página}
+			\endfoot
+			\hline
+			\endlastfoot
+			Hardware & 5.313.240 & 25,8\,\% \\ \hline
+			Software & 0 & 0,0\,\% \\ \hline
+			Recursos humanos & 9.805.680 & 47,6\,\% \\ \hline
+			Gastos administrativos & 4.504.080 & 21,9\,\% \\ \hline
+			Subtotal & 19.623.000 &  \\ \hline
+			Contingencia (5\,\%) & 981.150 &  \\ \hline
+			\textbf{Presupuesto Total} & \textbf{20.604.150} &  \\ \hline
+		\end{longtable}
+		\begin{flushleft}
+			\textit{Nota.} La participación se calcula sobre el presupuesto total.
+			\textit{Fuente.} Elaboración propia.
+		\end{flushleft}
+	}
+	
+	\section{Análisis de viabilidad económica}
+	\label{sec:viabilidad}
+	Este apartado estima si el despliegue del sistema en la prestadora del caso de estudio recupera su costo en un horizonte de 10 años, que es el horizonte de evaluación y de proyección de demanda que fija el régimen tarifario para los permisionarios (Sección~\ref{sec:factibilidad_financiera}). Es un análisis inicial desde la perspectiva de la prestadora, la perspectiva de la administradora de prestadoras, que presta el servicio a varias prestadoras, se desarrolla en \ref{sec:administradora}.
+	
+	\subsection{Situación actual de la prestadora}
+	La muestra es la comisión vecinal de Pytyvora (Luque), una prestadora \textbf{permisionaria}, con 100 usuarios que representan la totalidad del caso. De ellos, 35 están al día (35\,\%) y 65 registran mora (65\,\%). Para 2026 se aplicó el criterio de que hasta dos meses de deuda cuentan como al día. La cobranza de enero a octubre de 2026 fue de 46,4\,\% de los meses facturados, y la deuda acumulada, valorizada a la cuota actual de 20.000 Gs. por mes, asciende a 19.780.000 Gs. Hay 56 usuarios con más de tres meses de mora (candidatos a corte), 34 con más de doce meses y 44 que no pagaron ningún mes de 2026. La Tabla~\ref{tab:ref} representa la situación por zona de conexión.
+	
+	{\footnotesize
+		\begin{longtable}{
+				@{}
+				>{\RaggedRight\arraybackslash}p{\dimexpr 0.190\textwidth-2\tabcolsep\relax}
+				>{\raggedleft\arraybackslash}p{\dimexpr 0.092\textwidth-2\tabcolsep\relax}
+				>{\raggedleft\arraybackslash}p{\dimexpr 0.082\textwidth-2\tabcolsep\relax}
+				>{\raggedleft\arraybackslash}p{\dimexpr 0.102\textwidth-2\tabcolsep\relax}
+				>{\raggedleft\arraybackslash}p{\dimexpr 0.097\textwidth-2\tabcolsep\relax}
+				>{\raggedleft\arraybackslash}p{\dimexpr 0.102\textwidth-2\tabcolsep\relax}
+				>{\raggedleft\arraybackslash}p{\dimexpr 0.092\textwidth-2\tabcolsep\relax}
+				>{\raggedleft\arraybackslash}p{\dimexpr 0.122\textwidth-2\tabcolsep\relax}
+				>{\raggedleft\arraybackslash}p{\dimexpr 0.127\textwidth-2\tabcolsep\relax}
+				@{}
+			}
+			\caption{Mora y cobranza de Pytyvora por zona de conexión}
+			\label{tab:ref} \\
+			\hline
+			\textbf{Zona Conexión} & \textbf{Usuarios} & \textbf{Al día} & \textbf{Mora 1-3 m} & \textbf{Mora 4-12 m} & \textbf{Mora $>$12 m} & \textbf{\% en mora} & \textbf{Cobranza 2026} & \textbf{\% de los deudores} \\
+			\hline
+			\endfirsthead
+			\multicolumn{9}{c}{\tablename\ \thetable\ (continuación)} \\[0.3em]
+			\hline
+			\textbf{Zona Conexión} & \textbf{Usuarios} & \textbf{Al día} & \textbf{Mora 1-3 m} & \textbf{Mora 4-12 m} & \textbf{Mora >12 m} & \textbf{\% en mora} & \textbf{Cobranza 2026} & \textbf{\% de los deudores} \\
+			\hline
+			\endhead
+			\hline
+			\multicolumn{9}{r}{Continúa en la siguiente página}
+			\endfoot
+			\hline
+			\endlastfoot
+			Calle Principal & 61 & 27 & 5 & 13 & 16 & 55,7\,\% & 53,8\,\% & 52,3\,\% \\ \hline
+			Martillo & 19 & 4 & 3 & 6 & 6 & 78,9\,\% & 39,5\,\% & 23,1\,\% \\ \hline
+			Yvyraty & 20 & 4 & 1 & 3 & 12 & 80,0\,\% & 30,5\,\% & 24,6\,\% \\ \hline
+			\textbf{Total} & 100 & 35 & 9 & 22 & 34 & 65,0\,\% & 46,4\,\% & 100,0\,\% \\ \hline
+		\end{longtable}
+		\begin{flushleft}
+			\textit{Nota.} Mora medida en meses de deuda, con la regla de 2026 descrita en el texto. La última columna indica qué parte de los usuarios en mora pertenece a cada zona.
+			\textit{Fuente.} Elaboración propia, con base en la planilla de deudores de la comisión vecinal de Pytyvora.
+		\end{flushleft}
+	}
+	
+	La zona Calle Principal concentra 52\,\% de los deudores porque es la más numerosa (61 usuarios), pero su mora relativa es la menor (56\,\%). Yvyraty (80\,\% en mora, cobranza de 30\,\%) y Martillo (79\,\% en mora, cobranza de 39\,\%) son las zonas más críticas en proporción. Esta distribución permite ordenar la migración por prioridad: las zonas con mayor mora son las que más pueden mejorar su cobranza con el sistema.
+	
+	\subsection{Metodología y supuestos}
+	El análisis compara costos y beneficios en guaraníes constantes, sin descuento y sin actualización de la cuota, en un horizonte de 10 años. Se define el retorno sobre la inversión como
+	\[
+	\mathrm{ROI}=\frac {\text{beneficio total}-\text{costo total}} {\text{costo total}} 
+	\]
+	El año 0 corresponde al prototipo (20.604.150 Gs.) y los años 1 a 10 a la operación. Se evalúan dos planes. El plan \textbf{Básico} informatiza usuarios, conexiones, comprobantes, pagos, mora y notificaciones, y el corte es manual con plomeros disponibles: no requiere nodos ni genera ahorro de plomero. El plan \textbf{Estándar} agrega nodos de medición, lecturas, alertas y corte y reconexión automáticos, con instalación de los nodos por expertos. Cada usuario paga su nodo (395.000 Gs.) y la prestadora lo cobra, por lo que el nodo no es un costo del proyecto; el fundamento de ese esquema se expone en la Sección~\ref{sec:factibilidad_financiera}. Los costos de ambos planes incluyen los costos recurrentes del sitio (2.924.720 Gs. por año: internet, energía, telefonía, dominio y mantenimiento) y las notificaciones (202 Gs. por conexión al mes, con dos notificaciones por los canales WhatsApp y correo); el Estándar suma además una alerta mensual (67 Gs. por conexión al mes) y la instalación de cada nodo, estimada en 2 horas de técnico a la tarifa de 80.000 Gs. por hora (160.000 Gs. por nodo). A esto se agrega la base de datos de Oracle: gratuita (Always Free) o de pago (US\$ 123,37 por mes, equivalentes a 728.289 Gs., con 2 ECPU, 20 GB y respaldos). En este análisis inicial la prestadora paga sola todo Oracle de pago. Del cruce de dos opciones de base de datos y dos planes resultan cuatro escenarios. No se incluyen repuestos ni reposición de nodos.
+	
+	El mayor recaudo se calcula como el aumento de la cobranza multiplicado por la facturación anual del usuario conectado (240.000 Gs.). Se adopta como objetivo una cobranza de 73\,\% para ambos planes, que equivale a ganar 26,6 puntos sobre la cobranza actual (46,4\,\%); para el plan Básico es un supuesto optimista, porque no cuenta con corte automático. La sensibilidad a ese valor se presenta más adelante. El plomero evitado, que solo corresponde al plan Estándar, se calcula con 11,4 cortes y 5,7 reconexiones por año para los 100 usuarios, a 250.000 Gs. cada evento: se supone que se ejecuta una fracción de 20,3\,\% de los candidatos a corte cada año, por los plazos del procedimiento legal (tres facturas impagas y preaviso de 15 días), y que se reconecta la mitad de los usuarios cortados.
+	
+	\subsection{Plan de implementación por fases}
+	Se plantea una implementación por fases: los usuarios nuevos ingresan directamente al sistema (se suponen 10 por año) y los existentes se migran gradualmente (25 por año, lo que completa los 100 en cuatro años). Como cada usuario paga su nodo, la gradualidad no responde a la necesidad de financiar equipos con fondos de la prestadora, sino a la capacidad de instalación y a la capacidad de pago de los usuarios, a quienes se les pide 395.000 Gs. por el nodo, cerca de 20 cuotas mensuales actuales. El plan Básico sigue el mismo ritmo para comparar ambos planes con el mismo perfil de usuarios, aunque al no requerir hardware podría implementarse de una vez. El sistema pasa de 35 usuarios activos en el primer año a 200 en el décimo.
+	
+	\subsection{Resultados: ROI de los cuatro escenarios}
+	La Tabla~\ref{tab:roi_fases} presenta los resultados de la implementación por fases y la Tabla~\ref{tab:matriz} resume la matriz de ROI.
+	
+	{\footnotesize
+		\begin{longtable}{
+				@{}
+				>{\RaggedRight\arraybackslash}p{\dimexpr 0.261\textwidth-2\tabcolsep\relax}
+				>{\raggedleft\arraybackslash}p{\dimexpr 0.141\textwidth-2\tabcolsep\relax}
+				>{\raggedleft\arraybackslash}p{\dimexpr 0.141\textwidth-2\tabcolsep\relax}
+				>{\raggedleft\arraybackslash}p{\dimexpr 0.098\textwidth-2\tabcolsep\relax}
+				>{\raggedleft\arraybackslash}p{\dimexpr 0.076\textwidth-2\tabcolsep\relax}
+				>{\RaggedRight\arraybackslash}p{\dimexpr 0.163\textwidth-2\tabcolsep\relax}
+				>{\raggedleft\arraybackslash}p{\dimexpr 0.150\textwidth-2\tabcolsep\relax}
+				@{}
+			}
+			\caption{Resultados a 10 años con implementación por fases}
+			\label{tab:roi_fases} \\
+			\hline
+			\textbf{Escenario} & \textbf{Costo total (Gs.)} & \textbf{Beneficio total (Gs.)} & \textbf{ROI} & \textbf{B/C} & \textbf{Recuperación} & \textbf{Cobranza para ROI = 0} \\
+			\hline
+			\endfirsthead
+			\multicolumn{7}{c}{\tablename\ \thetable\ (continuación)} \\[0.3em]
+			\hline
+			\textbf{Escenario} & \textbf{Costo total (Gs.)} & \textbf{Beneficio total (Gs.)} & \textbf{ROI} & \textbf{B/C} & \textbf{Recuperación} & \textbf{Cobranza para ROI = 0} \\
+			\hline
+			\endhead
+			\hline
+			\multicolumn{7}{r}{Continúa en la siguiente página}
+			\endfoot
+			\hline
+			\endlastfoot
+			A: Always Free + Básico & 53.238.693 & 89.376.000 & 67,9\,\% & 1,68 & año 6 & 62,2\,\% \\ \hline
+			B: Always Free + Estándar & 86.367.807 & 149.172.610 & 72,7\,\% & 1,73 & año 6 & 54,3\,\% \\ \hline
+			C: Oracle de pago + Básico & 140.633.372 & 89.376.000 & -36,4\,\% & 0,64 & no recupera & 88,3\,\% \\ \hline
+			D: Oracle de pago + Estándar & 173.762.486 & 149.172.610 & -14,2\,\% & 0,86 & no recupera & 80,3\,\% \\ \hline
+			E: Transición (Free y luego pago) + Básico & 123.154.436 & 89.376.000 & -27,4\,\% & 0,73 & no recupera & 83,1\,\% \\ \hline
+		\end{longtable}
+		\begin{flushleft}
+			\textit{Nota.} El escenario E supone Always Free hasta el año 2 y Oracle de pago desde el año 3. La recuperación indica el primer año en que el flujo acumulado es positivo.
+			\textit{Fuente.} Elaboración propia, hoja ROI 2x2 de la planilla de cálculo \parencite{presupuestoProyecto2026}.
+		\end{flushleft}
+	}
+	
+	{\footnotesize
+		\begin{longtable}{
+				@{}
+				>{\RaggedRight\arraybackslash}p{\dimexpr 0.300\textwidth-2\tabcolsep\relax}
+				>{\raggedleft\arraybackslash}p{\dimexpr 0.200\textwidth-2\tabcolsep\relax}
+				>{\raggedleft\arraybackslash}p{\dimexpr 0.200\textwidth-2\tabcolsep\relax}
+				@{}
+			}
+			\caption{Matriz de ROI a 10 años por fases}
+			\label{tab:matriz} \\
+			\hline
+			\textbf{} & \textbf{Plan Básico} & \textbf{Plan Estándar} \\
+			\hline
+			\endfirsthead
+			\multicolumn{3}{c}{\tablename\ \thetable\ (continuación)} \\[0.3em]
+			\hline
+			\textbf{} & \textbf{Plan Básico} & \textbf{Plan Estándar} \\
+			\hline
+			\endhead
+			\hline
+			\multicolumn{3}{r}{Continúa en la siguiente página}
+			\endfoot
+			\hline
+			\endlastfoot
+			Oracle Always Free & 67,9\,\% & 72,7\,\% \\ \hline
+			Oracle de pago & -36,4\,\% & -14,2\,\% \\ \hline
+		\end{longtable}
+		\begin{flushleft}
+			\textit{Nota.} Con una cobranza objetivo de 73\,\% y Oracle pagado por una sola prestadora.
+			\textit{Fuente.} Elaboración propia.
+		\end{flushleft}
+	}
+	
+	Con Always Free ambos planes tienen ROI positivo: 67,9\,\% en el Básico y 72,7\,\% en el Estándar, y requieren una cobranza de 62,2\,\% y 54,3\,\% para equilibrar. El Estándar rinde más porque evita pagos a plomeros y su costo adicional (alertas e instalación) es menor que ese ahorro. Con Oracle de pago a cargo de una sola prestadora el ROI es negativo: -36,4\,\% (Básico) y -14,2\,\% (Estándar). El costo fijo de Oracle (8.739.468 Gs. por año) es lo que más pesa: si la base se comparte entre varias prestadoras, el costo por prestadora baja y el ROI mejora, como muestra la Tabla~\ref{tab:oracle_compartido}.
+	
+	{\footnotesize
+		\begin{longtable}{
+				@{}
+				>{\centering\arraybackslash}p{\dimexpr 0.350\textwidth-2\tabcolsep\relax}
+				>{\raggedleft\arraybackslash}p{\dimexpr 0.200\textwidth-2\tabcolsep\relax}
+				>{\raggedleft\arraybackslash}p{\dimexpr 0.200\textwidth-2\tabcolsep\relax}
+				@{}
+			}
+			\caption{ROI de Oracle de pago según las prestadoras que comparten la base}
+			\label{tab:oracle_compartido} \\
+			\hline
+			\textbf{Prestadoras que comparten Oracle} & \textbf{C: Pago + Básico} & \textbf{D: Pago + Estándar} \\
+			\hline
+			\endfirsthead
+			\multicolumn{3}{c}{\tablename\ \thetable\ (continuación)} \\[0.3em]
+			\hline
+			\textbf{Prestadoras que comparten Oracle} & \textbf{C: Pago + Básico} & \textbf{D: Pago + Estándar} \\
+			\hline
+			\endhead
+			\hline
+			\multicolumn{3}{r}{Continúa en la siguiente página}
+			\endfoot
+			\hline
+			\endlastfoot
+			1 & -36,4\,\% & -14,2\,\% \\ \hline
+			3 & 8,5\,\% & 29,2\,\% \\ \hline
+			5 & 26,4\,\% & 43,6\,\% \\ \hline
+			10 & 44,2\,\% & 56,8\,\% \\ \hline
+		\end{longtable}
+		\begin{flushleft}
+			\textit{Nota.} Cada prestadora paga la parte proporcional del costo fijo de Oracle; el resto de los supuestos no cambia.
+			\textit{Fuente.} Elaboración propia.
+		\end{flushleft}
+	}
+	
+	Con Oracle de pago, ambos planes pasan a ROI positivo cuando la base se comparte entre 3 prestadoras o más: el Básico llega a 8,5\,\% con 3 y 44,2\,\% con 10, y el Estándar a 29,2\,\% con 3 y 56,8\,\% con 10. La Tabla~\ref{tab:sens} muestra que el resultado depende sobre todo de la cobranza objetivo.
+	
+	{\footnotesize
+		\begin{longtable}{
+				@{}
+				>{\raggedleft\arraybackslash}p{\dimexpr 0.174\textwidth-2\tabcolsep\relax}
+				>{\raggedleft\arraybackslash}p{\dimexpr 0.207\textwidth-2\tabcolsep\relax}
+				>{\raggedleft\arraybackslash}p{\dimexpr 0.207\textwidth-2\tabcolsep\relax}
+				>{\raggedleft\arraybackslash}p{\dimexpr 0.207\textwidth-2\tabcolsep\relax}
+				>{\raggedleft\arraybackslash}p{\dimexpr 0.207\textwidth-2\tabcolsep\relax}
+				@{}
+			}
+			\caption{Sensibilidad del ROI por fases a la cobranza objetivo}
+			\label{tab:sens} \\
+			\hline
+			\textbf{Cobranza objetivo} & \textbf{A: Free + Básico} & \textbf{B: Free + Estándar} & \textbf{C: Pago + Básico} & \textbf{D: Pago + Estándar} \\
+			\hline
+			\endfirsthead
+			\multicolumn{5}{c}{\tablename\ \thetable\ (continuación)} \\[0.3em]
+			\hline
+			\textbf{Cobranza objetivo} & \textbf{A: Free + Básico} & \textbf{B: Free + Estándar} & \textbf{C: Pago + Básico} & \textbf{D: Pago + Estándar} \\
+			\hline
+			\endhead
+			\hline
+			\multicolumn{5}{r}{Continúa en la siguiente página}
+			\endfoot
+			\hline
+			\endlastfoot
+			50\,\% & -77,3\,\% & -16,8\,\% & -91,4\,\% & -58,6\,\% \\ \hline
+			60\,\% & -14,2\,\% & 22,1\,\% & -67,5\,\% & -39,3\,\% \\ \hline
+			73\,\% & 67,9\,\% & 72,7\,\% & -36,4\,\% & -14,2\,\% \\ \hline
+			83\,\% & 131,0\,\% & 111,6\,\% & -12,6\,\% & 5,2\,\% \\ \hline
+			90\,\% & 175,2\,\% & 138,9\,\% & 4,2\,\% & 18,7\,\% \\ \hline
+		\end{longtable}
+		\begin{flushleft}
+			\textit{Nota.} A: Always Free; Pago: Oracle de pago; Básico y Estándar: planes de servicio.
+			\textit{Fuente.} Elaboración propia.
+		\end{flushleft}
+	}
+	
+	\subsection{Escenario más viable para iniciar}
+	Por ROI, el escenario más favorable es Always Free con plan Estándar (72,7\,\%, con recuperación en el año 6), por delante de Always Free con plan Básico (67,9\,\%, año 6). El Estándar también es menos sensible a la cobranza: con un objetivo de 60\,\% su ROI sería de 22,1\,\%, frente a -14,2\,\% del Básico, porque una parte de su beneficio (el plomero evitado) no depende de la cobranza.
+	
+	Aun así, el Básico es el punto de partida más prudente por razones que el ROI no captura. El Estándar exige que cada usuario pague 395.000 Gs. por su nodo en una prestadora con 65\,\% de usuarios en mora y 46,4\,\% de cobranza; esa capacidad de pago no está modelada y podría frenar la adopción. El Básico, en cambio, no pide ningún pago adicional a los usuarios y su inversión máxima acumulada (21,4 M Gs.) es menor que la del Estándar (26,8 M Gs.). Una ruta razonable es comenzar con el plan Básico en la zona con mayor mora y ofrecer el Estándar a los usuarios que puedan pagar el nodo. Además, Always Free no es una base definitiva: el escenario E, que pasa a Oracle de pago en el año 3, tiene un ROI de -27,4\,\%, por lo que continuar con Oracle de pago a cargo de una sola prestadora no se sostiene; la salida es repartir ese costo entre varias prestadoras, lo que se analiza desde la perspectiva de la administradora.
+	
+	\subsection{Implementación por fases frente a instalación simultánea}
+	La Tabla~\ref{tab:fases_vs} compara ambas formas de implementar con los mismos supuestos.
+	
+	{\footnotesize
+		\begin{longtable}{
+				@{}
+				>{\RaggedRight\arraybackslash}p{\dimexpr 0.300\textwidth-2\tabcolsep\relax}
+				>{\raggedleft\arraybackslash}p{\dimexpr 0.150\textwidth-2\tabcolsep\relax}
+				>{\raggedleft\arraybackslash}p{\dimexpr 0.150\textwidth-2\tabcolsep\relax}
+				>{\raggedleft\arraybackslash}p{\dimexpr 0.200\textwidth-2\tabcolsep\relax}
+				>{\raggedleft\arraybackslash}p{\dimexpr 0.200\textwidth-2\tabcolsep\relax}
+				@{}
+			}
+			\caption{Implementación por fases frente a instalación simultánea}
+			\label{tab:fases_vs} \\
+			\hline
+			\textbf{Escenario} & \textbf{ROI por fases} & \textbf{ROI simultánea} & \textbf{Inversión máxima por fases (Gs.)} & \textbf{Inversión máxima simultánea (Gs.)} \\
+			\hline
+			\endfirsthead
+			\multicolumn{5}{c}{\tablename\ \thetable\ (continuación)} \\[0.3em]
+			\hline
+			\textbf{Escenario} & \textbf{ROI por fases} & \textbf{ROI simultánea} & \textbf{Inversión máxima por fases (Gs.)} & \textbf{Inversión máxima simultánea (Gs.)} \\
+			\hline
+			\endhead
+			\hline
+			\multicolumn{5}{r}{Continúa en la siguiente página}
+			\endfoot
+			\hline
+			\endlastfoot
+			A: Always Free + Básico & 67,9\,\% & 84,6\,\% & 21.379.154 & 20.604.150 \\ \hline
+			B: Always Free + Estándar & 72,7\,\% & 90,2\,\% & 26.804.379 & 29.763.029 \\ \hline
+			C: Oracle de pago + Básico & -36,4\,\% & -29,8\,\% & 51.882.979 & 42.669.909 \\ \hline
+			D: Oracle de pago + Estándar & -14,2\,\% & -5,2\,\% & 53.496.863 & 39.367.586 \\ \hline
+		\end{longtable}
+		\begin{flushleft}
+			\textit{Nota.} La inversión máxima es el mayor déficit acumulado de caja a lo largo de los 10 años.
+			\textit{Fuente.} Elaboración propia.
+		\end{flushleft}
+	}
+	
+	La instalación simultánea tiene un ROI mayor (84,6\,\% y 90,2\,\% con Always Free en los planes Básico y Estándar), porque los beneficios comienzan antes, y la inversión máxima acumulada es similar en ambas formas. Como los nodos los pagan los usuarios, la implementación por fases ya no reduce de forma significativa la exposición financiera: su justificación es operativa, es decir, la capacidad de instalación, la posibilidad de validar la cobranza real antes de ampliar y la capacidad de pago de los usuarios.
+	
+	\subsection{Síntesis a 10 años}
+	La Tabla~\ref{tab:anual} detalla la evolución anual de los escenarios A y B, ambos con Always Free.
+	
+	{\footnotesize
+		\begin{longtable}{
+				@{}
+				>{\raggedleft\arraybackslash}p{\dimexpr 0.067\textwidth-2\tabcolsep\relax}
+				>{\raggedleft\arraybackslash}p{\dimexpr 0.109\textwidth-2\tabcolsep\relax}
+				>{\raggedleft\arraybackslash}p{\dimexpr 0.141\textwidth-2\tabcolsep\relax}
+				>{\raggedleft\arraybackslash}p{\dimexpr 0.130\textwidth-2\tabcolsep\relax}
+				>{\raggedleft\arraybackslash}p{\dimexpr 0.149\textwidth-2\tabcolsep\relax}
+				>{\raggedleft\arraybackslash}p{\dimexpr 0.141\textwidth-2\tabcolsep\relax}
+				>{\raggedleft\arraybackslash}p{\dimexpr 0.130\textwidth-2\tabcolsep\relax}
+				>{\raggedleft\arraybackslash}p{\dimexpr 0.149\textwidth-2\tabcolsep\relax}
+				@{}
+			}
+			\caption{Evolución anual por fases con Always Free (Gs.)}
+			\label{tab:anual} \\
+			\hline
+			\textbf{Año} & \textbf{Usuarios activos} & \textbf{Beneficio A (Básico)} & \textbf{Costo A} & \textbf{Acumulado A} & \textbf{Beneficio B (Estándar)} & \textbf{Costo B} & \textbf{Acumulado B} \\
+			\hline
+			\endfirsthead
+			\multicolumn{8}{c}{\tablename\ \thetable\ (continuación)} \\[0.3em]
+			\hline
+			\textbf{Año} & \textbf{Usuarios activos} & \textbf{Beneficio A (Básico)} & \textbf{Costo A} & \textbf{Acumulado A} & \textbf{Beneficio B (Estándar)} & \textbf{Costo B} & \textbf{Acumulado B} \\
+			\hline
+			\endhead
+			\hline
+			\multicolumn{8}{r}{Continúa en la siguiente página}
+			\endfoot
+			\hline
+			\endlastfoot
+			0 & 0 & 0 & 20.604.150 & -20.604.150 & 0 & 20.604.150 & -20.604.150 \\ \hline
+			1 & 35 & 2.234.400 & 3.009.404 & -21.379.154 & 3.729.315 & 8.637.631 & -25.512.466 \\ \hline
+			2 & 70 & 4.468.800 & 3.094.087 & -20.004.441 & 7.458.631 & 8.750.543 & -26.804.379 \\ \hline
+			3 & 105 & 6.703.200 & 3.178.771 & -16.480.011 & 11.187.946 & 8.863.454 & -24.479.887 \\ \hline
+			4 & 140 & 8.937.600 & 3.263.454 & -10.805.866 & 14.917.261 & 8.976.366 & -18.538.992 \\ \hline
+			5 & 150 & 9.576.000 & 3.287.650 & -4.517.515 & 15.982.780 & 5.008.626 & -7.564.838 \\ \hline
+			6 & 160 & 10.214.400 & 3.311.845 & 2.385.040 & 17.048.298 & 5.040.887 & 4.442.574 \\ \hline
+			7 & 170 & 10.852.800 & 3.336.040 & 9.901.800 & 18.113.817 & 5.073.147 & 17.483.244 \\ \hline
+			8 & 180 & 11.491.200 & 3.360.236 & 18.032.764 & 19.179.336 & 5.105.407 & 31.557.172 \\ \hline
+			9 & 190 & 12.129.600 & 3.384.431 & 26.777.933 & 20.244.854 & 5.137.668 & 46.664.358 \\ \hline
+			10 & 200 & 12.768.000 & 3.408.626 & 36.137.307 & 21.310.373 & 5.169.928 & 62.804.803 \\ \hline
+		\end{longtable}
+		\begin{flushleft}
+			\textit{Nota.} Año 0: prototipo. El acumulado suma los flujos netos desde el año 0.
+			\textit{Fuente.} Elaboración propia.
+		\end{flushleft}
+	}
+	
+	Con Always Free, los dos planes recuperan la inversión dentro del horizonte (el Estándar en el año 6 y el Básico en el año 6), siempre que la cobranza llegue a 73\,\%. Con Oracle de pago a cargo de una sola prestadora, ningún escenario la recupera: se requeriría una cobranza de 80\,\% o más en el Estándar. Los beneficios no monetarios (cumplimiento de los reportes al ERSSAN, reconexión en 24 horas, trazabilidad de la medición) no se valorizaron y no entran en el ROI.
+	
+	\subsection{Aplicación a prestadoras concesionarias}
+	El análisis se hizo con una prestadora permisionaria porque la muestra del estudio lo es. En el caso de los concesionarios, regidos por el Reglamento de Tarifas~\parencite{erssanReglamentoTarifarioConcesionarios} y el Reglamento de Calidad para Concesionarios~\parencite{erssanReglamentoCalidadConcesionarios}, no se calculó el ROI, pero la metodología es la misma y se aplica reemplazando los valores de la entidad: cantidad de conexiones, cuota o tarifa media, perfil de mora, cobranza actual y costo del plomero o de la cuadrilla de corte.
+	
+	El horizonte también cambia, porque para los concesionarios es igual al plazo del contrato de concesión (Sección~\ref{sec:factibilidad_financiera}).
+	
+	\subsection{Proyección según la cantidad de usuarios conectados}
+	\label{sec:escala}
+	Para estimar cómo cambia el resultado con la escala, se proyecta el ROI con 200, 400, 600 y 1.000 usuarios conectados, en un escenario ideal: del total de usuarios, solo el 8\,\% está en mora temprana (3 meses de deuda) y el 15\,\% en mora grave (hasta 12 meses de deuda). Con el criterio más conservador, en que los usuarios de mora grave no pagan nada en el año, la cobranza del perfil ideal es de 83\,\%. Se interpreta este perfil como el resultado que alcanza el sistema, partiendo de la cobranza actual de Pytyvora (46,4\,\%). Se supone una prestadora por cada 100 conexiones, con sus costos de sitio, una única plataforma de Oracle de pago (2 ECPU) y todos los usuarios conectados desde el año 1. En el plan Estándar cada prestadora adicional suma una pasarela, y los nodos los pagan los usuarios.
+	
+	{\footnotesize
+		\begin{longtable}{
+				@{}
+				>{\RaggedRight\arraybackslash}p{\dimexpr 0.400\textwidth-2\tabcolsep\relax}
+				>{\raggedleft\arraybackslash}p{\dimexpr 0.150\textwidth-2\tabcolsep\relax}
+				>{\raggedleft\arraybackslash}p{\dimexpr 0.150\textwidth-2\tabcolsep\relax}
+				>{\raggedleft\arraybackslash}p{\dimexpr 0.150\textwidth-2\tabcolsep\relax}
+				>{\raggedleft\arraybackslash}p{\dimexpr 0.150\textwidth-2\tabcolsep\relax}
+				@{}
+			}
+			\caption{ROI a 10 años según la cantidad de usuarios conectados (Oracle de pago)}
+			\label{tab:escala} \\
+			\hline
+			\textbf{Escenario} & \textbf{200} & \textbf{400} & \textbf{600} & \textbf{1.000} \\
+			\hline
+			\endfirsthead
+			\multicolumn{5}{c}{\tablename\ \thetable\ (continuación)} \\[0.3em]
+			\hline
+			\textbf{Escenario} & \textbf{200} & \textbf{400} & \textbf{600} & \textbf{1.000} \\
+			\hline
+			\endhead
+			\hline
+			\multicolumn{5}{r}{Continúa en la siguiente página}
+			\endfoot
+			\hline
+			\endlastfoot
+			Plan Básico & 2,5\,\% & 49,7\,\% & 76,9\,\% & 106,8\,\% \\ \hline
+			Plan Estándar (nodos pagados por los usuarios) & -4,2\,\% & 28,7\,\% & 45,2\,\% & 61,9\,\% \\ \hline
+			Plan Estándar, si el proyecto pagara todos los nodos & -30,6\,\% & -14,9\,\% & -7,9\,\% & -1,5\,\% \\ \hline
+		\end{longtable}
+		\begin{flushleft}
+			\textit{Nota.} Perfil ideal: 8\,\% de mora temprana y 15\,\% de mora grave.
+			\textit{Fuente.} Elaboración propia, hoja Escala de la planilla de cálculo.
+		\end{flushleft}
+	}
+	
+	El plan Básico pasa a tener ROI positivo desde 400 usuarios (49,7\,\%) y llega a 106,8\,\% con 1.000. El plan Estándar con nodos pagados por los usuarios lo logra desde 400 usuarios (28,7\,\%) y llega a 61,9\,\% con 1.000; si el proyecto tuviera que pagar los nodos, sería negativo en todas las escalas (-1,5\,\% con 1.000). Con 200 usuarios el Básico apenas equilibra (2,5\,\%) y el Estándar es negativo (-4,2\,\%), porque el costo fijo de Oracle se reparte entre pocas conexiones. Si el perfil ideal fuera el punto de partida de la prestadora, sin mejora de cobranza, el plan Básico no tendría beneficio cuantificado y el Estándar solo el plomero evitado (ROI cercano a -81\,\%): el sistema tiene sentido económico donde la mora es alta, no en prestadoras que ya cobran bien. La capacidad de una base de 2 ECPU para 1.000 usuarios no fue verificada.
+	
+	\subsection{Limitaciones}
+	Los resultados dependen de supuestos sin respaldo empírico: la cobranza objetivo de 73\,\%, la fracción de cortes ejecutables, las horas de instalación por nodo y la disposición de los usuarios a pagar 395.000 Gs. por su nodo. No se incluyeron intereses de mora ni gastos de cobro (que tienen tope legal), recupero judicial de la deuda acumulada (19.780.000 Gs.), ahorro administrativo ni el costo del telegrama colacionado, cuya tarifa no se encontró publicada. Tampoco se modelaron la inflación, el ajuste de la cuota ni el descuento de flujos.
+	% el ROI se presenta con el costo imputado de recursos humanos (hoy incluido en el prototipo: 9.805.680 Gs.).
 	
 \section{Modelo de negocios y lógica operativa}
 % [Describe el modelo de negocio (clientes/usuarios, procesos, reglas, flujo de valor) y cómo el sistema lo soporta] 
-
-Se expresa según Lean Canvas, la cual es una forma de presentar el modelo de negocios en una sola página y de forma práctica, rápida y fácil, permitiendo identificar rápidamente los problemas del proyecto, destacar la propuesta de valor y medir métricas clave para el mismo.
-
-
+	\label{sec:administradora}
+	
+	El análisis de la sección anterior adopta el punto de vista de una prestadora que opera sola el sistema. Esta sección adopta el de la \textbf{administradora}: la entidad propietaria de la plataforma, que presta el servicio a varias prestadoras. Cada prestadora le paga mes a mes un precio fijo por conexión, que cubre el servicio del sistema y el apoyo de expertos: la instalación de los nodos en el plan Estándar y la disponibilidad de plomeros para el corte en el plan Básico. La administradora asume la base de datos de Oracle, los costos administrativos y los recursos humanos de operación, de modo que el costo fijo de la plataforma se reparte entre las prestadoras que capta. Se calcula su retorno a 10 años con 1, 3, 5 y 10 prestadoras.
+	
+	\subsection{Modelo de cobro y marco normativo}
+	El precio de cada plan se plantea como un componente administrativo del cargo fijo de la prestadora, y no como un recargo libre en la factura. Por las condiciones del régimen tarifario (Sección~\ref{sec:factibilidad_financiera}), que exigen la aprobación previa del ERSSAN, el precio fijo que se propone aquí es el tope que se presentaría para aprobación, no un valor ya vigente.
+	
+	\subsection{Quién paga qué}
+	
+	{\footnotesize
+		\begin{longtable}{
+				@{}
+				>{\RaggedRight\arraybackslash}p{\dimexpr 0.477\textwidth-2\tabcolsep\relax}
+				>{\RaggedRight\arraybackslash}p{\dimexpr 0.250\textwidth-2\tabcolsep\relax}
+				>{\RaggedRight\arraybackslash}p{\dimexpr 0.290\textwidth-2\tabcolsep\relax}
+				@{}
+			}
+			\caption{Reparto de costos entre la administradora, las prestadoras y los usuarios}
+			\label{tab:quien_paga} \\
+			\hline
+			\textbf{Concepto} & \textbf{Plan Básico} & \textbf{Plan Estándar} \\
+			\hline
+			\endfirsthead
+			\multicolumn{3}{c}{\tablename\ \thetable\ (continuación)} \\[0.3em]
+			\hline
+			\textbf{Concepto} & \textbf{Plan Básico} & \textbf{Plan Estándar} \\
+			\hline
+			\endhead
+			\hline
+			\multicolumn{3}{r}{Continúa en la siguiente página}
+			\endfoot
+			\hline
+			\endlastfoot
+			Desarrollo del sistema (prototipo) & Administradora & Administradora \\ \hline
+			Oracle de pago, costos administrativos y recursos humanos de operación & Administradora & Administradora \\ \hline
+			Notificaciones por WhatsApp y correo & Administradora & Administradora \\ \hline
+			Plomeros disponibles para el corte y la reconexión & Administradora & No aplica \\ \hline
+			Instalación de los nodos por expertos & No aplica & Administradora \\ \hline
+			Pasarela local (Raspberry Pi y receptor LoRa) de cada prestadora adicional & No aplica & Administradora \\ \hline
+			Nodo de cada usuario & No aplica & Usuario, cobrado por la prestadora \\ \hline
+			Precio fijo por conexión al mes & Prestadora & Prestadora \\ \hline
+		\end{longtable}
+		\begin{flushleft}
+			\textit{Nota.} La administradora recupera los costos de plomeros y de instalación con el precio mensual.
+			\textit{Fuente.} Elaboración propia.
+		\end{flushleft}
+	}
+	
+	\subsection{Estructura de costos de la administradora}
+	
+	{\footnotesize
+		\begin{longtable}{
+				@{}
+				>{\RaggedRight\arraybackslash}p{\dimexpr 0.597\textwidth-2\tabcolsep\relax}
+				>{\raggedleft\arraybackslash}p{\dimexpr 0.180\textwidth-2\tabcolsep\relax}
+				>{\RaggedRight\arraybackslash}p{\dimexpr 0.243\textwidth-2\tabcolsep\relax}
+				@{}
+			}
+			\caption{Costos de la administradora (guaraníes)}
+			\label{tab:adm_costos} \\
+			\hline
+			\textbf{Concepto} & \textbf{Monto (Gs.)} & \textbf{Frecuencia} \\
+			\hline
+			\endfirsthead
+			\multicolumn{3}{c}{\tablename\ \thetable\ (continuación)} \\[0.3em]
+			\hline
+			\textbf{Concepto} & \textbf{Monto (Gs.)} & \textbf{Frecuencia} \\
+			\hline
+			\endhead
+			\hline
+			\multicolumn{3}{r}{Continúa en la siguiente página}
+			\endfoot
+			\hline
+			\endlastfoot
+			Costos fijos centrales (telefonía, dominio, papelería, coordinación y administración) & 3.640.000 & Al año \\ \hline
+			Costo por prestadora, ambos planes (soporte y movilidad) & 1.359.360 & Al año, por prestadora \\ \hline
+			Costo por prestadora, plan Estándar (internet, energía y mantenimiento del sitio) & 2.104.720 & Al año, por prestadora \\ \hline
+			Oracle de pago (2 ECPU, 20 GB y respaldos) & 8.739.468 & Al año, toda la plataforma \\ \hline
+			Alta de una prestadora adicional (capacitación y materiales) & 800.000 & Una vez, por prestadora \\ \hline
+			Pasarela, receptor LoRa y UPS de una prestadora adicional (solo Estándar) & 2.258.240 & Una vez, por prestadora \\ \hline
+			Notificaciones (tres por conexión al mes) & 202 & Por conexión al mes \\ \hline
+			Alertas adicionales (solo Estándar) & 67 & Por conexión al mes \\ \hline
+			Plomeros disponibles (solo Básico) & 42.712 & Por usuario al año \\ \hline
+			Instalación de un nodo por expertos (2 horas de técnico, solo Estándar) & 160.000 & Por nodo instalado \\ \hline
+			Prototipo (inversión inicial) & 20.604.150 & Año 0 \\ \hline
+		\end{longtable}
+		\begin{flushleft}
+			\textit{Nota.} Los costos centrales y por prestadora se toman de las hojas de gastos administrativos y recursos humanos del presupuesto, que son costos imputados, no desembolsos. Las horas de instalación por nodo son un supuesto sin dato. Los plomeros se calculan con cortes y reconexiones de 250.000 Gs. cada uno.
+			\textit{Fuente.} Elaboración propia, hoja Administradora de la planilla de cálculo.
+		\end{flushleft}
+	}
+	
+	\subsection{Supuestos}
+	Cada prestadora sigue el perfil de Pytyvora, con 100 usuarios existentes que se migran a razón de 25 por año y 10 usuarios nuevos por año, de modo que cada una pasa de 35 usuarios activos en el primer año a 200 en el décimo (1.400 usuarios-año por prestadora en el horizonte). Se supone que las prestadoras se captan en el año 1. El horizonte es de 10 años, en guaraníes constantes, sin descuento y sin impuestos. La cobranza objetivo es de 73\,\%. El ingreso de la administradora es el precio del plan por el número de conexiones activas.
+	
+	El precio máximo que una prestadora puede pagar es el beneficio que el sistema le genera por conexión al mes: el mayor recaudo (5.320 Gs.) más los pagos a plomeros que deja de hacer porque pasan a estar incluidos en el precio o se evitan (3.559 Gs.), lo que suma 8.879 Gs. en ambos planes. Los nodos los paga cada usuario y no restan de ese techo. Se propone cobrar el 90\,\% del techo, redondeado hacia abajo a 500 Gs.: 7.500 Gs. por conexión al mes, es decir, 37,5\,\% de la cuota actual de 20.000 Gs. De ese modo la prestadora conserva 1.379 Gs. del beneficio.
+	
+	\subsection{Resultados}
+	La Tabla~\ref{tab:adm_basico} y la Tabla~\ref{tab:adm_estandar} presentan el ROI de la administradora con el precio propuesto y el precio de equilibrio, que es el que deja el ROI en cero.
+	
+	{\footnotesize
+		\begin{longtable}{
+				@{}
+				>{\raggedleft\arraybackslash}p{\dimexpr 0.081\textwidth-2\tabcolsep\relax}
+				>{\raggedleft\arraybackslash}p{\dimexpr 0.141\textwidth-2\tabcolsep\relax}
+				>{\raggedleft\arraybackslash}p{\dimexpr 0.141\textwidth-2\tabcolsep\relax}
+				>{\raggedleft\arraybackslash}p{\dimexpr 0.095\textwidth-2\tabcolsep\relax}
+				>{\raggedleft\arraybackslash}p{\dimexpr 0.061\textwidth-2\tabcolsep\relax}
+				>{\RaggedRight\arraybackslash}p{\dimexpr 0.162\textwidth-2\tabcolsep\relax}
+				>{\raggedleft\arraybackslash}p{\dimexpr 0.152\textwidth-2\tabcolsep\relax}
+				>{\raggedleft\arraybackslash}p{\dimexpr 0.172\textwidth-2\tabcolsep\relax}
+				@{}
+			}
+			\caption{ROI de la administradora, plan Básico}
+			\label{tab:adm_basico} \\
+			\hline
+			\textbf{Prest.} & \textbf{Ingreso total (Gs.)} & \textbf{Costo total (Gs.)} & \textbf{ROI} & \textbf{B/C} & \textbf{Recup.} & \textbf{Inversión máxima (Gs.)} & \textbf{Precio de equilibrio (Gs.)} \\
+			\hline
+			\endfirsthead
+			\multicolumn{8}{c}{\tablename\ \thetable\ (continuación)} \\[0.3em]
+			\hline
+			\textbf{Prest.} & \textbf{Ingreso total (Gs.)} & \textbf{Costo total (Gs.)} & \textbf{ROI} & \textbf{B/C} & \textbf{Recup.} & \textbf{Inversión máxima (Gs.)} & \textbf{Precio de equilibrio (Gs.)} \\
+			\hline
+			\endhead
+			\hline
+			\multicolumn{8}{r}{Continúa en la siguiente página}
+			\endfoot
+			\hline
+			\endlastfoot
+			1 & 126.000.000 & 221.176.382 & -43,0\,\% & 0,57 & No recupera & 95.176.382 & 13.165 \\ \hline
+			3 & 378.000.000 & 376.331.488 & 0,4\,\% & 1,00 & año 10 & 43.309.573 & 7.467 \\ \hline
+			5 & 630.000.000 & 531.486.595 & 18,5\,\% & 1,19 & año 6 & 38.600.668 & 6.327 \\ \hline
+			10 & 1.260.000.000 & 919.374.360 & 37,0\,\% & 1,37 & año 4 & 38.073.206 & 5.472 \\ \hline
+		\end{longtable}
+		\begin{flushleft}
+			\textit{Nota.} Precio propuesto: 7.500 Gs. por conexión al mes. El techo que puede pagar la prestadora es de 8.879 Gs.
+			\textit{Fuente.} Elaboración propia.
+		\end{flushleft}
+	}
+	
+	{\footnotesize
+		\begin{longtable}{
+				@{}
+				>{\raggedleft\arraybackslash}p{\dimexpr 0.081\textwidth-2\tabcolsep\relax}
+				>{\raggedleft\arraybackslash}p{\dimexpr 0.141\textwidth-2\tabcolsep\relax}
+				>{\raggedleft\arraybackslash}p{\dimexpr 0.141\textwidth-2\tabcolsep\relax}
+				>{\raggedleft\arraybackslash}p{\dimexpr 0.095\textwidth-2\tabcolsep\relax}
+				>{\raggedleft\arraybackslash}p{\dimexpr 0.061\textwidth-2\tabcolsep\relax}
+				>{\RaggedRight\arraybackslash}p{\dimexpr 0.162\textwidth-2\tabcolsep\relax}
+				>{\raggedleft\arraybackslash}p{\dimexpr 0.152\textwidth-2\tabcolsep\relax}
+				>{\raggedleft\arraybackslash}p{\dimexpr 0.172\textwidth-2\tabcolsep\relax}
+				@{}
+			}
+			\caption{ROI de la administradora, plan Estándar}
+			\label{tab:adm_estandar} \\
+			\hline
+			\textbf{Prest.} & \textbf{Ingreso total (Gs.)} & \textbf{Costo total (Gs.)} & \textbf{ROI} & \textbf{B/C} & \textbf{Recup.} & \textbf{Inversión máxima (Gs.)} & \textbf{Precio de equilibrio (Gs.)} \\
+			\hline
+			\endfirsthead
+			\multicolumn{8}{c}{\tablename\ \thetable\ (continuación)} \\[0.3em]
+			\hline
+			\textbf{Prest.} & \textbf{Ingreso total (Gs.)} & \textbf{Costo total (Gs.)} & \textbf{ROI} & \textbf{B/C} & \textbf{Recup.} & \textbf{Inversión máxima (Gs.)} & \textbf{Precio de equilibrio (Gs.)} \\
+			\hline
+			\endhead
+			\hline
+			\multicolumn{8}{r}{Continúa en la siguiente página}
+			\endfoot
+			\hline
+			\endlastfoot
+			1 & 126.000.000 & 215.556.086 & -41,5\,\% & 0,58 & No recupera & 89.556.086 & 12.831 \\ \hline
+			3 & 378.000.000 & 363.987.081 & 3,8\,\% & 1,04 & año 10 & 93.894.805 & 7.222 \\ \hline
+			5 & 630.000.000 & 512.418.075 & 22,9\,\% & 1,23 & año 8 & 114.824.057 & 6.100 \\ \hline
+			10 & 1.260.000.000 & 883.495.561 & 42,6\,\% & 1,43 & año 7 & 174.963.800 & 5.259 \\ \hline
+		\end{longtable}
+		\begin{flushleft}
+			\textit{Nota.} Precio propuesto: 7.500 Gs. por conexión al mes. El techo que puede pagar la prestadora es de 8.879 Gs.
+			\textit{Fuente.} Elaboración propia.
+		\end{flushleft}
+	}
+	
+	\subsubsection{Plan Básico} Con el precio propuesto, la administradora es negativa con 1 prestadora (-43,0\,\%), queda en equilibrio con 3 (0,4\,\%) y es positiva con 5 (18,5\,\%) y con 10 (37,0\,\%, con recuperación en el año 4). El precio de equilibrio baja de 13.165 Gs. con una prestadora a 7.467, 6.327 y 5.472 Gs. con 3, 5 y 10. Como el techo es de 8.879 Gs., existe un precio viable, de equilibrio para la administradora y aceptable para la prestadora, desde 3 prestadoras (margen de 1.412 Gs. por conexión al mes); con 5 el margen es de 2.552 Gs. y con 10 de 3.407 Gs. Con una sola prestadora no existe (13.165 Gs. supera el techo).
+	
+	\subsubsection{Plan Estándar} Los precios de equilibrio (12.831, 7.222, 6.100 y 5.259 Gs. con 1, 3, 5 y 10 prestadoras) son algo mayores que los del Básico, porque la administradora asume la instalación de los nodos, la pasarela y el sitio de cada prestadora. Hay un precio viable desde 3 prestadoras (margen de 1.657 Gs.); con 5 el margen es de 2.779 Gs. y con 10 de 3.620 Gs. Con el precio propuesto el ROI es de -41,5\,\%, 3,8\,\%, 22,9\,\% y 42,6\,\% con 1, 3, 5 y 10 prestadoras. La Tabla \ref{tab:adm_grid} muestra cómo cambia el ROI con el precio.
+	
+	{\footnotesize
+		\begin{longtable}{
+				@{}
+				>{\raggedleft\arraybackslash}p{\dimexpr 0.120\textwidth-2\tabcolsep\relax}
+				>{\raggedleft\arraybackslash}p{\dimexpr 0.110\textwidth-2\tabcolsep\relax}
+				>{\raggedleft\arraybackslash}p{\dimexpr 0.110\textwidth-2\tabcolsep\relax}
+				>{\raggedleft\arraybackslash}p{\dimexpr 0.110\textwidth-2\tabcolsep\relax}
+				>{\raggedleft\arraybackslash}p{\dimexpr 0.110\textwidth-2\tabcolsep\relax}
+				>{\raggedleft\arraybackslash}p{\dimexpr 0.110\textwidth-2\tabcolsep\relax}
+				>{\raggedleft\arraybackslash}p{\dimexpr 0.110\textwidth-2\tabcolsep\relax}
+				>{\raggedleft\arraybackslash}p{\dimexpr 0.110\textwidth-2\tabcolsep\relax}
+				>{\raggedleft\arraybackslash}p{\dimexpr 0.110\textwidth-2\tabcolsep\relax}
+				@{}
+			}
+			\caption{ROI de la administradora según el precio fijo por conexión al mes}
+			\label{tab:adm_grid} \\
+			\hline
+			\textbf{Precio (Gs.)} & \textbf{Bás. 1} & \textbf{Bás. 3} & \textbf{Bás. 5} & \textbf{Bás. 10} & \textbf{Est. 1} & \textbf{Est. 3} & \textbf{Est. 5} & \textbf{Est. 10} \\
+			\hline
+			\endfirsthead
+			\multicolumn{9}{c}{\tablename\ \thetable\ (continuación)} \\[0.3em]
+			\hline
+			\textbf{Precio (Gs.)} & \textbf{Bás. 1} & \textbf{Bás. 3} & \textbf{Bás. 5} & \textbf{Bás. 10} & \textbf{Est. 1} & \textbf{Est. 3} & \textbf{Est. 5} & \textbf{Est. 10} \\
+			\hline
+			\endhead
+			\hline
+			\multicolumn{9}{r}{Continúa en la siguiente página}
+			\endfoot
+			\hline
+			\endlastfoot
+			5.000 & -62,0\,\% & -33,0\,\% & -21,0\,\% & -8,6\,\% & -61,0\,\% & -30,8\,\% & -18,0\,\% & -4,9\,\% \\ \hline
+			6.000 & -54,4\,\% & -19,6\,\% & -5,2\,\% & 9,6\,\% & -53,2\,\% & -16,9\,\% & -1,6\,\% & 14,1\,\% \\ \hline
+			7.000 & -46,8\,\% & -6,3\,\% & 10,6\,\% & 27,9\,\% & -45,4\,\% & -3,1\,\% & 14,8\,\% & 33,1\,\% \\ \hline
+			7.500 & -43,0\,\% & 0,4\,\% & 18,5\,\% & 37,0\,\% & -41,5\,\% & 3,8\,\% & 22,9\,\% & 42,6\,\% \\ \hline
+			8.000 & -39,2\,\% & 7,1\,\% & 26,4\,\% & 46,2\,\% & -37,6\,\% & 10,8\,\% & 31,1\,\% & 52,1\,\% \\ \hline
+			9.000 & -31,6\,\% & 20,5\,\% & 42,2\,\% & 64,5\,\% & -29,9\,\% & 24,6\,\% & 47,5\,\% & 71,1\,\% \\ \hline
+		\end{longtable}
+		\begin{flushleft}
+			\textit{Nota.} Bás.: plan Básico; Est.: plan Estándar; el número indica las prestadoras. Un precio superior a 8.879 Gs. supera lo que la prestadora gana con el sistema.
+			\textit{Fuente.} Elaboración propia.
+		\end{flushleft}
+	}
+	
+	Con un precio de 9.000 Gs. el ROI de la administradora sube (64,5\,\% en el plan Básico con 10 prestadoras), pero ese valor supera el techo de la prestadora (8.879 Gs.) y equivale al 45\,\% de la cuota actual: la prestadora pagaría más de lo que el sistema le devuelve y no tendría incentivo para contratar. Los precios de la hoja de precios del presupuesto (9.000 y 10.500 Gs.) caen en ese caso. El rango útil de precios está entre el de equilibrio de la administradora y el techo de la prestadora, y solo existe con 3 o más prestadoras.
+	
+	\subsection{Sensibilidades}
+	
+	{\footnotesize
+		\begin{longtable}{
+				@{}
+				>{\RaggedRight\arraybackslash}p{\dimexpr 0.280\textwidth-2\tabcolsep\relax}
+				>{\raggedleft\arraybackslash}p{\dimexpr 0.095\textwidth-2\tabcolsep\relax}
+				>{\raggedleft\arraybackslash}p{\dimexpr 0.095\textwidth-2\tabcolsep\relax}
+				>{\raggedleft\arraybackslash}p{\dimexpr 0.090\textwidth-2\tabcolsep\relax}
+				>{\raggedleft\arraybackslash}p{\dimexpr 0.090\textwidth-2\tabcolsep\relax}
+				>{\raggedleft\arraybackslash}p{\dimexpr 0.095\textwidth-2\tabcolsep\relax}
+				>{\raggedleft\arraybackslash}p{\dimexpr 0.095\textwidth-2\tabcolsep\relax}
+				>{\raggedleft\arraybackslash}p{\dimexpr 0.090\textwidth-2\tabcolsep\relax}
+				>{\raggedleft\arraybackslash}p{\dimexpr 0.090\textwidth-2\tabcolsep\relax}
+				@{}
+			}
+			\caption{Sensibilidades del ROI de la administradora con el precio propuesto}
+			\label{tab:adm_sens} \\
+			\hline
+			\textbf{Caso} & \textbf{Bás. 1} & \textbf{Bás. 3} & \textbf{Bás. 5} & \textbf{Bás. 10} & \textbf{Est. 1} & \textbf{Est. 3} & \textbf{Est. 5} & \textbf{Est. 10} \\
+			\hline
+			\endfirsthead
+			\multicolumn{9}{c}{\tablename\ \thetable\ (continuación)} \\[0.3em]
+			\hline
+			\textbf{Caso} & \textbf{Bás. 1} & \textbf{Bás. 3} & \textbf{Bás. 5} & \textbf{Bás. 10} & \textbf{Est. 1} & \textbf{Est. 3} & \textbf{Est. 5} & \textbf{Est. 10} \\
+			\hline
+			\endhead
+			\hline
+			\multicolumn{9}{r}{Continúa en la siguiente página}
+			\endfoot
+			\hline
+			\endlastfoot
+			Precio propuesto (caso base) & -43,0\,\% & 0,4\,\% & 18,5\,\% & 37,0\,\% & -41,5\,\% & 3,8\,\% & 22,9\,\% & 42,6\,\% \\ \hline
+			Oracle con el doble de capacidad & -59,2\,\% & -18,5\,\% & 1,8\,\% & 25,2\,\% & -58,4\,\% & -16,3\,\% & 5,0\,\% & 29,8\,\% \\ \hline
+			Instalación de nodos con el doble de horas de técnico (Estándar) & n/a & n/a & n/a & n/a & -49,1\,\% & -17,8\,\% & -6,3\,\% & 4,7\,\% \\ \hline
+		\end{longtable}
+		\begin{flushleft}
+			\textit{Nota.} n/a: el caso no aplica a ese plan.
+			\textit{Fuente.} Elaboración propia.
+		\end{flushleft}
+	}
+	
+	Si la plataforma necesitara el doble de capacidad de Oracle, el ROI del plan Básico con 10 prestadoras bajaría a 25,2\,\%. Si la instalación de cada nodo demandara el doble de horas de técnico, el ROI del plan Estándar con 10 prestadoras bajaría a 4,7\,\%.
+	
+	\subsection{Síntesis y limitaciones}
+	Con los supuestos del caso, la administradora no recupera su inversión con una sola prestadora (ROI de -43,0\,\% en el Básico y -41,5\,\% en el Estándar). Con 3 prestadoras queda en el punto de equilibrio (0,4\,\% y 3,8\,\%), con 5 el ROI es de 18,5\,\% y 22,9\,\%, y con 10 de 37,0\,\% y 42,6\,\%. El precio propuesto deja a la prestadora una parte del beneficio desde 3 prestadoras. La escala es, por tanto, la condición del negocio: el costo fijo de Oracle, de la estructura central y del prototipo debe repartirse entre al menos 3 y preferiblemente 5 o más prestadoras.
+	
+	Las limitaciones principales son las siguientes. Se supone que todas las prestadoras se captan en el año 1 y que todas replican el perfil de Pytyvora, lo que es optimista: una captación escalonada reduciría los ingresos de los primeros años. No se incluyeron impuestos (IVA y renta), costos comerciales de captación ni la remuneración real de la administradora, porque los recursos humanos son costos imputados. La base de datos de 2 ECPU se supone suficiente para 10 prestadoras. La cobranza objetivo del 73\,\%, de la que depende el techo del precio, no tiene respaldo empírico, y el plan Básico, al no tener corte automático, probablemente logre una mejora menor. Las horas de instalación por nodo son un supuesto sin dato. Se supone que los usuarios pagan su nodo de 395.000 Gs., lo que en una prestadora con alta mora puede limitar la adopción del plan Estándar. Por último, el precio debe ser aprobado por el ente regulador antes de aplicarse.

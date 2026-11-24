@@ -13,10 +13,6 @@ skinparam DatabaseBorderColor #333333
 skinparam NoteBackgroundColor #FFF3B0
 skinparam NoteBorderColor #999999
 autonumber
-legend bottom
-  <back:#DCE9F7>      </back> Sistema     <back:#DDF3DD>      </back> Nodo     <back:#FCE8D5>      </back> Externo
-endlegend
-title SEC-10 Registro y pago de un egreso en cuotas, y balance (CU-033, CU-034)
 
 actor "Administrador" as ADM
 participant "Aplicación\nOracle APEX" as APX #DCE9F7

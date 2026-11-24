@@ -14,9 +14,8 @@ skinparam NoteBackgroundColor #FFF3B0
 skinparam NoteBorderColor #999999
 autonumber
 legend bottom
-  <back:#DCE9F7>      </back> Sistema     <back:#DDF3DD>      </back> Nodo     <back:#FCE8D5>      </back> Externo
+  |<#DCE9F7> Sistema |<#DDF3DD> Nodo de medición |
 endlegend
-title SEC-03 Recepción de lecturas y detección de alertas (CU-008, CU-011)
 
 participant "Nodo de medición\n(LoRa32 + caudalímetro\n+ electroválvula)" as NOD #DDF3DD
 participant "Pasarela local\n(Raspberry Pi 5)" as GW #DCE9F7

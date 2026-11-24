@@ -72,7 +72,7 @@ create table persona (
                       constraint fk_persona_empresa references empresa (id_empresa),
   nombre              varchar2(100) not null,
   apellido            varchar2(100) not null,
-  cedula              varchar2(20)  not null,
+  cedula              varchar2(20),
   telefono            varchar2(30),
   email               varchar2(120),
   direccion           varchar2(250),
@@ -81,11 +81,14 @@ create table persona (
                       check (estado in ('ACTIVA','INACTIVA')),
   fecha_creacion      date default sysdate not null,
   fecha_modificacion  date,
-  constraint uq_persona_cedula unique (id_empresa, cedula),
   constraint uq_persona_id_empresa unique (id_persona, id_empresa)
 );
 
 create index ix_persona_empresa on persona (id_empresa);
+
+-- La cedula puede completarse despues de la carga inicial; cuando existe, no se repite en la empresa
+create unique index ux_persona_cedula on persona
+  (case when cedula is not null then id_empresa end, cedula);
 
 create table rol (
   id_rol       number generated always as identity primary key,
@@ -379,6 +382,10 @@ create table conexion (
   id_persona          number not null,
   codigo              varchar2(30)  not null,
   direccion           varchar2(250) not null,
+  calle               varchar2(60),
+  nro_casa            varchar2(10),
+  manzana             varchar2(10),
+  lote                varchar2(10),
   estado_servicio     varchar2(10) default 'ACTIVO' not null
                       constraint ck_conexion_estserv
                       check (estado_servicio in ('ACTIVO','EN_MORA','CORTADO')),
@@ -395,6 +402,7 @@ create table conexion (
 
 create index ix_conexion_empresa on conexion (id_empresa);
 create index ix_conexion_persona on conexion (id_persona, id_empresa);
+create index ix_conexion_calle on conexion (id_empresa, calle, manzana, lote);
 
 create table nodo (
   id_nodo             number generated always as identity primary key,
@@ -920,7 +928,7 @@ create table parametro (
   nombre         varchar2(120) not null,
   descripcion    varchar2(250),
   unidad         varchar2(15)  not null
-                 constraint ck_parametro_unidad check (unidad in ('DIAS','PORCENTAJE','GUARANIES','CUOTAS')),
+                 constraint ck_parametro_unidad check (unidad in ('DIAS','PORCENTAJE','GUARANIES','CUOTAS','MINUTOS','HORAS')),
   valor_defecto  number(12,2) not null,
   valor_minimo   number(12,2) not null,
   valor_maximo   number(12,2) not null,
@@ -1434,6 +1442,8 @@ create table config_pago_empresa (
   clave_privada_cifrada  raw(512),
   url_base               varchar2(300) not null,
   url_confirmacion       varchar2(300),
+  url_retorno            varchar2(255),
+  url_cancelacion        varchar2(255),
   minutos_espera         number(3) default 10 not null
                          constraint ck_cfgpago_espera check (minutos_espera between 1 and 120),
   estado                 varchar2(8) default 'ACTIVA' not null
@@ -1478,6 +1488,10 @@ create table pedido_pago (
   descripcion_respuesta  varchar2(200),
   codigo_autorizacion    varchar2(30),
   numero_ticket          varchar2(30),
+  tipo_medio             varchar2(20),
+  origen_tarjeta         varchar2(1),
+  indice_riesgo          number(1),
+  tipo_reversa           varchar2(12),
   id_pago                number,
   motivo_cierre          varchar2(250),
   datos_adicionales      clob,
@@ -1492,6 +1506,10 @@ create table pedido_pago (
   constraint ck_pedpago_cierre check (
     estado not in ('FALLIDO','CANCELADO','EXPIRADO','REVERTIDO') or motivo_cierre is not null),
   constraint ck_pedpago_json check (datos_adicionales is json),
+  constraint ck_pedpago_origen check (origen_tarjeta is null or origen_tarjeta in ('L','I')),
+  constraint ck_pedpago_riesgo check (indice_riesgo is null or indice_riesgo between 0 and 9),
+  constraint ck_pedpago_reversa check (
+    tipo_reversa is null or (estado = 'REVERTIDO' and tipo_reversa in ('ROLLBACK','ANULACION','CONTRACARGO'))),
   constraint uq_pedpago_id_empresa unique (id_pedido, id_empresa),
   constraint uq_pedpago_pago unique (id_pago),
   constraint fk_pedpago_conexion foreign key (id_conexion, id_empresa)

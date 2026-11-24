@@ -1,7 +1,7 @@
 -- =====================================================================
 -- AGUATERA - Archivo 07: comparar dos esquemas
 -- Ejecutar como ADMIN. Compara el esquema real (AGUATERA) con un esquema
--- de prueba donde se instalaron los archivos 00 a 06 desde cero
+-- de prueba donde se instalaron los archivos 00 a 06 y 09 desde cero
 -- (AGUATERA_PRUEBA). Si el consolidado reproduce la base, todas las
 -- consultas "solo en ..." devuelven "ninguna fila seleccionada".
 --
@@ -24,7 +24,7 @@ select object_type,
        sum(case when owner = '&esq_b' then 1 else 0 end) as en_b
   from dba_objects
  where owner in ('&esq_a','&esq_b')
-   and object_type in ('TABLE','INDEX','TRIGGER','FUNCTION','PROCEDURE','VIEW','SEQUENCE')
+   and object_type in ('TABLE','INDEX','TRIGGER','FUNCTION','PROCEDURE','VIEW','SEQUENCE','PACKAGE','PACKAGE BODY')
  group by object_type
  order by object_type;
 
@@ -182,6 +182,27 @@ select object_type, object_name from dba_objects
 minus
 select object_type, object_name from dba_objects
  where owner = '&esq_a' and object_type in ('FUNCTION','PROCEDURE','VIEW');
+
+prompt
+prompt === 17. Codigo de paquetes (lineas): solo en A ===
+select name, type, line, text from dba_source
+ where owner = '&esq_a' and type in ('PACKAGE','PACKAGE BODY')
+minus
+select name, type, line, text from dba_source
+ where owner = '&esq_b' and type in ('PACKAGE','PACKAGE BODY');
+
+prompt
+prompt === 18. Codigo de paquetes (lineas): solo en B ===
+select name, type, line, text from dba_source
+ where owner = '&esq_b' and type in ('PACKAGE','PACKAGE BODY')
+minus
+select name, type, line, text from dba_source
+ where owner = '&esq_a' and type in ('PACKAGE','PACKAGE BODY');
+
+prompt
+prompt === 19. Texto de las vistas: debe dar ninguna fila ===
+select a.view_name from dba_views a join dba_views b on b.view_name = a.view_name and b.owner = '&esq_b'
+ where a.owner = '&esq_a' and a.text_length <> b.text_length;
 
 prompt
 prompt Comparacion terminada

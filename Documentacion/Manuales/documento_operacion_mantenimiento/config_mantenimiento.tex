@@ -8,3 +8,32 @@
 \usepackage{alphalph} 					% Para manejar letras si los niveles se extienden
 
 \usepackage{ifthen}						% para manejo de manuales enTesis y de forma independiente
+
+\usepackage{xcolor}
+\usepackage{listings}					% manejo de codigo
+
+
+% ------------------------------ CONFIGURACION DE CODIGO FUENTE ---------------------------------
+
+\definecolor{fondoCodigo}{RGB}{248,248,248}
+\definecolor{textoComentario}{RGB}{100,100,100}
+\definecolor{textoPalabraClave}{RGB}{40,70,140}
+\definecolor{textoCadena}{RGB}{130,80,40}
+
+\lstdefinestyle{codigotesis}{
+	backgroundcolor=\color{fondoCodigo},
+	basicstyle=\ttfamily\small,
+	keywordstyle=\color{textoPalabraClave}\bfseries,
+	commentstyle=\color{textoComentario}\itshape,
+	stringstyle=\color{textoCadena},
+	numbers=left,
+	numberstyle=\tiny\color{gray},
+	numbersep=8pt,
+	frame=single,
+	breaklines=true,
+	keepspaces=true,
+	showstringspaces=false,
+	tabsize=4,
+	captionpos=t
+}
+\lstset{style=codigotesis}

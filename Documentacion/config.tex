@@ -30,6 +30,8 @@
 \usepackage{multicol}					% distribuir una lista en dos o más columnas y conservar las viñetas, la sangría y el formato de una lista normal.
 \usepackage{ifthen}						% para manejo de manuales enTesis y de forma independiente
 \usepackage{etoolbox} 					% Permite modificar el comportamiento de entornos
+\usepackage{xcolor}						% aspecto de codigo fuente
+\usepackage{listings}					% formato de código fuente
 
 % --- CONFIGURACIÓN DE FUENTE GLOBAL ---
 \usepackage{newtxtext,newtxmath} % Configura Times New Roman como la fuente del documento
@@ -223,7 +225,6 @@
 	pdfcreator={LaTeX con TeXstudio}
 }
 
-
 % ------------------- ESTRUCTURA PARA INICIO/FIN DE MANUALES ----------------------------------------
 %\usepackage[most]{tcolorbox}
 % Estilo visual para delimitar los manuales en la tesis
@@ -259,3 +260,31 @@
 		\small\textbf{FIN DEL MANUAL #1}
 	\end{tcolorbox}
 }
+
+% ----------------------- CONFIGURACION DE CODIGO FUENTE -----------------------------------------
+\definecolor{fondoCodigo}{RGB}{248,248,248}
+\definecolor{textoComentario}{RGB}{100,100,100}
+\definecolor{textoPalabraClave}{RGB}{40,70,140}
+\definecolor{textoCadena}{RGB}{130,80,40}
+
+\lstdefinestyle{codigotesis}{
+	backgroundcolor=\color{fondoCodigo},
+	basicstyle=\ttfamily\small\linespread{0.9}\selectfont,
+	keywordstyle=\color{textoPalabraClave}\bfseries,
+	commentstyle=\color{textoComentario}\itshape,
+	stringstyle=\color{textoCadena},
+	numbers=left,
+	numberstyle=\tiny\color{gray},
+	numbersep=4pt,
+	frame=single,
+	framexleftmargin=3mm,
+	framesep=2pt,
+	columns=fullflexible,
+	lineskip=0pt,
+	breaklines=true,
+	keepspaces=true,
+	showstringspaces=false,
+	tabsize=4,
+	captionpos=t
+}
+\lstset{style=codigotesis}
