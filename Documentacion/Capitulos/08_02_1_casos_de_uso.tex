@@ -2257,7 +2257,7 @@
 			\textbf{Actor} & Sistema; Usuario final\\ \hline
 			
 			%f2
-			\textbf{Descripción} & Envía al usuario los avisos del sistema por tres canales a la vez: correo, SMS y WhatsApp. La notificación se considera recibida cuando al menos un canal queda confirmado.\\ \hline
+			\textbf{Descripción} & Envía al usuario los avisos del sistema por dos canales a la vez: correo y WhatsApp. La notificación se considera recibida cuando al menos un canal queda confirmado.\\ \hline
 			
 			%f3
 			\textbf{Pre-condiciones} &
@@ -2271,8 +2271,8 @@
 			\begin{enumerate}
 				\item Un caso de uso dispara el hecho indicando su origen (comprobante, pago, evento de servicio o usuario).
 				\item El sistema crea la notificación para la persona destinataria.
-				\item Para cada uno de los tres canales toma la plantilla de la prestadora, completa el mensaje con los datos del hecho y obtiene el destino (correo o teléfono).
-				\item Envía el mensaje por los tres canales a la vez y registra el envío de cada canal.
+				\item Para cada uno de los dos canales toma la plantilla de la prestadora, completa el mensaje con los datos del hecho y obtiene el destino (correo o teléfono).
+				\item Envía el mensaje por los dos canales a la vez y registra el envío de cada canal.
 				\item Actualiza el estado de cada envío: enviado, entregado o fallido.
 				\item Marca la notificación como recibida cuando al menos un canal está confirmado (entregado, o enviado en el caso del correo).
 			\end{enumerate}\\ \hline
@@ -2530,7 +2530,7 @@
 				\item Accede a ``Configuración'' y elige el apartado: parámetros, plantillas de notificación o pago en línea.
 				\item Parámetros: consulta el valor vigente, el valor por defecto y los límites, e ingresa el valor nuevo: plazo de pago (10 a 30 días), días de mora para el aviso (92 a 365), días de gracia (15 a 60 días hábiles), interés moratorio anual, gastos de cobro (hasta el 2 \%) y condiciones del plan de pago.
 				\item El sistema valida que el valor esté dentro de los límites y, si es el interés moratorio, que no supere la tasa activa del BCP vigente.
-				\item Plantillas: edita el asunto y el cuerpo del mensaje de cada tipo de notificación y canal (correo, SMS y WhatsApp).
+				\item Plantillas: edita el asunto y el cuerpo del mensaje de cada tipo de notificación y canal (correo y WhatsApp).
 				\item Pago en línea: elige el proveedor, el ambiente, las claves y la dirección de confirmación, y marca el proveedor principal; consulta los pedidos de pago y su traza.
 				\item El sistema guarda el cambio para la prestadora y lo registra en la auditoría.
 			\end{enumerate}\\ \hline

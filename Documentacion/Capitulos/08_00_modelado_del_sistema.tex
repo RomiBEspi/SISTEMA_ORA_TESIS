@@ -399,6 +399,8 @@ En vista que el \gls{der} del proyecto contempla 57 tablas y 118 claves, se plan
 	\input{Capitulos/08_02_1_casos_de_uso}
 	
 	\subsection{Diagrama de secuencia}
+	Los diagramas de secuencia muestran el orden en que los actores y los componentes del sistema intercambian mensajes en cada proceso. Se elaboraron diez (SEC-01 a SEC-10): registro y aprobación de usuarios, alta de conexión, recepción de lecturas, emisión del comprobante, pago, mora e intimación, corte, reactivación, plan de pago del moroso y egresos. Cada diagrama indica los casos de uso que cubre. Los avisos se envían por correo y WhatsApp, y la pasarela local es la que consulta a la nube las órdenes pendientes del nodo.
+	
 		% SEC 01 -------------------------------------------------------------------------------------------------------------------------
 		\begin{figure}[H]
 			\centering
@@ -530,6 +532,8 @@ En vista que el \gls{der} del proyecto contempla 57 tablas y 118 claves, se plan
 		\end{figure}
 	
 	\subsection{Diagrama de Actividades}
+	Los diagramas de actividades describen el flujo de cada proceso con sus decisiones y los responsables de cada paso, organizados en carriles. Se elaboraron ocho (ACT-01 a ACT-08), que siguen el ciclo de vida del servicio: alta del usuario y de la conexión, lectura, emisión del comprobante, pago, mora con intimación, corte y reactivación. Cuando un proceso continúa en otro diagrama, se indica con un recuadro de referencia (por ejemplo, el pago sin cumplir al vencimiento continúa en la mora).
+	
 		% ACT 01 -------------------------------------------------------------------------------------------------------------------------
 		\begin{figure}[H]
 			\centering
@@ -635,6 +639,8 @@ En vista que el \gls{der} del proyecto contempla 57 tablas y 118 claves, se plan
 		\end{figure}
 	
 	\subsection{Diagrama de Componentes}
+	Los diagramas de componentes muestran las partes del sistema y cómo se relacionan. El CMP-01 (figura \ref{fig:cmp_01}) presenta la plataforma central: la aplicación de Oracle APEX, los servicios REST, los nueve paquetes de PL/SQL, el proceso diario, las tablas con sus reglas y la auditoría. El CMP-02 (figura \ref{fig:cmp_02}) presenta la medición en campo: el nodo, la pasarela local y su enlace con la nube.
+	
 		% CMP 01 -------------------------------------------------------------------------------------------------------------------------
 		\begin{figure}[H]
 			\centering
@@ -663,6 +669,8 @@ En vista que el \gls{der} del proyecto contempla 57 tablas y 118 claves, se plan
 		
 	
 	\subsection{Diagrama de Despliegue}
+	El diagrama de despliegue (figura \ref{fig:dsp_01}) muestra dónde se ejecuta cada elemento: el nodo en el domicilio del usuario, la pasarela local en el punto de cobertura de la comunidad, y la base de datos, la aplicación y los servicios REST en Oracle Cloud, además de la pasarela de pagos y los canales de aviso como servicios externos.
+	
 		\begin{figure}[H]
 			\centering
 			\caption{Diagrama de despliegue del sistema.}
@@ -676,6 +684,55 @@ En vista que el \gls{der} del proyecto contempla 57 tablas y 118 claves, se plan
 		\end{figure}
 	
 	\subsection{Diagrama de Clases}
+	Las 57 tablas del modelo de datos se agruparon en ocho módulos de clases, para que cada diagrama sea legible. El CLS-00 (figura \ref{fig:cls_00}) muestra el conjunto y las asociaciones entre módulos; los diagramas CLS-01 a CLS-08 detallan cada módulo. La tabla~\ref{tab:der_cls} indica a qué grupos del diagrama entidad-relación (DER 01 a 12) corresponde cada módulo.
+	
+	
+	\begin{longtable}{
+			@{}
+			>{\RaggedRight\arraybackslash}p{0.09\textwidth}
+			>{\RaggedRight\arraybackslash}p{0.39\textwidth}
+			>{\Centering\arraybackslash}p{0.07\textwidth}
+			>{\RaggedRight\arraybackslash}p{0.35\textwidth}
+			@{}
+		}
+		\caption{Correspondencia entre los grupos del DER y los módulos del diagrama de clases}
+		\label{tab:der_cls} \\
+		
+		\hline
+		\textbf{Módulo} &
+		\textbf{Contenido} &
+		\textbf{Clases} &
+		\textbf{Grupos del DER} \\ \hline
+		\endfirsthead
+		\multicolumn{4}{c}{
+			\tablename\ \thetable\ (continuación)
+		} \\[0.3em]
+		\hline
+		\textbf{Módulo} &
+		\textbf{Contenido} &
+		\textbf{Clases} &
+		\textbf{Grupos del DER} \\ \hline
+		\endhead
+		\hline
+		\multicolumn{4}{r}{Continúa en la siguiente página}
+		\endfoot
+		
+		\hline
+		\endlastfoot
+		CLS-01 & Prestadoras, usuarios y acceso & 13 & DER 01, DER 02 \\ \hline
+		CLS-02 & Conexiones, dispositivos y nodos & 8 & DER 03 \\ \hline
+		CLS-03 & Medición, órdenes y alertas del nodo & 4 & DER 04 \\ \hline
+		CLS-04 & Tarifas y comprobantes & 6 & DER 05, DER 06 (comprobantes) \\ \hline
+		CLS-05 & Pagos y pago en línea & 7 & DER 06 (pagos), DER 07 \\ \hline
+		CLS-06 & Mora, intimación, planes de pago y parámetros & 8 & DER 08, DER 09, DER 10 (parámetros y calendario) \\ \hline
+		CLS-07 & Notificaciones y auditoría & 6 & DER 11, DER 10 (auditoría) \\ \hline
+		CLS-08 & Egresos de la prestadora & 5 & DER 12 \\ \hline
+	\end{longtable}
+	\begin{flushleft}
+		%\textit{Nota.} 
+		\textit{Fuente.} Elaboración propia.
+	\end{flushleft}
+	
 		% CLS 00 -------------------------------------------------------------------------------------------------------------------------
 		\begin{figure}[H]
 			\centering
@@ -758,7 +815,7 @@ En vista que el \gls{der} del proyecto contempla 57 tablas y 118 claves, se plan
 		\begin{figure}[H]
 			\centering
 			\caption{Diagrama de clases 06 - Mora, intimación, planes de pago y parámetros.}
-			\includegraphics[width=0.88\textwidth]{Diagramas/clases/cls06_mora_intimacion_planes_de_pago_y_parametros.pdf}
+			\includegraphics[width=0.83\textwidth]{Diagramas/clases/cls06_mora_intimacion_planes_de_pago_y_parametros.pdf}
 			\begin{flushleft}
 				\footnotesize
 				%\textit{Nota.}
@@ -802,7 +859,7 @@ En vista que el \gls{der} del proyecto contempla 57 tablas y 118 claves, se plan
 					>{\RaggedRight\arraybackslash}p{0.06\textwidth}
 					>{\RaggedRight\arraybackslash}p{0.17\textwidth}
 					>{\RaggedRight\arraybackslash}p{0.27\textwidth}
-					>{\RaggedRight\arraybackslash}p{0.18\textwidth}
+					>{\RaggedRight\arraybackslash}p{0.16\textwidth}
 					@{}
 				}
 				\caption{Matriz de trazabilidad: problema, objetivos, requerimientos, diseño y pruebas}
@@ -859,7 +916,7 @@ En vista que el \gls{der} del proyecto contempla 57 tablas y 118 claves, se plan
 					>{\RaggedRight\arraybackslash}p{0.03\textwidth}
 					>{\RaggedRight\arraybackslash}p{0.20\textwidth}
 					>{\RaggedRight\arraybackslash}p{0.17\textwidth}
-					>{\RaggedRight\arraybackslash}p{0.23\textwidth}
+					>{\RaggedRight\arraybackslash}p{0.21\textwidth}
 					>{\RaggedRight\arraybackslash}p{0.13\textwidth}
 					>{\RaggedRight\arraybackslash}p{0.14\textwidth}
 					@{}
@@ -911,9 +968,9 @@ En vista que el \gls{der} del proyecto contempla 57 tablas y 118 claves, se plan
 		{\footnotesize
 			\begin{longtable}{
 					@{}
-					>{\RaggedRight\arraybackslash}p{0.24\textwidth}
-					>{\RaggedRight\arraybackslash}p{0.50\textwidth}
-					>{\RaggedRight\arraybackslash}p{0.20\textwidth}
+					>{\RaggedRight\arraybackslash}p{0.27\textwidth}
+					>{\RaggedRight\arraybackslash}p{0.47\textwidth}
+					>{\RaggedRight\arraybackslash}p{0.21\textwidth}
 					@{}
 				}
 				\caption{Trazabilidad de los requerimientos funcionales con el diseño y las pruebas}
@@ -982,8 +1039,8 @@ En vista que el \gls{der} del proyecto contempla 57 tablas y 118 claves, se plan
 			\begin{longtable}{
 					@{}
 					>{\RaggedRight\arraybackslash}p{0.10\textwidth}
-					>{\RaggedRight\arraybackslash}p{0.37\textwidth}
-					>{\RaggedRight\arraybackslash}p{0.27\textwidth}
+					>{\RaggedRight\arraybackslash}p{0.39\textwidth}
+					>{\RaggedRight\arraybackslash}p{0.31\textwidth}
 					>{\RaggedRight\arraybackslash}p{0.12\textwidth}
 					@{}
 				}
@@ -1042,7 +1099,7 @@ En vista que el \gls{der} del proyecto contempla 57 tablas y 118 claves, se plan
 					>{\RaggedRight\arraybackslash}p{0.10\textwidth}
 					>{\RaggedRight\arraybackslash}p{0.12\textwidth}
 					>{\RaggedRight\arraybackslash}p{0.45\textwidth}
-					>{\RaggedRight\arraybackslash}p{0.22\textwidth}
+					>{\RaggedRight\arraybackslash}p{0.25\textwidth}
 					@{}
 				}
 				\caption{Pruebas previstas}
@@ -1161,7 +1218,7 @@ Esta sección describe lo que ya está construido y verificado a la fecha de red
 			
 			Aplicación Oracle APEX & Pantallas por rol, esquemas de autorización y reportes & Pendiente\\ \hline
 			
-			Nodo y pasarela local & Prototipo de hardware (caudalímetro, electroválvula, LoRa y Raspberry Pi 5) probado según el cronograma; falta su conexión con la base mediante el servicio REST & Prototipo probado; integración pendiente\\ \hline
+			Nodo y pasarela local & Prototipo de hardware (caudalímetro, electroválvula, LoRa y Raspberry Pi 5) probado según el cronograma; la conexión con la base usa los servicios REST de lecturas y órdenes; prototipo probado\\ \hline
 			
 			Respaldos y conservación & Respaldo periódico con prueba de restauración y plazos de conservación de datos personales & Pendiente\\ \hline
 			
@@ -1284,9 +1341,9 @@ Esta sección describe lo que ya está construido y verificado a la fecha de red
 	{\footnotesize
 		\begin{longtable}{
 				@{}
-				>{\RaggedRight\arraybackslash}p{0.05\textwidth}
-				>{\RaggedRight\arraybackslash}p{0.20\textwidth}
-				>{\RaggedRight\arraybackslash}p{0.69\textwidth}
+				>{\RaggedRight\arraybackslash}p{0.03\textwidth}
+				>{\RaggedRight\arraybackslash}p{0.15\textwidth}
+				>{\RaggedRight\arraybackslash}p{0.77\textwidth}
 				@{}
 			}
 			\caption{Pasos del proceso diario}
@@ -1347,7 +1404,7 @@ Esta sección describe lo que ya está construido y verificado a la fecha de red
 	\end{itemize}
 
 	\subsection{Alcance pendiente}
-	Quedan por construir los servicios REST de ORDS (recepción de lecturas, entrega de órdenes y confirmación de pagos, con autenticación OAuth2), la aplicación de Oracle APEX, el adaptador de la pasarela de pagos real, los respaldos con prueba de restauración y los plazos de conservación de datos. Dependen además de confirmaciones externas: del ERSSAN, la aplicación de la tasa retributiva en 2026 y la base del depósito, y de la pasarela, el acceso al ambiente de pruebas, sus comisiones y su guía de integración.
+	Quedan por construir el servicio REST de ORDS para la confirmación de pagos (con autenticación OAuth2), la aplicación de Oracle APEX, el adaptador de la pasarela de pagos real, los respaldos con prueba de restauración y los plazos de conservación de datos. Además, la prueba de extremo a extremo entre el nodo, la pasarela local y la base queda pendiente hasta contar con la aplicación y la instalación de los nodos.
 
 \section{Arquitectura de solución lógica, física y de seguridad del sistema}
 	\subsection{Arquitectura lógica}
@@ -1369,9 +1426,9 @@ Esta sección describe lo que ya está construido y verificado a la fecha de red
 		{\footnotesize
 			\begin{longtable}{
 					@{}
-					>{\RaggedRight\arraybackslash}p{0.13\textwidth}
-					>{\RaggedRight\arraybackslash}p{0.27\textwidth}
-					>{\RaggedRight\arraybackslash}p{0.34\textwidth}
+					>{\RaggedRight\arraybackslash}p{0.11\textwidth}
+					>{\RaggedRight\arraybackslash}p{0.29\textwidth}
+					>{\RaggedRight\arraybackslash}p{0.37\textwidth}
 					>{\RaggedRight\arraybackslash}p{0.15\textwidth}
 					@{}
 				}
@@ -1446,8 +1503,8 @@ Esta sección describe lo que ya está construido y verificado a la fecha de red
 					@{}
 					>{\RaggedRight\arraybackslash}p{0.13\textwidth}
 					>{\RaggedRight\arraybackslash}p{0.15\textwidth}
-					>{\RaggedRight\arraybackslash}p{0.34\textwidth}
-					>{\RaggedRight\arraybackslash}p{0.27\textwidth}
+					>{\RaggedRight\arraybackslash}p{0.35\textwidth}
+					>{\RaggedRight\arraybackslash}p{0.29\textwidth}
 					@{}
 				}
 				\caption{Elementos físicos de la solución}
@@ -1494,9 +1551,9 @@ Esta sección describe lo que ya está construido y verificado a la fecha de red
 			\begin{longtable}{
 					@{}
 					>{\RaggedRight\arraybackslash}p{0.17\textwidth}
-					>{\RaggedRight\arraybackslash}p{0.15\textwidth}
+					>{\RaggedRight\arraybackslash}p{0.17\textwidth}
 					>{\RaggedRight\arraybackslash}p{0.37\textwidth}
-					>{\RaggedRight\arraybackslash}p{0.18\textwidth}
+					>{\RaggedRight\arraybackslash}p{0.21\textwidth}
 					@{}
 				}
 				\caption{Enlaces entre las zonas de red}
@@ -1563,7 +1620,7 @@ Esta sección describe lo que ya está construido y verificado a la fecha de red
 		\begin{longtable}{
 				@{}
 				>{\RaggedRight\arraybackslash}p{0.14\textwidth}
-				>{\RaggedRight\arraybackslash}p{0.38\textwidth}
+				>{\RaggedRight\arraybackslash}p{0.43\textwidth}
 				>{\RaggedRight\arraybackslash}p{0.22\textwidth}
 				>{\RaggedRight\arraybackslash}p{0.13\textwidth}
 				@{}
@@ -1628,7 +1685,7 @@ Esta sección describe lo que ya está construido y verificado a la fecha de red
 		El control de acceso se basa en roles. Un usuario tiene uno o más roles y cada rol agrupa permisos, que se derivan de los casos de uso. La base de datos define tres roles y 42 permisos, y ningún permiso se comparte entre roles: el usuario final dispone de 7 permisos (consultar sus comprobantes, su consumo, sus pagos, sus planes de pago y sus intimaciones, e iniciar un pago), el administrador de la prestadora de 29 y el administrador de plataforma de 6. La gestión de usuarios (alta, aprobación, asignación de rol y desactivación) es una función protegida del administrador, y cada cambio queda auditado.
 		
 		\subsubsection{Navegación segura y protección de rutas}
-		Todo acceso desde el navegador usa HTTPS y la dirección web no contiene datos sensibles. Cada página, región y botón de la aplicación se protege con un esquema de autorización asociado a un permiso, de modo que un usuario que conozca una dirección pero no tenga el permiso recibe un acceso denegado; solo la pantalla de ingreso y el registro de usuarios (CU-001) son públicos. Se activa la protección del estado de sesión de APEX contra la alteración de la dirección. Cada consulta se limita a la prestadora del usuario y, en el caso del usuario final, a sus propias conexiones. Los dos servicios REST públicos (recepción de lecturas y confirmación de pagos) no usan sesión: aceptan únicamente el contenido esperado, validan el identificador o el token del emisor, registran cada intento y no devuelven datos de negocio.
+		Todo acceso desde el navegador usa HTTPS y la dirección web no contiene datos sensibles. Cada página, región y botón de la aplicación se protege con un esquema de autorización asociado a un permiso, de modo que un usuario que conozca una dirección pero no tenga el permiso recibe un acceso denegado; solo la pantalla de ingreso y el registro de usuarios (CU-001) son públicos. Se activa la protección del estado de sesión de APEX contra la alteración de la dirección. Cada consulta se limita a la prestadora del usuario y, en el caso del usuario final, a sus propias conexiones. Los servicios REST de la pasarela local (recepción de lecturas y entrega de órdenes) y el de confirmación de pagos no usan sesión de APEX: el de lecturas acepta únicamente el contenido esperado, los de la pasarela local validan el token OAuth2 del cliente, el de pagos valida la firma del proveedor, y todos registran cada intento sin devolver datos de negocio más allá de las órdenes pendientes del propio nodo.
 		
 		\subsubsection{Controles preventivos, detectivos y correctivos}
 		Los controles se clasifican según el momento en que actúan (tabla \ref{tab:seg_controles}). Los preventivos evitan que ocurra el incidente, los detectivos lo hacen visible y los correctivos permiten revertir sus efectos sin perder la trazabilidad.
@@ -1638,7 +1695,7 @@ Esta sección describe lo que ya está construido y verificado a la fecha de red
 					@{}
 					>{\RaggedRight\arraybackslash}p{0.11\textwidth}
 					>{\RaggedRight\arraybackslash}p{0.20\textwidth}
-					>{\RaggedRight\arraybackslash}p{0.41\textwidth}
+					>{\RaggedRight\arraybackslash}p{0.45\textwidth}
 					>{\RaggedRight\arraybackslash}p{0.15\textwidth}
 					@{}
 				}
@@ -1699,10 +1756,10 @@ Esta sección describe lo que ya está construido y verificado a la fecha de red
 		{\footnotesize
 			\begin{longtable}{
 					@{}
-					>{\RaggedRight\arraybackslash}p{0.22\textwidth}
-					>{\RaggedRight\arraybackslash}p{0.20\textwidth}
-					>{\RaggedRight\arraybackslash}p{0.26\textwidth}
-					>{\RaggedRight\arraybackslash}p{0.20\textwidth}
+					>{\RaggedRight\arraybackslash}p{0.25\textwidth}
+					>{\RaggedRight\arraybackslash}p{0.19\textwidth}
+					>{\RaggedRight\arraybackslash}p{0.29\textwidth}
+					>{\RaggedRight\arraybackslash}p{0.19\textwidth}
 					@{}
 				}
 				\caption{Separación de funciones}
@@ -1807,10 +1864,10 @@ La validación del sistema combina pruebas automáticas, que se ejecutan sobre l
 	{\footnotesize
 		\begin{longtable}{
 				@{}
-				>{\RaggedRight\arraybackslash}p{0.22\textwidth}
-				>{\RaggedRight\arraybackslash}p{0.54\textwidth}
-				>{\RaggedRight\arraybackslash}p{0.09\textwidth}
-				>{\RaggedRight\arraybackslash}p{0.09\textwidth}
+				>{\RaggedRight\arraybackslash}p{0.19\textwidth}
+				>{\RaggedRight\arraybackslash}p{0.55\textwidth}
+				>{\Centering\arraybackslash}p{0.09\textwidth}
+				>{\Centering\arraybackslash}p{0.09\textwidth}
 				@{}
 			}
 			\caption{Pruebas automáticas ejecutadas}
@@ -1863,9 +1920,9 @@ La validación del sistema combina pruebas automáticas, que se ejecutan sobre l
 	{\footnotesize
 		\begin{longtable}{
 				@{}
-				>{\RaggedRight\arraybackslash}p{0.40\textwidth}
-				>{\RaggedRight\arraybackslash}p{0.27\textwidth}
-				>{\RaggedRight\arraybackslash}p{0.27\textwidth}
+				>{\RaggedRight\arraybackslash}p{0.33\textwidth}
+				>{\RaggedRight\arraybackslash}p{0.21\textwidth}
+				>{\RaggedRight\arraybackslash}p{0.21\textwidth}
 				@{}
 			}
 			\caption{Objetos de la base real y de la instalación nueva}
@@ -1915,42 +1972,42 @@ La validación del sistema combina pruebas automáticas, que se ejecutan sobre l
 
 %	{\footnotesize
 %		\begin{longtable}{
-				@{}
-				>{\RaggedRight\arraybackslash}p{0.12\textwidth}
-				>{\RaggedRight\arraybackslash}p{0.50\textwidth}
-				>{\RaggedRight\arraybackslash}p{0.32\textwidth}
-				@{}
-			}
-			\caption{Pruebas pendientes y condición para ejecutarlas}
-			\label{tab:pruebas_pendientes} \\
-			
-			\hline
-			\textbf{Pruebas} &
-			\textbf{Alcance} &
-			\textbf{Condición}\\ \hline
-			\endfirsthead
-			\multicolumn{3}{c}{
-				\tablename\ \thetable\ (continuación)
-			} \\[0.3em]
-			\hline
-			\textbf{Pruebas} &
-			\textbf{Alcance} &
-			\textbf{Condición}\\ \hline
-			\endhead
-			\hline
-			\multicolumn{3}{r}{Continúa en la siguiente página}
-			\endfoot
-			
-			\hline
-			\endlastfoot
-			PF-01, PF-02, PF-10, PF-12 & Acceso y cuentas, conexiones y nodos, configuración y egresos & Aplicación de Oracle APEX\\ \hline
-			PI-01 a PI-04 (punta a punta) & Lecturas desde el nodo, pago con la pasarela real, envío real de mensajes y corte con la electroválvula & Servicios REST, acceso de prueba de la pasarela y cuentas de envío\\ \hline
-			PS-01 a PS-04 y PS-06 & Autenticación, autorización, aislamiento entre prestadoras, entradas maliciosas, token inválido y secretos & Aplicación y servicios REST\\ \hline
-			PR-01 a PR-03 & Tiempo de respuesta, usuarios concurrentes y volumen & Aplicación. El nivel gratuito de Oracle limita las sesiones simultáneas, por lo que la prueba de 50 usuarios se diseñará con ese tope\\ \hline
-			PD-01 & Disponibilidad y restauración de un respaldo & Respaldos programados\\ \hline
-			PU-01 y PA-01, PA-02 & Pantallas en distintos navegadores y validación con la prestadora & Aplicación y prototipo funcionando\\ \hline
-			
-		\end{longtable}
+%				@{}
+%				>{\RaggedRight\arraybackslash}p{0.12\textwidth}
+%				>{\RaggedRight\arraybackslash}p{0.50\textwidth}
+%				>{\RaggedRight\arraybackslash}p{0.32\textwidth}
+%				@{}
+%			}
+%			\caption{Pruebas pendientes y condición para ejecutarlas}
+%			\label{tab:pruebas_pendientes} \\
+%			
+%			\hline
+%			\textbf{Pruebas} &
+%			\textbf{Alcance} &
+%			\textbf{Condición}\\ \hline
+%			\endfirsthead
+%			\multicolumn{3}{c}{
+%				\tablename\ \thetable\ (continuación)
+%			} \\[0.3em]
+%			\hline
+%			\textbf{Pruebas} &
+%			\textbf{Alcance} &
+%			\textbf{Condición}\\ \hline
+%			\endhead
+%			\hline
+%			\multicolumn{3}{r}{Continúa en la siguiente página}
+%			\endfoot
+%			
+%			\hline
+%			\endlastfoot
+%			PF-01, PF-02, PF-10, PF-12 & Acceso y cuentas, conexiones y nodos, configuración y egresos & Aplicación de Oracle APEX\\ \hline
+%			PI-01 a PI-04 (punta a punta) & Lecturas desde el nodo, pago con la pasarela real, envío real de mensajes y corte con la electroválvula & Servicios REST, acceso de prueba de la pasarela y cuentas de envío\\ \hline
+%			PS-01 a PS-04 y PS-06 & Autenticación, autorización, aislamiento entre prestadoras, entradas maliciosas, token inválido y secretos & Aplicación y servicios REST\\ \hline
+%			PR-01 a PR-03 & Tiempo de respuesta, usuarios concurrentes y volumen & Aplicación. El nivel gratuito de Oracle limita las sesiones simultáneas, por lo que la prueba de 50 usuarios se diseñará con ese tope\\ \hline
+%			PD-01 & Disponibilidad y restauración de un respaldo & Respaldos programados\\ \hline
+%			PU-01 y PA-01, PA-02 & Pantallas en distintos navegadores y validación con la prestadora & Aplicación y prototipo funcionando\\ \hline
+%			
+%		\end{longtable}
 %		\begin{flushleft}
 %			%\textit{Nota.}
 %			\textit{Fuente.} Elaboración propia.
