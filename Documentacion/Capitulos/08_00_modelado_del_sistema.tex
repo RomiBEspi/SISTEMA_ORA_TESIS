@@ -1,7 +1,7 @@
 \chapter{Modelado del Sistema} % 							------------------------------	CAPITULO 4 
 %\addcontentsline{toc}{chapter}{Modelado del Sistema}
 
-\section{Diseño de base de datos}
+\section{Diseño de base de datos}\label{sec:diseno_bd}
 En vista que el \gls{der} del proyecto contempla 57 tablas y 118 claves, se planteó dividir el diagrama general en grupos que reflejen escenarios particulares del proyecto, resultando en los siguientes grupos: 
 \begin{itemize}
 	\item DER 01 - Empresas, regímenes y planes (figura \ref{fig:der_01}).
@@ -202,7 +202,7 @@ En vista que el \gls{der} del proyecto contempla 57 tablas y 118 claves, se plan
 	\end{figure}
 	
 	\subsection{Diccionario de datos}
-	La base de datos tiene 57 tablas, 7 vistas, 9 paquetes de procesos, 16 funciones, 2 procedimientos y 65 triggers. Cada tabla se describe con el nombre de sus campos, su tipo de dato, la llave (PK es clave primaria y FK clave foránea), una breve descripción y las validaciones: \texttt{NOT NULL} indica que el campo es obligatorio (un campo sin esa marca admite nulos), \texttt{UNIQUE} que no admite valores repetidos y \texttt{CHECK} que solo acepta los valores indicados. Las claves foráneas compuestas incluyen \texttt{id\_empresa} para garantizar que los registros relacionados pertenezcan a la misma prestadora.\par\vspace{0.6em}
+	La base de datos tiene 57 tablas, 7 vistas, 18 paquetes de procesos, 16 funciones, 2 procedimientos y 65 triggers. Cada tabla se describe con el nombre de sus campos, su tipo de dato, la llave (PK es clave primaria y FK clave foránea), una breve descripción y las validaciones: \texttt{NOT NULL} indica que el campo es obligatorio (un campo sin esa marca admite nulos), \texttt{UNIQUE} que no admite valores repetidos y \texttt{CHECK} que solo acepta los valores indicados. Las claves foráneas compuestas incluyen \texttt{id\_empresa} para garantizar que los registros relacionados pertenezcan a la misma prestadora.\par\vspace{0.6em}
 	
 	% se adjunta como doc externo porque es muy grande para manejarlo en este .tex (va anidado)
 	\input{Capitulos/08_01_modelado_del_sistema_diccionario_datos_tablas}
@@ -639,7 +639,7 @@ En vista que el \gls{der} del proyecto contempla 57 tablas y 118 claves, se plan
 		\end{figure}
 	
 	\subsection{Diagrama de Componentes}
-	Los diagramas de componentes muestran las partes del sistema y cómo se relacionan. El CMP-01 (figura \ref{fig:cmp_01}) presenta la plataforma central: la aplicación de Oracle APEX, los servicios REST, los nueve paquetes de PL/SQL, el proceso diario, las tablas con sus reglas y la auditoría. El CMP-02 (figura \ref{fig:cmp_02}) presenta la medición en campo: el nodo, la pasarela local y su enlace con la nube.
+	Los diagramas de componentes muestran las partes del sistema y cómo se relacionan. El CMP-01 (figura \ref{fig:cmp_01}) presenta la plataforma central: la aplicación de Oracle APEX, los servicios REST, los dieciocho paquetes de PL/SQL, el proceso diario, las tablas con sus reglas y la auditoría. El CMP-02 (figura \ref{fig:cmp_02}) presenta la medición en campo: el nodo, la pasarela local y su enlace con la nube.
 	
 		% CMP 01 -------------------------------------------------------------------------------------------------------------------------
 		\begin{figure}[H]
@@ -1166,248 +1166,135 @@ En vista que el \gls{der} del proyecto contempla 57 tablas y 118 claves, se plan
 			\end{flushleft}
 		}
 	
-\section{Sistema implementado}
-Esta sección describe lo que ya está construido y verificado a la fecha de redacción y lo que queda por construir. El desarrollo siguió el orden de las capas de la arquitectura (sección 4.4): primero la capa de datos, con sus reglas, y luego los procesos de negocio que la usan. Las pantallas y los servicios REST se apoyan en esa base, por lo que heredan sus controles.
+\section{Sistema implementado}\label{sec:implementado}
+Esta sección describe el sistema construido, su organización y el trabajo que queda planificado. El desarrollo siguió el orden de las capas de la arquitectura (sección \ref{sec:arquitectura}): primero la capa de datos, con sus reglas, luego los procesos de negocio que la usan y, por último, los servicios REST y la aplicación, que se apoyan en esa base y heredan sus controles. Los resultados de la verificación se presentan en el capítulo 5.
 
-	\subsection{Estado del desarrollo}
-	La tabla \ref{tab:impl_estado} resume el estado de cada componente. ``Implementado'' indica que el componente existe, se instala con los scripts de la base y pasó sus pruebas automáticas; ``Pendiente'' indica que se construye en la etapa siguiente.
+	\subsection{Estado del desarrollo}\label{sec:impl_estado}
+	La tabla \ref{tab:impl_estado} resume el estado de cada componente. ``Concluido'' indica que el componente existe, se instala con los scripts de la base y pasó sus pruebas; ``Planificado'' indica que figura en el cronograma y se construye o se pone en marcha en la etapa siguiente.
 
-	{\footnotesize
-		\begin{longtable}{
-				@{}
-				>{\RaggedRight\arraybackslash}p{0.20\textwidth}
-				>{\RaggedRight\arraybackslash}p{0.48\textwidth}
-				>{\RaggedRight\arraybackslash}p{0.26\textwidth}
-				@{}
-			}
-			\caption{Estado de los componentes del sistema}
-			\label{tab:impl_estado} \\
-			
-			\hline
-			\textbf{Componente} &
-			\textbf{Contenido} &
-			\textbf{Estado}\\ \hline
-			\endfirsthead
-			\multicolumn{3}{c}{
-				\tablename\ \thetable\ (continuación)
-			} \\[0.3em]
-			\hline
-			\textbf{Componente} &
-			\textbf{Contenido} &
-			\textbf{Estado}\\ \hline
-			\endhead
-			\hline
-			\multicolumn{3}{r}{Continúa en la siguiente página}
-			\endfoot
-			
-			\hline
-			\endlastfoot
-			Modelo de datos & 57 tablas, 265 índices, 51 secuencias, 16 funciones, 2 procedimientos y 65 disparadores (33 de reglas de negocio, 31 de auditoría y 1 de cambios de estructura) & Implementado y verificado\\ \hline
-			
-			Datos de referencia y caso de estudio & Datos de referencia (24 tablas con datos iniciales), tasa retributiva, feriados, plantillas de notificación y la configuración de la prestadora Pytyvora (tarifa y parámetros) & Implementado\\ \hline
-			
-			Procesos de negocio & 9 paquetes en PL/SQL: lecturas del nodo, facturación, pagos, mora, corte y reactivación, planes de pago, notificaciones, pago en línea y proceso diario & Implementado y verificado (193 pruebas)\\ \hline
-			
-			Proceso diario programado & Trabajo \texttt{JOB\_PROCESO\_DIARIO}, todos los días a las 2:00, que ejecuta los doce pasos de la sección \ref{sec:impl_diario} & Implementado y verificado\\ \hline
-			
-			Reportes & 7 vistas: seguimiento de nodos, resumen de notificaciones, auditoría, calendario mensual, Anexos XVI y XVII del ERSSAN y tasa retributiva & Implementado y verificado\\ \hline
-			
-			Pago en línea & Pedidos, confirmación idempotente, rechazo, conciliación y reversión con un simulador de pasarela; el adaptador de Bancard está definido pero no construido & Simulador implementado; pasarela real pendiente\\ \hline
-			
-			Servicios REST (ORDS) & Recepción de lecturas del nodo, entrega de órdenes pendientes y recepción de la confirmación de pagos & Implementado (lecturas y órdenes)\\ \hline
-			
-			Aplicación Oracle APEX & Pantallas por rol, esquemas de autorización y reportes & Pendiente\\ \hline
-			
-			Nodo y pasarela local & Prototipo de hardware (caudalímetro, electroválvula, LoRa y Raspberry Pi 5) probado según el cronograma; la conexión con la base usa los servicios REST de lecturas y órdenes; prototipo probado\\ \hline
-			
-			Respaldos y conservación & Respaldo periódico con prueba de restauración y plazos de conservación de datos personales & Pendiente\\ \hline
-			
-		\end{longtable}
-		\begin{flushleft}
-			%\textit{Nota.}
-			\textit{Fuente.} Elaboración propia.
-		\end{flushleft}
-	}
+{\footnotesize
+	\begin{longtable}{
+			@{}
+			>{\RaggedRight\arraybackslash}p{0.20\textwidth}
+			>{\RaggedRight\arraybackslash}p{0.48\textwidth}
+			>{\RaggedRight\arraybackslash}p{0.26\textwidth}
+			@{}
+		}
+		\caption{Estado de los componentes del sistema}
+		\label{tab:impl_estado} \\
 
-	\subsection{Organización de los scripts de la base de datos}
-	La base se instala con scripts numerados que se ejecutan en orden (tabla \ref{tab:impl_scripts}). Todos se pueden volver a ejecutar sobre un esquema vacío. Para comprobar que los scripts reproducen la base real, el script 07 compara dos esquemas y debe informar cero diferencias (sección 4.5.3).
+		\hline
+		\textbf{Componente} &
+		\textbf{Contenido} &
+		\textbf{Estado}\\ \hline
+		\endfirsthead
+		\multicolumn{3}{c}{
+			\tablename\ \thetable\ (continuación)
+		} \\[0.3em]
+		\hline
+		\textbf{Componente} &
+		\textbf{Contenido} &
+		\textbf{Estado}\\ \hline
+		\endhead
+		\hline
+		\multicolumn{3}{r}{Continúa en la siguiente página}
+		\endfoot
 
-	{\footnotesize
-		\begin{longtable}{
-				@{}
-				>{\RaggedRight\arraybackslash}p{0.10\textwidth}
-				>{\RaggedRight\arraybackslash}p{0.28\textwidth}
-				>{\RaggedRight\arraybackslash}p{0.56\textwidth}
-				@{}
-			}
-			\caption{Scripts de instalación y verificación de la base de datos}
-			\label{tab:impl_scripts} \\
-			
-			\hline
-			\textbf{Script} &
-			\textbf{Nombre} &
-			\textbf{Contenido}\\ \hline
-			\endfirsthead
-			\multicolumn{3}{c}{
-				\tablename\ \thetable\ (continuación)
-			} \\[0.3em]
-			\hline
-			\textbf{Script} &
-			\textbf{Nombre} &
-			\textbf{Contenido}\\ \hline
-			\endhead
-			\hline
-			\multicolumn{3}{r}{Continúa en la siguiente página}
-			\endfoot
-			
-			\hline
-			\endlastfoot
-			00 & Crear usuario & Esquema \texttt{AGUATERA} y sus privilegios acotados; se ejecuta con la cuenta administradora\\ \hline
-			01 & Esquema & Las 57 tablas con sus claves, restricciones e índices\\ \hline
-			02 & Programación & Funciones y disparadores de reglas de negocio\\ \hline
-			03 & Catálogos & Datos de referencia de la plataforma\\ \hline
-			04 & Caso Pytyvora & Prestadora de estudio: tarifa y parámetros\\ \hline
-			05 & Comentarios & Comentarios de tablas y columnas en el catálogo de Oracle\\ \hline
-			06 & Auditoría & Disparadores de auditoría por campo y de cambios de estructura\\ \hline
-			07 & Comparar instalación & Compara dos esquemas objeto por objeto (19 consultas)\\ \hline
-			08 & Prueba de humo & 89 verificaciones de reglas, restricciones, índices y auditoría\\ \hline
-			09 & Procesos & Los 9 paquetes y 4 vistas de reportes; termina verificando que no queden objetos inválidos\\ \hline
-			10 & Trabajo diario & Crea el trabajo programado \texttt{JOB\_PROCESO\_DIARIO}\\ \hline
-			11 & Pruebas de procesos & Ejecuta las 10 suites de pruebas de los procesos (193 pruebas)\\ \hline
-			
-		\end{longtable}
-		\begin{flushleft}
-			%\textit{Nota.}
-			\textit{Fuente.} Elaboración propia.
-		\end{flushleft}
-	}
+		\hline
+		\endlastfoot
+		Modelo de datos y datos de referencia & 57 tablas, 265 índices y 65 disparadores (reglas de negocio, auditoría y control de cambios de estructura); catálogos, tasa retributiva, feriados, plantillas y configuración de Pytyvora & Concluido\\ \hline
+		Procesos de negocio & 18 paquetes en PL/SQL: lecturas del nodo, facturación, pagos, mora, corte y reactivación, planes de pago, notificaciones, anulaciones, usuarios, conexiones, seguridad y pago en línea & Concluido\\ \hline
+		Proceso diario y reportes & Trabajo programado a las 2:00 con sus pasos independientes y 7 vistas, entre ellas los Anexos XVI y XVII del ERSSAN & Concluido\\ \hline
+		Pago en línea & Simulador del proveedor y adaptador de Bancard vPOS (pedido, consulta, reversa, verificación de firma, traza y claves cifradas), probado con respuestas simuladas & Concluido para el entorno de pruebas; claves y ambiente reales planificados\\ \hline
+		Servicios REST (ORDS) & Recepción de lecturas, entrega de órdenes a la pasarela local y recepción de la confirmación de pago & Concluido\\ \hline
+		Aplicación Oracle APEX & Ingreso propio, autorización por permiso y las pantallas del abonado y del administrador & Concluido para el entorno de pruebas; pantallas de usuarios, conexiones y anulaciones, y página de resultado del pago, planificadas\\ \hline
+		Nodo y pasarela local & Prototipo de hardware (caudalímetro, electroválvula, LoRa y Raspberry Pi 5) probado según el cronograma & Prototipo probado; integración con la base planificada\\ \hline
+		Operación & Respaldos con prueba de restauración, plazos de conservación de datos y prueba de carga con usuarios concurrentes & Planificado\\ \hline
+
+	\end{longtable}
+	\begin{flushleft}
+		\textit{Fuente.} Elaboración propia.
+	\end{flushleft}
+}
+
+	\subsection{Organización de los scripts de la base de datos}\label{sec:impl_scripts}
+	La base se instala con scripts numerados que se ejecutan en orden: creación del esquema y sus privilegios acotados, tablas con sus restricciones e índices, funciones y disparadores de reglas, datos de referencia, datos de la prestadora de estudio, comentarios del catálogo, auditoría, paquetes de procesos con sus vistas, trabajo programado y pruebas. Todos se pueden volver a ejecutar sobre un esquema vacío. Un script de comparación contrasta dos esquemas objeto por objeto y debe informar cero diferencias, lo que comprueba que los scripts reproducen la base real (sección \ref{sec:pru_instalacion}).
 
 	\subsection{Procesos de negocio}
-	Los procesos están en nueve paquetes de PL/SQL (tabla \ref{tab:impl_paquetes}); la firma completa de cada subprograma figura en el diccionario de datos (tabla \ref{tab:dd_paquetes}). Residen en la base de datos por la misma razón que las reglas: se ejecutan de la misma forma cuando los invoca una pantalla, un servicio REST o el trabajo programado. Los paquetes no confirman la transacción; lo hace quien los invoca, de modo que una operación compuesta se confirma o se deshace completa.
+	Los procesos residen en la base de datos en 18 paquetes de PL/SQL, por la misma razón que las reglas: se ejecutan de la misma forma cuando los invoca una pantalla, un servicio REST o el trabajo programado. Los paquetes no confirman la transacción; lo hace quien los invoca, de modo que una operación compuesta se confirma o se deshace completa. La tabla \ref{tab:impl_paquetes} los agrupa por función; la firma de cada subprograma figura en el diccionario de datos.
 
-	{\footnotesize
-		\begin{longtable}{
-				@{}
-				>{\RaggedRight\arraybackslash}p{0.19\textwidth}
-				>{\RaggedRight\arraybackslash}p{0.12\textwidth}
-				>{\RaggedRight\arraybackslash}p{0.50\textwidth}
-				>{\RaggedRight\arraybackslash}p{0.13\textwidth}
-				@{}
-			}
-			\caption{Paquetes de procesos y reglas que aplican}
-			\label{tab:impl_paquetes} \\
-			
-			\hline
-			\textbf{Paquete} &
-			\textbf{Casos de uso} &
-			\textbf{Reglas principales} &
-			\textbf{Errores ORA}\\ \hline
-			\endfirsthead
-			\multicolumn{4}{c}{
-				\tablename\ \thetable\ (continuación)
-			} \\[0.3em]
-			\hline
-			\textbf{Paquete} &
-			\textbf{Casos de uso} &
-			\textbf{Reglas principales} &
-			\textbf{Errores ORA}\\ \hline
-			\endhead
-			\hline
-			\multicolumn{4}{r}{Continúa en la siguiente página}
-			\endfoot
-			
-			\hline
-			\endlastfoot
-			\texttt{PKG\_NODO} & CU-008, CU-011 & Cada lectura se identifica por el contador del nodo: un reenvío idéntico no se duplica, un contador repetido con otros valores se descarta y genera alerta de repetición, un acumulado que baja se toma como reinicio del contador y una lectura fuera de orden recalcula el consumo vecino. Se descartan los nodos desconocidos o inactivos, los litros negativos y las fechas futuras. Una lectura con la válvula en el estado pedido confirma la orden pendiente. & ---\\ \hline
-			\texttt{PKG\_FACTURACION} & CU-013 & Cargo fijo más el excedente sobre la base de 15 m\textsuperscript{3}; sin lecturas se factura el consumo presunto. La tasa retributiva va incluida en el total y no se suma. No se emite dos veces el mismo periodo y una conexión con error no frena la emisión de las demás. & 20070 a 20073\\ \hline
-			\texttt{PKG\_PAGOS} & CU-016, CU-017, CU-019 & El pago se imputa a los comprobantes del más antiguo al más nuevo (art. 78, inciso 5, del Reglamento de Calidad), cobrando primero la tasa de cada uno; lo que sobra queda como saldo a favor. El pago en efectivo nace confirmado y el de pasarela pendiente, con referencia única. Anular un pago exige motivo y reabre los comprobantes. & 20080 a 20083\\ \hline
-			\texttt{PKG\_MORA} & CU-021, CU-022 & Un comprobante vencido pasa a VENCIDO y la conexión a EN\_MORA. Al llegar a 92 días de mora se registra el aviso previo de corte. La intimación define un plazo de 15 días hábiles desde su notificación, con feriados. Al pagarse la deuda la conexión vuelve a ACTIVO. & 20090 a 20092\\ \hline
-			\texttt{PKG\_CORTE} & CU-023 a CU-026 & Solo se programa el corte con intimación notificada, plazo vencido y deuda sin cubrir. Con nodo se genera una orden CERRAR y el corte se ejecuta cuando el nodo confirma; sin nodo es manual. La orden que el nodo no confirma a tiempo vence, deja el evento FALLIDO y genera una alerta. Sin deuda se programa la reactivación. & 20100, 20101\\ \hline
-			\texttt{PKG\_PLAN\_PAGO} & CU-020 & Entrega mínima, cantidad máxima de cuotas e interés tope según los parámetros de la prestadora. El plan nace PENDIENTE y pasa a VIGENTE al pagar la entrega; una cuota vencida sin pagar lo deja INCUMPLIDO y la conexión vuelve a deber sin plan que la cubra. Un plan vigente y al día impide el corte. & 20110 a 20113\\ \hline
-			\texttt{PKG\_NOTIFICACION} & CU-027 & Cada hecho (comprobante, pago, mora, aviso de corte, corte y reactivación) genera una notificación con un envío por canal, a partir de plantillas con marcadores. No se notifica dos veces el mismo hecho. Sin dato de contacto el envío queda OMITIDO. El envío fallido se reintenta hasta tres veces. & 20120, 20121\\ \hline
-			\texttt{PKG\_PAGO\_ONLINE} & CU-015, CU-016, CU-018 & La confirmación es idempotente: repetirla no cobra dos veces. Un token inválido o un monto distinto se ignora y queda en la traza. Un pago aprobado de un pedido cerrado o desconocido pasa a conciliación en lugar de registrarse. Revertir exige motivo. & 20130 a 20133\\ \hline
-			\texttt{PKG\_PROCESO\_DIARIO} & CU-013, CU-021, CU-023, CU-025, CU-027 & Une los procesos anteriores en una corrida diaria por prestadora; cada paso es independiente y repetir la corrida no duplica nada. & 20140\\ \hline
-			
-		\end{longtable}
-		\begin{flushleft}
-			\textit{Nota.} La columna de errores ORA indica los códigos propios de cada paquete; los de reglas de la base (20001 a 20068) los devuelven los disparadores.
-			\textit{Fuente.} Elaboración propia.
-		\end{flushleft}
-	}
+{\footnotesize
+	\begin{longtable}{
+			@{}
+			>{\RaggedRight\arraybackslash}p{0.24\textwidth}
+			>{\RaggedRight\arraybackslash}p{0.20\textwidth}
+			>{\RaggedRight\arraybackslash}p{0.46\textwidth}
+			@{}
+		}
+		\caption{Paquetes de procesos y reglas que aplican}
+		\label{tab:impl_paquetes} \\
+
+		\hline
+		\textbf{Paquetes} &
+		\textbf{Casos de uso} &
+		\textbf{Reglas principales}\\ \hline
+		\endfirsthead
+		\multicolumn{3}{c}{
+			\tablename\ \thetable\ (continuación)
+		} \\[0.3em]
+		\hline
+		\textbf{Paquetes} &
+		\textbf{Casos de uso} &
+		\textbf{Reglas principales}\\ \hline
+		\endhead
+		\hline
+		\multicolumn{3}{r}{Continúa en la siguiente página}
+		\endfoot
+
+		\hline
+		\endlastfoot
+		\texttt{PKG\_NODO} & CU-008, CU-011 & Cada lectura se identifica por el contador del nodo: un reenvío idéntico no se duplica, un contador repetido con otros valores se descarta y genera alerta, y una lectura fuera de orden recalcula el consumo vecino\\ \hline
+		\texttt{PKG\_FACTURACION}, \texttt{PKG\_PAGOS} & CU-013, CU-016, CU-017, CU-019 & Cargo fijo más excedente sobre la base de 15 m\textsuperscript{3}; el pago se imputa del comprobante más antiguo al más nuevo (art. 78, inciso 5, del Reglamento de Calidad) y el sobrante queda como saldo a favor\\ \hline
+		\texttt{PKG\_MORA}, \texttt{PKG\_CORTE}, \texttt{PKG\_PLAN\_PAGO} & CU-020 a CU-026 & Solo se corta con intimación notificada, plazo vencido y deuda sin cubrir; un plan de pago vigente y al día impide el corte; la orden que el nodo no confirma a tiempo vence y genera una alerta\\ \hline
+		\texttt{PKG\_NOTIFICACION} & CU-027 & Cada hecho genera una notificación por canal a partir de plantillas; no se notifica dos veces el mismo hecho y el envío fallido se reintenta hasta tres veces\\ \hline
+		\texttt{PKG\_USUARIOS}, \texttt{PKG\_SEGURIDAD}, \texttt{PKG\_CONEXION}, \texttt{PKG\_ANULACION} & CU-001 a CU-007, CU-024 & Clave guardada como resumen con sal y bloqueo tras cinco intentos fallidos; altas, aprobaciones y desactivaciones con motivo y auditoría; anulaciones que conservan el registro original\\ \hline
+		\texttt{PKG\_PAGO\_ONLINE}, \texttt{PKG\_SECRETO}, \texttt{PKG\_VPOS\_TOKEN}, \texttt{PKG\_VPOS\_MENSAJES}, \texttt{PKG\_VPOS\_HTTP}, \texttt{PKG\_VPOS\_ADAPTADOR} & CU-015, CU-016, CU-018 & La confirmación es idempotente; un token inválido o un monto distinto se ignora y queda en la traza; un pedido pendiente nunca se cierra sin consultar antes a Bancard; la reversa solo se aplica si Bancard la confirma; las claves del proveedor se descifran únicamente dentro del adaptador\\ \hline
+		\texttt{PKG\_PROCESO\_DIARIO} & CU-013, CU-021, CU-023, CU-025, CU-027 & Une los procesos anteriores en una corrida diaria por prestadora; cada paso es independiente y repetir la corrida no duplica nada\\ \hline
+
+	\end{longtable}
+	\begin{flushleft}
+		\textit{Nota.} Los códigos de error propios de cada paquete figuran en el diccionario de datos; los de reglas de la base los devuelven los disparadores.
+		\textit{Fuente.} Elaboración propia.
+	\end{flushleft}
+}
 
 	\subsection{Proceso diario}\label{sec:impl_diario}
-	Todos los días a las 2:00 el trabajo programado recorre las prestadoras activas y ejecuta, para cada una, doce pasos en un orden fijo (tabla \ref{tab:impl_diario}). Cada paso corre aislado: si uno falla, se deshace solo ese paso, la falla se informa en el resumen y los demás continúan.
-
-	{\footnotesize
-		\begin{longtable}{
-				@{}
-				>{\RaggedRight\arraybackslash}p{0.03\textwidth}
-				>{\RaggedRight\arraybackslash}p{0.15\textwidth}
-				>{\RaggedRight\arraybackslash}p{0.77\textwidth}
-				@{}
-			}
-			\caption{Pasos del proceso diario}
-			\label{tab:impl_diario} \\
-			
-			\hline
-			\textbf{N.º} &
-			\textbf{Paso} &
-			\textbf{Qué hace}\\ \hline
-			\endfirsthead
-			\multicolumn{3}{c}{
-				\tablename\ \thetable\ (continuación)
-			} \\[0.3em]
-			\hline
-			\textbf{N.º} &
-			\textbf{Paso} &
-			\textbf{Qué hace}\\ \hline
-			\endhead
-			\hline
-			\multicolumn{3}{r}{Continúa en la siguiente página}
-			\endfoot
-			
-			\hline
-			\endlastfoot
-			1 & Emisión & Emite el comprobante del periodo anterior; omite las conexiones ya emitidas y toma las nuevas\\ \hline
-			2 & Pedidos & Vence los pedidos de pago en línea sin respuesta\\ \hline
-			3 & Planes & Declara incumplidos los planes con una cuota vencida y anula los que no pagaron la entrega\\ \hline
-			4 & Mora & Pasa a vencidos los comprobantes que corresponde y deja las conexiones EN\_MORA\\ \hline
-			5 & Avisos de corte & Registra el aviso previo de corte a los 92 días de mora\\ \hline
-			6 & Regularización & Devuelve a ACTIVO las conexiones sin deuda y cierra su intimación\\ \hline
-			7 & Cortes & Programa los cortes con intimación notificada y plazo vencido\\ \hline
-			8 & Reactivaciones & Programa la reactivación de las conexiones cortadas que ya no deben\\ \hline
-			9 & Eventos & Cierra los eventos cuya orden confirmó el nodo\\ \hline
-			10 & Órdenes & Vence las órdenes que el nodo no confirmó a tiempo\\ \hline
-			11 & Notificaciones & Crea las notificaciones de lo ocurrido en los últimos tres días, para no avisar de deudas históricas\\ \hline
-			12 & Reintentos & Vuelve a encolar los envíos fallidos, hasta tres intentos\\ \hline
-			
-		\end{longtable}
-		\begin{flushleft}
-			\textit{Nota.} La intimación previa al corte no se emite sola: la firma y la envía el administrador mediante telegrama colacionado, y el sistema registra su notificación y calcula el plazo.
-			\textit{Fuente.} Elaboración propia.
-		\end{flushleft}
-	}
+	Todos los días a las 2:00 el trabajo programado recorre las prestadoras activas y ejecuta, para cada una, doce pasos en un orden fijo: emisión del comprobante del periodo; resolución de los pedidos de pago en línea pendientes, consultando antes a Bancard, y vencimiento de los que no tuvieron respuesta; declaración de incumplimiento de los planes de pago; paso de los comprobantes vencidos a mora; registro del aviso previo de corte a los 92 días de mora; regularización de las conexiones sin deuda; programación de los cortes con intimación notificada y plazo vencido; programación de las reactivaciones; cierre de los eventos que el nodo confirmó; vencimiento de las órdenes que el nodo no confirmó a tiempo; creación de las notificaciones de los últimos tres días, para no avisar de deudas históricas; y reintento de los envíos fallidos. Cada paso corre aislado: si uno falla, se deshace solo ese paso, la falla se informa en el resumen y los demás continúan. La intimación previa al corte no se emite sola: la firma y la envía el administrador mediante telegrama colacionado, y el sistema registra su notificación y calcula el plazo.
 
 	\subsection{Reportes}
-	Los reportes son vistas de solo lectura, sin tablas nuevas. La vista del Anexo XVI entrega la información comercial mensual (conexiones con y sin micromedición, cortadas, volumen facturado y micromedido) y la del Anexo XVII la información administrativa y financiera (ventas de agua, gastos de operación, cuentas facturadas, cobradas y por cobrar); ambos anexos se presentan al ERSSAN antes del día 10 de cada mes (art. 85 del Reglamento de Calidad). La vista de la tasa retributiva muestra la tasa facturada, cobrada y depositada y el saldo por depositar. Los datos que el sistema no registra (planta, productos químicos, personal e inversión) se informan vacíos, no en cero, para no declarar información que no existe.
+	Los reportes son vistas de solo lectura, sin tablas nuevas. La vista del Anexo XVI entrega la información comercial mensual y la del Anexo XVII la información administrativa y financiera; ambos anexos se presentan al ERSSAN antes del día 10 de cada mes (art. 85 del Reglamento de Calidad). La vista de la tasa retributiva muestra la tasa facturada, cobrada y depositada y el saldo por depositar. Los datos que el sistema no registra (planta, productos químicos, personal e inversión) se informan vacíos, no en cero, para no declarar información que no existe.
+
+	\subsection{Servicios REST}\label{sec:impl_rest}
+	El esquema de la aplicación se publica mediante Oracle REST Data Services (ORDS) bajo la ruta \texttt{/ords/aguatera/}. Los servicios son delgados: traducen el mensaje JSON a una llamada al paquete correspondiente y devuelven su resultado, de modo que las reglas siguen residiendo en la base de datos. Son tres: \texttt{POST /v1/lecturas}, que recibe la lectura de un nodo y la procesa con \texttt{PKG\_NODO}; \texttt{POST /v1/ordenes/tomar}, que entrega a la pasarela local las órdenes de cerrar o abrir la válvula pendientes y las marca como enviadas; y \texttt{POST /vpos/confirmar/:id\_config}, público, que recibe la confirmación de pago de Bancard, la verifica y la responde en el plazo de 30 segundos que exige el proveedor. La confirmación de una orden de válvula no requiere un servicio propio, pues el nodo informa el estado de la válvula en su siguiente lectura.
+
+	La seguridad de los dos primeros servicios se resuelve en cuatro capas. El esquema se habilitó con protección automática, de modo que ninguna ruta queda pública por omisión; cada servicio exige un privilegio asociado a un rol y el acceso se otorga con OAuth2 (flujo de credenciales de cliente), con un token que vence a la hora; se define un cliente distinto por cada pasarela física, de modo que si una se compromete se revoca solo ese cliente; y cada cliente queda vinculado a su prestadora, porque el servicio compara el nombre del cliente, obtenido del token y por lo tanto imposible de falsificar, con la prestadora que informa el mensaje y responde 403 si no coinciden. El servicio de confirmación, en cambio, es público por exigencia del proveedor y se protege con la firma de cada mensaje: ante un token inválido no cambia nada, deja el intento en la traza y no devuelve datos de negocio. Los errores internos se informan con mensajes genéricos, sin revelar la estructura de la base, y las fechas viajan en hora UTC.
 
 	\subsection{Decisiones de diseño relevantes}
-	Durante la construcción se tomaron decisiones que conviene dejar documentadas porque afectan el comportamiento del sistema:
+	Durante la construcción se tomaron decisiones que afectan el comportamiento del sistema:
 	\begin{itemize}
-		\item \textbf{Mes de un comprobante y de un cobro.} El mes de un comprobante es el de su fecha de emisión y el de un cobro el de su fecha de pago; es el criterio de los reportes.
-		\item \textbf{Tasa retributiva.} Va incluida en el total del comprobante, no se suma. Pytyvora, con menos de 200 conexiones, no la aplica; los datos de prueba incluyen un tramo del 1,5 \% para verificar el cálculo. La base sobre la que se deposita (lo facturado o lo cobrado) queda por confirmar con el ERSSAN, y la vista muestra ambas.
-		\item \textbf{Interés por mora.} Se deja en cero; calcularlo es una mejora futura. El parámetro y su tope (la tasa activa del BCP) ya existen, por lo que activarlo no exige cambios en la estructura.
-		\item \textbf{Cargo de reconexión.} Se informa en la intimación pero no se factura automáticamente; queda como mejora futura.
-		\item \textbf{Canales de notificación.} Se usan correo y WhatsApp; el canal SMS no se utiliza (sus plantillas existen y pueden activarse). La primera línea del mensaje de correo es el asunto.
-		\item \textbf{Pago en línea.} Se construyó contra un simulador. El token del proveedor llega ya validado a la base, de modo que cambiar de pasarela solo exige un adaptador, sin tocar el modelo de datos.
-		\item \textbf{Zona horaria.} La base guarda las horas en UTC y la sesión trabaja en la hora de Paraguay; las comparaciones de fechas con hora se hacen convirtiendo ambas al mismo huso.
+		\item \textbf{Mes de un comprobante y de un cobro.} El mes de un comprobante es el de su emisión y el de un cobro el de su pago; es el criterio de los reportes.
+		\item \textbf{Tasa retributiva.} Va incluida en el total del comprobante, no se suma. Pytyvora, con menos de 200 conexiones, no la aplica; la base sobre la que se deposita queda por confirmar con el ERSSAN.
+		\item \textbf{Interés por mora y cargo de reconexión.} El interés se deja en cero y el cargo de reconexión se informa en la intimación sin facturarse; ambos son mejoras futuras que no exigen cambios en la estructura.
+		\item \textbf{Canales de notificación.} Se usan correo y WhatsApp; el canal SMS no se utiliza.
+		\item \textbf{Pago en línea.} Un pedido pendiente nunca se cierra sin consultar antes al proveedor, y una reversa solo se aplica en la base si el proveedor la confirmó; de lo contrario queda para resolución manual. Cambiar de proveedor solo exige un adaptador, sin tocar el modelo de datos.
+		\item \textbf{Zona horaria.} La base guarda las horas en UTC y la sesión trabaja en la hora de Paraguay.
 	\end{itemize}
 
-	\subsection{Alcance pendiente}
-	Quedan por construir el servicio REST de ORDS para la confirmación de pagos (con autenticación OAuth2), la aplicación de Oracle APEX, el adaptador de la pasarela de pagos real, los respaldos con prueba de restauración y los plazos de conservación de datos. Además, la prueba de extremo a extremo entre el nodo, la pasarela local y la base queda pendiente hasta contar con la aplicación y la instalación de los nodos.
+	\subsection{Alcance planificado}\label{sec:impl_planificado}
+	Quedan planificadas las tareas de la puesta en marcha: las pantallas de gestión de usuarios, conexiones y anulaciones y la página de resultado del pago; la activación de Bancard con claves y ambiente reales, que dependen de su acceso de pruebas, sus comisiones y su certificación; la integración del nodo con la base mediante el servicio REST; los respaldos con prueba de restauración; los plazos de conservación de datos personales, pendientes de validación legal; y la prueba de carga con usuarios concurrentes. Dependen además de una confirmación externa del ERSSAN: la aplicación de la tasa retributiva en 2026 y la base del depósito.
 
-\section{Arquitectura de solución lógica, física y de seguridad del sistema}
-	\subsection{Arquitectura lógica}
+\section{Arquitectura de solución lógica, física y de seguridad del sistema}\label{sec:arquitectura}
+\subsection{Arquitectura lógica}\label{sec:arq_logica}
 	La solución se organiza en cuatro capas con responsabilidades separadas, atravesadas por un conjunto de controles de seguridad (figura \ref{fig:arq_01} y tabla \ref{tab:arq_capas}). Esta separación permite modificar una capa sin afectar a las demás: por ejemplo, cambiar la pasarela de pagos que contrata una prestadora solo modifica el adaptador de pago, y no el modelo de datos ni las pantallas, lo que responde a los requerimientos de mantenibilidad (RNF-14 y RNF-15).
 	
 		% ARQ 01 -------------------------------------------------------------------------------------------------------------------------
@@ -1469,7 +1356,7 @@ Esta sección describe lo que ya está construido y verificado a la fecha de red
 		}
 		
 		\subsubsection{Capa de datos} 
-		Concentra las reglas que deben cumplirse sin excepción. Está formada por 57 tablas organizadas en 12 grupos (sección 4.1), 33 disparadores que validan las reglas de negocio (por ejemplo, que no se corte una conexión sin una intimación notificada y con el plazo vencido, o que no se reactive con comprobantes con saldo), 16 funciones de cálculo y apoyo (saldo de un comprobante, saldo a favor, tasa retributiva, plazos en días hábiles e interés efectivo, entre otras), 9 paquetes de procesos en PL/SQL, 7 vistas y los elementos de auditoría. Al residir en la base de datos, estas reglas se aplican de la misma forma sin importar desde dónde llegue el dato: una pantalla, un servicio REST o un proceso programado. Su verificación se realiza con 282 pruebas automáticas (sección 4.5).
+		Concentra las reglas que deben cumplirse sin excepción. Está formada por 57 tablas organizadas en 12 grupos (sección \ref{sec:diseno_bd}), 33 disparadores que validan las reglas de negocio (por ejemplo, que no se corte una conexión sin una intimación notificada y con el plazo vencido, o que no se reactive con comprobantes con saldo), 16 funciones de cálculo y apoyo (saldo de un comprobante, saldo a favor, tasa retributiva, plazos en días hábiles e interés efectivo, entre otras), 18 paquetes de procesos en PL/SQL, 7 vistas y los elementos de auditoría. Al residir en la base de datos, estas reglas se aplican de la misma forma sin importar desde dónde llegue el dato: una pantalla, un servicio REST o un proceso programado. Su verificación se realiza con más de 450 pruebas automáticas (sección \ref{sec:pruebas}).
 		
 		\subsubsection{Capa de aplicación} 
 		Los módulos de Oracle APEX agrupan los 35 casos de uso por área funcional (figura \ref{fig:cmp_01}). Los servicios REST de ORDS atienden a los dos agentes externos que no utilizan la pantalla: la pasarela local, que envía las lecturas y el estado de los nodos, y la pasarela de pagos, que confirma los pagos. Los procesos periódicos (cierre mensual, cálculo de mora, envío de órdenes al nodo y respaldos) se ejecutan como trabajos programados de la base de datos, y las notificaciones se envían por correo y WhatsApp a la vez. Los servicios REST, los procesos programados y el adaptador de pago son los elementos de esta capa que se construyen como procedimientos PL/SQL; por esa razón figuran resaltados en la figura \ref{fig:arq_01}.
@@ -1480,7 +1367,7 @@ Esta sección describe lo que ya está construido y verificado a la fecha de red
 		\subsubsection{Flujos principales} 
 		Tres flujos recorren las capas: la medición (nodo, pasarela local, API y base de datos; figura \ref{fig:sec_03}), la facturación y el cobro (procesos programados, base de datos y pasarela de pagos; figuras \ref{fig:sec_04} y \ref{fig:sec_05}) y la mora y el corte del servicio (procesos programados, base de datos y nodo; figuras \ref{fig:sec_06}, \ref{fig:sec_07} y \ref{fig:sec_08}).
 	
-	\subsection{Arquitectura física}
+	\subsection{Arquitectura física}\label{sec:arq_fisica}
 	La arquitectura física distribuye los elementos en cinco zonas de red según su ubicación y su nivel de confianza (figura \ref{fig:arq_02}): la zona de campo, en el domicilio del usuario, donde se encuentra el nodo de medición; la zona local, en el punto de cobertura de la comunidad, donde funciona la pasarela local; la zona de nube, que aloja la base de datos y la aplicación; la zona de usuarios, desde donde se accede con un navegador; y la zona externa, que reúne a los servicios de terceros. La figura \ref{fig:dsp_01} complementa esta vista con el despliegue de los artefactos de software.
 	
 		% ARQ 02 -------------------------------------------------------------------------------------------------------------------------
@@ -1545,64 +1432,13 @@ Esta sección describe lo que ya está construido y verificado a la fecha de red
 			\end{flushleft}
 		}
 		
-		Los enlaces entre zonas se describen en la tabla \ref{tab:arq_enlaces}. Todos los enlaces que atraviesan internet usan HTTPS. La pasarela local es la que inicia la comunicación hacia la nube, de modo que no necesita abrir puertos de entrada en la red de la comunidad; las órdenes de corte y reactivación llegan a la pasarela porque esta las consulta periódicamente a la API (órdenes pendientes del nodo), de modo que tampoco requieren abrir puertos de entrada. Además, la base de datos solo realiza llamadas salientes por el puerto 443, lo que obliga a usar un relevo para el ambiente de pruebas de la pasarela de pagos, que emplea el puerto 8888.
 		
-		{\footnotesize
-			\begin{longtable}{
-					@{}
-					>{\RaggedRight\arraybackslash}p{0.17\textwidth}
-					>{\RaggedRight\arraybackslash}p{0.17\textwidth}
-					>{\RaggedRight\arraybackslash}p{0.37\textwidth}
-					>{\RaggedRight\arraybackslash}p{0.21\textwidth}
-					@{}
-				}
-				\caption{Enlaces entre las zonas de red}
-				\label{tab:arq_enlaces} \\
-				
-				\hline
-				\textbf{Enlace} &
-				\textbf{Protocolo} &
-				\textbf{Seguridad} &
-				\textbf{Contenido}\\ \hline
-				\endfirsthead
-				\multicolumn{4}{c}{
-					\tablename\ \thetable\ (continuación)
-				} \\[0.3em]
-				\hline
-				\textbf{Enlace} &
-				\textbf{Protocolo} &
-				\textbf{Seguridad} &
-				\textbf{Contenido}\\ \hline
-				\endhead
-				\hline
-				\multicolumn{4}{r}{Continúa en la siguiente página}
-				\endfoot
-				
-				\hline
-				\endlastfoot
-				Nodo y pasarela local & LoRa 918 a 928 MHz & Comunicación cifrada, identificador y clave por dispositivo, contador de mensaje y contador de orden & Lecturas, estado y órdenes\\ \hline
-				
-				Pasarela local y nube & HTTPS, puerto 443 & TLS; el servicio de pasarela se identifica ante la API con OAuth2 (un cliente por prestadora) & Lecturas y estado hacia la nube; órdenes pendientes consultadas por la pasarela\\ \hline
-				
-				Navegador y aplicación & HTTPS, puerto 443 & TLS; autenticación de usuario, sesión y autorización por permiso & Uso del sistema\\ \hline
-				Aplicación y pasarela de pagos & Redirección HTTPS, puerto 443 & TLS; el pedido lleva solo los datos mínimos del pago & Pedido de pago\\ \hline
-				
-				Pasarela de pagos y servicio REST & POST HTTPS & Token del proveedor, procesamiento idempotente y registro del evento en la traza & Confirmación del pago\\ \hline
-				
-				Base de datos y canales de envío & HTTPS o SMTP & Credenciales del proveedor fuera del código y registro del resultado de cada canal & Notificaciones\\ \hline
-				
-				Base de datos y respaldos & Exportación lógica programada & Acceso restringido al almacenamiento y restauración de prueba & Copias de seguridad\\ \hline
-				
-			\end{longtable}
-			\begin{flushleft}
-				%\textit{Nota.}
-				\textit{Fuente.} Elaboración propia.
-			\end{flushleft}
-		}
-	
-	\subsection{Arquitectura de seguridad}
-	La seguridad se resuelve en capas, de modo que la falla o la omisión de un control no deje al sistema sin protección (defensa en profundidad). El diseño parte de los mecanismos comprometidos en la sección 1.5.3 (autenticación mediante credenciales, gestión de roles y permisos, contraseñas con hash, validación de entradas contra inyección SQL, control de sesiones y protección de rutas) y atiende los riesgos de acceso no autorizado (R05), de uso indebido de datos personales (R06), de suplantación o repetición de paquetes (R04), de pagos duplicados o no conciliados (R09) y de pérdida de datos (R12), además de los requerimientos RNF-04, RNF-05 y RNF-06. La figura \ref{fig:arq_03} muestra las seis capas y la tabla \ref{tab:seg_capas} detalla los controles de cada una y su estado: ``En la base'' indica que el control ya existe en los scripts de la base de datos, ``Plataforma'' que lo ofrece Oracle Cloud o APEX y solo requiere configurarse, y ``Por construir'' que se implementa al desarrollar la aplicación.
-	
+
+	Los enlaces entre zonas se resumen así. Entre el nodo y la pasarela local se usa LoRa (918 a 928 MHz), con comunicación cifrada, identificador y clave por dispositivo y contadores de mensaje y de orden. Entre la pasarela local y la nube, y entre el navegador y la aplicación, se usa HTTPS por el puerto 443, con autenticación OAuth2 para la pasarela y sesión con autorización por permiso para el usuario. La confirmación de pago llega por un POST HTTPS de Bancard, que se procesa de forma idempotente y se registra en la traza. Las notificaciones salen de la base por HTTPS o SMTP, con las credenciales del proveedor fuera del código, y los respaldos se hacen por exportación lógica programada. Todos los enlaces que atraviesan internet usan HTTPS. La pasarela local es la que inicia la comunicación hacia la nube, de modo que no necesita abrir puertos de entrada en la red de la comunidad; las órdenes de corte y reactivación llegan a la pasarela porque esta las consulta periódicamente a la API (órdenes pendientes del nodo). Además, la base de datos solo realiza llamadas salientes por el puerto 443, lo que obliga a usar un relevo para el ambiente de pruebas de Bancard, que emplea el puerto 8888.
+
+	\subsection{Arquitectura de seguridad}\label{sec:arq_seguridad}
+	La seguridad se resuelve en capas, de modo que la falla o la omisión de un control no deje al sistema sin protección (defensa en profundidad). El diseño parte de los mecanismos comprometidos en la sección 1.5.3 (autenticación mediante credenciales, gestión de roles y permisos, contraseñas con hash, validación de entradas contra inyección SQL, control de sesiones y protección de rutas) y atiende los riesgos de acceso no autorizado (R05), de uso indebido de datos personales (R06), de suplantación o repetición de paquetes (R04), de pagos duplicados o no conciliados (R09) y de pérdida de datos (R12), además de los requerimientos RNF-04, RNF-05 y RNF-06. La figura \ref{fig:arq_03} muestra las seis capas y la tabla \ref{tab:seg_capas} detalla los controles de cada una: ``Concluido'' indica que el control existe y fue verificado, y ``Planificado'' que se completa en la puesta en marcha.
+
 	% ARQ 03 -------------------------------------------------------------------------------------------------------------------------
 	\begin{figure}[H]
 		\centering
@@ -1610,406 +1446,185 @@ Esta sección describe lo que ya está construido y verificado a la fecha de red
 		\includegraphics[width=0.85\textwidth]{Diagramas/arquitectura/arq03_capas_de_seguridad.pdf}
 		\begin{flushleft}
 			\footnotesize
-			%\textit{Nota.}
 			\textit{Fuente.} Elaboración propia.
 		\end{flushleft}
 		\label{fig:arq_03}
 	\end{figure}
-	
-	{\footnotesize
-		\begin{longtable}{
-				@{}
-				>{\RaggedRight\arraybackslash}p{0.14\textwidth}
-				>{\RaggedRight\arraybackslash}p{0.43\textwidth}
-				>{\RaggedRight\arraybackslash}p{0.22\textwidth}
-				>{\RaggedRight\arraybackslash}p{0.13\textwidth}
-				@{}
-			}
-			\caption{Capas de seguridad, controles y estado de implementación}
-			\label{tab:seg_capas} \\
-			
-			\hline
-			\textbf{Capa} &
-			\textbf{Control} &
-			\textbf{Estado} &
-			\textbf{Riesgo o requerimiento}\\ \hline
-			\endfirsthead
-			\multicolumn{4}{c}{
-				\tablename\ \thetable\ (continuación)
-			} \\[0.3em]
-			\hline
-			\textbf{Capa} &
-			\textbf{Control} &
-			\textbf{Estado} &
-			\textbf{Riesgo o requerimiento}\\ \hline
-			\endhead
-			\hline
-			\multicolumn{4}{r}{Continúa en la siguiente página}
-			\endfoot
-			
-			\hline
-			\endlastfoot
-			1. Perímetro y transporte & HTTPS (TLS) en el acceso desde el navegador, en la pasarela local y en la confirmación de pagos & Plataforma & R05; RNF-04\\ \hline
-			1. Perímetro y transporte & Dirección web sin datos sensibles; protección del estado de sesión de APEX & Plataforma & R05\\ \hline
-			1. Perímetro y transporte & Salida de la base de datos solo por el puerto 443; relevo para el ambiente de pruebas de la pasarela de pagos & Plataforma; por confirmar el relevo & R09\\ \hline
-			2. Identidad y sesión & Nombre de usuario único y contraseña guardada solo como hash con sal & En la base (columna clave\_hash); por construir (algoritmo) & R05; RNF-04\\ \hline
-			2. Identidad y sesión & Estados de cuenta Pendiente, Activo y Desactivado; solo ingresa una cuenta Activa aprobada & En la base & R05; RNF-04\\ \hline
-			2. Identidad y sesión & Registro de intentos fallidos y de último acceso; sesión con expiración & En la base (columnas); plataforma (sesión) & R05\\ \hline
-			2. Identidad y sesión & Usuario proceso\_sistema sin acceso interactivo (clave SIN\_ACCESO) & En la base & R05\\ \hline
-			3. Autorización y rutas & Tres roles disjuntos y 42 permisos derivados de los casos de uso & En la base & R05; RNF-05\\ \hline
-			3. Autorización y rutas & Esquemas de autorización de APEX por página, región y botón; páginas protegidas por sesión & Por construir & R05; RNF-05\\ \hline
-			4. Aplicación y entradas & Variables de enlace en todas las consultas, sin SQL armado con datos del usuario; escape de las salidas & Por construir & R05; sección 1.5.3\\ \hline
-			4. Aplicación y entradas & Validación de formato en los formularios y restricciones CHECK y 33 reglas de negocio en la base & En la base; por construir (formularios) & R05; sección 1.5.3\\ \hline
-			5. Datos & Aislamiento por prestadora: id\_empresa en las tablas de negocio y 118 claves foráneas, muchas de ellas compuestas & En la base & R06; RNF-06\\ \hline
-			5. Datos & Credenciales de la pasarela de pagos cifradas; la clave de cifrado no se guarda junto a los datos & En la base (columna cifrada); por construir (custodia de la clave) & R05\\ \hline
-			5. Datos & Bitácoras de solo inserción: ningún usuario puede modificarlas ni borrarlas & En la base & R05; sección 1.5.3\\ \hline
-			5. Datos & Respaldos periódicos con prueba de restauración en una segunda base & Por construir (CU-032) & R10; R12; RNF-11\\ \hline
-			5. Datos & Datos personales mínimos y plazos de conservación & Por construir (plazos pendientes de validación legal) & R06\\ \hline
-			6. Auditoría y respuesta & Auditoría automática por campo, con actor, valor anterior y valor nuevo (31 disparadores) & En la base & R05; R06; sección 1.5.3\\ \hline
-			6. Auditoría y respuesta & Auditoría de los cambios de estructura de la base de datos (DDL) & En la base & R05\\ \hline
-			6. Auditoría y respuesta & Alertas de nodo (sin comunicación, paquete repetido o inválido, consumo cero anormal) y traza de eventos de pago & En la base (tablas); por construir (detección) & R02; R04; R09; R11\\ \hline
-			Integraciones & Nodo: cifrado LoRa, identificador y clave por dispositivo, contador de mensaje y de orden, una sola orden abierta por nodo & En la base (contadores); por confirmar (firmware) & R04\\ \hline
-			Integraciones & Pasarela de pagos: token del proveedor, procesamiento idempotente por referencia única, respuesta siempre válida y conciliación & En la base (reglas y tablas); por construir (servicio REST) & R09\\ \hline
-			
-		\end{longtable}
-		\begin{flushleft}
-			\textit{Nota.} En la base: existe en los scripts de la base de datos. Plataforma: lo ofrece Oracle Cloud o APEX y se configura. Por construir: se implementa al desarrollar la aplicación.
-			\textit{Fuente.} Elaboración propia.
-		\end{flushleft}
-	}
-	
+
+{\footnotesize
+	\begin{longtable}{
+			@{}
+			>{\RaggedRight\arraybackslash}p{0.17\textwidth}
+			>{\RaggedRight\arraybackslash}p{0.47\textwidth}
+			>{\RaggedRight\arraybackslash}p{0.15\textwidth}
+			>{\RaggedRight\arraybackslash}p{0.11\textwidth}
+			@{}
+		}
+		\caption{Capas de seguridad, controles y estado}
+		\label{tab:seg_capas} \\
+
+		\hline
+		\textbf{Capa} &
+		\textbf{Controles} &
+		\textbf{Estado} &
+		\textbf{Riesgo}\\ \hline
+		\endfirsthead
+		\multicolumn{4}{c}{
+			\tablename\ \thetable\ (continuación)
+		} \\[0.3em]
+		\hline
+		\textbf{Capa} &
+		\textbf{Controles} &
+		\textbf{Estado} &
+		\textbf{Riesgo}\\ \hline
+		\endhead
+		\hline
+		\multicolumn{4}{r}{Continúa en la siguiente página}
+		\endfoot
+
+		\hline
+		\endlastfoot
+		1. Perímetro y transporte & HTTPS (TLS) en el navegador, en la pasarela local y en la confirmación de pagos; dirección web sin datos sensibles; salida de la base solo por el puerto 443 & Concluido; relevo para el ambiente de pruebas de Bancard planificado & R05; R09\\ \hline
+		2. Identidad y sesión & Usuario único; clave guardada solo como resumen con sal; cuenta Pendiente, Activa o Desactivada; bloqueo tras cinco intentos fallidos; usuario de procesos sin acceso interactivo & Concluido & R05\\ \hline
+		3. Autorización y rutas & Tres roles disjuntos y 42 permisos derivados de los casos de uso; autorización por permiso en cada página & Concluido & R05\\ \hline
+		4. Aplicación y entradas & Variables de enlace en todas las consultas, restricciones CHECK y 33 reglas de negocio en la base & Concluido & R05\\ \hline
+		5. Datos & Aislamiento por prestadora con claves foráneas compuestas; claves del proveedor de pagos cifradas y descifradas solo por el adaptador; bitácoras de solo inserción & Concluido & R05; R06\\ \hline
+		5. Datos & Respaldos con prueba de restauración; plazos de conservación de datos personales & Planificado & R06; R12\\ \hline
+		6. Auditoría y respuesta & Auditoría por campo con actor, valor anterior y nuevo; auditoría de cambios de estructura; alertas de nodo; traza de eventos de pago & Concluido & R02; R04; R09\\ \hline
+		Integraciones & Nodo: contadores de mensaje y de orden, una orden abierta por nodo. Pagos: firma de cada mensaje, procesamiento idempotente y conciliación & Concluido en la base; firmware del nodo planificado & R04; R09\\ \hline
+
+	\end{longtable}
+	\begin{flushleft}
+		\textit{Fuente.} Elaboración propia.
+	\end{flushleft}
+}
+
 		\subsubsection{Autenticación y contraseñas}
-		El acceso requiere un nombre de usuario, único en toda la plataforma, y una contraseña. La contraseña se almacena únicamente como un resumen criptográfico (hash) en la columna \texttt{clave\_hash}, nunca en texto plano ni de forma reversible, y la verificación se realiza comparando resúmenes. El algoritmo será un hash con sal de la familia SHA-2 o superior y se fija al construir el esquema de autenticación. La cuenta tiene un estado (Pendiente, Activo o Desactivado) y solo una cuenta Activa puede iniciar sesión; las cuentas nuevas pasan a Activo únicamente cuando el administrador aprueba su documentación. Los intentos fallidos y el último acceso se registran para detectar intentos repetidos, y la sesión expira por inactividad. Los procesos automáticos actúan con un usuario propio, \texttt{proceso\_sistema}, cuya clave tiene el valor \texttt{SIN\_ACCESO}, que no corresponde a ningún resumen válido, de modo que no puede iniciar sesión; sus cambios quedan auditados a su nombre.
-		
+		El acceso requiere un nombre de usuario, único en toda la plataforma, y una contraseña. La contraseña se almacena únicamente como un resumen criptográfico en la columna \texttt{clave\_hash}, calculado con SHA-512, una sal propia de cada usuario y 2.000 vueltas, nunca en texto plano ni de forma reversible. La cuenta tiene un estado (Pendiente, Activo o Desactivado) y solo una cuenta Activa puede iniciar sesión; las cuentas nuevas pasan a Activo cuando el administrador aprueba su documentación. La cuenta se bloquea a los cinco intentos fallidos, y el último acceso queda registrado. Los procesos automáticos actúan con un usuario propio, \texttt{proceso\_sistema}, cuya clave no corresponde a ningún resumen válido, de modo que no puede iniciar sesión; sus cambios quedan auditados a su nombre.
+
 		\subsubsection{Roles, permisos y usuarios}
-		El control de acceso se basa en roles. Un usuario tiene uno o más roles y cada rol agrupa permisos, que se derivan de los casos de uso. La base de datos define tres roles y 42 permisos, y ningún permiso se comparte entre roles: el usuario final dispone de 7 permisos (consultar sus comprobantes, su consumo, sus pagos, sus planes de pago y sus intimaciones, e iniciar un pago), el administrador de la prestadora de 29 y el administrador de plataforma de 6. La gestión de usuarios (alta, aprobación, asignación de rol y desactivación) es una función protegida del administrador, y cada cambio queda auditado.
-		
+		El control de acceso se basa en roles. Un usuario tiene uno o más roles y cada rol agrupa permisos, que se derivan de los casos de uso. La base define tres roles y 42 permisos, y ningún permiso se comparte entre roles: el usuario final dispone de 7 permisos (consultar sus comprobantes, su consumo, sus pagos, sus planes de pago y sus intimaciones, e iniciar un pago), el administrador de la prestadora de 29 y el administrador de plataforma de 6. La gestión de usuarios (alta, aprobación, asignación de rol y desactivación) es una función protegida del administrador, y cada cambio queda auditado.
+
 		\subsubsection{Navegación segura y protección de rutas}
 		Todo acceso desde el navegador usa HTTPS y la dirección web no contiene datos sensibles. Cada página, región y botón de la aplicación se protege con un esquema de autorización asociado a un permiso, de modo que un usuario que conozca una dirección pero no tenga el permiso recibe un acceso denegado; solo la pantalla de ingreso y el registro de usuarios (CU-001) son públicos. Se activa la protección del estado de sesión de APEX contra la alteración de la dirección. Cada consulta se limita a la prestadora del usuario y, en el caso del usuario final, a sus propias conexiones. Los servicios REST de la pasarela local (recepción de lecturas y entrega de órdenes) y el de confirmación de pagos no usan sesión de APEX: el de lecturas acepta únicamente el contenido esperado, los de la pasarela local validan el token OAuth2 del cliente, el de pagos valida la firma del proveedor, y todos registran cada intento sin devolver datos de negocio más allá de las órdenes pendientes del propio nodo.
-		
+
 		\subsubsection{Controles preventivos, detectivos y correctivos}
-		Los controles se clasifican según el momento en que actúan (tabla \ref{tab:seg_controles}). Los preventivos evitan que ocurra el incidente, los detectivos lo hacen visible y los correctivos permiten revertir sus efectos sin perder la trazabilidad.
-	
-		{\footnotesize
-			\begin{longtable}{
-					@{}
-					>{\RaggedRight\arraybackslash}p{0.11\textwidth}
-					>{\RaggedRight\arraybackslash}p{0.20\textwidth}
-					>{\RaggedRight\arraybackslash}p{0.45\textwidth}
-					>{\RaggedRight\arraybackslash}p{0.15\textwidth}
-					@{}
-				}
-				\caption{Controles preventivos, detectivos y correctivos}
-				\label{tab:seg_controles} \\
-				
-				\hline
-				\textbf{Tipo} &
-				\textbf{Control} &
-				\textbf{Cómo se aplica} &
-				\textbf{Riesgo o requerimiento}\\ \hline
-				\endfirsthead
-				\multicolumn{4}{c}{
-					\tablename\ \thetable\ (continuación)
-				} \\[0.3em]
-				\hline
-				\textbf{Tipo} &
-				\textbf{Control} &
-				\textbf{Cómo se aplica} &
-				\textbf{Riesgo o requerimiento}\\ \hline
-				\endhead
-				\hline
-				\multicolumn{4}{r}{Continúa en la siguiente página}
-				\endfoot
-				
-				\hline
-				\endlastfoot
-				Preventivo & Autenticación y aprobación de cuentas & Solo ingresan cuentas Activas, aprobadas tras revisar sus documentos (CU-002 y CU-003) & R05; RNF-04\\ \hline
-				Preventivo & Control de acceso por roles y permisos & Cada función exige el permiso correspondiente; 3 roles y 42 permisos & R05; RNF-05\\ \hline
-				Preventivo & Aislamiento por prestadora & id\_empresa en las tablas de negocio y claves foráneas compuestas que impiden relacionar datos de prestadoras distintas & R06; RNF-06\\ \hline
-				Preventivo & Validación de datos & Restricciones CHECK, 33 reglas de negocio en la base y variables de enlace en las consultas & R05; sección 1.5.3\\ \hline
-				Preventivo & Reglas previas al corte & No se corta sin intimación notificada con el plazo vencido, con saldo pendiente y sin un plan de pago al día & R01\\ \hline
-				Preventivo & Aprobación de la tarifa & La tarifa nace pendiente y solo rige con la resolución del ERSSAN; una tarifa aprobada no se modifica & R01\\ \hline
-				Preventivo & Protección de las integraciones & Contador de mensaje y de orden, identificador y clave por dispositivo, token del proveedor de pagos y referencia única & R04; R09\\ \hline
-				Preventivo & Cifrado & HTTPS en todos los accesos, contraseñas con hash y credenciales de la pasarela de pagos cifradas & R05\\ \hline
-				Detectivo & Auditoría automática por campo & Cada cambio de datos sensibles registra actor, valor anterior, valor nuevo y fecha (CU-031) & R05; R06\\ \hline
-				Detectivo & Auditoría de estructura & Cada cambio de estructura de la base queda registrado & R05\\ \hline
-				Detectivo & Alertas del nodo & Nodo sin comunicación, paquete repetido o inválido, consumo cero anormal o sensor desconectado (CU-011) & R02; R04; R11\\ \hline
-				Detectivo & Traza de pagos y conciliación & Cada evento de la pasarela se guarda y los pagos que no calzan quedan para conciliar (CU-018) & R09\\ \hline
-				Detectivo & Seguimiento y reportes & Tablero de seguimiento de los nodos y reportes administrativos (CU-035) & R02; sección 1.5.2\\ \hline
-				Correctivo & Anulación de un corte y reactivación & El administrador anula un corte pendiente (CU-024) y el servicio se reactiva al detectar el pago (CU-025) & R01\\ \hline
-				Correctivo & Reversión de pagos y conciliación & Un pago confirmado se revierte y reabre los comprobantes (CU-019); los pagos que no calzan se resuelven (CU-018) & R09\\ \hline
-				Correctivo & Corrección de consumo & Se corrige una lectura con motivo, conservando el valor original (CU-010) & R08\\ \hline
-				Correctivo & Desactivación & Un usuario o una prestadora se desactivan sin borrar sus datos (CU-004 y CU-028) & R05\\ \hline
-				Correctivo & Reintentos y reenvío & El nodo reenvía las lecturas guardadas, las órdenes y los envíos fallidos se reintentan & R02; R13\\ \hline
-				Correctivo & Respaldo y restauración & Se recupera la base desde una copia comprobada (CU-032) & R12; RNF-11\\ \hline
-				
-			\end{longtable}
-			\begin{flushleft}
-				%\textit{Nota.}
-				\textit{Fuente.} Elaboración propia.
-			\end{flushleft}
-		}
-	
+		Los controles se clasifican según el momento en que actúan. Los \textbf{preventivos} evitan el incidente: la aprobación de las cuentas, los permisos por rol, el aislamiento por prestadora, la validación de datos, las reglas previas al corte (intimación notificada, plazo vencido, saldo pendiente y sin plan de pago al día), la aprobación de la tarifa con la resolución del ERSSAN, la protección de las integraciones y el cifrado. Los \textbf{detectivos} lo hacen visible: la auditoría automática por campo y de la estructura de la base, las alertas del nodo (sin comunicación, paquete repetido o inválido, consumo cero anormal), la traza de los eventos de pago con su conciliación y los reportes de seguimiento. Los \textbf{correctivos} permiten revertir sus efectos sin perder la trazabilidad: la anulación de un corte y la reactivación, la reversión de pagos, la corrección de un consumo conservando el valor original, la desactivación de usuarios sin borrar sus datos y el reintento de los envíos y las órdenes fallidos. El respaldo con restauración comprobada, también correctivo, está planificado.
+
 		\subsubsection{Separación de funciones}
-		La separación de funciones evita que una sola persona controle un proceso de principio a fin. En el sistema se aplica en tres niveles (tabla \ref{tab:seg_funciones}): entre roles, mediante permisos que no se superponen; entre el sistema y las personas, mediante reglas de la base de datos que ni el administrador puede saltear; y entre el sistema y los organismos externos, porque la tarifa solo rige con la resolución del ERSSAN. Dentro de una prestadora, todos los permisos administrativos se concentran en un solo rol. Para compensarlo, las operaciones sensibles (anular un pago, revertirlo, anular un corte, corregir un consumo o emitir una intimación) exigen un motivo y quedan registradas con el usuario y la fecha. La separación entre quien registra un cobro en efectivo y quien puede revertirlo (rol de cobrador o de tesorero) queda como mejora futura.
-		
-		{\footnotesize
-			\begin{longtable}{
-					@{}
-					>{\RaggedRight\arraybackslash}p{0.25\textwidth}
-					>{\RaggedRight\arraybackslash}p{0.19\textwidth}
-					>{\RaggedRight\arraybackslash}p{0.29\textwidth}
-					>{\RaggedRight\arraybackslash}p{0.19\textwidth}
-					@{}
-				}
-				\caption{Separación de funciones}
-				\label{tab:seg_funciones} \\
-				
-				\hline
-				\textbf{Función} &
-				\textbf{Quién la ejecuta} &
-				\textbf{Quién no puede} &
-				\textbf{Control}\\ \hline
-				\endfirsthead
-				\multicolumn{4}{c}{
-					\tablename\ \thetable\ (continuación)
-				} \\[0.3em]
-				\hline
-				\textbf{Función} &
-				\textbf{Quién la ejecuta} &
-				\textbf{Quién no puede} &
-				\textbf{Control}\\ \hline
-				\endhead
-				\hline
-				\multicolumn{4}{r}{Continúa en la siguiente página}
-				\endfoot
-				
-				\hline
-				\endlastfoot
-				Altas de prestadoras, planes, tasas, feriados y proveedores de pago & Administrador de plataforma & El administrador de la prestadora y el usuario final no tienen esos permisos & Permisos que no se superponen\\ \hline
-				Operación de la prestadora: tarifas, cobros, conciliación, cortes, egresos y usuarios & Administrador de la prestadora & El administrador de plataforma solo puede auditar; un administrador no accede a otra prestadora & Permisos disjuntos e id\_empresa\\ \hline
-				Consulta de lo propio y pago de comprobantes & Usuario final & No registra cobros en efectivo, no anula ni concilia pagos y no ve datos de otros & Siete permisos de consulta y pago\\ \hline
-				Carga de la tasa activa del BCP & Administrador de plataforma, en la empresa del sistema & Ninguna prestadora puede cargarla & Disparador de parámetros (ORA-20018)\\ \hline
-				Aprobación de la tarifa & Administrador, con la resolución del ERSSAN & No se aprueba sin resolución ni fecha de aprobación & Restricción y disparador de tarifas; control externo\\ \hline
-				Corte del servicio & Proceso del sistema (plan Estándar) o administrador (plan Básico) & Nadie corta sin intimación notificada y con el plazo vencido & Disparadores de eventos de servicio\\ \hline
-				Auditoría & Se genera automáticamente; la consulta es de solo lectura & Nadie, ni el administrador, puede modificar o borrar un registro & Disparadores de bitácora inmutable (ORA-20010)\\ \hline
-				Procesos automáticos & Usuario proceso\_sistema & No inicia sesión & Clave SIN\_ACCESO\\ \hline
-				
-			\end{longtable}
-			\begin{flushleft}
-				%\textit{Nota.}
-				\textit{Fuente.} Elaboración propia.
-			\end{flushleft}
-		}
-		
-		\subsubsection{Principio de mínimo privilegio}
-		Cada actor recibe solo los permisos que necesita para su función y nada más (tabla \ref{tab:seg_privilegio}). El principio se aplica a las personas, mediante roles con permisos acotados; a los datos, mediante el aislamiento por prestadora; a los procesos automáticos y a las integraciones, que no tienen acceso interactivo ni más alcance que el de su tarea; y a la base de datos, donde el esquema de la aplicación recibe privilegios de creación acotados y la cuenta administradora se reserva para crear el esquema y comparar instalaciones.
-		
-		{\footnotesize
-			\begin{longtable}{
-					@{}
-					>{\RaggedRight\arraybackslash}p{0.14\textwidth}
-					>{\RaggedRight\arraybackslash}p{0.50\textwidth}
-					>{\RaggedRight\arraybackslash}p{0.30\textwidth}
-					@{}
-				}
-				\caption{Aplicación del principio de mínimo privilegio}
-				\label{tab:seg_privilegio} \\
-				
-				\hline
-				\textbf{Nivel} &
-				\textbf{Aplicación} &
-				\textbf{Estado}\\ \hline
-				\endfirsthead
-				\multicolumn{3}{c}{
-					\tablename\ \thetable\ (continuación)
-				} \\[0.3em]
-				\hline
-				\textbf{Nivel} &
-				\textbf{Aplicación} &
-				\textbf{Estado}\\ \hline
-				\endhead
-				\hline
-				\multicolumn{3}{r}{Continúa en la siguiente página}
-				\endfoot
-				
-				\hline
-				\endlastfoot
-				Aplicación & Cada rol tiene solo los permisos de su función: usuario final 7, administrador 29 y administrador de plataforma 6; ninguno se comparte & En la base\\ \hline
-				Datos & Un usuario accede solo a datos de su prestadora y el usuario final solo a sus propias conexiones & En la base (modelo); por construir (filtros de APEX)\\ \hline
-				Procesos automáticos & El usuario proceso\_sistema no tiene acceso interactivo y sus actos se auditan a su nombre & En la base\\ \hline
-				Base de datos & El esquema de la aplicación recibe privilegios de creación acotados (sesión, tablas, vistas, secuencias, procedimientos, disparadores, trabajos, sinónimos y tipos) y la cuenta administradora se usa solo para crearlo y comparar instalaciones & En la base (scripts 00 y 07); al pasar a producción se recomienda separar la cuenta propietaria de la que ejecuta la aplicación\\ \hline
-				Integraciones & Los servicios públicos solo aceptan el contenido esperado, validan al emisor y no devuelven datos de negocio; el nodo solo envía sus lecturas y recibe sus órdenes & Por construir\\ \hline
-				Secretos & Las credenciales de la pasarela de pagos se guardan cifradas y la clave de cifrado se custodia aparte & En la base (columna cifrada); por construir (custodia)\\ \hline
-				
-			\end{longtable}
-			\begin{flushleft}
-				%\textit{Nota.}
-				\textit{Fuente.} Elaboración propia.
-			\end{flushleft}
-		}
-		
-		\subsubsection{Verificación y alcance}
-		Los controles se verificarán con las pruebas de seguridad PS-01 a PS-06 (sección 4.5): ingreso con credenciales inválidas y con cuentas no habilitadas, acceso a módulos sin el permiso del rol, acceso entre prestadoras, entradas maliciosas, intentos de alterar la auditoría y envío de confirmaciones con token inválido. Quedan por definir al construir la aplicación el algoritmo de hash de las contraseñas, los esquemas de autorización de APEX, el servicio REST de confirmación de pagos, la custodia de la clave que cifra las credenciales de la pasarela de pagos, los respaldos con su prueba de restauración y los plazos de conservación de datos personales, pendientes de validación legal.
+		La separación de funciones evita que una sola persona controle un proceso de principio a fin. Se aplica en tres niveles (tabla \ref{tab:seg_funciones}): entre roles, mediante permisos que no se superponen; entre el sistema y las personas, mediante reglas de la base que ni el administrador puede saltear; y entre el sistema y los organismos externos, porque la tarifa solo rige con la resolución del ERSSAN. Dentro de una prestadora, los permisos administrativos se concentran en un solo rol; para compensarlo, las operaciones sensibles (anular un pago, revertirlo, anular un corte, corregir un consumo o emitir una intimación) exigen un motivo y quedan registradas con el usuario y la fecha. Separar a quien registra un cobro en efectivo de quien puede revertirlo (cobrador y tesorero) queda como mejora futura.
 
-\section{Pruebas y validación}
-La validación del sistema combina pruebas automáticas, que se ejecutan sobre la base de datos y se pueden repetir en cualquier momento, y pruebas con usuarios y con el equipo, que dependen de la aplicación y del nodo. El plan completo figura en la tabla \ref{tab:pruebas}, organizado por tipo; esta sección presenta los resultados de las pruebas ya ejecutadas y las que quedan pendientes.
-
-	\subsection{Método de las pruebas automáticas}
-	Cada suite es un script de PL/SQL que construye sus propios datos de prueba en la prestadora Pytyvora, ejecuta el proceso y compara el resultado con el esperado. Al terminar deshace todo (\texttt{rollback}), de manera que una prueba no deja rastro ni altera los datos reales; después de cada suite se consulta que no queden conexiones ni nodos de prueba. Las pruebas incluyen casos que deben fallar a propósito: por ejemplo, anular un pago sin motivo, emitir dos veces el mismo periodo, cortar sin intimación, pagar con una referencia repetida o confirmar un pago con un token inválido. Una suite pasa solo si cada caso termina con el resultado o con el código de error ORA esperado.
-
-	\subsection{Resultados de las pruebas de la base de datos y de los procesos}
-	La tabla \ref{tab:pruebas_ejecutadas} presenta las once suites ejecutadas. Las 282 pruebas dieron resultado correcto, sin ningún fallo, tanto en la base real como en una instalación nueva hecha desde cero con los scripts.
-
-	{\footnotesize
+{\footnotesize
 		\begin{longtable}{
 				@{}
-				>{\RaggedRight\arraybackslash}p{0.19\textwidth}
-				>{\RaggedRight\arraybackslash}p{0.55\textwidth}
-				>{\Centering\arraybackslash}p{0.09\textwidth}
-				>{\Centering\arraybackslash}p{0.09\textwidth}
+				>{\RaggedRight\arraybackslash}p{0.26\textwidth}
+				>{\RaggedRight\arraybackslash}p{0.22\textwidth}
+				>{\RaggedRight\arraybackslash}p{0.26\textwidth}
+				>{\RaggedRight\arraybackslash}p{0.16\textwidth}
 				@{}
 			}
-			\caption{Pruebas automáticas ejecutadas}
-			\label{tab:pruebas_ejecutadas} \\
-			
+			\caption{Separación de funciones}
+			\label{tab:seg_funciones} \\
+
 			\hline
-			\textbf{Suite} &
-			\textbf{Qué verifica} &
-			\textbf{Pruebas} &
-			\textbf{Correctas}\\ \hline
+			\textbf{Función} &
+			\textbf{Quién la ejecuta} &
+			\textbf{Quién no puede} &
+			\textbf{Control}\\ \hline
 			\endfirsthead
 			\multicolumn{4}{c}{
 				\tablename\ \thetable\ (continuación)
 			} \\[0.3em]
 			\hline
-			\textbf{Suite} &
-			\textbf{Qué verifica} &
-			\textbf{Pruebas} &
-			\textbf{Correctas}\\ \hline
+			\textbf{Función} &
+			\textbf{Quién la ejecuta} &
+			\textbf{Quién no puede} &
+			\textbf{Control}\\ \hline
 			\endhead
 			\hline
 			\multicolumn{4}{r}{Continúa en la siguiente página}
 			\endfoot
-			
+
 			\hline
 			\endlastfoot
-			Prueba de humo (script 08) & Disparadores de reglas, restricciones, índices y auditoría de la base & 89 & 89\\ \hline
-			Lecturas del nodo & Reenvío idempotente, repetición de paquetes, reinicio del contador, lecturas fuera de orden, nodo desconocido o inactivo, formato inválido y confirmación de órdenes & 13 & 13\\ \hline
-			Facturación & Cargo fijo y excedente, tasa, consumo presunto, periodo sin tarifa o sin cerrar, emisión repetida, cargo de conexión y numeración & 15 & 15\\ \hline
-			Pagos & Orden de imputación, tasa primero, saldo a favor, pago por pasarela, referencia repetida, anulación y reapertura de comprobantes & 19 & 19\\ \hline
-			Mora e intimación & Vencimiento, conexión en mora, aviso de corte, intimación, plazo en días hábiles y regularización & 15 & 15\\ \hline
-			Corte y reactivación & Programación con y sin nodo, órdenes, corte manual, vencimiento de órdenes, aviso al ERSSAN y reactivación & 24 & 24\\ \hline
-			Planes de pago & Límites de entrega, cuotas e interés, pago de la entrega y de las cuotas, incumplimiento y anulación & 32 & 32\\ \hline
-			Notificaciones & Plantillas, canales, datos de contacto faltantes, no duplicación, estados del envío y reintentos & 24 & 24\\ \hline
-			Pago en línea & Pedido, aprobación, rechazo, token inválido, monto distinto, conciliación, expiración, reversión y traza inmutable & 22 & 22\\ \hline
-			Reportes & Anexos XVI y XVII, tasa retributiva y calendario mensual & 13 & 13\\ \hline
-			Proceso diario & Los doce pasos, la repetición de la corrida sin duplicados y la ventana de notificación & 16 & 16\\ \hline
-			\textbf{Total} & & \textbf{282} & \textbf{282}\\ \hline
-			
+			Prestadoras, planes, tasas, feriados y proveedores de pago & Administrador de plataforma & Administrador de la prestadora y usuario final & Permisos disjuntos\\ \hline
+			Tarifas, cobros, conciliación, cortes, egresos y usuarios & Administrador de la prestadora & Administrador de plataforma (solo audita); otra prestadora & Permisos e id\_empresa\\ \hline
+			Consulta de lo propio y pago de comprobantes & Usuario final & Registrar cobros, anular o conciliar pagos; ver datos de otros & Siete permisos\\ \hline
+			Aprobación de la tarifa & Administrador, con la resolución del ERSSAN & Aprobar sin resolución ni fecha & Disparador de tarifas\\ \hline
+			Corte del servicio & Proceso del sistema o administrador & Cortar sin intimación notificada y con plazo vencido & Disparadores de eventos\\ \hline
+			Auditoría & Se genera automáticamente & Nadie puede modificar o borrar un registro & Bitácora inmutable\\ \hline
+
 		\end{longtable}
 		\begin{flushleft}
-			\textit{Nota.} Las 193 pruebas de procesos se ejecutan con el script 11. Resultados al 15 de noviembre de 2026.
 			\textit{Fuente.} Elaboración propia.
 		\end{flushleft}
-	}
+}
+
+		\subsubsection{Principio de mínimo privilegio}
+		Cada actor recibe solo los permisos que necesita para su función. Se aplica a las personas, mediante roles con permisos acotados; a los datos, mediante el aislamiento por prestadora; a los procesos automáticos y las integraciones, que no tienen acceso interactivo ni más alcance que su tarea; y a la base de datos, donde el esquema de la aplicación recibe privilegios de creación acotados y la cuenta administradora se reserva para crear el esquema y comparar instalaciones. Las claves del proveedor de pagos se guardan cifradas en un esquema separado y solo las puede descifrar el adaptador de pagos. Al pasar a producción se recomienda separar la cuenta propietaria de la que ejecuta la aplicación.
+
+		\subsubsection{Verificación y alcance}
+		Los controles se verificaron con pruebas automáticas y de acceso (sección \ref{sec:pruebas}): ingreso con credenciales inválidas y con cuentas no habilitadas, acceso a módulos sin el permiso del rol, acceso entre prestadoras, intentos de alterar la auditoría y confirmaciones con firma inválida. Quedan planificados la rotación de las claves, los respaldos con su prueba de restauración y los plazos de conservación de datos personales, pendientes de validación legal.
+
+\section{Pruebas y validación}\label{sec:pruebas}
+La validación del sistema combina pruebas automáticas, que se ejecutan sobre la base de datos y se pueden repetir en cualquier momento, y pruebas de la aplicación y de los servicios con los datos reales de la prestadora de estudio. El plan completo figura en la tabla \ref{tab:pruebas}; esta sección presenta el método, los resultados y lo que queda planificado.
+
+	\subsection{Método de las pruebas automáticas}\label{sec:pru_metodo}
+	Cada suite es un script de PL/SQL que construye sus propios datos de prueba en la prestadora Pytyvora, ejecuta el proceso y compara el resultado con el esperado. Al terminar deshace todo (\texttt{rollback}), de manera que una prueba no deja rastro ni altera los datos reales; después de cada suite se comprueba que la situación de partida se recuperó (65 usuarios morosos, 989 meses adeudados y 19.780.000 Gs.). Las pruebas incluyen casos que deben fallar a propósito: anular un pago sin motivo, emitir dos veces el mismo periodo, cortar sin intimación, pagar con una referencia repetida o confirmar un pago con una firma inválida. Una suite pasa solo si cada caso termina con el resultado o con el código de error esperado. El proveedor de pagos se prueba con respuestas simuladas, de modo que el adaptador se verifica sin cobrar.
+
+	\subsection{Resultados de las pruebas de la base de datos y de los procesos}
+	La tabla \ref{tab:pruebas_ejecutadas} agrupa las pruebas por área. Todas dieron resultado correcto, sin ningún fallo, tanto en la base real como en una instalación nueva hecha desde cero con los scripts.
+
+{\footnotesize
+	\begin{longtable}{
+			@{}
+			>{\RaggedRight\arraybackslash}p{0.26\textwidth}
+			>{\RaggedRight\arraybackslash}p{0.50\textwidth}
+			>{\RaggedRight\arraybackslash}p{0.14\textwidth}
+			@{}
+		}
+		\caption{Pruebas automáticas ejecutadas}
+		\label{tab:pruebas_ejecutadas} \\
+
+		\hline
+		\textbf{Área} &
+		\textbf{Qué verifica} &
+		\textbf{Resultado}\\ \hline
+		\endfirsthead
+		\multicolumn{3}{c}{
+			\tablename\ \thetable\ (continuación)
+		} \\[0.3em]
+		\hline
+		\textbf{Área} &
+		\textbf{Qué verifica} &
+		\textbf{Resultado}\\ \hline
+		\endhead
+		\hline
+		\multicolumn{3}{r}{Continúa en la siguiente página}
+		\endfoot
+
+		\hline
+		\endlastfoot
+		Base de datos & Disparadores de reglas, restricciones, índices y auditoría (89 pruebas) & Correcto\\ \hline
+		Procesos de negocio & Lecturas del nodo, facturación, pagos, mora, corte y reactivación, planes de pago, notificaciones, reportes y proceso diario (193 pruebas) & Correcto\\ \hline
+		Seguridad y gestión & Ingreso y bloqueo, usuarios, conexiones, anulaciones, permisos por rol y aislamiento entre prestadoras & Correcto\\ \hline
+		Pago en línea & Pedido, aprobación, rechazo, firma inválida, monto distinto, conciliación, expiración, reversión, consulta previa al proveedor, claves cifradas y servicio de confirmación & Correcto\\ \hline
+
+	\end{longtable}
+	\begin{flushleft}
+		\textit{Nota.} En total, más de 450 pruebas automáticas.
+		\textit{Fuente.} Elaboración propia.
+	\end{flushleft}
+}
 
 	\subsection{Verificación de la instalación}\label{sec:pru_instalacion}
-	Para comprobar que los scripts consolidados reproducen la base real (prueba PB-02), se instaló un esquema de prueba desde cero con los scripts 00 a 06 y 09, se ejecutaron en él las 282 pruebas y se comparó con la base real mediante el script 07. La comparación tiene 19 consultas: conteo de objetos por tipo, objetos inválidos, columnas, restricciones, índices, disparadores, filas de los datos de referencia, límites de los parámetros, funciones, vistas y código de los paquetes línea por línea. Todas las consultas de diferencias devolvieron cero filas, y los conteos coincidieron (tabla \ref{tab:comparacion}). Esto asegura que el entorno puede reconstruirse desde los scripts, con el mismo resultado, ante un fallo o una migración.
+	Para comprobar que los scripts reproducen la base real (prueba PB-02), se instaló un esquema de prueba desde cero, se ejecutaron en él las pruebas y se comparó con la base real mediante el script de comparación, que revisa objeto por objeto: conteo de objetos por tipo, objetos inválidos, columnas, restricciones, índices, disparadores, datos de referencia, funciones, vistas y el código de los paquetes línea por línea. Todas las consultas de diferencias devolvieron cero filas y los conteos coincidieron (57 tablas, 265 índices y 65 disparadores, sin objetos inválidos). Esto asegura que el entorno puede reconstruirse desde los scripts, con el mismo resultado, ante un fallo o una migración.
 
-	{\footnotesize
-		\begin{longtable}{
-				@{}
-				>{\RaggedRight\arraybackslash}p{0.33\textwidth}
-				>{\RaggedRight\arraybackslash}p{0.21\textwidth}
-				>{\RaggedRight\arraybackslash}p{0.21\textwidth}
-				@{}
-			}
-			\caption{Objetos de la base real y de la instalación nueva}
-			\label{tab:comparacion} \\
-			
-			\hline
-			\textbf{Tipo de objeto} &
-			\textbf{Base real} &
-			\textbf{Instalación nueva}\\ \hline
-			\endfirsthead
-			\multicolumn{3}{c}{
-				\tablename\ \thetable\ (continuación)
-			} \\[0.3em]
-			\hline
-			\textbf{Tipo de objeto} &
-			\textbf{Base real} &
-			\textbf{Instalación nueva}\\ \hline
-			\endhead
-			\hline
-			\multicolumn{3}{r}{Continúa en la siguiente página}
-			\endfoot
-			
-			\hline
-			\endlastfoot
-			Tablas & 57 & 57\\ \hline
-			Índices & 265 & 265\\ \hline
-			Secuencias & 51 & 51\\ \hline
-			Disparadores & 65 & 65\\ \hline
-			Funciones & 16 & 16\\ \hline
-			Procedimientos & 2 & 2\\ \hline
-			Vistas & 7 & 7\\ \hline
-			Paquetes y cuerpos de paquete & 9 y 9 & 9 y 9\\ \hline
-			Objetos inválidos & 0 & 0\\ \hline
-			
-		\end{longtable}
-		\begin{flushleft}
-			%\textit{Nota.}
-			\textit{Fuente.} Elaboración propia.
-		\end{flushleft}
-	}
+	\subsection{Verificación de los servicios REST}
+	Los servicios REST se probaron desde una terminal externa con \texttt{curl}, que reproduce la forma en que los llamarán la pasarela local y Bancard. Las pruebas cubren la autenticación (rechazo 401 sin token y entrega de token con las credenciales del cliente), el manejo de errores (400 ante mensajes incompletos, 422 ante un nodo desconocido), el aislamiento entre prestadoras (403 si el cliente informa por otra prestadora) y, en el servicio de confirmación, el rechazo 404 de configuraciones inexistentes y 405 de métodos no permitidos; todas dieron el resultado esperado. Estas pruebas cumplieron además una función de diseño: una primera prueba con el identificador de la prestadora de la plataforma mostró que un cliente podía informar por una prestadora que no era la suya, y para cerrar ese riesgo se vinculó cada cliente a su prestadora.
 
 	\subsection{Defectos detectados y corregidos}
-	Las pruebas cumplieron su función de detectar errores antes de la puesta en operación. El más relevante fue que tres operaciones (anular un corte, anular un plan de pago y anular un pago) aceptaban un motivo formado solo por espacios en blanco, porque Oracle trata una cadena vacía como nula y la validación no cubría ese caso; se corrigió en los tres paquetes y las suites correspondientes lo verifican. Otras pruebas debieron ajustarse por limitaciones del lenguaje (funciones locales dentro de consultas SQL y subconsultas dentro de condiciones de PL/SQL), sin afectar el código de producción. También se unificó la nomenclatura de variables, con nombres descriptivos en lugar de abreviaturas, y se agregaron tres parámetros de operación (minutos sin comunicación del nodo, horas con consumo en cero y minutos de espera de confirmación de una orden).
+	Las pruebas cumplieron su función de detectar errores antes de la puesta en operación. El más relevante fue que tres operaciones (anular un corte, anular un plan de pago y anular un pago) aceptaban un motivo formado solo por espacios en blanco, porque Oracle trata una cadena vacía como nula; se corrigió en los tres paquetes. En la integración con Bancard se comprobó que la base necesita un permiso de red explícito por servidor para salir por HTTPS, y que las claves del proveedor solo debían poder descifrarse desde el adaptador, lo que se resolvió restringiendo el acceso al paquete de secretos. Otras pruebas debieron ajustarse por limitaciones del lenguaje, sin afectar el código de producción.
 
-%	\subsection{Pruebas pendientes}
-%	Las pruebas que dependen de la aplicación, del servicio REST o del hardware se ejecutarán al terminar esos componentes (tabla \ref{tab:pruebas_pendientes}).
-
-%	{\footnotesize
-%		\begin{longtable}{
-%				@{}
-%				>{\RaggedRight\arraybackslash}p{0.12\textwidth}
-%				>{\RaggedRight\arraybackslash}p{0.50\textwidth}
-%				>{\RaggedRight\arraybackslash}p{0.32\textwidth}
-%				@{}
-%			}
-%			\caption{Pruebas pendientes y condición para ejecutarlas}
-%			\label{tab:pruebas_pendientes} \\
-%			
-%			\hline
-%			\textbf{Pruebas} &
-%			\textbf{Alcance} &
-%			\textbf{Condición}\\ \hline
-%			\endfirsthead
-%			\multicolumn{3}{c}{
-%				\tablename\ \thetable\ (continuación)
-%			} \\[0.3em]
-%			\hline
-%			\textbf{Pruebas} &
-%			\textbf{Alcance} &
-%			\textbf{Condición}\\ \hline
-%			\endhead
-%			\hline
-%			\multicolumn{3}{r}{Continúa en la siguiente página}
-%			\endfoot
-%			
-%			\hline
-%			\endlastfoot
-%			PF-01, PF-02, PF-10, PF-12 & Acceso y cuentas, conexiones y nodos, configuración y egresos & Aplicación de Oracle APEX\\ \hline
-%			PI-01 a PI-04 (punta a punta) & Lecturas desde el nodo, pago con la pasarela real, envío real de mensajes y corte con la electroválvula & Servicios REST, acceso de prueba de la pasarela y cuentas de envío\\ \hline
-%			PS-01 a PS-04 y PS-06 & Autenticación, autorización, aislamiento entre prestadoras, entradas maliciosas, token inválido y secretos & Aplicación y servicios REST\\ \hline
-%			PR-01 a PR-03 & Tiempo de respuesta, usuarios concurrentes y volumen & Aplicación. El nivel gratuito de Oracle limita las sesiones simultáneas, por lo que la prueba de 50 usuarios se diseñará con ese tope\\ \hline
-%			PD-01 & Disponibilidad y restauración de un respaldo & Respaldos programados\\ \hline
-%			PU-01 y PA-01, PA-02 & Pantallas en distintos navegadores y validación con la prestadora & Aplicación y prototipo funcionando\\ \hline
-%			
-%		\end{longtable}
-%		\begin{flushleft}
-%			%\textit{Nota.}
-%			\textit{Fuente.} Elaboración propia.
-%		\end{flushleft}
-%	}
+	\subsection{Pruebas planificadas}\label{sec:pru_planificadas}
+	Quedan planificadas las pruebas que dependen de la puesta en marcha: el pago con las claves y el ambiente reales de Bancard, un nodo real registrado y el corte con la electroválvula, el envío real de mensajes, la prueba de carga con usuarios concurrentes (el nivel gratuito de Oracle limita las sesiones simultáneas, por lo que se diseñará con ese tope), la restauración de un respaldo y la validación con la prestadora.

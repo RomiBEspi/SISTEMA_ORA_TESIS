@@ -18,7 +18,7 @@ ganttDiagram {
 }
 </style>
 'title Cronograma del proyecto - Parte 3: septiembre a diciembre 2026
-2026-10-14 is colored in Salmon
+2026-11-29 is colored in Salmon
 
 -- F01 Prototipo IoT (continuación) --
 [13 Pruebas cierre electroválvula (19/09 - 26/09)] starts 2026-09-19 and ends 2026-09-26
@@ -54,19 +54,19 @@ ganttDiagram {
 [33 Webhooks (26/09 - 27/09)] starts 2026-09-26 and ends 2026-09-27
 [33 Webhooks (26/09 - 27/09)] is colored in LightGreen
 [34 Validación y confirmación de pagos (27/09 - 17/10)] starts 2026-09-27 and ends 2026-10-17
-[34 Validación y confirmación de pagos (27/09 - 17/10)] is colored in LightSkyBlue
+[34 Validación y confirmación de pagos (27/09 - 17/10)] is colored in LightGreen
 [35 Actualización de estados y pruebas (03/10 - 22/10)] starts 2026-10-03 and ends 2026-10-22
-[35 Actualización de estados y pruebas (03/10 - 22/10)] is colored in LightSkyBlue
+[35 Actualización de estados y pruebas (03/10 - 22/10)] is colored in LightGreen
 
 -- F05 Puesta en producción --
 [36 Seguridad y roles (10/10 - 17/10)] starts 2026-10-10 and ends 2026-10-17
-[36 Seguridad y roles (10/10 - 17/10)] is colored in LightSkyBlue
+[36 Seguridad y roles (10/10 - 17/10)] is colored in LightGreen
 [37 Monitoreo de incidencias (03/10 - 30/10)] starts 2026-10-03 and ends 2026-10-30
-[37 Monitoreo de incidencias (03/10 - 30/10)] is colored in LightSkyBlue
+[37 Monitoreo de incidencias (03/10 - 30/10)] is colored in LightGreen
 [38 Logs para auditoría (10/10 - 02/11)] starts 2026-10-10 and ends 2026-11-02
-[38 Logs para auditoría (10/10 - 02/11)] is colored in LightSkyBlue
+[38 Logs para auditoría (10/10 - 02/11)] is colored in LightGreen
 [39 Respaldos y pruebas de seguridad (03/10 - 11/11)] starts 2026-10-03 and ends 2026-11-11
-[39 Respaldos y pruebas de seguridad (03/10 - 11/11)] is colored in LightSkyBlue
+[39 Respaldos y pruebas de seguridad (03/10 - 11/11)] is colored in LightGreen
 
 -- Cierre --
 [40 Monitoreo Pruebas de funcionamiento y documentación (01/10 - 30/11)] starts 2026-10-01 and ends 2026-11-30

@@ -434,133 +434,136 @@ La matriz de riesgos identifica las amenazas que podrían afectar el funcionamie
 				\end{flushleft}
 			\end{table}
 	\end{itemize}
-	
+
 Con los criterios definidos es posible establecer los principales riesgos que enfrenta el proyecto: 
-\begin{longtable}{
-		@{}
-		>{\centering\arraybackslash}p{0.07\textwidth}
-		>{\RaggedRight\arraybackslash}p{0.23\textwidth}
-		>{\centering\arraybackslash}p{0.040\textwidth}
-		>{\centering\arraybackslash}p{0.040\textwidth}
-		>{\centering\arraybackslash}p{0.09\textwidth}
-		>{\RaggedRight\arraybackslash}p{0.33\textwidth}
-		>{\centering\arraybackslash}p{0.06\textwidth}
-		@{}
-	}
-	\caption{Matriz de identificación y mitigación de riesgos}
-	\label{tab:matriz_riesgos} \\
-	
-	\hline
-	\textbf{ID} &
-	\textbf{Riesgo} &
-	\textbf{P} &
-	\textbf{I} &
-	\textbf{Nivel} &
-	\textbf{Medida de mitigación} &
-	\textbf{Fase} \\
-	\hline
-	\endfirsthead
-	
-	\multicolumn{7}{c}{
-		\tablename\ \thetable\ (continuación)
-	} \\[0.3em]
-	\hline
-	\textbf{ID} &
-	\textbf{Riesgo} &
-	\textbf{P} &
-	\textbf{I} &
-	\textbf{Nivel} &
-	\textbf{Medida de mitigación} &
-	\textbf{Fase} \\
-	\hline
-	\endhead
-	
-	\hline
-	\multicolumn{7}{r}{Continúa en la siguiente página}
-	\endfoot
-	
-	\hline
-	\endlastfoot
-	
-	R01 &
-	Corte indebido del suministro por dato erróneo o falla en la lógica de mora &
-	3 & 5 & 15 (Alto) &
-	Plazo de gracia, notificación previa al usuario (RF-24), registro de eventos, reactivación inmediata al detectar el pago (RF-23) y anulación manual por el administrador &
-	3 \\ \hline
-	
-	R02 &
-	Pérdida de conexión LoRa o de internet &
-	4 & 3 & 12 (Alto) &
-	Almacenar lecturas en el nodo y reenviarlas al recuperar el enlace; confirmación de recepción; alertas por ausencia de datos &
-	1 \\ \hline
-	
-	R03 &
-	Interferencia en la banda 918--928 MHz, de uso compartido y secundario &
-	3 & 3 & 9 (Medio) &
-	Pruebas de cobertura, reintentos de envío y ubicación adecuada de la pasarela &
-	1 \\ \hline
-	
-	R04 &
-	Suplantación o repetición de paquetes LoRa &
-	2 & 4 & 8 (Medio) &
-	Cifrado de la comunicación, contador de mensajes, identificadores y claves únicas por dispositivo &
-	1, 5 \\ \hline
-	
-	R05 &
-	Acceso no autorizado a la plataforma o a la API &
-	3 & 5 & 15 (Alto) &
-	Autenticación, control de acceso por roles, cifrado de contraseñas con hash, validación de entradas contra inyección SQL y HTTPS (véase la sección 1.5.3) &
-	1, 5 \\ \hline
-	
-	R06 &
-	Fuga o uso indebido de datos personales &
-	2 & 5 & 10 (Alto) &
-	Aislamiento de datos por empresa (RNF-06), mínimo de datos necesarios, definición de plazos de conservación y responsables de acceso (véase la sección 2.4.3) &
-	5 \\ \hline
-	
-	R07 &
-	Falla de hardware por energía, calor o humedad &
-	3 & 4 & 12 (Alto) &
-	Gabinete con protección IP65/IP67 (IEC 60529), fuente de calidad con respaldo y refrigeración adecuada de la Raspberry Pi &
-	1, 5 \\ \hline
-	
-	R08 &
-	Lecturas imprecisas del caudalímetro &
-	3 & 4 & 12 (Alto) &
-	Calibración contra un volumen patrón, verificación periódica y declaración de que el prototipo no es un medidor homologado &
-	1 \\ \hline
-	
-	R09 &
-	Pagos duplicados, perdidos o no conciliados por falla del webhook &
-	3 & 4 & 12 (Alto) &
-	Verificación de firma del webhook, procesamiento idempotente y conciliación periódica de pagos &
-	4 \\ \hline
-	
-	R10 &
-	Dependencia de un plan gratuito de nube y sus condiciones &
-	2 & 4 & 8 (Medio) &
-	Revisar condiciones del proveedor, realizar exportaciones periódicas y definir un plan de migración &
-	5 \\ \hline
-	
-	R11 &
-	Manipulación física del medidor o de la electroválvula &
-	2 & 3 & 6 (Medio) &
-	Gabinete con sello y alerta ante consumo cero anormal o desconexión del sensor &
-	5 \\ \hline
-	
-	R12 &
-	Pérdida de datos por ausencia de respaldo &
-	2 & 5 & 10 (Alto) &
-	Copias de seguridad periódicas de la base de datos (RNF-11) y prueba de restauración &
-	5 \\ \hline
-	
-	R13 & Dependencia de proveedores externos de mensajería (WhatsApp y correo): caída del servicio, costo por mensaje o cambio de condiciones & 3 & 2 & 6 (Medio) & Envío simultáneo por los dos canales (basta uno confirmado), reintentos y registro del resultado por canal, revisión de condiciones y costos del proveedor, y posibilidad de desactivar un canal sin afectar el proceso & 3 \\ \hline
-	
-\end{longtable}
-\begin{flushleft}
-	\textit{Nota.} P = probabilidad, I = impacto. Fase corresponde al plan de actividades de la sección 3.11.
-	\textit{Fuente.} Elaboración propia.
-\end{flushleft}
+
+{\footnotesize
+	\begin{longtable}{
+			@{}
+			>{\centering\arraybackslash}p{0.07\textwidth}
+			>{\RaggedRight\arraybackslash}p{0.23\textwidth}
+			>{\centering\arraybackslash}p{0.040\textwidth}
+			>{\centering\arraybackslash}p{0.040\textwidth}
+			>{\centering\arraybackslash}p{0.09\textwidth}
+			>{\RaggedRight\arraybackslash}p{0.33\textwidth}
+			>{\centering\arraybackslash}p{0.06\textwidth}
+			@{}
+		}
+		\caption{Matriz de identificación y mitigación de riesgos}
+		\label{tab:matriz_riesgos} \\
+		
+		\hline
+		\textbf{ID} &
+		\textbf{Riesgo} &
+		\textbf{P} &
+		\textbf{I} &
+		\textbf{Nivel} &
+		\textbf{Medida de mitigación} &
+		\textbf{Fase} \\
+		\hline
+		\endfirsthead
+		
+		\multicolumn{7}{c}{
+			\tablename\ \thetable\ (continuación)
+		} \\[0.3em]
+		\hline
+		\textbf{ID} &
+		\textbf{Riesgo} &
+		\textbf{P} &
+		\textbf{I} &
+		\textbf{Nivel} &
+		\textbf{Medida de mitigación} &
+		\textbf{Fase} \\
+		\hline
+		\endhead
+		
+		\hline
+		\multicolumn{7}{r}{Continúa en la siguiente página}
+		\endfoot
+		
+		\hline
+		\endlastfoot
+		
+		R01 &
+		Corte indebido del suministro por dato erróneo o falla en la lógica de mora &
+		3 & 5 & 15 (Alto) &
+		Plazo de gracia, notificación previa al usuario (RF-24), registro de eventos, reactivación inmediata al detectar el pago (RF-23) y anulación manual por el administrador &
+		3 \\ \hline
+		
+		R02 &
+		Pérdida de conexión LoRa o de internet &
+		4 & 3 & 12 (Alto) &
+		Almacenar lecturas en el nodo y reenviarlas al recuperar el enlace; confirmación de recepción; alertas por ausencia de datos &
+		1 \\ \hline
+		
+		R03 &
+		Interferencia en la banda 918--928 MHz, de uso compartido y secundario &
+		3 & 3 & 9 (Medio) &
+		Pruebas de cobertura, reintentos de envío y ubicación adecuada de la pasarela &
+		1 \\ \hline
+		
+		R04 &
+		Suplantación o repetición de paquetes LoRa &
+		2 & 4 & 8 (Medio) &
+		Cifrado de la comunicación, contador de mensajes, identificadores y claves únicas por dispositivo &
+		1, 5 \\ \hline
+		
+		R05 &
+		Acceso no autorizado a la plataforma o a la API &
+		3 & 5 & 15 (Alto) &
+		Autenticación, control de acceso por roles, cifrado de contraseñas con hash, validación de entradas contra inyección SQL y HTTPS (véase la sección 1.5.3) &
+		1, 5 \\ \hline
+		
+		R06 &
+		Fuga o uso indebido de datos personales &
+		2 & 5 & 10 (Alto) &
+		Aislamiento de datos por empresa (RNF-06), mínimo de datos necesarios, definición de plazos de conservación y responsables de acceso (véase la sección 2.4.3) &
+		5 \\ \hline
+		
+		R07 &
+		Falla de hardware por energía, calor o humedad &
+		3 & 4 & 12 (Alto) &
+		Gabinete con protección IP65/IP67 (IEC 60529), fuente de calidad con respaldo y refrigeración adecuada de la Raspberry Pi &
+		1, 5 \\ \hline
+		
+		R08 &
+		Lecturas imprecisas del caudalímetro &
+		3 & 4 & 12 (Alto) &
+		Calibración contra un volumen patrón, verificación periódica y declaración de que el prototipo no es un medidor homologado &
+		1 \\ \hline
+		
+		R09 &
+		Pagos duplicados, perdidos o no conciliados por falla del webhook &
+		3 & 4 & 12 (Alto) &
+		Verificación de firma del webhook, procesamiento idempotente y conciliación periódica de pagos &
+		4 \\ \hline
+		
+		R10 &
+		Dependencia de un plan gratuito de nube y sus condiciones &
+		2 & 4 & 8 (Medio) &
+		Revisar condiciones del proveedor, realizar exportaciones periódicas y definir un plan de migración &
+		5 \\ \hline
+		
+		R11 &
+		Manipulación física del medidor o de la electroválvula &
+		2 & 3 & 6 (Medio) &
+		Gabinete con sello y alerta ante consumo cero anormal o desconexión del sensor &
+		5 \\ \hline
+		
+		R12 &
+		Pérdida de datos por ausencia de respaldo &
+		2 & 5 & 10 (Alto) &
+		Copias de seguridad periódicas de la base de datos (RNF-11) y prueba de restauración &
+		5 \\ \hline
+		
+		R13 & Dependencia de proveedores externos de mensajería (WhatsApp y correo): caída del servicio, costo por mensaje o cambio de condiciones & 3 & 2 & 6 (Medio) & Envío simultáneo por los dos canales (basta uno confirmado), reintentos y registro del resultado por canal, revisión de condiciones y costos del proveedor, y posibilidad de desactivar un canal sin afectar el proceso & 3 \\ \hline
+		
+	\end{longtable}
+	\begin{flushleft}
+		\textit{Nota.} P = probabilidad, I = impacto. Fase corresponde al plan de actividades de la sección 3.11.
+		\textit{Fuente.} Elaboración propia.
+	\end{flushleft}
+}
 
 De los trece riesgos identificados, ninguno alcanza el nivel crítico, ocho se ubican en nivel alto y cinco en nivel medio. Los más relevantes son el corte indebido del suministro (R01) y el acceso no autorizado (R05). El primero es especialmente sensible porque el servicio de agua potable debe prestarse bajo los principios de continuidad y regularidad establecidos en el reglamento de la Ley N° 1614/2000 (ver 2.4.1.3); por ello el sistema prioriza la notificación previa y la posibilidad de intervención manual antes de ejecutar cualquier corte. Los riesgos de nivel alto deberán mitigarse antes de la puesta en producción (Fase 5), y su efectividad se verificará en las pruebas y validación del capítulo 4.
 
@@ -686,7 +689,6 @@ Las decisiones tecnológicas del proyecto se tomaron con una matriz de decisión
 	\end{table} 
 	
 	El resultado es sensible a los pesos: la alternativa de usar solo ESP32 queda cerca de la Raspberry Pi. Se prioriza la capacidad de procesamiento porque la Fase 1 exige enviar datos a una API local y guardarlos en Oracle (sección 3.11.1), algo que un microcontrolador solo resolvería con menos margen. 
-	%Se recomienda justificar este peso y probar qué ocurre si se modifica.
 	
 	Decisión: se selecciona la Raspberry Pi 5 como centro local.
 	

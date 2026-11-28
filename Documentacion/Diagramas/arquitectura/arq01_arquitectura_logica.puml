@@ -15,25 +15,25 @@ skinparam rectangle {
 }
 title ARQ-01 Arquitectura lógica en capas
 legend bottom
-  |<#DCE9F7> Implementado |<#DDF3DD> Nodo (hardware) |<#FCE8D5> Externo |<#FFF3B0> Pendiente o prototipo sin integrar |
+  |<#DCE9F7> Implementado |<#DDF3DD> Nodo (hardware) |<#FCE8D5> Externo |<#FFF3B0> Planificado o prototipo sin integrar |
 endlegend
 
 rectangle "1. Capa de presentación" as L1 {
-  component "Aplicación Oracle APEX\n(páginas, formularios, tarjetas,\npestañas y ventanas modales)" as APX #FFF3B0
+  component "Aplicación Oracle APEX\n(páginas, formularios, tarjetas,\npestañas y ventanas modales;\nentorno de pruebas)" as APX #DCE9F7
   component "Navegador web\n(interfaz responsiva)" as WEB #DCE9F7
 }
 
 rectangle "2. Capa de aplicación" as L2 {
-  component "Módulos funcionales\n(CU-001 a CU-035)" as MOD #FFF3B0
+  component "Módulos funcionales\n(CU-001 a CU-035)" as MOD #DCE9F7
   component "Módulo de\nnotificaciones" as NOT #DCE9F7
-  component "Adaptador de pago\n(simulador; pasarela\nreal pendiente)" as ADP #FFF3B0
+  component "Adaptador de pago\n(simulador y Bancard vPOS;\nclaves reales planificadas)" as ADP #DCE9F7
   component "Trabajo diario programado\n(a las 2:00, doce pasos:\nemisión, mora, cortes,\nórdenes y avisos)" as JOB #DCE9F7
-  component "Respaldos programados\ncon prueba de restauración\n(pendiente)" as RSP #FFF3B0
-  component "Servicios REST (ORDS)\nlecturas y órdenes;\nconfirmación de pagos\n(pendiente)" as API #DCE9F7
+  component "Respaldos programados\ncon prueba de restauración\n(planificado)" as RSP #FFF3B0
+  component "Servicios REST (ORDS)\nlecturas, órdenes y\nconfirmación de pagos" as API #DCE9F7
 }
 
 rectangle "3. Capa de datos (Oracle Database)" as L3 {
-  component "Procesos de negocio: 9 paquetes PL/SQL\n(nodo, facturación, pagos, pago en línea,\nplanes de pago, mora, corte, notificaciones\ny proceso diario)" as PKG #DCE9F7
+  component "Procesos de negocio: 18 paquetes PL/SQL\n(nodo, facturación, pagos, mora, corte, planes,\nnotificaciones, usuarios, conexiones, anulaciones,\nseguridad, pago en línea, Bancard y proceso diario)" as PKG #DCE9F7
   database "57 tablas en 12 grupos\n(negocio y catálogos)" as TAB #DCE9F7
   component "Reglas y cálculos\n33 disparadores y 16 funciones" as REG #DCE9F7
   component "Auditoría automática\n31 disparadores, pr_auditar\ny auditoría de DDL" as AUD #DCE9F7
@@ -42,7 +42,7 @@ rectangle "3. Capa de datos (Oracle Database)" as L3 {
 
 rectangle "4. Capa de campo e integración" as L4 {
   component "Canales de envío\n(correo y WhatsApp)" as CAN #FCE8D5
-  component "Pasarela de pagos" as PAY #FCE8D5
+  component "Pasarela de pagos\n(Bancard vPOS)" as PAY #FCE8D5
   component "Pasarela local\n(Raspberry Pi 5)" as GW #FFF3B0
   component "Nodo de medición\n(LoRa32 V3, caudalímetro\ny electroválvula)" as NOD #DDF3DD
 }

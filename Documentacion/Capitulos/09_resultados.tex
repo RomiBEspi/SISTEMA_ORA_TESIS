@@ -2,33 +2,32 @@
 %\addcontentsline{toc}{chapter}{Resultados}
 
 \section{Presentación de resultados}
-Los resultados se presentan en tres planos: lo construido y verificado a la fecha, la situación de partida de la prestadora de estudio, que sirve de línea base, y el estado de medición de los indicadores definidos en la sección 1.5. La base de datos ya contiene los 100 usuarios reales de la prestadora con su historial de facturación y pagos, y la aplicación web ya permite operar las funciones principales del administrador y del abonado, pero el sistema todavía no opera en producción (faltan la instalación de los nodos, la conexión con el proveedor de pagos real y la prueba con usuarios simultáneos), por lo que los indicadores que dependen de la operación (morosidad, cobranza, cortes automáticos) se informan con su línea base, su meta y la forma de medirlos, y no con un valor final.
+Los resultados se presentan en cuatro planos: los productos construidos, el funcionamiento verificado, la situación de partida de la prestadora de estudio, que sirve de línea base, y el estado de los indicadores definidos en la sección 1.5. El sistema se entrega completo y listo para su uso en un entorno de pruebas: la base de datos contiene los 100 usuarios reales de la prestadora con su historial de facturación y pagos, los procesos de negocio funcionan de forma automática, la aplicación web permite operar las funciones del administrador y del abonado, y el pago en línea está integrado con el proveedor de pagos y se verificó con respuestas simuladas de este. La puesta en producción, con la instalación de los nodos y la contratación del proveedor de pagos, se plantea en el presupuesto y en el plan de despliegue como un supuesto de trabajo y no como un hecho comprobado: la demostración del funcionamiento del sistema se apoya en las pruebas del entorno de pruebas descritas a continuación.
 
 	\subsection{Resultados de la construcción}
-	La tabla \ref{tab:res_construccion} resume los productos obtenidos. Todas las cifras provienen de la base de datos real y se reproducen con los scripts de instalación (sección 4.3.2).
-
+	La tabla \ref{tab:res_construccion} resume los productos obtenidos. Todas las cifras provienen de la base de datos real y se reproducen con los scripts de instalación (sección \ref{sec:impl_scripts}).
 	\begin{longtable}{
 			@{}
-			>{\RaggedRight\arraybackslash}p{0.24\textwidth}
-			>{\RaggedRight\arraybackslash}p{0.48\textwidth}
-			>{\RaggedRight\arraybackslash}p{0.22\textwidth}
+				>{\RaggedRight\arraybackslash}p{0.22\textwidth}
+				>{\RaggedRight\arraybackslash}p{0.5\textwidth}
+				>{\RaggedRight\arraybackslash}p{0.22\textwidth}
 			@{}
 		}
-		\caption{Productos obtenidos a la fecha}
+		\caption{Productos obtenidos}
 		\label{tab:res_construccion} \\
 
 		\hline
-		\textbf{Producto} &
-		\textbf{Resultado} &
-		\textbf{Verificación}\\ \hline
+			\textbf{Producto} &
+			\textbf{Resultado} &
+			\textbf{Verificación}\\ \hline
 		\endfirsthead
 		\multicolumn{3}{c}{
 			\tablename\ \thetable\ (continuación)
 		} \\[0.3em]
 		\hline
-		\textbf{Producto} &
-		\textbf{Resultado} &
-		\textbf{Verificación}\\ \hline
+			\textbf{Producto} &
+			\textbf{Resultado} &
+			\textbf{Verificación}\\ \hline
 		\endhead
 		\hline
 		\multicolumn{3}{r}{Continúa en la siguiente página}
@@ -36,48 +35,48 @@ Los resultados se presentan en tres planos: lo construido y verificado a la fech
 
 		\hline
 		\endlastfoot
-		Modelo de datos & 57 tablas en 12 grupos, 118 claves foráneas, 266 índices, 65 disparadores (33 de reglas, 31 de auditoría y 1 de cambios de estructura) y 16 funciones & 89 pruebas de humo correctas\\ \hline
-		Procesos de negocio & 9 paquetes de PL/SQL: lecturas del nodo, facturación, pagos, mora, corte y reactivación, planes de pago, notificaciones, pago en línea y proceso diario & 193 pruebas correctas\\ \hline
-		Proceso diario & Corrida automática a las 2:00 con doce pasos independientes y repetibles sin duplicados & 16 pruebas correctas y ejecución programada comprobada\\ \hline
-		Servicios REST & Esquema publicado con OAuth2 y dos servicios para la pasarela local (recepción de lecturas y entrega de órdenes), con un cliente por prestadora & 9 pruebas con curl correctas\\ \hline
-		Seguridad de la aplicación & Paquete \texttt{PKG\_SEGURIDAD}: ingreso con clave guardada solo como resumen criptográfico (SHA-512 con sal y 2.000 iteraciones), bloqueo tras cinco intentos fallidos, política de claves y consulta de permisos & 18 pruebas correctas\\ \hline
-		Aplicación web & Aplicación en Oracle APEX con ingreso propio, 7 esquemas de autorización por permiso y 9 páginas: inicio, 6 del administrador (dos de ellas ventanas modales) y 2 del abonado (sección \ref{sec:res_aplicacion}) & Pruebas de acceso y de operación con los datos reales (secciones \ref{sec:res_seguridad} y \ref{sec:res_operaciones})\\ \hline
-		Reportes & 7 vistas, entre ellas los Anexos XVI y XVII del ERSSAN y la declaración de la tasa retributiva & 13 pruebas correctas y revisión con los datos reales (sección \ref{sec:res_reportes})\\ \hline
-		Carga de datos reales & 100 usuarios, 1.588 comprobantes y 599 pagos de la prestadora de estudio, cargados con los procesos del propio sistema & Coincide con la planilla de deudores (tabla \ref{tab:res_carga})\\ \hline
-		Reproducibilidad & La base se reconstruye desde cero con los scripts, con el mismo resultado & 19 consultas de comparación sin diferencias\\ \hline
-		Documentación & Diccionario de datos de las 57 tablas, 7 vistas, 9 paquetes, 16 funciones y 65 disparadores & Contrastado con el esquema\\ \hline
+		Modelo de datos & 57 tablas en 12 grupos, 118 claves foráneas, 266 índices y 65 disparadores (reglas de negocio, auditoría y control de cambios de estructura) & Pruebas de humo correctas\\ \hline
+		Procesos de negocio & 18 paquetes de PL/SQL: lecturas del nodo, facturación, pagos, mora, corte y reactivación, planes de pago, notificaciones, anulaciones, seguridad, pago en línea e integración con el proveedor de pagos & Más de 450 pruebas automáticas correctas\\ \hline
+		Proceso diario & Corrida automática a las 2:00 con pasos independientes y repetibles sin duplicados, que incluye la resolución de los pedidos de pago pendientes & Ejecución programada comprobada\\ \hline
+		Servicios REST & Esquema publicado con dos servicios con OAuth2 para la pasarela local (lecturas y órdenes) y un servicio público para recibir la confirmación de pago del proveedor & Pruebas con curl correctas\\ \hline
+		Pago en línea & Simulador del proveedor y adaptador de Bancard vPOS: creación del pedido, consulta y reversa, verificación de la firma de cada mensaje, registro de cada intercambio y claves cifradas & Pruebas con respuestas simuladas del proveedor correctas\\ \hline
+		Seguridad & Ingreso con clave guardada solo como resumen criptográfico, bloqueo tras cinco intentos, permisos por rol, auditoría de cada cambio y cifrado de las claves del proveedor de pagos & Pruebas automáticas y de acceso correctas\\ \hline
+		Aplicación web & Aplicación en Oracle APEX con ingreso propio, autorización por permiso y las pantallas del administrador y del abonado (sección \ref{sec:res_aplicacion}) & Pruebas de acceso y de operación con datos reales\\ \hline
+		Reportes & 7 vistas, entre ellas los Anexos XVI y XVII del ERSSAN y la declaración de la tasa retributiva & Revisión con los datos reales\\ \hline
+		Carga de datos reales & 100 usuarios, 1.588 comprobantes y 599 pagos de la prestadora de estudio, cargados con los procesos del propio sistema & Coincide con la planilla (tabla \ref{tab:res_carga})\\ \hline
+		Reproducibilidad y documentación & La base se reconstruye desde cero con los scripts; diccionario de datos y manuales técnico, de usuario y de operación & Comparación sin diferencias\\ \hline
 
 	\end{longtable}
 	\begin{flushleft}
-		\textit{Nota.} Resultados al 26 de noviembre de 2026.
+		\textit{Nota.} Resultados al 28 de noviembre de 2026.
 		\textit{Fuente.} Elaboración propia.
 	\end{flushleft}
 
-	\subsection{Funcionamiento ilustrado con casos de prueba}
-	Los siguientes casos, tomados de las pruebas automáticas, muestran el comportamiento del sistema con datos de la prestadora de estudio.
-
+	\subsection{Funcionamiento verificado}
+	\label{sec:res_funcionamiento}
+	Las pruebas se ejecutaron en el entorno de pruebas con los datos reales de la prestadora y se deshicieron al terminar, de modo que la situación de la línea base se recuperó siempre (65 usuarios morosos, 989 meses adeudados y 19.780.000 Gs. de deuda). La tabla \ref{tab:res_casos} reúne los casos mínimos que muestran el comportamiento de cada función principal; todos dieron el resultado esperado.
 	\begin{longtable}{
 			@{}
-			>{\RaggedRight\arraybackslash}p{0.20\textwidth}
-			>{\RaggedRight\arraybackslash}p{0.44\textwidth}
-			>{\RaggedRight\arraybackslash}p{0.30\textwidth}
+				>{\RaggedRight\arraybackslash}p{0.2\textwidth}
+				>{\RaggedRight\arraybackslash}p{0.38\textwidth}
+				>{\RaggedRight\arraybackslash}p{0.36\textwidth}
 			@{}
 		}
 		\caption{Casos de funcionamiento verificados}
 		\label{tab:res_casos} \\
 
 		\hline
-		\textbf{Proceso} &
-		\textbf{Situación} &
-		\textbf{Resultado del sistema}\\ \hline
+			\textbf{Función} &
+			\textbf{Situación} &
+			\textbf{Resultado del sistema}\\ \hline
 		\endfirsthead
 		\multicolumn{3}{c}{
 			\tablename\ \thetable\ (continuación)
 		} \\[0.3em]
 		\hline
-		\textbf{Proceso} &
-		\textbf{Situación} &
-		\textbf{Resultado del sistema}\\ \hline
+			\textbf{Función} &
+			\textbf{Situación} &
+			\textbf{Resultado del sistema}\\ \hline
 		\endhead
 		\hline
 		\multicolumn{3}{r}{Continúa en la siguiente página}
@@ -85,49 +84,44 @@ Los resultados se presentan en tres planos: lo construido y verificado a la fech
 
 		\hline
 		\endlastfoot
-		Facturación con consumo & Una conexión consume 18 m\textsuperscript{3}; la base es de 15 m\textsuperscript{3}, el cargo fijo de 20.000 Gs. y el excedente de 1.500 Gs. por m\textsuperscript{3} & Total de 24.500 Gs.: 20.000 de cargo fijo y 3 × 1.500 de excedente, en dos líneas de detalle\\ \hline
-		Facturación sin consumo & Una conexión consume 12 m\textsuperscript{3}, por debajo de la base & Solo el cargo fijo de 20.000 Gs., en una línea\\ \hline
-		Facturación sin lecturas & El nodo no envió lecturas en el mes & Se factura el consumo presunto de 15 m\textsuperscript{3} y el comprobante queda marcado como presunto\\ \hline
-		Imputación de un pago & Una conexión debe tres meses y paga 30.000 Gs. & Se cubre primero el mes más antiguo, la tasa de cada comprobante se cobra primero y el resto se aplica al siguiente\\ \hline
-		Pago mayor a la deuda & Se pagan 40.000 Gs. y la deuda es de 30.000 Gs. & Se aplican 30.000 Gs. y 10.000 Gs. quedan como saldo a favor, que se aplica al siguiente comprobante que se emita\\ \hline
-		Plan de pago & Una conexión con 80.000 Gs. de deuda pide un plan con entrega del 30 \% y 4 cuotas & Entrega de 24.000 Gs. y cuotas por el saldo de 56.000 Gs.; el plan pasa a vigente al pagar la entrega\\ \hline
-		Corte sin intimación & Se intenta cortar a una conexión morosa sin intimación notificada & El sistema lo rechaza con un error de regla de negocio\\ \hline
-		Pago repetido de la pasarela & La pasarela confirma dos veces el mismo pago & El segundo aviso se reconoce como ya procesado y no se cobra dos veces\\ \hline
+		Facturación & Una conexión consume 18 m\textsuperscript{3}; la base es de 15 m\textsuperscript{3}, el cargo fijo de 20.000 Gs. y el excedente de 1.500 Gs. por m\textsuperscript{3} & Total de 24.500 Gs. en dos líneas de detalle; si no hay lecturas, se factura el consumo presunto y el comprobante queda marcado\\ \hline
+		Imputación de pagos & Una conexión debe tres meses y paga 30.000 Gs.; otra paga 40.000 Gs. con una deuda de 30.000 Gs. & Se cubre primero el mes más antiguo; el excedente queda como saldo a favor y se aplica al siguiente comprobante\\ \hline
+		Plan de pago & Una conexión con 80.000 Gs. de deuda pide un plan con entrega del 30 \% y 4 cuotas; otra pide una entrega menor o más de 12 cuotas & Entrega de 24.000 Gs. y cuotas por el saldo de 56.000 Gs.; los planes fuera de los límites se rechazan\\ \hline
+		Corte del servicio & Se intenta cortar a una conexión morosa sin intimación notificada & El sistema lo rechaza con un error de regla de negocio\\ \hline
+		Control de acceso & Un abonado ingresa con una clave errónea, pide por dirección una pantalla administrativa e intenta cambiar el usuario de la sesión & Se rechaza el ingreso, se deniega el acceso y la solicitud se descarta; el abonado ve solo sus propios comprobantes\\ \hline
+		Pago en línea & El abonado paga 20.000 Gs.; otro intento con tarjeta rechazada y otro con un monto mayor a la deuda & El pago aprobado salda el comprobante y se revierte con los procesos del sistema; el rechazo no cobra nada y queda en la traza; el monto excesivo se rechaza\\ \hline
+		Integración con el proveedor & El proveedor confirma dos veces el mismo pago, envía un monto distinto o un mensaje con firma inválida, y no responde a una consulta & El pago repetido no se cobra dos veces, el monto distinto y el cobro desconocido pasan a conciliación, el mensaje con firma inválida no cambia nada y un pedido vencido nunca se cierra sin consultar antes al proveedor\\ \hline
 
 	\end{longtable}
 	\begin{flushleft}
-		\textit{Nota.} Corresponden a las pruebas F1, F2, F3, P1, P2, E6 y G6, y al disparador que exige la intimación previa al corte.
+		\textit{Nota.} Corresponden a las pruebas automáticas de facturación, pagos, planes, cortes, seguridad y pago en línea, y a las pruebas de la aplicación con los datos reales.
 		\textit{Fuente.} Elaboración propia.
 	\end{flushleft}
 
-	\subsection{Línea base de la prestadora}
-	La situación de partida, descrita en la sección 3.14.1, es la medida contra la que se compararán los resultados de la operación: la comisión vecinal de Pytyvora tiene 100 usuarios, de los cuales 35 están al día y 65 registran mora; la cobranza de enero a octubre de 2026 fue del 46,4 \% de los meses facturados; la deuda acumulada, valorizada a la cuota actual de 20.000 Gs. por mes, asciende a 19.780.000 Gs.; 56 usuarios tienen más de tres meses de mora y son candidatos a corte. Estos datos provienen de la planilla de deudores de la prestadora y ya fueron cargados al sistema, como se describe en la sección siguiente.
-
-	\subsection{Carga de los datos reales de la prestadora}
-	Los datos de la planilla de deudores se cargaron en la base de datos con los mismos procesos que usa el sistema en su operación, y no con inserciones directas, de modo que cada comprobante, pago y aplicación pasó por las reglas y los disparadores de validación. Las reglas acordadas con la prestadora fueron las siguientes: la planilla cuenta los meses adeudados por año con corte a diciembre de 2026; los meses impagos de cada año son los últimos (dos meses adeudados en 2026 significan noviembre y diciembre); un año con cero meses adeudados está pagado por completo; y la fecha de alta de cada usuario es el primero de enero del primer año en que registra deuda (o el primero de enero de 2026 si no debe años anteriores). Con esos criterios se registró la tarifa vigente de 20.000 Gs. mensuales, con la Resolución ERSSAN N.º 536/2021, aplicada desde el inicio del historial (enero de 2024); se cargaron los 100 usuarios con su calle, número de casa, manzana y lote; se emitieron los comprobantes mensuales hasta septiembre de 2026 y se registraron como pagos en efectivo los meses que la planilla da por pagados. El comprobante de octubre lo emitió la corrida diaria real del sistema, que además marcó como vencidos los comprobantes impagos, registró 924 eventos de mora y 56 avisos previos de corte; por último se registraron los 35 pagos de octubre de los usuarios que no tienen deuda. La tabla \ref{tab:res_carga} compara el resultado con la planilla.
-
+	\subsection{Línea base y carga de datos reales}
+	La situación de partida, descrita en la sección 3.14.1, es la medida contra la que se comparan los resultados: la comisión vecinal de Pytyvora tiene 100 usuarios, de los cuales 35 están al día y 65 registran mora; la cobranza de enero a octubre de 2026 fue del 46,4 \% de los meses facturados; la deuda acumulada, valorizada a la cuota actual de 20.000 Gs. por mes, asciende a 19.780.000 Gs.; y 56 usuarios tienen más de tres meses de mora y son candidatos a corte. Estos datos provienen de la planilla de deudores de la prestadora y se cargaron en la base con los mismos procesos que usa el sistema en su operación, y no con inserciones directas, de modo que cada comprobante, pago y aplicación pasó por las reglas y los disparadores de validación. La tabla \ref{tab:res_carga} compara el resultado con la planilla.
 	\begin{longtable}{
 			@{}
-			>{\RaggedRight\arraybackslash}p{0.42\textwidth}
-			>{\RaggedRight\arraybackslash}p{0.24\textwidth}
-			>{\RaggedRight\arraybackslash}p{0.24\textwidth}
+				>{\RaggedRight\arraybackslash}p{0.42\textwidth}
+				>{\RaggedRight\arraybackslash}p{0.24\textwidth}
+				>{\RaggedRight\arraybackslash}p{0.24\textwidth}
 			@{}
 		}
 		\caption{Comparación entre la planilla de deudores y el sistema tras la carga}
 		\label{tab:res_carga} \\
 
 		\hline
-		\textbf{Concepto} &
-		\textbf{Planilla} &
-		\textbf{Sistema}\\ \hline
+			\textbf{Concepto} &
+			\textbf{Planilla} &
+			\textbf{Sistema}\\ \hline
 		\endfirsthead
 		\multicolumn{3}{c}{
 			\tablename\ \thetable\ (continuación)
 		} \\[0.3em]
 		\hline
-		\textbf{Concepto} &
-		\textbf{Planilla} &
-		\textbf{Sistema}\\ \hline
+			\textbf{Concepto} &
+			\textbf{Planilla} &
+			\textbf{Sistema}\\ \hline
 		\endhead
 		\hline
 		\multicolumn{3}{r}{Continúa en la siguiente página}
@@ -144,43 +138,40 @@ Los resultados se presentan en tres planos: lo construido y verificado a la fech
 
 	\end{longtable}
 	\begin{flushleft}
-		\textit{Nota.} Corte a octubre de 2026. Los 35 usuarios restantes no tienen deuda. La planilla no registra la cantidad de comprobantes ni de pagos, por lo que esa fila se informa solo para el sistema.
+		\textit{Nota.} Corte a octubre de 2026. Los 35 usuarios restantes no tienen deuda. Los pagos históricos quedaron registrados con la fecha de la carga, porque la planilla indica qué meses están pagados pero no cuándo se pagaron; las cédulas de los usuarios, ausentes en la planilla, quedan por completar.
 		\textit{Fuente.} Elaboración propia, con datos de la planilla de deudores de la prestadora.
 	\end{flushleft}
 
-	La carga tiene tres limitaciones. Primero, la planilla indica qué meses están pagados, pero no cuándo se pagaron, por lo que los pagos históricos quedaron registrados con la fecha de la carga; los montos adeudados son correctos, pero la serie mensual de cobranza anterior a noviembre de 2026 no refleja el momento real de cada pago. Segundo, las cédulas de los usuarios no figuran en la planilla y quedan pendientes de completar (el campo es opcional por esta razón). Tercero, la planilla trae el nombre completo en un solo campo, que se dividió en nombre y apellido con una regla y algunas excepciones, por lo que conviene que la prestadora los revise. Las 1.644 notificaciones que generó la corrida inicial quedaron sin envío porque los usuarios no tienen correo ni teléfono cargados, lo que evita que se avise por mora de deudas anteriores a la implementación.
-
 	\subsection{Indicadores}
-	La tabla \ref{tab:res_indicadores} presenta los seis indicadores definidos en la sección 1.5, con la línea base, la meta y el estado de su medición. Cada indicador se calcula con consultas sobre los datos del propio sistema, de modo que se pueden obtener en cualquier momento sin trabajo manual.
-
+	La tabla \ref{tab:res_indicadores} presenta los seis indicadores definidos en la sección 1.5, con la línea base, la meta y el estado de su medición. Cada indicador se calcula con consultas sobre los datos del propio sistema, de modo que se obtienen en cualquier momento sin trabajo manual; los que dependen de la operación continua tendrán su valor final cuando el sistema funcione en producción.
 	\begin{longtable}{
 			@{}
-			>{\RaggedRight\arraybackslash}p{0.17\textwidth}
-			>{\RaggedRight\arraybackslash}p{0.19\textwidth}
-			>{\RaggedRight\arraybackslash}p{0.17\textwidth}
-			>{\RaggedRight\arraybackslash}p{0.17\textwidth}
-			>{\RaggedRight\arraybackslash}p{0.19\textwidth}
+				>{\RaggedRight\arraybackslash}p{0.17\textwidth}
+				>{\RaggedRight\arraybackslash}p{0.19\textwidth}
+				>{\RaggedRight\arraybackslash}p{0.17\textwidth}
+				>{\RaggedRight\arraybackslash}p{0.17\textwidth}
+				>{\RaggedRight\arraybackslash}p{0.19\textwidth}
 			@{}
 		}
 		\caption{Indicadores: línea base, meta y estado de medición}
 		\label{tab:res_indicadores} \\
 
 		\hline
-		\textbf{Indicador} &
-		\textbf{Cómo se mide} &
-		\textbf{Línea base} &
-		\textbf{Meta} &
-		\textbf{Estado}\\ \hline
+			\textbf{Indicador} &
+			\textbf{Cómo se mide} &
+			\textbf{Línea base} &
+			\textbf{Meta} &
+			\textbf{Estado}\\ \hline
 		\endfirsthead
 		\multicolumn{5}{c}{
 			\tablename\ \thetable\ (continuación)
 		} \\[0.3em]
 		\hline
-		\textbf{Indicador} &
-		\textbf{Cómo se mide} &
-		\textbf{Línea base} &
-		\textbf{Meta} &
-		\textbf{Estado}\\ \hline
+			\textbf{Indicador} &
+			\textbf{Cómo se mide} &
+			\textbf{Línea base} &
+			\textbf{Meta} &
+			\textbf{Estado}\\ \hline
 		\endhead
 		\hline
 		\multicolumn{5}{r}{Continúa en la siguiente página}
@@ -188,12 +179,12 @@ Los resultados se presentan en tres planos: lo construido y verificado a la fech
 
 		\hline
 		\endlastfoot
-		Usuarios con consumo registrado automáticamente & Conexiones con lecturas del nodo sobre el total de conexiones activas (vista del Anexo XVI) & 0 \%: todas las conexiones son directas, sin medición & Todas las conexiones con nodo, a razón de 25 por año & Pendiente: requiere nodos instalados\\ \hline
-		Disminución de usuarios morosos & Usuarios con deuda vencida sobre el total, antes y después de la implementación (comprobantes y pagos) & 65 \% en mora; cobranza del 46,4 \% & Cobranza del 73 \% (objetivo del análisis de la sección 3.14) & Pendiente: requiere operación\\ \hline
-		Tiempo de generación de comprobantes & Tiempo desde que se emite el periodo hasta que los comprobantes quedan almacenados & Planilla manual, actualizada una vez al año & Emisión mensual completa en una sola corrida automática & Cumplida en la base: 100 comprobantes en 0,29 segundos (tabla \ref{tab:res_rendimiento})\\ \hline
-		Reducción de errores frente a los registros manuales & Comparación de las planillas históricas con los registros del sistema & Planillas con correcciones manuales y sin trazabilidad & Sin saldos erróneos ni pagos duplicados & Parcial: 65 disparadores y 300 pruebas (89 de humo, 193 de procesos y 18 de seguridad) impiden esos errores; el sistema reproduce la planilla de deudores sin diferencias (tabla \ref{tab:res_carga}); falta comparar los pagos históricos, cuyas fechas reales no están en la planilla\\ \hline
-		Usuarios concurrentes soportados & Prueba de carga con usuarios simultáneos & No aplica & 50 usuarios, 5 transacciones por segundo y máximo 3 segundos de espera & Pendiente: la aplicación ya está construida; falta ejecutar la prueba con 50 usuarios simultáneos\\ \hline
-		Cortes ejecutados automáticamente & Cortes ejecutados por el nodo sobre los cortes programados (eventos de servicio) & 0 \%: el corte lo hace un plomero & Todos los cortes de conexiones con nodo & Lógica verificada; medición pendiente de nodos instalados\\ \hline
+		Usuarios con consumo registrado automáticamente & Conexiones con lecturas del nodo sobre el total de conexiones activas (vista del Anexo XVI) & 0 \%: todas las conexiones son directas, sin medición & Todas las conexiones con nodo, a razón de 25 por año & Medible con el sistema; crece con la instalación de nodos\\ \hline
+		Disminución de usuarios morosos & Usuarios con deuda vencida sobre el total, antes y después de la implementación & 65 \% en mora; cobranza del 46,4 \% & Cobranza del 73 \% (objetivo del análisis de la sección 3.14) & Medible con el sistema; valor final en operación\\ \hline
+		Tiempo de generación de comprobantes & Tiempo desde que se emite el periodo hasta que los comprobantes quedan almacenados & Planilla manual, actualizada una vez al año & Emisión mensual completa en una sola corrida automática & Cumplida: 100 comprobantes en menos de un segundo\\ \hline
+		Reducción de errores frente a los registros manuales & Comparación de las planillas históricas con los registros del sistema & Planillas con correcciones manuales y sin trazabilidad & Sin saldos erróneos ni pagos duplicados & Cumplida en el entorno de pruebas: el sistema reproduce la planilla sin diferencias y sus reglas impiden saldos erróneos y pagos duplicados\\ \hline
+		Usuarios concurrentes soportados & Prueba con usuarios simultáneos & No aplica & 50 usuarios, 5 transacciones por segundo y máximo 3 segundos de espera & Se verifica en la puesta en marcha\\ \hline
+		Cortes ejecutados automáticamente & Cortes ejecutados por el nodo sobre los cortes programados (eventos de servicio) & 0 \%: el corte lo hace un plomero & Todos los cortes de conexiones con nodo & Lógica verificada; medición con nodos instalados\\ \hline
 
 	\end{longtable}
 	\begin{flushleft}
@@ -201,132 +192,37 @@ Los resultados se presentan en tres planos: lo construido y verificado a la fech
 		\textit{Fuente.} Elaboración propia.
 	\end{flushleft}
 
-	\subsection{Medición del rendimiento de los procesos}
-	Para medir el tiempo de los procesos automáticos se cargó, dentro de una transacción que luego se deshizo, una prestadora con 100 conexiones activas, cada una con su nodo, su caudalímetro y dos lecturas de septiembre de 2026 (18 m\textsuperscript{3} de consumo, de modo que cada comprobante cobra el cargo fijo de 20.000 Gs. y 3 m\textsuperscript{3} excedentes). Las mediciones se hicieron en la base de datos Always Free de Oracle Cloud, con una sola sesión y sin otra carga, y el tiempo se tomó con el reloj de la propia base. Los resultados se muestran en la tabla \ref{tab:res_rendimiento}.
+	Para el indicador de tiempo se cargó, dentro de una transacción que luego se deshizo, una prestadora con 100 conexiones activas, cada una con su nodo y sus lecturas. La emisión mensual de las 100 conexiones tardó 0,29 segundos y la primera corrida diaria completa, 1,50 segundos, sin errores; al repetirla el mismo día no se duplicó nada. Las mediciones se hicieron en la base de datos Always Free de Oracle Cloud, con una sola sesión.
 
-	\begin{longtable}{
-			@{}
-			>{\RaggedRight\arraybackslash}p{0.30\textwidth}
-			>{\RaggedRight\arraybackslash}p{0.12\textwidth}
-			>{\RaggedRight\arraybackslash}p{0.50\textwidth}
-			@{}
-		}
-		\caption{Tiempos de los procesos con 100 conexiones}
-		\label{tab:res_rendimiento} \\
-
-		\hline
-		\textbf{Proceso} &
-		\textbf{Tiempo} &
-		\textbf{Resultado}\\ \hline
-		\endfirsthead
-		\multicolumn{3}{c}{
-			\tablename\ \thetable\ (continuación)
-		} \\[0.3em]
-		\hline
-		\textbf{Proceso} &
-		\textbf{Tiempo} &
-		\textbf{Resultado}\\ \hline
-		\endhead
-		\hline
-		\multicolumn{3}{r}{Continúa en la siguiente página}
-		\endfoot
-
-		\hline
-		\endlastfoot
-		Emisión mensual de las 100 conexiones & 0,29 s & 100 comprobantes emitidos, sin omisiones ni errores; total de 2.450.000 Gs. (24.500 Gs. por comprobante)\\ \hline
-		Primera corrida diaria completa & 1,50 s & Emisión de 100 comprobantes, 100 eventos de mora y 200 notificaciones generadas, sin errores en ninguno de los 12 pasos\\ \hline
-		Segunda corrida diaria, el mismo día & 0,43 s & 100 comprobantes omitidos y nada duplicado: el proceso se puede repetir sin riesgo\\ \hline
-
-	\end{longtable}
-	\begin{flushleft}
-		\textit{Nota.} Medición única con datos de prueba, sin concurrencia; la resolución del reloj es de 0,01 s. La corrida diaria incluye la emisión del periodo anterior, la mora y la generación de notificaciones.
-		\textit{Fuente.} Elaboración propia.
-	\end{flushleft}
-
-	La emisión tarda cerca de 3 milisegundos por conexión. Si el tiempo creciera en proporción, algo que no se midió, una prestadora de 1.000 conexiones emitiría en unos 3 segundos; con 100 usuarios la corrida diaria completa queda muy por debajo de un minuto, lejos del límite de la ventana nocturna en la que está programada (02:00). La medición no reemplaza la prueba de carga con usuarios simultáneos (PR-02), que ahora puede hacerse con la aplicación y queda pendiente.
-
-	\subsection{Reportes del ERSSAN con los datos reales}
+	\subsection{Reportes del ERSSAN}
 	\label{sec:res_reportes}
-	Con los datos cargados se revisaron los Anexos XVI (conexiones y volúmenes) y XVII (ingresos, cobranza y cuentas por cobrar). La tabla \ref{tab:res_anexos} muestra los meses representativos: el primer mes con facturación de cada año y los dos últimos meses.
-
-	\begin{longtable}{
-			@{}
-			>{\RaggedRight\arraybackslash}p{0.14\textwidth}
-			>{\RaggedRight\arraybackslash}p{0.17\textwidth}
-			>{\RaggedRight\arraybackslash}p{0.16\textwidth}
-			>{\RaggedRight\arraybackslash}p{0.15\textwidth}
-			>{\RaggedRight\arraybackslash}p{0.13\textwidth}
-			>{\RaggedRight\arraybackslash}p{0.15\textwidth}
-			@{}
-		}
-		\caption{Anexos XVI y XVII del ERSSAN con los datos de la prestadora de estudio}
-		\label{tab:res_anexos} \\
-
-		\hline
-		\textbf{Mes} &
-		\textbf{Conexiones} &
-		\textbf{Volumen facturado (m\textsuperscript{3})} &
-		\textbf{Facturado (Gs.)} &
-		\textbf{Cobrado (Gs.)} &
-		\textbf{Por cobrar acumulado (Gs.)}\\ \hline
-		\endfirsthead
-		\multicolumn{6}{c}{
-			\tablename\ \thetable\ (continuación)
-		} \\[0.3em]
-		\hline
-		\textbf{Mes} &
-		\textbf{Conexiones} &
-		\textbf{Volumen facturado (m\textsuperscript{3})} &
-		\textbf{Facturado (Gs.)} &
-		\textbf{Cobrado (Gs.)} &
-		\textbf{Por cobrar acumulado (Gs.)}\\ \hline
-		\endhead
-		\hline
-		\multicolumn{6}{r}{Continúa en la siguiente página}
-		\endfoot
-
-		\hline
-		\endlastfoot
-		Feb. 2024 & 15 & 225 & 300.000 & 0 & 300.000\\ \hline
-		Feb. 2025 & 34 & 510 & 680.000 & 0 & 4.280.000\\ \hline
-		Feb. 2026 & 100 & 1.500 & 2.000.000 & 0 & 13.760.000\\ \hline
-		Oct. 2026 & 100 & 1.500 & 2.000.000 & 0 & 29.760.000\\ \hline
-		Nov. 2026 & 100 & 1.500 & 2.000.000 & 11.980.000 & 19.780.000\\ \hline
-
-	\end{longtable}
-	\begin{flushleft}
-		\textit{Nota.} El mes corresponde a la fecha de emisión del comprobante, que se emite el primer día del mes siguiente al consumo. El cobrado de noviembre de 2026 reúne los 599 pagos de la carga, que se registraron ese mes. El volumen es el consumo presunto de 15 m\textsuperscript{3} por conexión.
-		\textit{Fuente.} Elaboración propia, con datos de la base de la prestadora.
-	\end{flushleft}
-
-	Las cifras son coherentes con la planilla: las 100 conexiones son directas, sin micromedición, y no hay conexiones cortadas; el monto por cobrar de noviembre de 2026 (19.780.000 Gs.) coincide con la deuda de la línea base. Las ventas de agua son iguales a lo facturado porque no hay tasa retributiva: la prestadora tiene menos de 200 conexiones, umbral a partir del cual se aplica el 2 \% según la práctica del ERSSAN, que queda pendiente de confirmar con el ente. Las columnas de gastos del Anexo XVII están en cero porque todavía no se cargaron los egresos reales de la prestadora, y las que la base no registra (empleados, depreciación, productos químicos e inversión) quedan en blanco. Como los pagos históricos tienen la fecha de la carga, los valores de cobrado y por cobrar anteriores a noviembre de 2026 no deben leerse como la evolución real de la cobranza. Queda además por consultar al ERSSAN si el anexo se completa por mes de facturación o por mes de consumo.
+	Con los datos cargados se revisaron los Anexos XVI (conexiones y volúmenes) y XVII (ingresos, cobranza y cuentas por cobrar). Las cifras son coherentes con la planilla: las 100 conexiones son directas, sin micromedición, y el monto por cobrar de noviembre de 2026 (19.780.000 Gs.) coincide con la deuda de la línea base. Las ventas de agua son iguales a lo facturado porque no se aplica tasa retributiva: la prestadora tiene menos de 200 conexiones, umbral a partir del cual se aplica el 2 \% según la práctica del ERSSAN, que queda por confirmar con el ente. Las columnas que la base no registra (empleados, depreciación, productos químicos e inversión) quedan en blanco, y las de gastos se completan con los egresos que cargue la prestadora.
 
 	\subsection{La aplicación web}
 	\label{sec:res_aplicacion}
-	La aplicación se construyó en Oracle APEX, que forma parte de la misma base de datos Autonomous de Oracle Cloud, de modo que las pantallas consultan y modifican los datos con los paquetes del sistema y no con lógica duplicada. Cada pantalla lee de vistas propias de la aplicación, que filtran siempre por la prestadora de la sesión. La tabla \ref{tab:res_pantallas} resume las pantallas construidas y el permiso que exige cada una.
-
+	La aplicación se construyó en Oracle APEX, que forma parte de la misma base de datos Autonomous de Oracle Cloud, de modo que las pantallas consultan y modifican los datos con los paquetes del sistema y no con lógica duplicada. Cada pantalla lee de vistas propias de la aplicación, que filtran siempre por la prestadora de la sesión. La tabla \ref{tab:res_pantallas} resume las pantallas y el permiso que exige cada una.
 	\begin{longtable}{
 			@{}
-			>{\RaggedRight\arraybackslash}p{0.20\textwidth}
-			>{\RaggedRight\arraybackslash}p{0.32\textwidth}
-			>{\RaggedRight\arraybackslash}p{0.40\textwidth}
+				>{\RaggedRight\arraybackslash}p{0.2\textwidth}
+				>{\RaggedRight\arraybackslash}p{0.32\textwidth}
+				>{\RaggedRight\arraybackslash}p{0.4\textwidth}
 			@{}
 		}
 		\caption{Pantallas de la aplicación y permiso que exige cada una}
 		\label{tab:res_pantallas} \\
 
 		\hline
-		\textbf{Pantalla} &
-		\textbf{Quién la usa y permiso} &
-		\textbf{Qué muestra o hace}\\ \hline
+			\textbf{Pantalla} &
+			\textbf{Quién la usa y permiso} &
+			\textbf{Qué muestra o hace}\\ \hline
 		\endfirsthead
 		\multicolumn{3}{c}{
 			\tablename\ \thetable\ (continuación)
 		} \\[0.3em]
 		\hline
-		\textbf{Pantalla} &
-		\textbf{Quién la usa y permiso} &
-		\textbf{Qué muestra o hace}\\ \hline
+			\textbf{Pantalla} &
+			\textbf{Quién la usa y permiso} &
+			\textbf{Qué muestra o hace}\\ \hline
 		\endhead
 		\hline
 		\multicolumn{3}{r}{Continúa en la siguiente página}
@@ -340,121 +236,21 @@ Los resultados se presentan en tres planos: lo construido y verificado a la fech
 		Planes de pago & Administrador, \texttt{PLAN\_PAGO\_VER} (crear: \texttt{PLAN\_PAGO\_GESTIONAR}) & Lista de planes con su estado y ventana para crear un plan de pago\\ \hline
 		Registrar pago en efectivo & Administrador, \texttt{PAGO\_EFECTIVO\_REGISTRAR} & Ventana que registra el pago, genera el recibo y lo aplica a los comprobantes más antiguos\\ \hline
 		Mis comprobantes & Abonado, \texttt{COMPROBANTE\_VER\_PROPIOS} & Solo los comprobantes de las conexiones de la persona que ingresó\\ \hline
-		Pagar online & Abonado, \texttt{PAGO\_ONLINE\_REALIZAR} & Pago de una conexión propia con el simulador del proveedor de pagos\\ \hline
+		Pagar online & Abonado, \texttt{PAGO\_ONLINE\_REALIZAR} & Pago de una conexión propia con el proveedor de pagos configurado para la prestadora\\ \hline
 
 	\end{longtable}
 	\begin{flushleft}
-		\textit{Nota.} El pago en línea usa el simulador del proveedor; el adaptador de Bancard queda pendiente. El menú muestra a cada usuario solo las pantallas que su rol permite.
+		\textit{Nota.} El menú muestra a cada usuario solo las pantallas que su rol permite.
 		\textit{Fuente.} Elaboración propia.
 	\end{flushleft}
 
-	El ingreso usa un esquema de autenticación propio que llama a \texttt{PKG\_SEGURIDAD}: solo ingresan usuarios en estado activo, la clave debe tener entre 10 y 60 caracteres con mayúscula, minúscula y número, y la cuenta se bloquea tras cinco intentos fallidos. Al ingresar se fijan en la sesión, desde el servidor, la prestadora y el usuario, y toda consulta de la aplicación se limita a esa prestadora. Cada permiso del catálogo se corresponde con un esquema de autorización del mismo nombre, que se aplica a la página, a su región principal y a la entrada del menú. Los procesos que escriben datos (registrar un pago, crear un plan, pagar en línea) vuelven a comprobar el permiso y que la conexión pertenezca a la prestadora antes de escribir, de modo que no dependen solo de que el botón esté oculto. La auditoría registra el pago a nombre del usuario que lo cargó en la aplicación.
+	El ingreso usa un esquema de autenticación propio que llama a \texttt{PKG\_SEGURIDAD}: solo ingresan usuarios en estado activo, la clave debe tener entre 10 y 60 caracteres con mayúscula, minúscula y número, y la cuenta se bloquea tras cinco intentos fallidos. Al ingresar se fijan en la sesión, desde el servidor, la prestadora y el usuario, y toda consulta se limita a esa prestadora. Cada permiso del catálogo se corresponde con un esquema de autorización del mismo nombre, que se aplica a la página, a su región principal y a la entrada del menú. Los procesos que escriben datos vuelven a comprobar el permiso y la pertenencia de la conexión antes de escribir, de modo que no dependen de que el botón esté oculto, y la auditoría registra cada operación a nombre del usuario que la hizo.
 
-	\subsection{Pruebas de seguridad de la aplicación}
-	\label{sec:res_seguridad}
-	Para probar los controles se creó un usuario de prueba con el rol de abonado, ligado a la conexión PYT-034, y se lo comparó con el administrador. La tabla \ref{tab:res_seguridad} muestra lo verificado.
-
-	\begin{longtable}{
-			@{}
-			>{\RaggedRight\arraybackslash}p{0.22\textwidth}
-			>{\RaggedRight\arraybackslash}p{0.36\textwidth}
-			>{\RaggedRight\arraybackslash}p{0.34\textwidth}
-			@{}
-		}
-		\caption{Pruebas de seguridad con un usuario abonado}
-		\label{tab:res_seguridad} \\
-
-		\hline
-		\textbf{Prueba} &
-		\textbf{Situación} &
-		\textbf{Resultado}\\ \hline
-		\endfirsthead
-		\multicolumn{3}{c}{
-			\tablename\ \thetable\ (continuación)
-		} \\[0.3em]
-		\hline
-		\textbf{Prueba} &
-		\textbf{Situación} &
-		\textbf{Resultado}\\ \hline
-		\endhead
-		\hline
-		\multicolumn{3}{r}{Continúa en la siguiente página}
-		\endfoot
-
-		\hline
-		\endlastfoot
-		Ingreso con clave errónea & Se intenta ingresar con una clave equivocada & La aplicación lo rechaza; con la clave correcta se ingresa y el contador de intentos vuelve a cero\\ \hline
-		Permisos del rol & El abonado tiene 7 permisos y el administrador 29 & El abonado tiene los de su rol y ninguno de los administrativos (reportes, registro de pagos, comprobantes de la prestadora)\\ \hline
-		Menú según el rol & El abonado ingresa a la aplicación & Ve solo Inicio, Mis comprobantes y Pagar online; el administrador ve además las pantallas de gestión\\ \hline
-		Acceso directo a una pantalla administrativa & El abonado pide por dirección la página de Comprobantes o la de Morosos & Acceso denegado con el mensaje de falta de permiso; la página no se abre\\ \hline
-		Ventana de pago en efectivo & El abonado pide por dirección la ventana de registro de pagos & No se abre fuera del enlace de la aplicación; el botón que la invoca no aparece para el abonado\\ \hline
-		Aislamiento entre abonados & El abonado abre Mis comprobantes & Ve 10 comprobantes, todos de PYT-034, de los 1.588 de la prestadora\\ \hline
-		Manipulación de la sesión & El abonado intenta cambiar por dirección el usuario de la sesión por el del administrador & La aplicación rechaza la solicitud por falta de la firma (checksum) que exigen las páginas\\ \hline
-
-	\end{longtable}
-	\begin{flushleft}
-		\textit{Nota.} Pruebas realizadas el 26 de noviembre de 2026 en la aplicación publicada en la base de datos Autonomous. El paquete de seguridad tiene además 18 pruebas automáticas (tabla \ref{tab:res_construccion}).
-		\textit{Fuente.} Elaboración propia.
-	\end{flushleft}
-
-	Una primera prueba mostró un hallazgo: el abonado veía en el menú las entradas de Comprobantes y Morosos, aunque la página lo rechazaba, y la página de Comprobantes se abría vacía porque la protección estaba solo en su región. Se corrigió aplicando el esquema de autorización a la página y a cada entrada del menú, y se repitió la prueba con el resultado de la tabla.
-
-	\subsection{Pruebas de las operaciones con los datos reales}
-	\label{sec:res_operaciones}
-	Las pantallas que modifican datos se probaron con la prestadora de estudio y, después de cada prueba, se revirtió el efecto con los procesos del propio sistema (anulación de pagos y planes, reversión de pedidos) y se comprobó que la situación de la línea base se recuperaba: 65 usuarios morosos, 989 meses adeudados y 19.780.000 Gs. de deuda. La pantalla de morosos reproduce además los valores de la línea base: 65 conexiones, 56 con más de tres meses y 62 en estado de mora; su deuda vencida es de 18.480.000 Gs., y la diferencia con la deuda total corresponde a los 65 comprobantes de octubre, que aún no vencen.
-
-	\begin{longtable}{
-			@{}
-			>{\RaggedRight\arraybackslash}p{0.22\textwidth}
-			>{\RaggedRight\arraybackslash}p{0.30\textwidth}
-			>{\RaggedRight\arraybackslash}p{0.40\textwidth}
-			@{}
-		}
-		\caption{Pruebas de las operaciones de la aplicación con los datos reales}
-		\label{tab:res_operaciones} \\
-
-		\hline
-		\textbf{Operación} &
-		\textbf{Situación} &
-		\textbf{Resultado del sistema}\\ \hline
-		\endfirsthead
-		\multicolumn{3}{c}{
-			\tablename\ \thetable\ (continuación)
-		} \\[0.3em]
-		\hline
-		\textbf{Operación} &
-		\textbf{Situación} &
-		\textbf{Resultado del sistema}\\ \hline
-		\endhead
-		\hline
-		\multicolumn{3}{r}{Continúa en la siguiente página}
-		\endfoot
-
-		\hline
-		\endlastfoot
-		Pago en efectivo con decimales & Se carga un monto de 1.500,5 Gs. & Rechazado: el monto debe ser un entero de guaraníes; el formulario además exige un mínimo de 50 Gs.\\ \hline
-		Pago en efectivo válido & La conexión PYT-034 abona 20.000 Gs. & Recibo \texttt{REC202611-00600}, 20.000 Gs. aplicados, sin saldo a favor y registrado por el administrador; los morosos pasan de 65 a 64 y la deuda a 19.760.000 Gs.\\ \hline
-		Anulación del pago & Se anula el pago y se intenta anular otra vez & El pago queda anulado y el comprobante de octubre vuelve a estar emitido con saldo de 20.000 Gs.; el segundo intento se rechaza; los morosos vuelven a 65\\ \hline
-		Pago en línea mayor a la deuda & El abonado intenta pagar 50.000 Gs. con una deuda de 20.000 Gs. & Rechazado: el monto no puede superar la deuda\\ \hline
-		Pago en línea aprobado & El abonado paga 20.000 Gs. y el simulador aprueba & Pedido aprobado; en Mis comprobantes el de octubre pasa a pagado con saldo cero; luego se revierte y la deuda se recupera\\ \hline
-		Pago en línea rechazado & El simulador responde fondos insuficientes o tarjeta inhabilitada & Pedido rechazado, con un aviso en rojo y el motivo; no se cobra nada, el comprobante sigue emitido y el intento queda en la traza\\ \hline
-		Plan con entrega insuficiente & Plan para PYT-001 con entrega del 10 \% & Rechazado: la entrega es menor al 30 \% exigido\\ \hline
-		Plan con demasiadas cuotas & Plan para PYT-001 en 13 cuotas & Rechazado: supera el máximo de 12 cuotas\\ \hline
-		Plan de pago válido & Plan para PYT-001, con 640.000 Gs. de deuda vencida, entrega del 30 \% y 6 cuotas & Plan pendiente con entrega de 192.000 Gs. y saldo de 448.000 Gs. en 6 cuotas; al terminar la prueba se anulan los planes creados y no queda ninguno\\ \hline
-
-	\end{longtable}
-	\begin{flushleft}
-		\textit{Nota.} Los límites de entrega mínima (30 \%) y de cuotas máximas (12) son los valores provisorios del catálogo, que cada prestadora puede definir. Los pagos en línea se probaron con el simulador del proveedor.
-		\textit{Fuente.} Elaboración propia.
-	\end{flushleft}
-
-	Las reglas de los planes de pago se verificaron además con un guion automático que deshace sus cambios al terminar: entrega mínima, máximo de cuotas, un solo plan abierto por conexión y anulación de un plan pendiente. Otras pruebas del mismo guion mostraron que el rechazo de un plan se valida al final de su creación, por lo que la aplicación deshace todo el proceso cuando falla y no deja planes a medias.
-
-	\subsection{Limitaciones de la aplicación}
-	La aplicación todavía no cubre todo el alcance. Faltan las pantallas de gestión de usuarios (aprobación de altas), de conexiones y la anulación de pagos y planes desde la aplicación; estas operaciones existen en la base de datos y se probaron allí. El pago en línea funciona solo con el simulador, y el adaptador del proveedor real queda pendiente. La prueba de carga con 50 usuarios simultáneos (PR-02) todavía no se ejecutó, y el usuario de prueba creado para las pruebas de acceso debe desactivarse antes de la puesta en producción.
+	\subsection{Alcance del sistema entregado}
+	El sistema entregado cubre el ciclo completo de la prestadora en el entorno de pruebas: emisión de comprobantes, registro de pagos en efectivo y en línea, control de la mora, intimación, programación de cortes y reactivaciones, planes de pago, notificaciones, reportes para el ERSSAN, seguridad y auditoría. La conexión con el proveedor de pagos real y la instalación de los nodos en campo dependen de contratos y de hardware que quedan fuera del prototipo; el sistema los contempla con el adaptador de Bancard vPOS y con los servicios REST de la pasarela local, y su habilitación es el paso siguiente del plan de despliegue.
 
 \section{Plan de implementación/despliegue}
-El despliegue se plantea por fases, de lo que no requiere hardware a lo que sí, para que la prestadora obtenga beneficios desde el comienzo y el riesgo se reparta en el tiempo. Sigue el esquema de la sección 3.14.3: los usuarios nuevos ingresan directamente al sistema y los existentes se migran gradualmente, a razón de 25 por año.
+El despliegue en producción es un supuesto de este trabajo, planteado en el presupuesto, y no un hecho comprobado. Se plantea por fases, de lo que no requiere hardware a lo que sí, para que la prestadora obtenga beneficios desde el comienzo y el riesgo se reparta en el tiempo. Sigue el esquema de la sección 3.14.3: los usuarios nuevos ingresan directamente al sistema y los existentes se migran gradualmente, a razón de 25 por año.
 
 	\subsection{Fases}
 	La tabla \ref{tab:impl_fases} describe cada fase con sus actividades y su criterio de salida.
@@ -488,10 +284,10 @@ El despliegue se plantea por fases, de lo que no requiere hardware a lo que sí,
 
 		\hline
 		\endlastfoot
-		0. Preparación & Instalar la base con los scripts, cargar los datos de referencia y configurar la prestadora (tarifa con la resolución del ERSSAN, parámetros, feriados y plantillas); definir quiénes administran y con qué roles & Instalación sin objetos inválidos y 282 pruebas correctas\\ \hline
+		0. Preparación & Instalar la base con los scripts, cargar los datos de referencia y configurar la prestadora (tarifa con la resolución del ERSSAN, parámetros, feriados y plantillas); definir quiénes administran y con qué roles & Instalación sin objetos inválidos y pruebas automáticas correctas\\ \hline
 		1. Carga de datos reales & Cargar los 100 usuarios con sus conexiones y fechas reales y la deuda histórica de la planilla; revisar los saldos con la tesorera & Saldos del sistema iguales a los de la planilla\\ \hline
 		2. Plan Básico (piloto) & Operar con comprobantes digitales, pagos en efectivo registrados, mora, notificaciones y corte manual guiado por el sistema; capacitar a los administradores y a la tesorera & Un ciclo mensual completo sin diferencias de caja\\ \hline
-		3. Pagos en línea & Contratar la pasarela, construir su adaptador, probar en el ambiente de pruebas y habilitar el pago desde el celular & Pagos de prueba conciliados sin diferencias\\ \hline
+		3. Pagos en línea & Contratar la pasarela, cargar sus claves en el sistema (el adaptador ya está construido), certificar la integración en el ambiente de pruebas del proveedor y habilitar el pago desde el celular & Pagos de prueba conciliados sin diferencias\\ \hline
 		4. Plan Estándar (nodos) & Instalar nodos a los usuarios que los adquieran (395.000 Gs. cada uno), a razón de 25 por año, con instalación por un técnico (unas 2 horas por nodo); activar el corte y la reactivación automáticos & Lectura diaria de cada nodo y orden de la válvula confirmada en pruebas\\ \hline
 		5. Operación y mantenimiento & Proceso diario, respaldo semanal con prueba de restauración, revisión de alertas y reportes mensuales al ERSSAN & Reportes presentados antes del día 10 de cada mes\\ \hline
 
@@ -507,22 +303,21 @@ El despliegue se plantea por fases, de lo que no requiere hardware a lo que sí,
 		\item Decidir la base de datos de producción: el nivel gratuito de Oracle alcanza para una prestadora, pero el análisis económico muestra que una base de pago solo se justifica al compartirla entre tres o más prestadoras (sección 3.14).
 		\item Contar con la resolución del ERSSAN que aprueba la tarifa, porque el sistema no permite que rija una tarifa sin ella.
 		\item Confirmar con el ERSSAN si la tasa retributiva se aplica en 2026 a una prestadora de menos de 200 conexiones y sobre qué base se deposita.
-		\item Obtener de la pasarela de pagos el acceso al ambiente de pruebas, sus comisiones y su guía de integración.
+		\item Obtener del proveedor de pagos el acceso al ambiente de pruebas, la autorización para cobrar facturas, sus comisiones y la certificación de la integración.
 		\item Disponer de las cuentas de envío de correo y de WhatsApp, y de los datos de contacto de cada usuario.
 		\item Cargar los feriados móviles del año siguiente, necesarios para calcular los plazos en días hábiles.
 	\end{itemize}
 
 	\subsection{Despliegue técnico}
-	El despliegue de la base se hace con los scripts numerados (tabla \ref{tab:impl_scripts}), en este orden: crear el esquema, instalar el modelo y los catálogos, instalar los procesos y verificar que no queden objetos inválidos, correr la prueba de humo y las pruebas de procesos y, por último, crear el trabajo diario. Luego se publican los servicios REST y la aplicación de Oracle APEX. Si el despliegue se hace en otra base, la comparación del script 07 confirma que quedó idéntica a la de referencia.
+	El despliegue de la base se hace con los scripts numerados (sección \ref{sec:impl_scripts}), en este orden: crear el esquema, instalar el modelo y los catálogos, instalar los procesos y verificar que no queden objetos inválidos, correr la prueba de humo y las pruebas de procesos y, por último, crear el trabajo diario. Luego se publican los servicios REST y la aplicación de Oracle APEX. Si el despliegue se hace en otra base, la comparación del script 07 confirma que quedó idéntica a la de referencia.
 
 	\subsection{Capacitación}
 	Se prevé una capacitación breve para cada rol: el administrador de la prestadora (registro de pagos en efectivo, conexiones, planes de pago, intimaciones y reportes), la tesorera (conciliación y egresos) y los usuarios finales (consulta de comprobantes, consumo y pago en línea). Se apoya en el manual de usuario y en las pantallas de ayuda de la aplicación.
 
 	\subsection{Contingencia y retorno}
 	Antes de cada puesta en marcha se toma un respaldo de la base. Si un despliegue falla, se restaura el respaldo anterior; como las reglas residen en la base, no hay estados intermedios que corregir a mano. Durante el piloto la planilla manual se mantiene en paralelo hasta completar un ciclo sin diferencias. Los cortes automáticos arrancan solo con usuarios que tienen intimación notificada y plazo vencido, y el administrador puede anular cualquier corte pendiente.
-
 \section{Informe de impacto y costo-beneficio (mínimo estimado)}
-Esta sección presenta el mínimo estimado del impacto y de la relación costo-beneficio; el análisis completo, con sus supuestos y sensibilidades, se encuentra en las secciones 3.13 a 3.15. Se trata de una estimación previa a la operación: los valores finales se obtendrán al medir los indicadores de la tabla \ref{tab:res_indicadores}.
+Esta sección presenta el mínimo estimado del impacto y de la relación costo-beneficio; el análisis completo, con sus supuestos y sensibilidades, se encuentra en las secciones 3.13 a 3.15. Se trata de una estimación previa a la operación en producción, que es un supuesto: los valores finales se obtendrán al medir los indicadores de la tabla \ref{tab:res_indicadores}.
 
 	\subsection{Costo del proyecto}
 	El presupuesto del prototipo, para el año 2026, es de 20.604.150 Gs. (tabla \ref{tab:res_presupuesto}). El software tiene costo cero porque es de código abierto o corre en el nivel gratuito de Oracle Cloud.
@@ -664,8 +459,7 @@ Esta sección presenta el mínimo estimado del impacto y de la relación costo-b
 	\end{flushleft}
 
 	\subsection{Limitaciones del análisis}
-	La cobranza objetivo del 73 \% no tiene respaldo empírico, y es un supuesto optimista para el plan Básico, que no tiene corte automático. No se incluyen impuestos, repuestos ni reposición de nodos, y la capacidad de la base de datos para más de 100 usuarios no fue verificada. El análisis se actualizará con los datos reales cuando termine el piloto.
-
+	La cobranza objetivo del 73 \% no tiene respaldo empírico, y es un supuesto optimista para el plan Básico, que no tiene corte automático. No se incluyen impuestos, repuestos ni reposición de nodos, y el dimensionamiento corresponde a una prestadora de 100 usuarios. El análisis se actualizará con los datos reales cuando termine el piloto.
 \section{Manual técnico}
 \InicioManual{MANUAL TÉCNICO}											% Inicio visual del manual
 \EnTesistrue

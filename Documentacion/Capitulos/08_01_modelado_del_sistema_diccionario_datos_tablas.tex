@@ -1,5 +1,5 @@
 % Diccionario de datos - actualizado al Paso 13 (consolidacion): 57 tablas en 12 grupos (los mismos del DER), 7 vistas,
-% 9 paquetes, 16 funciones, 2 procedimientos y 65 triggers. Las tablas se generan a partir de 01_esquema.sql; las vistas y paquetes, de 09_procesos.sql.
+% 18 paquetes, 16 funciones, 2 procedimientos y 65 triggers. Las tablas se generan a partir de 01_esquema.sql; las vistas y paquetes, de 09_procesos.sql.
 % ===== 4.1.1.1 Empresas, regímenes y planes =====
 \begin{longtable}{
 	@{}
@@ -3872,15 +3872,63 @@ notificar\_\allowbreak{}evento & evento & id de notificación & Notifica la mora
 generar\_\allowbreak{}pendientes & empresa, días hacia atrás & creadas & Crea las notificaciones de los hechos recientes que aún no tienen. \\ \hline
 marcar\_\allowbreak{}envio & envío, estado, id del proveedor, error & (procedimiento) & Registra el resultado del envío: ENVIADO, ENTREGADO o FALLIDO. \\ \hline
 reintentar\_\allowbreak{}fallidos & empresa, intentos máximos & reencolados & Vuelve a encolar los envíos fallidos con menos intentos que el máximo. \\ \hline
-\multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.93\textwidth+6\tabcolsep\relax}}{\textbf{pkg\_\allowbreak{}pago\_\allowbreak{}online}. Pago en línea mediante pasarela (CU-015, CU-016, CU-018). Hoy solo funciona con el simulador.} \\ \hline
-crear\_\allowbreak{}pedido & conexión, monto, descripción, configuración & id de pedido & Crea el pedido EN\_PROCESO y registra la traza saliente. \\ \hline
+\multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.93\textwidth+6\tabcolsep\relax}}{\textbf{pkg\_\allowbreak{}pago\_\allowbreak{}online}. Pago en línea mediante pasarela (CU-015, CU-016, CU-018). Funciona con el simulador y, por medio de pkg\_\allowbreak{}vpos\_\allowbreak{}adaptador, con Bancard.} \\ \hline
+crear\_\allowbreak{}pedido & conexión, monto, descripción, configuración & id de pedido & Crea el pedido y registra la traza saliente. Con el simulador queda EN\_PROCESO; con un proveedor real queda CREADO hasta que el adaptador lo envíe. \\ \hline
 recibir\_\allowbreak{}confirmacion & configuración, id externo, código de respuesta, monto, autorización, ticket, indicador de token válido, cuerpo & resultado & Procesa la respuesta del proveedor. Resultado APROBADO, RECHAZADO, IGNORADO, CONCILIAR o YA\_PROCESADO. Es idempotente; el pago aprobado de un pedido cerrado o desconocido pasa a conciliación. \\ \hline
 simular\_\allowbreak{}respuesta & pedido, resultado simulado & resultado de la confirmación & Solo en el ambiente de pruebas: genera la respuesta que enviaría el proveedor. \\ \hline
-expirar\_\allowbreak{}pedidos & empresa & expirados & Vence los pedidos sin respuesta a tiempo. \\ \hline
+expirar\_\allowbreak{}pedidos & empresa & expirados & Vence los pedidos del simulador sin respuesta y los CREADO atrasados. Los pedidos pendientes de un proveedor real no se vencen aquí: los resuelve el adaptador consultando al proveedor. \\ \hline
 cancelar\_\allowbreak{}pedido & pedido, motivo & (procedimiento) & Cancela un pedido. Exige motivo. \\ \hline
-revertir\_\allowbreak{}pedido & pedido, motivo & (procedimiento) & Revierte un pedido aprobado y anula su pago. Exige motivo. \\ \hline
+revertir\_\allowbreak{}pedido & pedido, motivo, tipo de reversa & (procedimiento) & Revierte un pedido aprobado y anula su pago. Exige motivo. El tipo de reversa es ROLLBACK, ANULACION o CONTRACARGO. \\ \hline
+expirar\_\allowbreak{}pedido & pedido, motivo & (procedimiento) & Vence un pedido EN\_PROCESO con motivo. Lo usa el adaptador cuando el proveedor informa que el pedido no existe o no se cobró. \\ \hline
+conciliar\_\allowbreak{}pago\_\allowbreak{}externo & pedido, detalle & (procedimiento) & Deja un pedido cobrado por el proveedor, pero cerrado o desconocido en el sistema, para conciliación manual. \\ \hline
+marcar\_\allowbreak{}en\_\allowbreak{}proceso & pedido, id externo & (procedimiento) & Pasa un pedido CREADO a EN\_PROCESO con el identificador que asignó el proveedor. \\ \hline
+marcar\_\allowbreak{}fallido & pedido, motivo & (procedimiento) & Pasa un pedido CREADO a FALLIDO cuando el proveedor no lo aceptó. Exige motivo. \\ \hline
+registrar\_\allowbreak{}traza & empresa, pedido, configuración, dirección, operación, token válido, cuerpo, resultado, detalle & (procedimiento) & Guarda en la traza lo recibido del proveedor. No guarda lo enviado ni las claves. \\ \hline
+\multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.93\textwidth+6\tabcolsep\relax}}{\textbf{pkg\_\allowbreak{}seguridad}. Clave, ingreso y permisos de los usuarios.} \\ \hline
+hash\_\allowbreak{}clave & clave, sal & texto & Calcula el resumen de la clave con SHA-512, sal propia y 2.000 vueltas, en el formato SHA512\$vueltas\$sal\$hash. \\ \hline
+verificar\_\allowbreak{}clave & clave, resumen & booleano & Compara una clave con su resumen guardado. \\ \hline
+establecer\_\allowbreak{}clave & usuario, clave & (procedimiento) & Guarda el resumen de la clave nueva de un usuario. Nunca se guarda la clave. \\ \hline
+autenticar & usuario, clave & booleano & Valida el ingreso: solo entra un usuario ACTIVO; a los cinco intentos fallidos la cuenta se bloquea y cada ingreso correcto reinicia el contador. \\ \hline
+tiene\_\allowbreak{}permiso & usuario, permiso & booleano & Indica si algún rol del usuario incluye el permiso. Es lo que consultan las autorizaciones de la aplicación. \\ \hline
+id\_\allowbreak{}usuario\_\allowbreak{}de, id\_\allowbreak{}empresa\_\allowbreak{}de & nombre de usuario & número & Devuelven el identificador del usuario y el de su prestadora. \\ \hline
+\multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.93\textwidth+6\tabcolsep\relax}}{\textbf{pkg\_\allowbreak{}usuarios}. Aprobación y estado de los usuarios (CU-002, CU-004, CU-005). Cada cambio queda auditado.} \\ \hline
+documentos\_\allowbreak{}faltantes & usuario & cantidad & Cuenta los documentos obligatorios que no están aprobados. \\ \hline
+revisar\_\allowbreak{}documento & documento, estado, motivo, revisor & (procedimiento) & Aprueba o rechaza un documento. Rechazar exige motivo. \\ \hline
+aprobar\_\allowbreak{}usuario & usuario, revisor & (procedimiento) & Activa a un usuario pendiente con todos los documentos obligatorios aprobados. \\ \hline
+rechazar\_\allowbreak{}usuario & usuario, revisor & (procedimiento) & Rechaza la solicitud de un usuario pendiente; exige que falte algún documento. \\ \hline
+desactivar\_\allowbreak{}usuario, reactivar\_\allowbreak{}usuario & usuario, actor & (procedimiento) & Desactiva o reactiva un usuario sin borrar sus datos. No se puede desactivar a uno mismo ni al último administrador activo. \\ \hline
+desbloquear\_\allowbreak{}usuario & usuario, actor & (procedimiento) & Quita el bloqueo por intentos fallidos de un usuario activo. \\ \hline
+\multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.93\textwidth+6\tabcolsep\relax}}{\textbf{pkg\_\allowbreak{}conexion}. Gestión de conexiones (CU-006). Cada cambio exige un actor de la misma prestadora.} \\ \hline
+crear\_\allowbreak{}conexion & persona, código, dirección, calle, número de casa, manzana, lote, actor & id de conexión & Crea la conexión en estado PENDIENTE. El código es único por prestadora. \\ \hline
+modificar\_\allowbreak{}conexion & conexión, dirección, calle, número de casa, manzana, lote, actor & (procedimiento) & Cambia los datos de ubicación; no se modifica una conexión inactiva. \\ \hline
+activar\_\allowbreak{}conexion, reactivar\_\allowbreak{}conexion & conexión, actor & (procedimiento) & Activa una conexión PENDIENTE o reactiva una INACTIVA. \\ \hline
+inactivar\_\allowbreak{}conexion & conexión, actor & (procedimiento) & Inactiva la conexión; se rechaza si tiene deuda, un plan de pago activo o un corte pendiente. \\ \hline
+\multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.93\textwidth+6\tabcolsep\relax}}{\textbf{pkg\_\allowbreak{}anulacion}. Anulaciones de pagos y de planes de pago (CU-019, CU-020). Conservan el registro original.} \\ \hline
+anular\_\allowbreak{}pago & pago, motivo, actor & (procedimiento) & Anula un pago registrado y reabre sus comprobantes. Un pago por pasarela real no se anula aquí: exige la reversa en Bancard. \\ \hline
+anular\_\allowbreak{}plan & plan, motivo, actor & (procedimiento) & Anula un plan de pago que todavía no está vigente. \\ \hline
+\multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.93\textwidth+6\tabcolsep\relax}}{\textbf{pkg\_\allowbreak{}secreto}. Cifrado de las claves del proveedor de pagos, en el esquema separado AGUA\_\allowbreak{}SECRETOS.} \\ \hline
+cifrar & texto & binario & Cifra un texto con la llave maestra. \\ \hline
+descifrar & binario & texto & Descifra el dato. Solo puede invocarlo pkg\_\allowbreak{}vpos\_\allowbreak{}adaptador (ACCESSIBLE BY); cualquier otro llamado no compila. \\ \hline
+\multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.93\textwidth+6\tabcolsep\relax}}{\textbf{pkg\_\allowbreak{}vpos\_\allowbreak{}token}. Firmas (token md5) de los mensajes de Bancard vPOS.} \\ \hline
+single\_\allowbreak{}buy, confirmacion, get\_\allowbreak{}confirmation, rollback\_\allowbreak{}pedido & clave privada, id de proceso, monto, moneda & texto & Calculan el token de cada operación a partir de la clave privada, el identificador, la operación y el monto con dos decimales. \\ \hline
+token\_\allowbreak{}confirmacion\_\allowbreak{}valido & clave privada, id, monto, moneda, token recibido & S o N & Compara el token de una confirmación recibida con el calculado. \\ \hline
+monto\_\allowbreak{}texto & monto & texto & Da formato al monto con dos decimales, como lo exige el proveedor. \\ \hline
+\multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.93\textwidth+6\tabcolsep\relax}}{\textbf{pkg\_\allowbreak{}vpos\_\allowbreak{}mensajes}. Armado y lectura de los mensajes JSON de Bancard vPOS.} \\ \hline
+single\_\allowbreak{}buy\_\allowbreak{}json, get\_\allowbreak{}confirmation\_\allowbreak{}json, rollback\_\allowbreak{}json & claves, id de proceso, monto, descripción, direcciones de retorno & JSON & Arman el mensaje de cada operación con su token. \\ \hline
+leer\_\allowbreak{}single\_\allowbreak{}buy, leer\_\allowbreak{}mensajes, leer\_\allowbreak{}confirmacion & JSON & registro & Interpretan la respuesta o la confirmación del proveedor; ante un JSON inválido lo informan sin fallar. \\ \hline
+clasificar\_\allowbreak{}rollback & respuesta & texto & Distingue una reversa aceptada, un pedido ya cobrado o inexistente y un error. \\ \hline
+respuesta\_\allowbreak{}confirmacion\_\allowbreak{}ok & (ninguno) & JSON & Devuelve la respuesta de éxito que Bancard espera en 30 segundos. \\ \hline
+\multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.93\textwidth+6\tabcolsep\relax}}{\textbf{pkg\_\allowbreak{}vpos\_\allowbreak{}http}. Transporte HTTPS hacia el proveedor, con respuestas simulables para las pruebas.} \\ \hline
+enviar & método, dirección, cuerpo & estado HTTP, respuesta & Envía un GET o POST solo por https, con 25 segundos de espera; los errores 4xx y 5xx se devuelven con su cuerpo. \\ \hline
+simular\_\allowbreak{}respuesta, simular\_\allowbreak{}error, apagar\_\allowbreak{}simulacion & estado, cuerpo o mensaje & (procedimiento) & Solo en la sesión de pruebas: reemplazan al proveedor real para verificar el adaptador sin cobrar. \\ \hline
+\multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.93\textwidth+6\tabcolsep\relax}}{\textbf{pkg\_\allowbreak{}vpos\_\allowbreak{}adaptador}. Integración con Bancard vPOS (CU-015, CU-016, CU-018). Es el único que descifra las claves del proveedor.} \\ \hline
+iniciar\_\allowbreak{}pago & conexión, monto, descripción, configuración & pedido, id de proceso, resultado, mensaje & Crea el pedido, envía single\_\allowbreak{}buy a Bancard y deja el pedido EN\_PROCESO con el identificador de Bancard. \\ \hline
+consultar\_\allowbreak{}confirmacion & pedido & resultado, mensaje & Pregunta a Bancard cómo terminó el pedido y aplica el resultado de forma idempotente. \\ \hline
+rollback\_\allowbreak{}pedido & pedido, motivo & resultado, mensaje & Pide la reversa a Bancard; solo si la confirma se revierte el pago en la base, de lo contrario el resultado es MANUAL. \\ \hline
+resolver\_\allowbreak{}pendientes & empresa & aprobados, cerrados, a conciliar, pendientes & Resuelve los pedidos pendientes: nunca cierra uno sin consultar antes a Bancard y, si no hay respuesta, intenta una reversa de seguridad. \\ \hline
+recibir\_\allowbreak{}confirmacion\_\allowbreak{}bancard & configuración, cuerpo & estado HTTP, respuesta & Procesa la confirmación que Bancard envía al servicio REST público: un token inválido se registra sin vincularlo a ningún pedido. \\ \hline
 \multicolumn{4}{>{\RaggedRight\arraybackslash}p{\dimexpr 0.93\textwidth+6\tabcolsep\relax}}{\textbf{pkg\_\allowbreak{}proceso\_\allowbreak{}diario}. Corrida diaria (CU-013, CU-021, CU-023, CU-025, CU-027).} \\ \hline
-ejecutar\_\allowbreak{}empresa & empresa & resumen, errores & Ejecuta los doce pasos en orden; cada paso es independiente: si uno falla se deshace solo ese y siguen los demás. \\ \hline
+ejecutar\_\allowbreak{}empresa & empresa & resumen, errores & Ejecuta los doce pasos en orden (el paso 2 resuelve primero los pedidos pendientes de Bancard y luego vence los del simulador); cada paso es independiente: si uno falla se deshace solo ese y siguen los demás. \\ \hline
 ejecutar\_\allowbreak{}todas & (ninguno) & (procedimiento) & Recorre las prestadoras activas, menos la de la plataforma, y confirma cada una. Es lo que invoca el trabajo programado JOB\_PROCESO\_DIARIO. \\ \hline
 \end{longtable}
 \begin{flushleft}
@@ -3926,8 +3974,15 @@ ejecutar\_\allowbreak{}todas & (ninguno) & (procedimiento) & Recorre las prestad
 20100 y 20101 & Corte: motivo faltante y estado no permitido. \\ \hline
 20110 a 20113 & Planes de pago: datos inválidos, pago no utilizable, estado no permitido. \\ \hline
 20120 y 20121 & Notificaciones: tipo, persona o pago inválido; envío en estado final. \\ \hline
-20130 a 20133 & Pago en línea: proveedor sin adaptador, pedido en estado no permitido, datos inválidos. \\ \hline
+20130 a 20135 & Pago en línea: configuración o proveedor sin adaptador, pedido en estado no permitido, datos inválidos, pedido ya abierto en la conexión, conexión con deuda no pagable. \\ \hline
 20140 & Proceso diario: la corrida terminó con pasos fallidos; el mensaje los lista. \\ \hline
+20140 y 20141 (paquetes de Bancard) & Firma y mensajes de Bancard: clave privada vacía, monto o identificador inválidos, datos de retorno faltantes. \\ \hline
+20142 y 20143 & Transporte HTTP: fallo de conexión; método o dirección no permitidos (solo https) y simulación sin respuestas. \\ \hline
+20144 y 20145 & Adaptador de Bancard: configuración inexistente, inactiva o sin claves; pedido o conexión inexistente; reversa sin motivo. \\ \hline
+20150 a 20152 & Secretos: clave vacía, llave maestra inexistente y dato cifrado inválido. \\ \hline
+20170 a 20180 & Usuarios: usuario inexistente, estado o documentos que no permiten la operación, motivo faltante, desactivación propia o del último administrador, usuario no bloqueado. \\ \hline
+20200 a 20210 & Conexiones: conexión o actor inválido, código repetido, datos obligatorios faltantes, estado no permitido, deuda, plan de pago o corte pendiente. \\ \hline
+20220 a 20225 & Anulaciones: actor, pago o plan inexistente o de otra prestadora, y pago por pasarela real que exige reversa en Bancard. \\ \hline
 \end{longtable}
 \begin{flushleft}
 	\textit{Nota.} Los mensajes de error se devuelven en español y se muestran tal cual a la aplicación.
