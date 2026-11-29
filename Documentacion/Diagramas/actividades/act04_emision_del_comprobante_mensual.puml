@@ -1,5 +1,6 @@
 @startuml
 skinparam shadowing false
+skinparam ConditionEndStyle hline
 skinparam defaultFontName Helvetica
 skinparam defaultFontSize 11
 skinparam ArrowColor #333333

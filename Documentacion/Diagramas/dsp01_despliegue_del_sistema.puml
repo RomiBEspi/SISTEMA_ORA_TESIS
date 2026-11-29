@@ -18,7 +18,7 @@ skinparam database {
 }
 title DSP-01 Diagrama de despliegue del sistema
 legend bottom
-  |<#DCE9F7> Implementado |<#DDF3DD> Nodo (hardware) |<#FCE8D5> Externo |<#FFF3B0> Pendiente o prototipo sin integrar |
+  |<#DCE9F7> Implementado |<#DDF3DD> Nodo (hardware) |<#FCE8D5> Externo |<#FFF3B0> Planificado o prototipo sin integrar |
 endlegend
 
 node "Domicilio del usuario" as DOM #FAFAFA {
@@ -37,8 +37,8 @@ node "Punto de cobertura de la comunidad" as SEDE #FAFAFA {
 
 cloud "Oracle Cloud (Free Tier)" as OCI {
   node "Servidor de aplicaciones" as APP <<Oracle>> #DCE9F7 {
-    artifact "Aplicación Oracle APEX\n(pendiente)" as APEX #FFF3B0
-    artifact "API REST (ORDS)\n(lecturas y órdenes)" as ORDS
+    artifact "Aplicación Oracle APEX\n(entorno de pruebas)" as APEX #DCE9F7
+    artifact "API REST (ORDS)\n(lecturas, órdenes y\nconfirmación de pagos)" as ORDS #DCE9F7
   }
   database "Oracle Database\n(57 tablas, funciones,\ndisparadores, auditoría\ny procesos programados)" as DB
   database "Segunda base\n(prueba de restauración)" as DB2 #FFF3B0
@@ -49,7 +49,7 @@ node "Equipo del usuario o administrador" as PC #FAFAFA {
   artifact "Navegador web" as WEB
 }
 
-cloud "Pasarela de pagos\n(tercero)" as PAY #FCE8D5
+cloud "Pasarela de pagos\n(Bancard vPOS)" as PAY #FCE8D5
 cloud "Canales de envío\n(correo y WhatsApp)" as CAN #FCE8D5
 
 CAU -[hidden]down-> HEL
@@ -60,13 +60,13 @@ BKP -[hidden]down-> DB2
 CAU --> HEL : pulsos
 HEL --> EVA : señal de control
 HEL <..> RPI : LoRa\n918-928 MHz
-RPI --> ORDS : HTTPS / internet\nlecturas y estado;\nconsulta de órdenes
+RPI --> ORDS : HTTPS / internet\nlecturas y estado;\nconsulta de órdenes pendientes
 WEB --> APEX : HTTPS / internet
 APEX --> DB : SQL
 ORDS --> DB : SQL
 DB --> BKP : exportación lógica\nprogramada
 BKP --> DB2 : restauración\nde prueba
-PAY --> ORDS : confirmación HTTPS
+PAY --> ORDS : confirmación POST\nHTTPS con token
 APEX --> PAY : redirección HTTPS
 APEX --> CAN : notificaciones
 @enduml

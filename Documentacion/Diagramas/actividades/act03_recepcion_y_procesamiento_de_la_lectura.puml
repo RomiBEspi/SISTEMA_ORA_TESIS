@@ -1,5 +1,6 @@
 @startuml
 skinparam shadowing false
+skinparam ConditionEndStyle hline
 skinparam defaultFontName Helvetica
 skinparam defaultFontSize 11
 skinparam ArrowColor #333333
@@ -37,11 +38,15 @@ if (¿Nodo conocido y contador\nde mensaje no repetido?) then (sí)
     |Administrador|
     :Consulta el tablero de alertas, reconoce
     y resuelve la alerta con una observación;
+    stop
   else (no)
+    |#DCE9F7|Sistema|
+    stop
   endif
 else (no)
+  |#DCE9F7|Sistema|
   :Descarta el paquete
   y abre una alerta;
+  stop
 endif
-stop
 @enduml

@@ -50,22 +50,33 @@
 \emergencystretch=2em
 
 % --- CONFIGURACIÓN DE ENCABEZADO Y PIE DE PÁGINA ---
-\pagestyle{fancy} 				% Activar el nuevo estilo ignorando {book}
-\fancyhf{} 						% Limpiar encabezados y pies
-\renewcommand{\headrulewidth}{0pt}	% quita la linea por defecto de encabezado y pie de pag.
+
+\pagestyle{fancy}                  % Activar el estilo personalizado
+\fancyhf{}                         % Limpiar encabezados y pies
+% Dimensiones de la cabecera
+\setlength{\headheight}{1cm}
+\setlength{\headsep}{0.5cm}
+
+\renewcommand{\headrulewidth}{0pt} % Quitar línea horizontal
+
+% Construcción del encabezado
+\fancyhead[L]{%
+	\includegraphics[height=1.2cm]{Logos_UNIDA/logo_unida.png}%
+}
+\fancyhead[R]{\thepage}
+
+% Construcción del pie de página
+% \fancyfoot[posición]{contenido}
 
 % Redefinir el estilo 'plain' de la clase book
-%ya que hace que el estilo de la primera pag de cada nuevo adjunto cambie
 \fancypagestyle{plain}{
 	\fancyhf{}
+	\fancyhead[L]{%
+		\includegraphics[height=1.2cm]{Logos_UNIDA/logo_unida.png}%
+	}
 	\fancyhead[R]{\thepage}
 	\renewcommand{\headrulewidth}{0pt}
 }
-
-% construcción de encabezado -> \fancyhead[posición]{contenido}
-\fancyhead[R]{\thepage}			% \thepage=contador que representa el nro de pag.
-
-% construcción de pie de pagina -> \fancyfoot[posición]{contenido}
 
 % --- GLOSARIOS Y ABREVIATURAS ---
 \GlsSetXdyLanguage{spanish}		% para procesar mediante xindy en español

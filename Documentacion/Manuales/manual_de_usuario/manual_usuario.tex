@@ -1,43 +1,195 @@
-% Manual de usuario - ESQUELETO. Se completa con las capturas de pantalla cuando exista la aplicacion de Oracle APEX.
-% Cada seccion indica el caso de uso y los permisos del rol; los pasos se redactan con las pantallas reales.
+% Manual de usuario. Cada funcion indica el caso de uso y el permiso que la habilita.
+% Las capturas de pantalla se agregan con \includegraphics cuando se cierre la edicion de la aplicacion.
 
-Este manual explica cómo usar el sistema según el rol de cada persona. El sistema tiene tres roles: el usuario final (abonado), el administrador de la prestadora y el administrador de la plataforma. Cada rol ve solo las opciones que le corresponden.
+Este manual explica cómo usar el sistema AGUATERA según el rol de cada persona. El sistema tiene tres roles: el usuario final (abonado), el administrador de la prestadora y el administrador de la plataforma. Cada persona ve solo las opciones que su rol permite: si una opción no aparece en el menú, es porque su rol no tiene el permiso para usarla. Los importes se expresan en guaraníes (Gs.) y las fechas y horas en la hora de Paraguay.
+
+\subsection{Estado de las funciones}
+Las funciones descritas en este manual funcionan en el entorno de pruebas. En la aplicación, algunas tienen su pantalla completa y otras se completarán en la etapa de puesta en marcha; el manual las indica con las siguientes marcas.
+
+\begin{itemize}
+	\item \textbf{Disponible:} la pantalla existe y funciona. Son las siguientes siete: Comprobantes, Morosos, Mora y cortes, Planes de pago, Registrar pago en efectivo, Mis comprobantes y Pagar online.
+	\item \textbf{En puesta en marcha:} la regla ya existe y está verificada en la base de datos, pero su pantalla se termina en la etapa siguiente. Son las pantallas de gestión de usuarios, de conexiones y de anulaciones, y la página que muestra el resultado de un pago en línea.
+\end{itemize}
 
 \subsection{Ingreso al sistema}
 \subsubsection{Registro de un usuario nuevo (CU-001)}
-Pasos: ingresar a la dirección del sistema, elegir ``Registrarse'', completar los datos personales y subir los documentos solicitados. La cuenta queda pendiente hasta que el administrador revise los documentos.
+\textbf{Quién:} cualquier persona, sin ingresar antes. \textbf{Permiso:} ninguno; la pantalla de registro es pública.
+
+Pasos: ingresar a la dirección del sistema, elegir ``Registrarse'', completar los datos personales y subir los documentos que solicita la prestadora. Al terminar, la cuenta queda \emph{pendiente}: todavía no puede ingresar. Cuando el administrador revisa y aprueba los documentos, la cuenta pasa a \emph{activa} y la persona puede iniciar sesión.
+
 \subsubsection{Inicio de sesión (CU-003)}
-Pasos: ingresar el nombre de usuario y la contraseña. Solo ingresan las cuentas activas. Si hay un error, el sistema lo indica sin revelar cuál de los dos datos falló.
+\textbf{Quién:} todos los usuarios con cuenta activa.
+
+Pasos: ingresar el nombre de usuario y la contraseña y presionar ``Ingresar''. Hay que tener en cuenta lo siguiente:
+\begin{itemize}
+	\item La contraseña tiene entre 10 y 60 caracteres y contiene al menos una mayúscula, una minúscula y un número.
+	\item Solo ingresan las cuentas activas. Una cuenta pendiente o desactivada recibe el mismo mensaje de error que una contraseña equivocada, para no revelar qué dato falló.
+	\item Después de cinco intentos fallidos la cuenta se bloquea. Para desbloquearla hay que pedírselo al administrador de la prestadora.
+\end{itemize}
+
+\subsubsection{Cambio de contraseña}
+La contraseña se guarda solo como un resumen criptográfico: nadie, ni el administrador, puede ver la contraseña de otra persona. Quien la olvide debe pedir al administrador que le asigne una nueva, y cambiarla en el primer ingreso.
 
 \subsection{Usuario final}
-El usuario final dispone de siete funciones: consultar sus comprobantes, su consumo, sus pagos, sus planes de pago y sus intimaciones, e iniciar un pago.
+El usuario final dispone de siete funciones: consultar sus comprobantes, su consumo, sus pagos, sus planes de pago y sus intimaciones, e iniciar un pago. Solo ve la información de las conexiones que están a su nombre.
+
 \subsubsection{Consultar comprobantes y deuda (CU-014)}
+\textbf{Pantalla:} Mis comprobantes (disponible). \textbf{Permiso:} \texttt{COMPROBANTE\_VER\_PROPIOS}.
+
+La pantalla lista los comprobantes de las conexiones de la persona que ingresó, con el periodo, el total, lo pagado y el saldo pendiente. Un comprobante se considera vencido cuando pasó su fecha límite sin estar pagado. El total incluye el cargo fijo y, si el consumo superó la base de 15 m\textsuperscript{3}, el excedente.
+
 \subsubsection{Consultar el consumo (CU-009)}
+\textbf{Permiso:} \texttt{CONSUMO\_VER\_PROPIO}.
+
+Muestra los litros consumidos por periodo, calculados a partir de las lecturas que el medidor de su conexión envía. Si el consumo parece incorrecto, hay que avisar a la prestadora: solo el administrador puede corregirlo, y la corrección conserva el valor original.
+
 \subsubsection{Pagar un comprobante en línea (CU-015)}
+\textbf{Pantalla:} Pagar online (disponible); la página del resultado está en puesta en marcha. \textbf{Permiso:} \texttt{PAGO\_ONLINE\_REALIZAR}.
+
+Pasos:
+\begin{enumerate}
+	\item Elegir la conexión que se quiere pagar y revisar el monto.
+	\item Presionar ``Pagar''. El sistema crea un pedido de pago y lleva a la persona a la ventana segura del proveedor de pagos configurado por la prestadora.
+	\item Ingresar los datos de la tarjeta \emph{en la ventana del proveedor}. El sistema nunca ve ni guarda los datos de la tarjeta.
+	\item Al terminar, el proveedor avisa al sistema el resultado. Si el pago fue aprobado, se aplica a los comprobantes más antiguos primero y, si sobra dinero, queda como saldo a favor.
+\end{enumerate}
+Reglas: una conexión puede tener un solo pago en curso; si ya hay uno abierto, el sistema indica que se espere su resultado. Un pedido que no recibe respuesta vence y no cobra nada. Si una operación termina con error después de ingresar la tarjeta, el sistema consulta al proveedor antes de dar el pedido por cerrado, de modo que no se cobra dos veces ni se pierde un pago.
+
 \subsubsection{Consultar el historial de pagos (CU-019)}
+\textbf{Permiso:} \texttt{PAGO\_VER\_PROPIOS}.
+
+Lista los pagos de la persona, con su fecha, medio (efectivo o en línea), monto y estado, y los comprobantes a los que se aplicó. Un pago anulado sigue apareciendo, marcado como anulado, junto con el motivo.
+
 \subsubsection{Consultar mi plan de pago (CU-020)}
+\textbf{Pantalla:} Planes de pago (consulta). \textbf{Permiso:} \texttt{PLAN\_PAGO\_VER\_PROPIO} (el abonado) o \texttt{PLAN\_PAGO\_VER} (el administrador).
+
+Si la conexión tiene deudas, la prestadora puede acordar un plan: una entrega inicial y el saldo en cuotas mensuales. La pantalla muestra el estado del plan (pendiente hasta pagar la entrega, vigente, cumplido, incumplido o anulado), las cuotas, sus vencimientos y lo que falta pagar. Mientras el plan esté vigente y al día, la conexión no se corta por esa deuda.
+
 \subsubsection{Recibir avisos por correo y WhatsApp (CU-027)}
+No requiere ninguna acción. Cada hecho importante (comprobante emitido, pago confirmado, mora, aviso de corte, corte y reactivación) genera un aviso por correo y por WhatsApp, siempre que la persona tenga registrados esos datos de contacto. Si falta el dato de contacto, el aviso de ese canal no se envía. Para recibirlos hay que mantener actualizados el correo y el teléfono en la prestadora.
 
 \subsection{Administrador de la prestadora}
+El administrador gestiona a los abonados, la facturación, los cobros y la mora de su prestadora; no ve los datos de otras prestadoras. Las operaciones sensibles (anular, revertir, corregir, intimar) exigen indicar un \emph{motivo} y quedan registradas con el usuario y la fecha.
+
 \subsubsection{Aprobar usuarios y documentos (CU-002, CU-004, CU-005)}
+\textbf{Pantalla:} en puesta en marcha. \textbf{Permisos:} \texttt{USUARIO\_APROBAR} y \texttt{USUARIO\_GESTIONAR}.
+
+Para cada solicitud pendiente, revisar cada documento y marcarlo como aprobado o rechazado; rechazar un documento exige indicar el motivo. Cuando todos los documentos obligatorios están aprobados, se puede aprobar al usuario y su cuenta pasa a activa. Si falta alguno, el sistema no permite aprobar. También se puede rechazar una solicitud, desactivar o reactivar una cuenta y desbloquear una cuenta bloqueada por intentos fallidos. No se puede desactivar el propio usuario ni al último administrador activo.
+
 \subsubsection{Gestionar conexiones, nodos y dispositivos (CU-006, CU-007)}
+\textbf{Pantalla:} en puesta en marcha. \textbf{Permisos:} \texttt{PERSONA\_GESTIONAR} y \texttt{NODO\_GESTIONAR}.
+
+Una conexión se crea a nombre de una persona registrada, con un código único dentro de la prestadora y su dirección. Nace pendiente y se activa cuando el servicio se habilita. Una conexión inactiva no se modifica: primero hay que reactivarla. Para inactivar una conexión no debe tener deuda, un plan de pago activo ni un corte pendiente. El nodo de medición se asocia a la conexión y su pasarela se registra en el inventario de dispositivos, con el historial de cada pieza.
+
 \subsubsection{Revisar el estado de los nodos y las alertas (CU-011)}
+\textbf{Permisos:} \texttt{NODO\_MONITOREAR} y \texttt{ALERTA\_GESTIONAR}.
+
+Muestra el último dato de cada nodo (litros, estado de la válvula, señal y batería) y las alertas abiertas: nodo sin comunicación, paquete repetido o inválido, consumo cero anormal. Cada alerta se atiende anotando una observación y se cierra al resolverse; una misma causa no genera alertas repetidas, sino que suma ocurrencias.
+
 \subsubsection{Corregir un consumo (CU-010)}
+\textbf{Permiso:} \texttt{CONSUMO\_CORREGIR}.
+
+Se usa cuando un consumo es erróneo. Hay que indicar el nuevo valor y el motivo. El sistema conserva el valor original y recalcula lo que depende de él.
+
 \subsubsection{Gestionar la tarifa (CU-012)}
+\textbf{Permiso:} \texttt{TARIFA\_GESTIONAR}.
+
+La tarifa nace pendiente de aprobación. Para aprobarla hay que ingresar la resolución del ERSSAN que la autoriza y su fecha; sin esos datos el sistema no la aprueba. Una vez aprobada, sus cargos no se modifican: un cambio exige una tarifa nueva. Los comprobantes se emiten solo con una tarifa aprobada.
+
 \subsubsection{Registrar un pago en efectivo (CU-017)}
+\textbf{Pantalla:} Registrar pago en efectivo (disponible). \textbf{Permiso:} \texttt{PAGO\_EFECTIVO\_REGISTRAR}.
+
+Pasos: abrir la ventana desde la lista de comprobantes o de morosos, elegir la conexión, ingresar el monto recibido y confirmar. El sistema genera el recibo y aplica el pago a los comprobantes más antiguos primero; si el monto supera la deuda, el sobrante queda como saldo a favor. No se puede registrar dos veces la misma referencia.
+
 \subsubsection{Conciliar pagos y revertir un pago (CU-018, CU-019)}
+\textbf{Pantalla:} anulaciones en puesta en marcha. \textbf{Permisos:} \texttt{CONCILIACION\_GESTIONAR} y \texttt{PAGO\_ANULAR}.
+
+Los pagos en línea que el proveedor cobró pero que el sistema no pudo asociar a una conexión o comprobante quedan en una lista para conciliar. Se resuelven revisando el caso y registrando el motivo. Un pago en efectivo registrado por error se anula indicando el motivo: sus comprobantes vuelven a quedar pendientes. Un pago hecho en línea \emph{no se anula en el sistema}: requiere la reversa en el proveedor; el sistema solo la aplica si el proveedor la confirmó, y si no, queda marcada para resolución manual con el proveedor.
+
 \subsubsection{Crear y seguir un plan de pago (CU-020)}
+\textbf{Pantalla:} Planes de pago (disponible). \textbf{Permisos:} \texttt{PLAN\_PAGO\_VER} y \texttt{PLAN\_PAGO\_GESTIONAR}.
+
+Pasos para crear un plan: elegir la conexión con deuda, indicar el porcentaje de entrega, la cantidad de cuotas, el interés anual y la fecha de la primera cuota, y confirmar. El plan queda pendiente hasta que se pague la entrega; luego pasa a vigente y, al pagarse la última cuota, a cumplido. Cada pago confirmado se aplica a la próxima cuota. Un plan con una cuota vencida sin pagar pasa a incumplido, y un plan cuya entrega no se pagó a tiempo se anula. Un plan que todavía no está vigente puede anularse con motivo.
+
 \subsubsection{Emitir y registrar la notificación de una intimación (CU-022)}
+\textbf{Pantalla:} Mora y cortes (disponible). \textbf{Permisos:} \texttt{REPORTE\_GENERAR} (ver) e \texttt{INTIMACION\_GESTIONAR} (registrar).
+
+Cuando una conexión llega a 92 días de mora, el sistema registra el aviso previo de corte. La intimación se firma y se envía fuera del sistema, por telegrama colacionado o nota. El administrador debe registrar \emph{la fecha en que se notificó y la constancia}; desde esa fecha el sistema calcula el plazo para pagar, en días hábiles (de lunes a viernes, sin feriados). Sin intimación notificada y con el plazo vencido no se puede programar un corte.
+
 \subsubsection{Anular un corte y reactivar el servicio (CU-024, CU-025)}
+\textbf{Pantalla:} Mora y cortes (disponible). \textbf{Permisos:} \texttt{CORTE\_ANULAR} y \texttt{SERVICIO\_MANUAL\_REGISTRAR}.
+
+Un corte pendiente puede anularse con motivo. Cuando la deuda se paga o se acuerda un plan vigente y al día, el sistema programa la reactivación y envía al nodo la orden de abrir la válvula; la reactivación se cierra cuando el nodo informa en su siguiente lectura que la válvula está abierta. Una orden que el nodo no confirma a tiempo vence y genera una alerta. Los cortes ejecutados se informan al ERSSAN: hay que registrar el aviso con su fecha y constancia.
+
 \subsubsection{Configurar la prestadora (CU-030)}
+\textbf{Permisos:} \texttt{PARAMETRO\_GESTIONAR}, \texttt{PLANTILLA\_GESTIONAR} y \texttt{PAGO\_ONLINE\_CONFIGURAR}.
+
+Permite ajustar los parámetros de la prestadora (por ejemplo, plazos y canales de aviso), los textos de las notificaciones y el proveedor de pago en línea que usa. Los parámetros tienen límites que respetan los reglamentos del ERSSAN, y cada cambio queda auditado.
+
 \subsubsection{Registrar egresos y consultar el balance (CU-033, CU-034)}
+\textbf{Permisos:} \texttt{EGRESO\_VER}, \texttt{EGRESO\_GESTIONAR}, \texttt{EGRESO\_PAGAR} y \texttt{BENEFICIARIO\_GESTIONAR}.
+
+Un egreso es un gasto de la prestadora, pagado o por pagar, en una o más cuotas, a un beneficiario (ente, profesional o comercio) y dentro de una categoría. El balance compara lo cobrado con lo gastado en el periodo.
+
 \subsubsection{Generar reportes y los informes al ERSSAN (CU-035)}
+\textbf{Pantallas:} Morosos y Mora y cortes (disponibles). \textbf{Permiso:} \texttt{REPORTE\_GENERAR}.
+
+La pantalla de morosos muestra las conexiones con deuda: meses adeudados, deuda total y vencida y estado del servicio. Los informes mensuales al ERSSAN (Anexo XVI, comercial, y Anexo XVII, administrativo y financiero) deben presentarse antes del día 10 de cada mes. Los datos que el sistema no registra (planta, productos químicos, personal e inversión) aparecen vacíos y deben completarse fuera del sistema. La tasa retributiva muestra lo facturado, lo cobrado y lo depositado.
+
 \subsubsection{Consultar la auditoría (CU-031)}
+\textbf{Permiso:} \texttt{AUDITORIA\_VER}.
+
+Cada cambio en los datos queda registrado con el usuario, la fecha, el valor anterior y el nuevo. La auditoría solo se consulta: ningún usuario puede modificar ni borrar un registro.
 
 \subsection{Administrador de la plataforma}
+Gestiona lo que es común a todas las prestadoras. No opera la facturación ni los cobros de una prestadora: solo audita.
+
 \subsubsection{Gestionar prestadoras y planes de servicio (CU-028)}
-\subsubsection{Gestionar los datos de referencia: tasa retributiva, feriados y proveedores de pago (CU-029)}
+\textbf{Permiso:} \texttt{PRESTADORA\_GESTIONAR}. Permite dar de alta una prestadora, asignarle un plan de servicio (Básico o Estándar) y ver el historial de planes. Solo puede haber una suscripción activa por prestadora.
+
+\subsubsection{Gestionar los datos de referencia (CU-029)}
+\textbf{Permisos:} \texttt{TASA\_RETRIBUTIVA\_GESTIONAR}, \texttt{FERIADO\_GESTIONAR} y \texttt{PROVEEDOR\_PAGO\_GESTIONAR}. Incluye la tasa retributiva del ERSSAN (por régimen, tipo de prestadora y tramo de conexiones), el calendario de feriados nacionales, que debe actualizarse cada año porque define los días hábiles, y los proveedores de pago en línea disponibles.
+
 \subsubsection{Consultar la auditoría (CU-031)}
+\textbf{Permiso:} \texttt{AUDITORIA\_PLATAFORMA\_VER}. Igual que para la prestadora, pero sobre todas las prestadoras.
 
 \subsection{Preguntas frecuentes y mensajes de error}
-Se completará con los mensajes que muestra el sistema, que provienen de las reglas de la base de datos (por ejemplo, ``no se puede anular un pago sin indicar el motivo'').
+Los mensajes provienen de las reglas de la base de datos y se muestran tal cual.
+
+\begin{longtable}{
+			@{}
+			>{\RaggedRight\arraybackslash}p{0.40\textwidth}
+			>{\RaggedRight\arraybackslash}p{0.55\textwidth}
+			@{}
+		}
+		\caption{Mensajes frecuentes y qué hacer}
+		\label{tab:usu_mensajes} \\
+
+		\hline
+		\textbf{Mensaje o situación} & \textbf{Qué hacer} \\ \hline
+		\endfirsthead
+		\multicolumn{2}{c}{
+			\tablename\ \thetable\ (continuación)
+		} \\[0.3em]
+		\hline
+		\textbf{Mensaje o situación} & \textbf{Qué hacer} \\ \hline
+		\endhead
+		\hline
+		\multicolumn{2}{r}{Continúa en la siguiente página}
+		\endfoot
+
+		\hline
+		\endlastfoot
+La cuenta no ingresa y el mensaje no dice por qué & Puede ser una contraseña incorrecta, una cuenta pendiente, desactivada o bloqueada. Pedir ayuda al administrador de la prestadora. \\ \hline
+La conexión ya tiene un pedido de pago en curso & Esperar su resultado o cancelarlo, y volver a intentar. \\ \hline
+Una operación requiere un motivo & Escribir el motivo (no vale dejarlo en blanco o con espacios) y repetir. \\ \hline
+Faltan documentos obligatorios aprobados & Revisar y aprobar los documentos pendientes del usuario antes de aprobarlo. \\ \hline
+No puede desactivar su propio usuario / al último administrador activo & Crear o activar otro administrador antes. \\ \hline
+Una conexión inactiva no se modifica & Reactivar la conexión y luego modificarla. \\ \hline
+No se puede programar el corte & Falta la intimación notificada o el plazo no venció, o hay un plan de pago vigente y al día. \\ \hline
+Un pago en línea no se anula aquí & Solicitar la reversa al proveedor; el sistema la aplica solo si el proveedor la confirmó. \\ \hline
+El pago en línea quedó en proceso & No pagar de nuevo: el sistema consulta al proveedor y lo resuelve. Si pasan varias horas, avisar a la prestadora. \\ \hline
+	\end{longtable}
+	\begin{flushleft}
+		\textit{Fuente.} Elaboración propia.
+	\end{flushleft}

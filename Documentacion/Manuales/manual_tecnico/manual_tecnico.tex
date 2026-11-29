@@ -1,73 +1,361 @@
-%\chapter{MANUAL TÉCNICO}
+% Manual tecnico. Dirigido a quien instala, programa o amplia el sistema.
+% REEMPLAZAR la direccion https://github.com/USUARIO/REPOSITORIO por la del repositorio real (aparece en la seccion "Repositorio del proyecto")
 
-% Si no se ha definido desde el documento principal,
-% asumimos que el manual se compila de forma independiente.
-\providecommand{\EnTesis}{false}
+Este manual describe cómo está construido AGUATERA, cómo se instala y cómo se extiende. Está dirigido a quien tenga que instalar la base de datos, mantener el código en PL/SQL, conectar la pasarela local o integrar un proveedor de pagos. Las tareas del día a día (monitoreo, incidentes, respaldos) están en el manual de operación y mantenimiento, y el uso de las pantallas, en el manual de usuario.
 
-\ifEnTesis
-% MODO TESIS:
-% El título principal ya existe en main.tex.
-% No crear otro capítulo ni índice.
-\else
-% MODO INDEPENDIENTE:
-\chapter{Manual técnico}
-%\tableofcontents
-\fi
+\subsection{Arquitectura y tecnologías}
+El sistema tiene cuatro capas. Las reglas y los procesos residen en la base de datos, de modo que se ejecutan igual cuando los invoca una pantalla, un servicio REST o el trabajo programado.
 
-% ----------------------------------------
-% CONTENIDO REUTILIZABLE DEL MANUAL
-% ----------------------------------------
+	\begin{longtable}{
+			@{}
+			>{\RaggedRight\arraybackslash}p{0.27\textwidth}
+			>{\RaggedRight\arraybackslash}p{0.68\textwidth}
+			@{}
+		}
+		\caption{Capas y tecnologías del sistema}
+		\label{tab:tec_capas} \\
 
-\ifEnTesis
-% Formato cuando se incluye en la tesis
-\subsection*{Introducción}
-\else
-% Formato cuando se compila independientemente
-\section{Introducción}
-\fi
+		\hline
+		\textbf{Capa} & \textbf{Tecnología} \\ \hline
+		\endfirsthead
+		\multicolumn{2}{c}{
+			\tablename\ \thetable\ (continuación)
+		} \\[0.3em]
+		\hline
+		\textbf{Capa} & \textbf{Tecnología} \\ \hline
+		\endhead
+		\hline
+		\multicolumn{2}{r}{Continúa en la siguiente página}
+		\endfoot
 
-Contenido de la introducción del manual.
+		\hline
+		\endlastfoot
+		Presentación & Aplicación Oracle APEX (aplicación 100, \texttt{AGUATERA}), con navegador web responsivo por HTTPS \\ \hline
+		Aplicación & Paquetes PL/SQL, trabajo programado \texttt{JOB\_PROCESO\_DIARIO} y servicios REST con Oracle REST Data Services (ORDS) \\ \hline
+		Datos & Oracle Autonomous Database (ATP, nivel Always Free): esquema \texttt{AGUATERA} con 57 tablas, 16 vistas, 17 paquetes, 16 funciones, 2 procedimientos y 65 disparadores; esquema separado \texttt{AGUA\_SECRETOS} con su paquete \texttt{PKG\_SECRETO} para las claves cifradas \\ \hline
+		Campo e integración & Nodo de medición (placa LoRa32 V3, caudalímetro y electroválvula), pasarela local (Raspberry Pi 5) y proveedor de pagos Bancard vPOS \\ \hline
+	\end{longtable}
+	\begin{flushleft}
+		\textit{Fuente.} Elaboración propia.
+	\end{flushleft}
 
-% --------------------------------------------------------------------------------------
-\ifEnTesis
-% Formato cuando se incluye en la tesis
-\subsection*{Procedimiento técnico}
-\else
-% Formato cuando se compila independientemente
-\section{Procedimiento técnico}
-\fi
+	\medskip
+	\noindent Principios de diseño que conviene respetar al ampliar el sistema:
+	\begin{itemize}
+		\item \textbf{Todo dato de negocio pertenece a una prestadora} (\texttt{id\_empresa}). Las claves foráneas compuestas impiden relacionar datos de prestadoras distintas.
+		\item \textbf{Las reglas viven en la base} (restricciones y disparadores con errores ORA-20001 a ORA-20068), no en la aplicación.
+		\item \textbf{Los paquetes no confirman la transacción:} lo hace quien los invoca (la aplicación, el servicio REST o el trabajo diario), de modo que una operación compuesta se confirma o se deshace completa.
+		\item \textbf{La auditoría es automática} (31 disparadores por campo y una auditoría de los cambios de estructura) y de solo inserción.
+		\item \textbf{Las horas se guardan en UTC;} la sesión y el trabajo programado usan la hora de Paraguay (\texttt{America/Asuncion}).
+	\end{itemize}
 
-Contenido del procedimiento de operación.
+\subsection{Repositorio del proyecto}
+Todo el código de la base de datos, los generadores de diagramas y la documentación técnica están en un repositorio de GitHub: \cite{repo_tesis}. Es la fuente de verdad del sistema: lo que está en el repositorio reproduce la base, y un cambio en la base se registra primero allí.
 
-\section{Prueba de presentación de código}
+	\subsubsection{Qué contiene}
 
-El siguiente fragmento muestra un ejemplo de
-lectura de consumo mediante Python:
+	\begin{longtable}{
+			@{}
+			>{\RaggedRight\arraybackslash}p{0.45\textwidth}
+			>{\RaggedRight\arraybackslash}p{0.53\textwidth}
+			@{}
+		}
+		\caption{Contenido del repositorio}
+		\label{tab:tec_repositorio} \\
 
-\begin{lstlisting}[
-	language=Python,
-	caption={Ejemplo de lectura de consumo},
-	label={lst:lectura-consumo}
-	]
-	def calcular_consumo(lectura_inicial, lectura_final):
-	consumo = lectura_final - lectura_inicial
-	return consumo
+		\hline
+		\textbf{Ruta} & \textbf{Contenido} \\ \hline
+		\endfirsthead
+		\multicolumn{2}{c}{
+			\tablename\ \thetable\ (continuación)
+		} \\[0.3em]
+		\hline
+		\textbf{Ruta} & \textbf{Contenido} \\ \hline
+		\endhead
+		\hline
+		\multicolumn{2}{r}{Continúa en la siguiente página}
+		\endfoot
+
+		\hline
+		\endlastfoot
+		\texttt{README.md} & Guía paso a paso de instalación, verificación y estructura de carpetas \\ \hline
+		\texttt{00\_crear\_usuario.sql} a \texttt{19\_ords\_confirmacion\_bancard.sql} & Scripts numerados de instalación (ver la tabla de la sección siguiente) \\ \hline
+		\texttt{instalar\_aguatera.sql}, \texttt{instalar\_bancard.sql} & Instalación completa en dos partes, que llaman a los scripts numerados en orden \\ \hline
+		\texttt{despues\_de\_instalar/} & Puesta en marcha (administrador inicial, carga real, rotación de secretos), datos de demostración y las pruebas de los scripts 14 a 19 \\ \hline
+		\texttt{pruebas\_procesos/} & Las diez suites de pruebas de los procesos que ejecuta el script 11 \\ \hline
+		\texttt{pasos\_ejecutados/} & Historial de los pasos con que se construyó la base; \texttt{reemplazados/} guarda las versiones que otras sustituyeron \\ \hline
+	\end{longtable}
+	\begin{flushleft}
+		\textit{Fuente.} Elaboración propia.
+	\end{flushleft}
+
+	\subsubsection{Qué no contiene}
+	El repositorio no guarda contraseñas, claves de Bancard, secretos de clientes REST ni el \emph{wallet} de la base. El archivo \texttt{.gitignore} excluye los archivos \texttt{.zip} del \emph{wallet}, las claves (\texttt{.pem}, \texttt{.key}) y las copias locales de configuración. El script \texttt{00\_crear\_usuario.sql} trae la marca \texttt{CAMBIAR\_POR\_TU\_CLAVE}: se reemplaza en la copia local y nunca se sube con una clave real. Si una clave llegara a subirse, se considera expuesta: se cambia en la base y se elimina del historial.
+
+	\subsubsection{Cómo obtenerlo y mantenerlo}
+	Se ejecuta en terminal de acuerdo a lo estipulado en el siguiente cuadro:
+
+	\begin{lstlisting}[language=bash]
+		sudo apt install git
+		git clone https://github.com/RomiBEspi/SISTEMA_ORA_TESIS.git
+		cd REPOSITORIO
+		git pull                    # traer cambios nuevos
+	\end{lstlisting}
+
+	Para modificar el sistema: crear una rama, cambiar el script correspondiente, ejecutarlo en el esquema de prueba, correr las pruebas y recién entonces subir el cambio con un mensaje que diga qué cambió y por qué. Cuando un cambio altera la estructura (tablas, vistas o paquetes), se actualizan también el diccionario de datos, el README y las cifras de verificación de la instalación.
+
+\subsection{Requisitos del entorno de desarrollo}
+	\begin{itemize}
+		\item Una cuenta de Oracle Cloud con una instancia de Autonomous Database (ATP) y su \emph{wallet} de conexión.
+		\item Un cliente de línea de comandos, SQLcl (comando \texttt{sql}), que se instala desde la terminal de Linux. Requiere Java.
+		\item \texttt{curl} para probar los servicios REST.
+	\end{itemize}
+	Se recomienda conectarse por el servicio \texttt{\_tp} (transacciones, sin paralelismo). Ni las contraseñas ni los secretos de los clientes REST se guardan en los scripts ni se comparten: se ingresan en la terminal.
+
+\subsection{Instalación de la base de datos}
+	\subsubsection{Scripts consolidados}
+	Los scripts numerados reproducen la base y se pueden volver a ejecutar sobre un esquema vacío. Los scripts 00 y 15 se ejecutan como \texttt{ADMIN}, el 16 y el 18 como \texttt{AGUA\_SECRETOS} y los demás como \texttt{AGUATERA}. El 07 se ejecuta como \texttt{ADMIN}.
 	
-	resultado = calcular_consumo(1000, 1250)
+	{\footnotesize
+		\begin{longtable}{
+				@{}
+				>{\RaggedRight\arraybackslash}p{0.09\textwidth}
+				>{\RaggedRight\arraybackslash}p{0.24\textwidth}
+				>{\RaggedRight\arraybackslash}p{0.62\textwidth}
+				@{}
+			}
+			\caption{Scripts de instalación de la base de datos}
+			\label{tab:tec_scripts} \\
+			
+			\hline
+			\textbf{N.º} & \textbf{Script} & \textbf{Contenido} \\ \hline
+			\endfirsthead
+			\multicolumn{3}{c}{
+				\tablename\ \thetable\ (continuación)
+			} \\[0.3em]
+			\hline
+			\textbf{N.º} & \textbf{Script} & \textbf{Contenido} \\ \hline
+			\endhead
+			\hline
+			\multicolumn{3}{r}{Continúa en la siguiente página}
+			\endfoot
+			
+			\hline
+			\endlastfoot
+			00 & crear\_usuario & Esquema \texttt{AGUATERA} y sus privilegios acotados (ADMIN) \\ \hline
+			01 & esquema & 57 tablas, claves, restricciones e índices \\ \hline
+			02 & programacion & Funciones y disparadores de reglas \\ \hline
+			03 & catalogos & Datos de referencia: roles, permisos, planes, proveedores de pago \\ \hline
+			04 & caso\_pytyvora & Prestadora de estudio, tarifa, tasa retributiva, feriados y plantillas \\ \hline
+			05 & comentarios & Comentarios de tablas y columnas \\ \hline
+			06 & auditoria & Auditoría por campo y de la estructura (va después del 04) \\ \hline
+			07 & comparar\_instalacion & Compara dos esquemas objeto por objeto (ADMIN) \\ \hline
+			08 & prueba\_humo & 89 pruebas de reglas; hace \texttt{rollback} \\ \hline
+			09 & procesos & Paquetes de procesos y vistas de reportes; falla si algo queda inválido \\ \hline
+			10 & job\_diario & Crea \texttt{JOB\_PROCESO\_DIARIO} (se crea después de las pruebas) \\ \hline
+			11 & pruebas\_procesos & Suites de pruebas de los procesos \\ \hline
+			12--13 & ords\_servicios, ords\_seguridad & Servicios REST y su seguridad OAuth2 \\ \hline
+			14 & app\_gestion & Permiso de gestión de conexiones, vistas de la aplicación, \texttt{PKG\_SEGURIDAD}, \texttt{PKG\_USUARIOS}, \texttt{PKG\_CONEXION} y \texttt{PKG\_ANULACION} \\ \hline
+			15 & secretos\_y\_red\_admin & Esquema \texttt{AGUA\_SECRETOS} y permiso de red de salida (\texttt{ADMIN}) \\ \hline
+			16 & secretos\_paquete & Llave maestra y \texttt{PKG\_SECRETO} (\texttt{AGUA\_SECRETOS}) \\ \hline
+			17 & pago\_online\_bancard & \texttt{PKG\_PAGO\_ONLINE}, \texttt{PKG\_VPOS\_TOKEN}, \texttt{PKG\_VPOS\_MENSAJES}, \texttt{PKG\_VPOS\_HTTP}, \texttt{PKG\_VPOS\_ADAPTADOR} y proceso diario con Bancard \\ \hline
+			18 & secretos\_restringir & \texttt{DESCIFRAR} solo para el adaptador (\texttt{AGUA\_SECRETOS}) \\ \hline
+			19 & ords\_confirmacion\_bancard & Servicio REST público de confirmación de Bancard \\ \hline
+		\end{longtable}
+		\begin{flushleft}
+			\textit{Fuente.} Elaboración propia.
+		\end{flushleft}
+	}
 	
-	print(resultado)
-\end{lstlisting}
+	\begin{lstlisting}[language=bash]
+	sql /nolog
+	set cloudconfig /ruta/al/Wallet.zip
+	connect admin@servicio_tp
+	@00_crear_usuario.sql
+	connect aguatera@servicio_tp
+	@01_esquema.sql
+	@02_programacion.sql
+	@03_catalogos.sql
+	@04_caso_pytyvora.sql
+	@05_comentarios.sql
+	@06_auditoria.sql
+	@08_prueba_humo.sql
+	@09_procesos.sql
+	@11_pruebas_procesos.sql
+	@14_app_gestion.sql
+	@10_job_diario.sql
+	\end{lstlisting}
+	
+	La instalación completa está dividida en dos archivos que se ejecutan con \texttt{@}: \texttt{instalar\_aguatera.sql} (scripts 01 a 14, como \texttt{AGUATERA}) e \texttt{instalar\_bancard.sql} (scripts 15 a 19, que cambia de usuario entre \texttt{ADMIN}, \texttt{AGUA\_SECRETOS} y \texttt{AGUATERA}; cada \texttt{connect} pide la clave en la terminal). Los servicios REST (12 y 13) se instalan aparte en el esquema real.
+	
+	\subsubsection{Después de instalar}
+	La carpeta \texttt{despues\_de\_instalar/} reúne lo que se ejecuta luego de la instalación y no forma parte de ella: la puesta en marcha (administrador inicial, carga de datos reales, rotación de secretos), los datos de demostración y las pruebas de los scripts 14 a 19 (\texttt{P14*}, \texttt{P17*} y \texttt{P18}). Todas las pruebas terminan con \texttt{rollback}. Las suites 13G y 13I de \texttt{pruebas\_procesos/} corresponden a la versión anterior de los paquetes de pago y de proceso diario; por eso el script 11 se ejecuta antes del 17, y después de este valen \texttt{P17g} y \texttt{P17h}. El historial de los pasos con que se construyó la base está en \texttt{pasos\_ejecutados/}.
+	
+	Después de instalar hay que comprobar que ningún objeto quedó inválido y que las pruebas pasan:
+	
+	\begin{lstlisting}[language=SQL]
+	select object_type, object_name, status
+	  from user_objects where status <> 'VALID';
+	\end{lstlisting}
+	
+	El script 07 compara un esquema recién instalado con el de referencia; todas sus consultas de diferencias deben devolver cero filas.
+	
+	Al terminar \texttt{instalar\_aguatera.sql}, el resumen de la parte 1 debe mostrar exactamente estas cifras (se comprobaron en un esquema de prueba instalado desde cero):
+	
+	\begin{lstlisting}[language=SQL]
+	select (select count(*) from user_tables)  tablas,
+	       (select count(*) from user_indexes) indices,
+	       (select count(*) from user_views)   vistas,
+		      (select count(*) from permiso)      permisos,
+		      (select count(*) from user_objects where object_type = 'PACKAGE') paquetes,
+		      (select count(*) from user_objects where status <> 'VALID')       invalidos
+	  from dual;
+	-- Parte 1: 57 tablas, 266 indices, 16 vistas, 43 permisos, 13 paquetes, 0 invalidos
+	-- Despues de instalar_bancard.sql: 17 paquetes en AGUATERA (PKG_SECRETO vive en AGUA_SECRETOS)
+	\end{lstlisting}
+	
+	Las 16 vistas son 7 de la base y de reportes (\texttt{V\_NOTIFICACION\_RESUMEN}, \texttt{V\_NODO\_SEGUIMIENTO}, \texttt{V\_AUDITORIA}, \texttt{V\_MES\_EMPRESA}, \texttt{V\_ERSSAN\_ANEXO\_XVI}, \texttt{V\_ERSSAN\_ANEXO\_XVII} y \texttt{V\_TASA\_RETRIBUTIVA}) y 9 de la aplicación (\texttt{V\_APP\_COMPROBANTE}, \texttt{V\_APP\_MI\_COMPROBANTE}, \texttt{V\_APP\_MOROSO}, \texttt{V\_APP\_PAGO}, \texttt{V\_APP\_PLAN\_PAGO}, \texttt{V\_APP\_CONEXION}, \texttt{V\_APP\_USUARIO}, \texttt{V\_APP\_DOCUMENTO\_USUARIO} y \texttt{V\_APP\_EVENTO\_SERVICIO}). Estas últimas alimentan las pantallas de APEX y filtran por prestadora.
 
-Como se observa en el Codigo \ref{lst:lectura-consumo},
-la funcion permite calcular el consumo registrado.
+\subsection{Modelo de datos}
+Las 57 tablas se agrupan en 12 grupos funcionales: prestadoras y planes, personas y usuarios, conexiones, nodos y dispositivos, lecturas y alertas, tarifas, comprobantes y pagos, pago en línea, mora y planes de pago, notificaciones, egresos y auditoría. El diccionario de datos del capítulo 4 describe cada tabla, y la carpeta \texttt{der/} contiene los diagramas generados por \texttt{generar\_puml.py} a partir de \texttt{01\_esquema.sql}. Los datos que no deben perderse (auditoría, eventos de pago) son de solo inserción y no admiten \texttt{UPDATE} ni \texttt{DELETE}.
 
-% --------------------------------------------------------------------------------------
-\ifEnTesis
-% Formato cuando se incluye en la tesis
-\subsection*{Mantenimiento preventivo}
-\else
-% Formato cuando se compila independientemente
-\section{Mantenimiento preventivo}
-\fi
+\subsection{Paquetes de procesos}
+La firma completa de cada subprograma está en el diccionario de datos. Los 18 paquetes (17 en \texttt{AGUATERA} y \texttt{PKG\_SECRETO} en \texttt{AGUA\_SECRETOS}) se agrupan así:
+	\begin{itemize}
+		\item \textbf{Operación:} \texttt{PKG\_NODO}, \texttt{PKG\_FACTURACION}, \texttt{PKG\_PAGOS}, \texttt{PKG\_MORA}, \texttt{PKG\_CORTE}, \texttt{PKG\_PLAN\_PAGO}, \texttt{PKG\_NOTIFICACION} y \texttt{PKG\_PROCESO\_DIARIO}.
+		\item \textbf{Gestión y seguridad:} \texttt{PKG\_SEGURIDAD}, \texttt{PKG\_USUARIOS}, \texttt{PKG\_CONEXION} y \texttt{PKG\_ANULACION}.
+		\item \textbf{Pago en línea:} \texttt{PKG\_PAGO\_ONLINE} (estados del pedido, independiente del proveedor), \texttt{PKG\_VPOS\_TOKEN}, \texttt{PKG\_VPOS\_MENSAJES}, \texttt{PKG\_VPOS\_HTTP}, \texttt{PKG\_VPOS\_ADAPTADOR} y \texttt{PKG\_SECRETO} (esquema \texttt{AGUA\_SECRETOS}).
+	\end{itemize}
+	Los errores propios usan rangos fijos: pago en línea 20130--20135; firmas y mensajes de Bancard 20140--20141; transporte HTTP 20142--20143; adaptador 20144--20145; secretos 20150--20152; usuarios 20170--20180; conexiones 20200--20210; anulaciones 20220--20225. Para agregar un paquete, se elige un rango libre y se documenta en el diccionario.
 
-Contenido del mantenimiento preventivo.
+\subsection{Servicios REST}
+Los servicios son delgados: traducen el mensaje JSON a una llamada de paquete y devuelven el resultado. Están publicados bajo \texttt{/ords/aguatera/}.
+
+	\begin{longtable}{
+			@{}
+			>{\RaggedRight\arraybackslash}p{0.34\textwidth}
+			>{\RaggedRight\arraybackslash}p{0.20\textwidth}
+			>{\RaggedRight\arraybackslash}p{0.36\textwidth}
+			@{}
+		}
+		\caption{Servicios REST publicados}
+		\label{tab:tec_rest} \\
+
+		\hline
+		\textbf{Servicio} & \textbf{Quién lo usa} & \textbf{Qué hace} \\ \hline
+		\endfirsthead
+		\multicolumn{3}{c}{
+			\tablename\ \thetable\ (continuación)
+		} \\[0.3em]
+		\hline
+		\textbf{Servicio} & \textbf{Quién lo usa} & \textbf{Qué hace} \\ \hline
+		\endhead
+		\hline
+		\multicolumn{3}{r}{Continúa en la siguiente página}
+		\endfoot
+
+		\hline
+		\endlastfoot
+		\texttt{POST /v1/lecturas} & Pasarela local (OAuth2) & Recibe una lectura y la procesa con \texttt{PKG\_NODO} \\ \hline
+		\texttt{POST /v1/ordenes/tomar} & Pasarela local (OAuth2) & Entrega las órdenes de cerrar o abrir pendientes y las marca enviadas \\ \hline
+		\texttt{POST /vpos/confirmar/:id\_config} & Bancard (público) & Recibe la confirmación de un pago \\ \hline
+	\end{longtable}
+	\begin{flushleft}
+		\textit{Fuente.} Elaboración propia.
+	\end{flushleft}
+
+	\medskip
+	\noindent\textbf{Lecturas.} El cuerpo es JSON con \texttt{id\_empresa}, \texttt{codigo\_nodo}, \texttt{contador}, \texttt{litros\_acumulados}, \texttt{fecha\_medicion} (UTC, formato \texttt{AAAA-MM-DDThh:mm:ssZ}) y, opcionalmente, \texttt{estado\_valvula}, \texttt{rssi\_dbm}, \texttt{snr\_db}, \texttt{bateria\_mv} y \texttt{version\_firmware}. Responde 200 si la lectura fue aceptada o es un reenvío idéntico (reintentar es seguro), 422 si se descartó (la pasarela no debe reintentar) y 400 ante un JSON inválido, con un mensaje genérico.
+	
+	\noindent\textbf{Órdenes.} El cuerpo es \texttt{\{"id\_empresa": 1, "maximo": 20\}} (el máximo es opcional, por defecto 20 y con tope de 100). Responde 200 con la lista \texttt{ordenes}, cada una con \texttt{id\_orden}, \texttt{codigo\_nodo}, \texttt{tipo} (CERRAR o ABRIR) y \texttt{contador\_orden}. La orden se confirma cuando el nodo informa el estado de la válvula en su siguiente lectura.
+	
+	\noindent\textbf{Seguridad.} El esquema se habilitó con protección automática, de modo que ninguna ruta es pública por omisión. Los dos servicios de la pasarela exigen un privilegio ligado a un rol y se accede con OAuth2 (flujo de credenciales de cliente). Hay un cliente por pasarela (\texttt{pasarela\_empresa\_<id>}) y el servicio compara el cliente del token con la prestadora del mensaje: si no coinciden, responde 403. El servicio de confirmación es público por exigencia del proveedor y se protege con la firma de cada mensaje.
+
+	Ejemplo de prueba, con el secreto leído de una variable de entorno y no escrito en el comando:
+	
+	\begin{lstlisting}[language=bash]
+	TOKEN=$(curl -s -u "$CLIENT_ID:$CLIENT_SECRET" \
+	  -d grant_type=client_credentials \
+	  https://HOST/ords/aguatera/oauth/token | jq -r .access_token)
+	curl -s -X POST https://HOST/ords/aguatera/v1/ordenes/tomar \
+	  -H "Authorization: Bearer $TOKEN" \
+	  -H "Content-Type: application/json" \
+	  -d '{"id_empresa": 1, "maximo": 5}'
+	\end{lstlisting}
+	
+	Los códigos de respuesta esperados son 401 sin token, 403 con una prestadora ajena, 400 con un mensaje incompleto y 405 para métodos no permitidos.
+
+\subsection{Integración con Bancard vPOS}
+\subsubsection{Flujo}
+\begin{enumerate}
+	\item \texttt{PKG\_VPOS\_ADAPTADOR.INICIAR\_PAGO} crea el pedido, arma el mensaje \texttt{single\_buy} firmado con un token md5 y lo envía por HTTPS. Bancard responde con un identificador de proceso, y el pedido queda \texttt{EN\_PROCESO}.
+	\item La persona paga en la ventana segura de Bancard.
+	\item Bancard envía la confirmación a la dirección pública del servicio REST. El adaptador verifica el token, procesa el pago de forma idempotente y responde 200 con \texttt{\{"status":"success"\}} dentro de 30 segundos.
+	\item Si la confirmación no llega, \texttt{RESOLVER\_PENDIENTES} (invocado por el proceso diario) consulta a Bancard con \texttt{get\_confirmation}; si el pedido sigue sin resolverse intenta una reversa de seguridad.
+\end{enumerate}
+
+\subsubsection{Reglas que no deben romperse}
+\begin{itemize}
+	\item Un pedido pendiente \emph{nunca} se cierra sin consultar antes a Bancard.
+	\item Una reversa se aplica en la base solo si Bancard la confirmó; si no, el resultado es \texttt{MANUAL}. Bancard solo reversa en el mismo día de la compra (zona \texttt{America/Asuncion}); después es una anulación manual por su portal o por correo.
+	\item Una confirmación con token inválido o con un monto distinto no cambia nada: queda en la traza sin vincularse a un pedido.
+	\item La clave privada se descifra únicamente dentro de \texttt{PKG\_VPOS\_ADAPTADOR}.
+	\item La traza guarda lo recibido, nunca los mensajes enviados ni las claves.
+\end{itemize}
+
+\subsubsection{Configuración}
+	\begin{enumerate}
+		\item \textbf{Permiso de red.} Autonomous Database solo sale por el puerto 443 y requiere un permiso por servidor. Con \texttt{ADMIN} se ejecuta el script 15 (\texttt{15\_secretos\_y\_red\_admin.sql}), que concede \texttt{http}, \texttt{connect} y \texttt{resolve} sobre el servidor, sin indicar puertos (con puertos devuelve ORA-24244). El ambiente de pruebas de Bancard usa el puerto 8888, inaccesible desde la base: se resuelve con un relevo (planificado).
+		\item \textbf{Claves.} Las claves pública y privada de cada prestadora se cargan con un script que las pide en la terminal, sin eco, y las guarda cifradas con \texttt{PKG\_SECRETO}. \texttt{DESCIFRAR} tiene \texttt{ACCESSIBLE BY} limitado al adaptador, así que cualquier otro intento falla con PLS-00904. Esta carga con las claves reales está planificada.
+		\item \textbf{Dirección de confirmación.} Se informa a Bancard:\\ \texttt{https://HOST/ords/aguatera/vpos/confirmar/<id\_config>}, donde \texttt{id\_config} es la configuración de pago de la prestadora.
+	\end{enumerate}
+	Para agregar otro proveedor se escribe un adaptador con la misma interfaz y se lo asocia en el catálogo de proveedores, sin tocar el modelo de datos.
+
+\subsection{Proceso diario}
+\texttt{JOB\_PROCESO\_DIARIO} se ejecuta a las 2:00 (hora de Asunción) con \texttt{FREQ=DAILY;BYHOUR=2}, y llama a \texttt{PKG\_PROCESO\_DIARIO.EJECUTAR\_TODAS}, que recorre las prestadoras activas y confirma cada una. Para cada prestadora ejecuta doce pasos en orden (emisión, resolución de pagos pendientes de Bancard y vencimiento de los del simulador, planes incumplidos, mora, aviso previo de corte, regularización, cortes, reactivaciones, cierre de eventos confirmados, vencimiento de órdenes, notificaciones nuevas y reintento de envíos). Cada paso es independiente: si uno falla, se deshace solo ese y la falla se informa en el resumen. Si la corrida termina con pasos fallidos, lanza el error ORA-20140 con la lista.
+
+	\begin{lstlisting}[language=SQL]
+	begin
+	  pkg_proceso_diario.ejecutar_empresa(
+	    p_id_empresa => 1, p_resumen => :resumen, p_errores => :errores);
+	  rollback;  
+	end;
+	/
+	\end{lstlisting}
+
+\subsection{Seguridad}
+	\begin{itemize}
+		\item \textbf{Contraseñas:} resumen SHA-512 con sal propia y 2.000 vueltas; bloqueo a los cinco intentos; el usuario \texttt{proceso\_sistema} no puede iniciar sesión.
+		\item \textbf{Autorización:} tres roles disjuntos y 43 permisos; cada página de APEX exige un permiso mediante \texttt{PKG\_SEGURIDAD.TIENE\_PERMISO}.
+		\item \textbf{Mínimo privilegio:} el esquema \texttt{AGUATERA} no tiene privilegios de administración; la cuenta \texttt{ADMIN} se reserva para crear el esquema, la red y comparar instalaciones.
+		\item \textbf{Entradas:} todas las consultas usan variables de enlace; los servicios REST aceptan solo el contenido esperado y devuelven mensajes genéricos.
+		\item \textbf{Secretos:} nunca en los scripts, en el repositorio ni en las conversaciones; el \texttt{.gitignore} del repositorio excluye el \emph{wallet} y las claves.
+	\end{itemize}
+
+\subsection{Pruebas}
+Cada suite es un script que arma sus propios datos en la prestadora de estudio, ejecuta el proceso, compara el resultado esperado e incluye casos que deben fallar a propósito. Todas terminan con \texttt{rollback}. Después de correr una suite se comprueba que los datos de partida no cambiaron.
+	
+	\begin{lstlisting}[language=SQL]
+	@08_prueba_humo.sql          -- 89 pruebas de reglas (parte de instalar_aguatera.sql)
+	@11_pruebas_procesos.sql     -- 193 pruebas de procesos, en diez suites
+	-- pruebas de los scripts 14 a 19, como AGUATERA, despues de instalar:
+	@despues_de_instalar/P14a_seguridad.sql        -- P14a a P14e: seguridad, planes, usuarios, conexiones, anulaciones
+	@despues_de_instalar/P17g_pago_online.sql      -- P17a a P17h: Bancard, pago en linea y proceso diario
+	@despues_de_instalar/P18_secretos_acceso.sql   -- DESCIFRAR solo desde el adaptador
+	\end{lstlisting}
+	
+	En total son más de 450 pruebas automáticas. Las suites 13G y 13I del script 11 corresponden a la versión anterior de los paquetes de pago y de proceso diario: después del script 17 se reemplazan por \texttt{P17g} y \texttt{P17h}.
+	Una suite pasa solo si cada caso termina con el resultado o el código de error esperado. El proveedor de pagos se prueba con respuestas simuladas (\texttt{PKG\_VPOS\_HTTP.SIMULAR\_RESPUESTA}), válidas solo en la sesión actual.
+
+\subsection{Nodo de medición y pasarela local}
+El nodo mide con el caudalímetro, controla la electroválvula y envía por LoRa un mensaje con el contador del mensaje, los litros acumulados y el estado de la válvula. La pasarela local (Raspberry Pi 5) recibe los mensajes y los reenvía a \texttt{/v1/lecturas}; cada cierto tiempo consulta \texttt{/v1/ordenes/tomar} y entrega las órdenes de cerrar o abrir al nodo. La pasarela siempre inicia la comunicación hacia la nube, de modo que no necesita puertos abiertos de entrada. El contador de mensaje y el de orden evitan que un paquete repetido se cuente dos veces o que una orden se aplique dos veces. El firmware del nodo y la integración con la pasarela están planificados.
+
+%\subsection{Limitaciones y trabajo planificado}
+%\begin{itemize}
+%	\item Pantallas de gestión de usuarios, conexiones y anulaciones, y página de resultado del pago.
+%	\item Confirmar la instalación desde cero de los scripts 15 a 19 (parte 2) y compararla con la base real (script 07); la parte 1 ya se verificó.
+%	\item Subir el repositorio a GitHub con su README y reemplazar su dirección en este manual.
+%	\item Claves reales de Bancard, relevo para el puerto 8888 y certificación del comercio.
+%	\item Prueba de carga con usuarios concurrentes, respaldos con prueba de restauración y plazos de conservación de datos.
+%	\item Facturación electrónica obligatoria desde 2027 (SIFEN).
+%\end{itemize}

@@ -1,5 +1,6 @@
 @startuml
 skinparam shadowing false
+skinparam ConditionEndStyle hline
 skinparam defaultFontName Helvetica
 skinparam defaultFontSize 11
 skinparam ArrowColor #333333
@@ -18,10 +19,7 @@ skinparam ActivityBackgroundColor<<ref>> #FFF3B0
 start
 :Selecciona "Crear cuenta nueva"
 y elige su prestadora;
-repeat
-  |Usuario final|
-  :Completa sus datos y adjunta
-  los documentos exigidos;
+repeat :Completa sus datos y adjunta los documentos exigidos;
   |#DCE9F7|Sistema|
   :Valida el formato, la cédula única
   y el nombre de usuario único;
@@ -32,12 +30,11 @@ y los documentos "Presentado";
 |Administrador|
 :Revisa cada documento y lo aprueba
 o lo rechaza indicando el motivo;
+|#DCE9F7|Sistema|
 if (¿Todos los documentos\nobligatorios aprobados?) then (sí)
-  |#DCE9F7|Sistema|
   :Usuario "Activo" con el rol
   de usuario final;
 else (no)
-  |#DCE9F7|Sistema|
   :Conserva los motivos,
   el usuario sigue "Pendiente";
 endif

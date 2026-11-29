@@ -28,7 +28,7 @@ rectangle "Capa 1. Perímetro y transporte" as C1 #F4F4F4 {
       rectangle "Capa 4. Aplicación y entradas" as C4 #FFF6C2 {
         card "Variables de enlace y escape de salidas\nvalidación de formato\nrestricciones y 33 reglas de la base" as T4
         rectangle "Capa 5. Datos" as C5 #FAE3E3 {
-          card "Aislamiento por id_empresa (118 claves foráneas)\nclaves de pago cifradas · bitácoras de solo inserción\nrespaldos con prueba de restauración" as T5
+          card "Aislamiento por id_empresa (118 claves foráneas)\nclaves de pago cifradas · bitácoras de solo inserción\nrespaldos con prueba de restauración (planificado)" as T5
           rectangle "Capa 6. Auditoría y respuesta" as C6 #EDE3F6 {
             card "Auditoría por campo y de DDL · alertas\ncorrecciones con motivo" as T6
           }

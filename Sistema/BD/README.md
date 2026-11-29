@@ -4,9 +4,9 @@ Plataforma de gestion para prestadoras de agua: usuarios, conexiones, nodos IoT
 (LoRa), tarifas, comprobantes, pagos, planes de pago, mora, intimacion y corte,
 pago online, egresos, notificaciones y auditoria.
 
-**Contenido del modelo (estado: hasta el Paso 17A):** 57 tablas, 7 vistas,
-9 paquetes, 16 funciones, 2 procedimientos, 65 triggers (33 de reglas, 31 de auditoria
-automatica y 1 de auditoria de la base), 42 permisos y 3 roles. Los indices son 266 en total, 150
+**Contenido del modelo (estado: hasta el Paso 28A):** 57 tablas, 12 vistas (7 de la base y de reportes y 5 de la aplicacion),
+18 paquetes, 16 funciones, 2 procedimientos, 65 triggers (33 de reglas, 31 de auditoria
+automatica y 1 de auditoria de la base), 43 permisos y 3 roles. Los indices son 266 en total, 150
 creados explicitamente, ademas de los que Oracle crea para claves primarias y UNIQUE.
 
 ## Archivos
@@ -27,18 +27,27 @@ creados explicitamente, ademas de los que Oracle crea para claves primarias y UN
 | `11_pruebas_procesos.sql` | AGUATERA | 193 pruebas de los procesos (carpeta `pruebas_procesos/`); cada una arma datos en Pytyvora y los deshace con rollback |
 | `12_ords_servicios.sql` | AGUATERA | Servicios REST (ORDS) para la pasarela local: habilita el esquema con proteccion automatica y publica `POST /v1/lecturas` y `POST /v1/ordenes/tomar`. Va despues del `09` y se puede repetir |
 | `13_ords_seguridad.sql` | AGUATERA | Seguridad OAuth2 de esos servicios: rol, privilegio y el cliente `pasarela_empresa_<id>`, uno por pasarela (el servicio exige que coincida con la prestadora del mensaje; si no, responde 403). Si el cliente ya existe no lo toca, asi que repetirlo no cambia el secreto |
+| `14_app_gestion.sql` | AGUATERA | Permiso `CONEXION_GESTIONAR`, 5 vistas de la aplicacion (`V_APP_COMPROBANTE`, `V_APP_MOROSO`, `V_APP_PLAN_PAGO`, `V_APP_CONEXION`, `V_APP_PAGO`) y 4 paquetes: `PKG_SEGURIDAD`, `PKG_USUARIOS`, `PKG_CONEXION` y `PKG_ANULACION`. Consolida los pasos 18A, 18B, 20A, 21A, 22A, 22B y 23A |
+| `15_secretos_y_red_admin.sql` | ADMIN | Esquema `AGUA_SECRETOS` (pide su clave sin mostrarla) y permiso de red HTTPS hacia el servidor de Bancard. Pasos 24C_1 y 26A_1 |
+| `16_secretos_paquete.sql` | AGUA_SECRETOS | Llave maestra (se crea una sola vez) y `PKG_SECRETO`, con EXECUTE para AGUATERA. Paso 24C_2 |
+| `17_pago_online_bancard.sql` | AGUATERA | Pago en linea: `PKG_PAGO_ONLINE` (reemplaza al del 09), `PKG_VPOS_TOKEN`, `PKG_VPOS_MENSAJES`, `PKG_VPOS_HTTP`, `PKG_VPOS_ADAPTADOR` y `PKG_PROCESO_DIARIO` (reemplaza al del 09). Termina verificando que no queden objetos invalidos. Pasos 24B, 25A, 26B, 26D_1, 27A y 27B |
+| `18_secretos_restringir.sql` | AGUA_SECRETOS | `DESCIFRAR` solo lo puede llamar `AGUATERA.PKG_VPOS_ADAPTADOR` (`ACCESSIBLE BY`). Va despues del 17. Paso 26E_1 |
+| `19_ords_confirmacion_bancard.sql` | AGUATERA | Servicio REST publico `POST /vpos/confirmar/:id_config` para la confirmacion de Bancard. Paso 28A_1 |
+| `pruebas_pasos_posteriores/` | AGUATERA | Pruebas de los pasos 14 a 19 extraidas de `pasos_ejecutados/`, sin crear los paquetes (los crean el 14 y el 17). Cada archivo hace rollback |
 | `13b_ords_rotar_cliente.sql` | AGUATERA | Genera un secreto nuevo para el cliente (si se expuso). El secreto anterior deja de servir. No forma parte de la instalacion |
 | `generar_puml.py` | cualquiera | Genera los diagramas ER (`der/*.puml`) leyendo `01_esquema.sql` |
 | `generar_auditoria.py` | cualquiera | Genera los triggers de auditoria leyendo `01_esquema.sql` (la lista de tablas auditadas esta dentro del programa) |
 | `der/` | - | 14 diagramas ER (`.puml` y `.png`): el general, un mapa de dependencias entre grupos y 12 grupos de 2 a 8 tablas; ademas `RELACIONES.md`, que lista las 118 claves foraneas y los diagramas donde aparece cada una |
-| `pasos_ejecutados/` | AGUATERA | Scripts de cada paso (11E-0 a 11M, 12B, 13A a 13I y 14B a 14D) con sus pruebas, tal como se ejecutaron sobre la base real |
+| `pasos_ejecutados/` | AGUATERA | Scripts de cada paso (11E-0 a 28A) con sus pruebas, tal como se ejecutaron sobre la base real |
 | `cobertura_requerimientos_bd.md` | - | Analisis de la tesis frente a la base: que cubre y que falta |
 | `analisis_ley1614_tasa_retributiva.md` | - | Analisis de la Ley 1614, el Decreto 18.880 y los reglamentos: tasa retributiva, plazos y otros hallazgos legales |
 | `integracion_bancard_vpos.md` | - | Investigacion de la pasarela de pago Bancard vPOS: proceso, operaciones, reglas y como conectarla con Oracle |
 | `AVANCE_Y_HOJA_DE_RUTA.md` | - | Decisiones tomadas, pasos hechos y pendientes |
 
-Los archivos 01 a 06 y 09 incluyen todos los cambios de `pasos_ejecutados/` (hasta el 16A y el 17A): no hay que
-ejecutar esos scripts para instalar desde cero (sirven como historial y como prueba).
+Los archivos 01 a 06 y 09 incluyen los cambios de `pasos_ejecutados/` hasta el 16A y el 17A, y los archivos 14 a 19 los de
+los pasos 18A a 28A: no hay que ejecutar los scripts de `pasos_ejecutados/` para instalar desde cero (sirven como historial y como prueba).
+**Los archivos 14 a 19 se armaron a partir de los pasos ya ejecutados, sin cambiar su codigo, pero todavia no se ejecutaron como instalacion
+completa: la verificacion de abajo es el paso que lo confirma.**
 **Numeracion:** desde el Paso 12 el comparador es el `07` y la prueba de humo el `08`
 (antes eran el `06` y el `07`); el `06` es ahora la auditoria.
 
@@ -64,7 +73,26 @@ connect aguatera@oracloudatp_tp
 @10_job_diario.sql
 @12_ords_servicios.sql
 @13_ords_seguridad.sql
+@14_app_gestion.sql
+
+connect admin@oracloudatp_tp
+@15_secretos_y_red_admin.sql
+
+connect agua_secretos@oracloudatp_tp
+@16_secretos_paquete.sql
+
+connect aguatera@oracloudatp_tp
+@17_pago_online_bancard.sql
+
+connect agua_secretos@oracloudatp_tp
+@18_secretos_restringir.sql
+
+connect aguatera@oracloudatp_tp
+@19_ords_confirmacion_bancard.sql
 ```
+
+Despues se crea el primer administrador y se cargan, desde la terminal, las claves de Bancard. Ambos pasos piden
+los datos sin mostrarlos y no forman parte del consolidado (en `pasos_ejecutados/`: `18A_2_admin_inicial.sql`).
 
 Luego se lee el `client_id` y el secreto **solo en la terminal** (`select client_id, client_secret from
 user_ords_clients where name = 'pasarela_empresa_1'`) y se cargan en la pasarela local; nunca en
@@ -89,10 +117,10 @@ pruebas dieron correctas.**
    `drop user aguatera_prueba cascade;`
 2. Crearlo de nuevo: copiar `00_crear_usuario.sql`, reemplazar `aguatera` por
    `aguatera_prueba` y ejecutarlo.
-3. Conectarse como `aguatera_prueba` y ejecutar 01, 02, 03, 04, 05, 06 y 09.
+3. Conectarse como `aguatera_prueba` y ejecutar 01, 02, 03, 04, 05, 06, 09 y 14. Para 17 y 19 hay que darle antes a `aguatera_prueba` el permiso de red y el EXECUTE sobre `AGUA_SECRETOS.PKG_SECRETO` (copiar el 15 y el grant del 16 reemplazando `aguatera` por `aguatera_prueba`); el 18 no hace falta, porque su `ACCESSIBLE BY` nombra a `AGUATERA`.
 4. Conectarse como ADMIN y ejecutar `07_comparar_instalacion.sql`. Las consultas
    "solo en A" y "solo en B" deben dar "ninguna fila seleccionada", y los conteos
-   deben coincidir (57 tablas, 65 triggers, 16 funciones, 2 procedimientos, 7 vistas, 9 paquetes y 9 cuerpos de paquete). Las consultas 17 a 19 comparan el codigo de los paquetes linea por linea y el largo del texto de las vistas.
+   deben coincidir (57 tablas, 65 triggers, 16 funciones, 2 procedimientos, 12 vistas, 18 paquetes y 18 cuerpos de paquete). Las consultas 17 a 19 comparan el codigo de los paquetes linea por linea y el largo del texto de las vistas.
    La consulta 13 cuenta tambien las filas de `TASA_RETRIBUTIVA` (10), `FERIADO` (18)
    y `PROVEEDOR_PAGO` (2).
 5. Conectarse como `aguatera_prueba` y ejecutar `08_prueba_humo.sql`: debe dar

@@ -1,5 +1,6 @@
 @startuml
 skinparam shadowing false
+skinparam ConditionEndStyle hline
 skinparam defaultFontName Helvetica
 skinparam defaultFontSize 11
 skinparam ArrowColor #333333
@@ -12,19 +13,21 @@ skinparam SwimlaneTitleFontStyle bold
 skinparam wrapWidth 330
 skinparam ActivityBackgroundColor<<ref>> #FFF3B0
 |Administrador|
-|Usuario final|
 |#DCE9F7|Sistema|
+|Usuario final|
 |Administrador|
 start
 :Elige la persona titular y registra
 el código y el domicilio;
 |#DCE9F7|Sistema|
-if (¿Conexión de un usuario\nque ya recibía el servicio?) then (sí)
-  :Registra la conexión "Activa",
-  sin comprobante de conexión;
-else (no)
+if (¿Conexión de un usuario\nque ya recibía el servicio?) then (no)
   :Registra la conexión "Pendiente";
-  if (¿La tarifa vigente tiene\ncargo de conexión?) then (sí)
+  if (¿La tarifa vigente tiene\ncargo de conexión?) then (no)
+    |Administrador|
+    :Activa la conexión
+    directamente;
+  else (sí)
+    |#DCE9F7|Sistema|
     :Emite el comprobante de tipo
     CONEXION "Emitido" y lo notifica;
     |Usuario final|
@@ -33,15 +36,13 @@ else (no)
     |#DCE9F7|Sistema|
     :Confirma el pago: el
     comprobante queda "Pagado";
-  else (no)
-    |Administrador|
-    :Activa la conexión
-    directamente;
-    |#DCE9F7|Sistema|
   endif
+  |#DCE9F7|Sistema|
   :La conexión pasa a "Activa";
+else (sí)
+  |#DCE9F7|Sistema|
+  :Registra la conexión "Activa",
+  sin comprobante de conexión;
 endif
-:Desde el período siguiente la
-conexión se factura cada mes;
 stop
 @enduml

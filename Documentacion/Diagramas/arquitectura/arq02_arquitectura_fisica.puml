@@ -17,7 +17,7 @@ skinparam rectangle {
 }
 title ARQ-02 Arquitectura física y zonas de red
 legend bottom
-  |<#DCE9F7> Implementado |<#DDF3DD> Nodo (hardware) |<#FCE8D5> Externo |<#FFF3B0> Pendiente o prototipo sin integrar |
+  |<#DCE9F7> Implementado |<#DDF3DD> Nodo (hardware) |<#FCE8D5> Externo |<#FFF3B0> Planificado o prototipo sin integrar |
 endlegend
 
 rectangle "Zona de usuarios" as ZU {

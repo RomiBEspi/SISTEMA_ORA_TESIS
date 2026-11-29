@@ -10,7 +10,7 @@ skinparam component {
   BorderColor #333333
   BackgroundColor<<Implementado>> #DCE9F7
   BackgroundColor<<Nodo>> #DDF3DD
-  BackgroundColor<<Pendiente>> #FFF3B0
+  BackgroundColor<<Planificado>> #FFF3B0
 }
 skinparam package {
   BackgroundColor #FAFAFA
@@ -18,7 +18,7 @@ skinparam package {
 }
 title CMP-02 Componentes de la medición en campo
 legend bottom
-  |<#DCE9F7> Implementado |<#DDF3DD> Nodo (hardware) |<#FCE8D5> Externo |<#FFF3B0> Pendiente o prototipo sin integrar |
+  |<#DCE9F7> Implementado |<#DDF3DD> Nodo (hardware) |<#FCE8D5> Externo |<#FFF3B0> Planificado o prototipo sin integrar |
 endlegend
 
 package "Nodo de medición" {
@@ -28,8 +28,8 @@ package "Nodo de medición" {
 }
 
 package "Pasarela local (Raspberry Pi 5)" {
-  component "Receptor LoRa\n(prototipo)" as RX <<Pendiente>>
-  component "Servicio de pasarela\n(API local y buffer)" as GW <<Pendiente>>
+  component "Receptor LoRa\n(prototipo)" as RX <<Planificado>>
+  component "Servicio de pasarela\n(API local y buffer)" as GW <<Planificado>>
 }
 
 component "API REST (ORDS)\n(lecturas y órdenes)" as API <<Implementado>>
@@ -42,6 +42,6 @@ CAU --> FW : pulsos
 FW --> EVA : orden de\nabrir o cerrar
 FW <--> RX : LoRa\n918-928 MHz
 RX --> GW
-GW --> API : envía lecturas y estado;\nconsulta órdenes de corte\ny reactivación (HTTPS / REST)
+GW --> API : envía lecturas y estado;\nconsulta órdenes pendientes\n(HTTPS, OAuth2)
 API --> DB : SQL
 @enduml

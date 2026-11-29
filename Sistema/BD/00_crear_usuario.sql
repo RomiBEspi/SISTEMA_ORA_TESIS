@@ -10,12 +10,12 @@
 --      AGUATERA_PRUEBA en este archivo.
 -- =====================================================================
 
-create user aguatera_prueba identified by "Service_Aqu4"
+create user aguatera_prueba identified by "Service_Aqu44"
   default tablespace data
   quota unlimited on data;
 
 grant create session, create table, create view, create sequence,
       create procedure, create trigger, create job,
-      create synonym, create type to aguatera;
+      create synonym, create type to aguatera_prueba;
 
 grant dwrole to aguatera_prueba;

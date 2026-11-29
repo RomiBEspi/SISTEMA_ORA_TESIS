@@ -6,6 +6,7 @@ Los resultados se presentan en cuatro planos: los productos construidos, el func
 
 	\subsection{Resultados de la construcción}
 	La tabla \ref{tab:res_construccion} resume los productos obtenidos. Todas las cifras provienen de la base de datos real y se reproducen con los scripts de instalación (sección \ref{sec:impl_scripts}).
+	
 	\begin{longtable}{
 			@{}
 				>{\RaggedRight\arraybackslash}p{0.22\textwidth}
@@ -55,6 +56,7 @@ Los resultados se presentan en cuatro planos: los productos construidos, el func
 	\subsection{Funcionamiento verificado}
 	\label{sec:res_funcionamiento}
 	Las pruebas se ejecutaron en el entorno de pruebas con los datos reales de la prestadora y se deshicieron al terminar, de modo que la situación de la línea base se recuperó siempre (65 usuarios morosos, 989 meses adeudados y 19.780.000 Gs. de deuda). La tabla \ref{tab:res_casos} reúne los casos mínimos que muestran el comportamiento de cada función principal; todos dieron el resultado esperado.
+	
 	\begin{longtable}{
 			@{}
 				>{\RaggedRight\arraybackslash}p{0.2\textwidth}
@@ -100,6 +102,7 @@ Los resultados se presentan en cuatro planos: los productos construidos, el func
 
 	\subsection{Línea base y carga de datos reales}
 	La situación de partida, descrita en la sección 3.14.1, es la medida contra la que se comparan los resultados: la comisión vecinal de Pytyvora tiene 100 usuarios, de los cuales 35 están al día y 65 registran mora; la cobranza de enero a octubre de 2026 fue del 46,4 \% de los meses facturados; la deuda acumulada, valorizada a la cuota actual de 20.000 Gs. por mes, asciende a 19.780.000 Gs.; y 56 usuarios tienen más de tres meses de mora y son candidatos a corte. Estos datos provienen de la planilla de deudores de la prestadora y se cargaron en la base con los mismos procesos que usa el sistema en su operación, y no con inserciones directas, de modo que cada comprobante, pago y aplicación pasó por las reglas y los disparadores de validación. La tabla \ref{tab:res_carga} compara el resultado con la planilla.
+	
 	\begin{longtable}{
 			@{}
 				>{\RaggedRight\arraybackslash}p{0.42\textwidth}
@@ -144,6 +147,7 @@ Los resultados se presentan en cuatro planos: los productos construidos, el func
 
 	\subsection{Indicadores}
 	La tabla \ref{tab:res_indicadores} presenta los seis indicadores definidos en la sección 1.5, con la línea base, la meta y el estado de su medición. Cada indicador se calcula con consultas sobre los datos del propio sistema, de modo que se obtienen en cualquier momento sin trabajo manual; los que dependen de la operación continua tendrán su valor final cuando el sistema funcione en producción.
+	
 	\begin{longtable}{
 			@{}
 				>{\RaggedRight\arraybackslash}p{0.17\textwidth}
@@ -201,6 +205,7 @@ Los resultados se presentan en cuatro planos: los productos construidos, el func
 	\subsection{La aplicación web}
 	\label{sec:res_aplicacion}
 	La aplicación se construyó en Oracle APEX, que forma parte de la misma base de datos Autonomous de Oracle Cloud, de modo que las pantallas consultan y modifican los datos con los paquetes del sistema y no con lógica duplicada. Cada pantalla lee de vistas propias de la aplicación, que filtran siempre por la prestadora de la sesión. La tabla \ref{tab:res_pantallas} resume las pantallas y el permiso que exige cada una.
+	
 	\begin{longtable}{
 			@{}
 				>{\RaggedRight\arraybackslash}p{0.2\textwidth}
@@ -316,6 +321,7 @@ El despliegue en producción es un supuesto de este trabajo, planteado en el pre
 
 	\subsection{Contingencia y retorno}
 	Antes de cada puesta en marcha se toma un respaldo de la base. Si un despliegue falla, se restaura el respaldo anterior; como las reglas residen en la base, no hay estados intermedios que corregir a mano. Durante el piloto la planilla manual se mantiene en paralelo hasta completar un ciclo sin diferencias. Los cortes automáticos arrancan solo con usuarios que tienen intimación notificada y plazo vencido, y el administrador puede anular cualquier corte pendiente.
+	
 \section{Informe de impacto y costo-beneficio (mínimo estimado)}
 Esta sección presenta el mínimo estimado del impacto y de la relación costo-beneficio; el análisis completo, con sus supuestos y sensibilidades, se encuentra en las secciones 3.13 a 3.15. Se trata de una estimación previa a la operación en producción, que es un supuesto: los valores finales se obtendrán al medir los indicadores de la tabla \ref{tab:res_indicadores}.
 
@@ -460,6 +466,7 @@ Esta sección presenta el mínimo estimado del impacto y de la relación costo-b
 
 	\subsection{Limitaciones del análisis}
 	La cobranza objetivo del 73 \% no tiene respaldo empírico, y es un supuesto optimista para el plan Básico, que no tiene corte automático. No se incluyen impuestos, repuestos ni reposición de nodos, y el dimensionamiento corresponde a una prestadora de 100 usuarios. El análisis se actualizará con los datos reales cuando termine el piloto.
+	
 \section{Manual técnico}
 \InicioManual{MANUAL TÉCNICO}											% Inicio visual del manual
 \EnTesistrue

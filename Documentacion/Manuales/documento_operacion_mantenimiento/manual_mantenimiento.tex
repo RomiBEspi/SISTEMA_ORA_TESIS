@@ -1,51 +1,191 @@
-%\chapter{MANUAL DE OPERACIÓN Y MANTENIMIENTO}
+% Manual de operacion y mantenimiento. Dirigido a quien administra el sistema en funcionamiento.
 
-% Si no se ha definido desde el documento principal,
-% asumimos que el manual se compila de forma independiente.
-\providecommand{\EnTesis}{false}
+Este manual explica cómo operar AGUATERA día a día, qué revisar, cómo resolver los incidentes más comunes y qué tareas de mantenimiento corresponden en cada periodo. Se complementa con el manual técnico (instalación y programación) y el manual de usuario (uso de las pantallas). Las consultas se ejecutan con SQLcl o con SQL Developer Web, conectado como \texttt{AGUATERA}; las que requieren la cuenta \texttt{ADMIN} se indican expresamente. Los secretos (contraseñas, claves de proveedores y secretos de clientes REST) se ingresan en la terminal y nunca se escriben en un archivo, un correo ni una conversación.
 
-\ifEnTesis
-	% MODO TESIS:
-	% El título principal ya existe en main.tex.
-	% No crear otro capítulo ni índice.
-\else
-	% MODO INDEPENDIENTE:
-	\chapter{Manual de operación y mantenimiento}
-	%\tableofcontents
-\fi
+\subsection{Roles y responsabilidades}
 
-% ----------------------------------------
-% CONTENIDO REUTILIZABLE DEL MANUAL
-% ----------------------------------------
+\begin{tabular}{@{}p{0.33\linewidth}p{0.65\linewidth}@{}}
+\hline
+\textbf{Responsable} & \textbf{Qué hace} \\ \hline
+Administrador de la prestadora & Aprueba usuarios, concilia pagos, registra intimaciones y atiende las alertas de nodos \\ \hline
+Administrador de la plataforma & Mantiene los datos de referencia (tasa retributiva y feriados) y los proveedores de pago \\ \hline
+Responsable técnico & Vigila el trabajo diario, la base, los servicios REST y la integración con el proveedor de pagos \\ \hline
+\end{tabular}
 
-\ifEnTesis
-% Formato cuando se incluye en la tesis
-\subsection*{Introducción}
-\else
-% Formato cuando se compila independientemente
-\section{Introducción}
-\fi
+\subsection{Rutina de operación}
+\subsubsection{Revisión diaria}
+Cada mañana, después de la corrida de las 2:00:
+\begin{enumerate}
+	\item \textbf{Verificar el trabajo diario.} Debe figurar habilitado y su última ejecución debe terminar con éxito.
+	
+	\begin{lstlisting}[language=SQL]
+	select job_name, enabled, state, last_start_date, next_run_date
+	  from user_scheduler_jobs where job_name = 'JOB_PROCESO_DIARIO';
+	
+	select log_date, status, additional_info
+	  from user_scheduler_job_run_details
+	 where job_name = 'JOB_PROCESO_DIARIO'
+	 order by log_date desc fetch first 5 rows only;
+	\end{lstlisting}
+	
+	Si el estado no es \texttt{SUCCEEDED}, el campo \texttt{additional\_info} contiene el error ORA-20140 con la lista de pasos fallidos (ver \ref{sec:mant_incidentes}).
+	\item \textbf{Revisar los nodos.} Los nodos con muchos minutos sin datos o alertas abiertas se ven en la vista de seguimiento o en la pantalla de nodos.
+	
+	\begin{lstlisting}[language=SQL]
+	select codigo, estado_nodo, ultima_recepcion, minutos_sin_datos
+	  from v_nodo_seguimiento order by minutos_sin_datos desc;
+	select estado, count(*) from alerta_nodo group by estado;
+	\end{lstlisting}
+	
+	\item \textbf{Revisar los pagos en línea.} No debería haber pedidos \texttt{EN\_PROCESO} de más de unas horas.
+	\begin{lstlisting}[language=SQL]
+	select estado, count(*) from pedido_pago group by estado;
+	select id_pedido, id_conexion, monto_gs, estado, fecha_creacion
+	  from pedido_pago
+	 where estado in ('CREADO','EN_PROCESO')
+	   and fecha_creacion < systimestamp - interval '2' hour;
+	\end{lstlisting}
+	\item \textbf{Revisar los avisos.} Los envíos fallidos se reintentan hasta tres veces; los que agotaron los intentos requieren revisar el dato de contacto o al proveedor del canal.
+	\begin{lstlisting}[language=SQL]
+	select estado, canal, count(*) from notificacion_envio
+	 group by estado, canal;
+	\end{lstlisting}
+\end{enumerate}
 
-Contenido de la introducción del manual.
+\subsubsection{Revisión semanal}
+\begin{itemize}
+	\item Revisar las cuentas bloqueadas y las solicitudes de usuarios pendientes de aprobación.
+\begin{lstlisting}[language=SQL]
+select nombre_usuario, estado, intentos_fallidos, ultimo_acceso
+  from usuario where estado <> 'ACTIVO' or intentos_fallidos > 0;
+\end{lstlisting}
+	\item Revisar los pagos en línea por conciliar y los pagos cobrados que no se pudieron asociar a una conexión.
+	\item Revisar las intimaciones notificadas cuyo plazo venció y los cortes programados.
+	\item Confirmar que el servicio de confirmación de Bancard responde: una llamada con una configuración inexistente debe devolver 404 \texttt{\{"status":"error"\}}, lo que prueba que el servicio está arriba sin generar efectos.
+\end{itemize}
 
-% --------------------------------------------------------------------------------------
-\ifEnTesis
-	% Formato cuando se incluye en la tesis
-	\subsection*{Procedimiento de operación}
-\else
-	% Formato cuando se compila independientemente
-	\section{Procedimiento de operación}
-\fi
+\subsubsection{Cierre mensual}
+\begin{itemize}
+	\item \textbf{Antes del día 10:} presentar al ERSSAN los informes del Anexo XVI (comercial) y XVII (administrativo y financiero), que se obtienen de las vistas \texttt{V\_ERSSAN\_ANEXO\_XVI} y \texttt{V\_ERSSAN\_ANEXO\_XVII}. Los datos que el sistema no registra (planta, productos químicos, personal e inversión) se completan fuera del sistema.
+	\item Revisar la tasa retributiva (\texttt{V\_TASA\_RETRIBUTIVA}): lo facturado, lo cobrado y lo depositado.
+	\item Comprobar los avisos de cortes ejecutados al ERSSAN: cada corte debe tener su fecha de notificación y su constancia.
+\end{itemize}
 
-Contenido del procedimiento de operación.
+\subsubsection{Tareas anuales}
+\begin{itemize}
+	\item Cargar el calendario de feriados del año siguiente: define los días hábiles de los plazos de las intimaciones. El sábado no es día hábil.
+	\item Revisar la tasa retributiva y cualquier resolución nueva del ERSSAN que modifique tarifas. Una tarifa nueva solo se aprueba con la resolución y su fecha.
+	\item Renovar el certificado y los datos de contacto de los proveedores, y revisar los límites del plan de la base.
+\end{itemize}
 
-% --------------------------------------------------------------------------------------
-\ifEnTesis
-% Formato cuando se incluye en la tesis
-\subsection*{Mantenimiento preventivo}
-\else
-% Formato cuando se compila independientemente
-\section{Mantenimiento preventivo}
-\fi
+\subsection{Incidentes frecuentes y su solución}\label{sec:mant_incidentes}
 
-Contenido del mantenimiento preventivo.
+	{\footnotesize
+		\begin{longtable}{
+				@{}
+				>{\RaggedRight\arraybackslash}p{0.27\textwidth}
+				>{\RaggedRight\arraybackslash}p{0.27\textwidth}
+				>{\RaggedRight\arraybackslash}p{0.39\textwidth}
+				@{}
+			}
+			\caption{Incidentes frecuentes y su solución}
+			\label{tab:mant_incidentes} \\
+			
+			\hline
+			\textbf{Síntoma} & \textbf{Causa probable} & \textbf{Solución} \\ \hline
+			\endfirsthead
+			\multicolumn{3}{c}{
+				\tablename\ \thetable\ (continuación)
+			} \\[0.3em]
+			\hline
+			\textbf{Síntoma} & \textbf{Causa probable} & \textbf{Solución} \\ \hline
+			\endhead
+			\hline
+			\multicolumn{3}{r}{Continúa en la siguiente página}
+			\endfoot
+			
+			\hline
+			\endlastfoot
+			El trabajo diario termina con ORA-20140 & Uno o más pasos fallaron; el mensaje los lista & Corregir la causa indicada y ejecutar \texttt{PKG\_PROCESO\_DIARIO.EJECUTAR\_EMPRESA}; repetir la corrida no duplica nada \\ \hline
+			Un paquete figura \texttt{INVALID} o aparece ORA-04063 & Se cambió un objeto del que depende & \texttt{alter package nombre compile;} y volver a consultar \texttt{user\_objects} \\ \hline
+			La aplicación dice acceso denegado & El rol del usuario no tiene el permiso de la página & Revisar los roles y permisos del usuario; no se debe ampliar un rol sin autorización \\ \hline
+			Un usuario no puede ingresar & Cuenta pendiente, desactivada o bloqueada (cinco intentos) & Aprobar, reactivar o desbloquear con \texttt{PKG\_USUARIOS} o la pantalla de usuarios \\ \hline
+			ORA-24247 o ORA-29273 al pagar en línea & Falta el permiso de red hacia el servidor del proveedor, o el servidor no responde & Con \texttt{ADMIN}, ejecutar \texttt{15\_secretos\_y\_red\_admin.sql}; revisar el estado del proveedor \\ \hline
+			ORA-24244 al crear el permiso de red & Se indicaron puertos en el permiso & Conceder \texttt{http}, \texttt{connect} y \texttt{resolve} por servidor, sin puertos \\ \hline
+			Bancard no recibe respuesta a la confirmación & Servicio caído o tarda más de 30 segundos & Verificar el servicio (404 con una configuración inexistente); revisar la traza de eventos \\ \hline
+			Pedido en proceso por varias horas & No llegó la confirmación & \texttt{PKG\_VPOS\_ADAPTADOR.RESOLVER\_PENDIENTES} consulta a Bancard; no cerrar el pedido a mano \\ \hline
+			Pago cobrado por Bancard y no registrado & Resultado \texttt{CONCILIAR} (pedido cerrado o desconocido) & Revisar el caso en la lista de conciliación; si corresponde devolver, solicitar la anulación a Bancard \\ \hline
+			Reversa de un pago de días anteriores & La reversa solo es válida el mismo día & Anulación manual por el portal de Bancard o por correo a su atención al comercio; luego registrar el motivo \\ \hline
+			Respuesta 401 o 403 de un servicio REST & Token vencido (dura una hora), cliente erróneo o prestadora distinta & Pedir un token nuevo; verificar que el cliente corresponda a la prestadora del mensaje \\ \hline
+			Respuesta 422 a una lectura & Nodo desconocido, contador repetido o dato inválido & La pasarela no debe reintentar; revisar la alerta del nodo \\ \hline
+			El nodo no confirma una orden & Sin comunicación o válvula atascada & La orden vence y genera una alerta; revisar el nodo en campo y reprogramar \\ \hline
+		\end{longtable}
+		\begin{flushleft}
+			\textit{Fuente.} Elaboración propia.
+		\end{flushleft}
+	}
+
+\subsubsection{Códigos de error de la base de datos}
+Los mensajes de las reglas de negocio se devuelven en español y se muestran a la persona tal cual. Los rangos son: 20001 a 20068 (reglas y validaciones), 20070 a 20145 (facturación, pagos, mora, corte, planes, notificaciones, pago en línea y proceso diario), 20150 a 20152 (secretos), 20170 a 20180 (usuarios), 20200 a 20210 (conexiones) y 20220 a 20225 (anulaciones). La lista completa figura en el diccionario de datos.
+
+\subsection{Tareas de mantenimiento}
+\subsubsection{Usuarios y accesos}
+\begin{itemize}
+	\item \textbf{Altas y bajas:} las cuentas se aprueban con los documentos revisados y se desactivan sin borrar sus datos. No se puede desactivar al último administrador activo.
+	\item \textbf{Usuarios de prueba:} deben desactivarse antes de la puesta en producción (por ejemplo, \texttt{prueba\_final}).
+	\item \textbf{Cuenta del sistema:} \texttt{proceso\_sistema} no inicia sesión y no debe habilitarse.
+	\item Revisar periódicamente quiénes tienen el rol de administrador.
+\end{itemize}
+
+\subsubsection{Servicios REST y claves}
+\begin{itemize}
+	\item \textbf{Rotación del secreto de una pasarela:} si se expuso, ejecutar \texttt{13b\_ords\_rotar\_cliente.sql}; el secreto anterior deja de servir. El secreto nuevo se lee únicamente en la terminal y se carga en la pasarela.
+	\item \textbf{Alta de una pasarela nueva:} ejecutar \texttt{13\_ords\_seguridad.sql}; crea el cliente \texttt{pasarela\_empresa\_<id>} y, si ya existe, no lo toca.
+	\item \textbf{Claves de Bancard:} están cifradas en el esquema \texttt{AGUA\_SECRETOS}. Para cambiarlas se usa el script de carga, que las pide en la terminal. La rotación periódica está planificada.
+\end{itemize}
+
+\subsubsection{Datos de referencia}
+Los cambios los hace el administrador de la plataforma con su pantalla o script: tasa retributiva, feriados, proveedores de pago y planes de servicio. Cada cambio queda en la auditoría. La tarifa de una prestadora no se edita una vez aprobada: se crea una nueva.
+
+\subsubsection{Actualización del esquema y de los paquetes}
+Los cambios de código se hacen con scripts numerados y se prueban primero en un esquema de prueba, no sobre los datos reales.
+\begin{enumerate}
+	\item Instalar el cambio en un esquema de prueba y ejecutar las suites de pruebas; todas deben pasar.
+	\item Aplicar el cambio en el esquema real fuera del horario de la corrida diaria.
+	\item Comprobar que no haya objetos inválidos.
+	\item Si el cambio afecta la estructura, usar el script de comparación (\texttt{07}) entre el esquema de prueba y el real: debe informar cero diferencias.
+\end{enumerate}
+Los cambios de estructura quedan registrados automáticamente en la auditoría de la base.
+
+\subsubsection{Retención y limpieza}
+La auditoría y la traza de eventos de pago son de solo inserción y no se limpian con \texttt{DELETE}. Los plazos de conservación de los datos personales están pendientes de validación legal; mientras tanto no se borran datos. Cuando se definan, la limpieza debe hacerla un procedimiento específico y auditado.
+
+\subsection{Respaldo y recuperación}
+\begin{itemize}
+	\item \textbf{Base de datos:} Oracle Cloud realiza copias de seguridad automáticas del servicio; hay que verificar en la consola su frecuencia y su periodo de retención según el nivel contratado. Se recomienda complementarlas con una exportación lógica del esquema \texttt{AGUATERA} programada y guardada fuera de la nube.
+	\item \textbf{Restauración:} se practica en una instancia de prueba, nunca sobre los datos en uso, y se comprueba que los totales coincidan con los del sistema original (cantidad de conexiones, comprobantes, pagos y la deuda acumulada).
+	\item \textbf{Estado:} la exportación programada y la prueba de restauración están planificadas para la puesta en marcha.
+\end{itemize}
+
+\subsection{Seguimiento del servicio}
+Se recomiendan estos controles de integridad después de cada actualización, además de la revisión diaria:
+
+\begin{lstlisting}[language=SQL]
+select (select count(*) from conexion)    as conexiones,
+       (select count(*) from comprobante) as comprobantes,
+       (select count(*) from pago)        as pagos,
+       (select count(*) from pedido_pago) as pedidos
+  from dual;
+\end{lstlisting}
+
+Estos totales se registran como línea base y se comparan después de cada cambio de código o de cada prueba: las pruebas deshacen sus datos, así que no deben variar.
+
+\paragraph{Limitaciones del nivel gratuito.} El nivel Always Free de Oracle limita las sesiones simultáneas y el almacenamiento, y puede detener la instancia si no se usa durante un periodo prolongado; hay que verificar las condiciones vigentes en la documentación de Oracle. Para una prestadora con operación continua se recomienda un plan de pago, con respaldos y disponibilidad garantizados.
+
+\subsection{Contactos y escalamiento}
+\begin{itemize}
+	\item \textbf{Problemas de la aplicación o de datos:} el responsable técnico del sistema.
+	\item \textbf{Problemas de cobros con tarjeta:} atención al comercio del proveedor de pagos (para anulaciones, el portal del comercio).
+	\item \textbf{Problemas del servicio en la nube:} el soporte de Oracle Cloud.
+	\item \textbf{Consultas regulatorias:} el ERSSAN.
+\end{itemize}

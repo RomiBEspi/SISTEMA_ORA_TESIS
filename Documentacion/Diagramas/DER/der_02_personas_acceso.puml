@@ -3,9 +3,9 @@ title DER 02 - Personas, usuarios, roles y documentos
 left to right direction
 skinparam linetype ortho
 skinparam shadowing false
-skinparam dpi 130
-skinparam nodesep 40
-skinparam ranksep 60
+skinparam dpi 150
+skinparam nodesep 50
+skinparam ranksep 70
 
 entity PERSONA {
   +ID_PERSONA : PK
@@ -95,8 +95,8 @@ PERSONA ||--o| USUARIO
 ROL ||--o{ ROL_PERMISO
 ROL ||--o{ USUARIO_ROL
 TIPO_DOCUMENTO ||--o{ DOCUMENTO_USUARIO
-USUARIO ||--o{ DOCUMENTO_USUARIO : ID_USUARIO
-USUARIO |o--o{ DOCUMENTO_USUARIO : ID_USUARIO_REVISOR
+USUARIO ||---o{ DOCUMENTO_USUARIO : ID_USUARIO
+USUARIO |o---o{ DOCUMENTO_USUARIO : ID_USUARIO_REVISOR
 USUARIO ||--o{ USUARIO_ROL
 
 legend bottom

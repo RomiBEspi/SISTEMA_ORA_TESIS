@@ -10,7 +10,7 @@ skinparam component {
   BorderColor #333333
   BackgroundColor<<Implementado>> #DCE9F7
   BackgroundColor<<Externo>> #FCE8D5
-  BackgroundColor<<Pendiente>> #FFF3B0
+  BackgroundColor<<Planificado>> #FFF3B0
 }
 skinparam package {
   BackgroundColor #FAFAFA
@@ -22,41 +22,50 @@ skinparam rectangle {
 }
 title CMP-01 Componentes de la plataforma central
 legend bottom
-  |<#DCE9F7> Implementado |<#DDF3DD> Nodo (hardware) |<#FCE8D5> Externo |<#FFF3B0> Pendiente o prototipo sin integrar |
+  |<#DCE9F7> Implementado |<#DDF3DD> Nodo (hardware) |<#FCE8D5> Externo |<#FFF3B0> Planificado o prototipo sin integrar |
 endlegend
 
 component "Navegador web\n(usuario final, administrador\ny administrador de plataforma)" as WEB
 
 package "Plataforma central (Oracle)" {
-  rectangle "Aplicación Oracle APEX" as APEX {
-    component "Acceso, personas\ny usuarios\n(CU-001 a CU-005)" as M1 <<Pendiente>>
-    component "Conexiones, nodos\ny alertas\n(CU-006 a CU-011)" as M2 <<Pendiente>>
-    component "Tarifas y\ncomprobantes\n(CU-012 a CU-014)" as M3 <<Pendiente>>
-    component "Pagos y planes\nde pago\n(CU-015 a CU-020)" as M4 <<Pendiente>>
-    component "Mora, intimación\ny corte\n(CU-021 a CU-026)" as M5 <<Pendiente>>
-    component "Prestadoras y\nconfiguración\n(CU-028 a CU-030)" as M6 <<Pendiente>>
-    component "Egresos\n(CU-033, CU-034)" as M7 <<Pendiente>>
-    component "Auditoría y\nreportes\n(CU-031, CU-035)" as M8 <<Pendiente>>
+  rectangle "Aplicación Oracle APEX (entorno de pruebas)" as APEX {
+    component "Acceso, personas\ny usuarios\n(CU-001 a CU-005)" as M1 <<Planificado>>
+    component "Conexiones, nodos\ny alertas\n(CU-006 a CU-011)" as M2 <<Planificado>>
+    component "Tarifas y\ncomprobantes\n(CU-012 a CU-014)" as M3 <<Implementado>>
+    component "Pagos y planes\nde pago\n(CU-015 a CU-020)" as M4 <<Implementado>>
+    component "Mora, intimación\ny corte\n(CU-021 a CU-026)" as M5 <<Implementado>>
+    component "Prestadoras y\nconfiguración\n(CU-028 a CU-030)" as M6 <<Planificado>>
+    component "Egresos\n(CU-033, CU-034)" as M7 <<Planificado>>
+    component "Auditoría y\nreportes\n(CU-031, CU-035)" as M8 <<Planificado>>
   }
-  component "API REST (ORDS)\n(lecturas y órdenes;\nconfirmación de pagos\npendiente)" as API <<Implementado>>
+  component "API REST (ORDS)\n(lecturas, órdenes y\nconfirmación de pagos)" as API <<Implementado>>
   component "Trabajo programado\nJOB_PROCESO_DIARIO\n(todos los días a las 2:00)" as JOB <<Implementado>>
-  rectangle "Procesos de negocio (9 paquetes PL/SQL)" as PKG {
+  rectangle "Procesos de negocio (18 paquetes PL/SQL)" as PKG {
     component "PKG_NODO\n(CU-008, CU-011)" as P1 <<Implementado>>
     component "PKG_FACTURACION\n(CU-013)" as P2 <<Implementado>>
     component "PKG_PAGOS\n(CU-016, CU-017, CU-019)" as P3 <<Implementado>>
-    component "PKG_PAGO_ONLINE\n(CU-015, CU-016, CU-018)" as P4 <<Implementado>>
-    component "PKG_PLAN_PAGO\n(CU-020)" as P5 <<Implementado>>
-    component "PKG_MORA\n(CU-021, CU-022)" as P6 <<Implementado>>
-    component "PKG_CORTE\n(CU-023 a CU-026)" as P7 <<Implementado>>
-    component "PKG_NOTIFICACION\n(CU-027)" as P8 <<Implementado>>
-    component "PKG_PROCESO_DIARIO\n(CU-013, 021, 023,\n025, 027)" as P9 <<Implementado>>
+    component "PKG_PLAN_PAGO\n(CU-020)" as P4 <<Implementado>>
+    component "PKG_MORA\n(CU-021, CU-022)" as P5 <<Implementado>>
+    component "PKG_CORTE\n(CU-023 a CU-026)" as P6 <<Implementado>>
+    component "PKG_NOTIFICACION\n(CU-027)" as P7 <<Implementado>>
+    component "PKG_USUARIOS\n(altas y aprobaciones)" as P8 <<Implementado>>
+    component "PKG_SEGURIDAD\n(ingreso y permisos)" as P9 <<Implementado>>
+    component "PKG_CONEXION\n(conexiones)" as P10 <<Implementado>>
+    component "PKG_ANULACION\n(anulaciones)" as P11 <<Implementado>>
+    component "PKG_PAGO_ONLINE\n(CU-015, CU-016, CU-018)" as P12 <<Implementado>>
+    component "PKG_SECRETO\n(claves cifradas)" as P13 <<Implementado>>
+    component "PKG_VPOS_TOKEN\n(firma de mensajes)" as P14 <<Implementado>>
+    component "PKG_VPOS_MENSAJES\n(mensajes JSON)" as P15 <<Implementado>>
+    component "PKG_VPOS_HTTP\n(transporte HTTPS)" as P16 <<Implementado>>
+    component "PKG_VPOS_ADAPTADOR\n(Bancard vPOS)" as P17 <<Implementado>>
+    component "PKG_PROCESO_DIARIO\n(CU-013, 021, 023,\n025, 027)" as P18 <<Implementado>>
   }
   database "Oracle Database\n(57 tablas, 16 funciones,\n65 disparadores, 7 vistas\ny auditoría)" as DB #DCE9F7
 }
 
-component "Pasarela de pagos" as PAY <<Externo>>
+component "Pasarela de pagos\n(Bancard vPOS)" as PAY <<Externo>>
 component "Canales de envío\n(correo y WhatsApp)" as CAN <<Externo>>
-component "Pasarela local\n(ver CMP-02)" as GW <<Pendiente>>
+component "Pasarela local\n(ver CMP-02)" as GW <<Planificado>>
 
 M1 -[hidden]right-> M2
 M3 -[hidden]right-> M4
@@ -67,20 +76,29 @@ M3 -[hidden]down-> M5
 M5 -[hidden]down-> M7
 P1 -[hidden]right-> P2
 P2 -[hidden]right-> P3
+P3 -[hidden]right-> P4
 P4 -[hidden]right-> P5
 P5 -[hidden]right-> P6
 P7 -[hidden]right-> P8
 P8 -[hidden]right-> P9
-P1 -[hidden]down-> P4
-P4 -[hidden]down-> P7
+P9 -[hidden]right-> P10
+P10 -[hidden]right-> P11
+P11 -[hidden]right-> P12
+P13 -[hidden]right-> P14
+P14 -[hidden]right-> P15
+P15 -[hidden]right-> P16
+P16 -[hidden]right-> P17
+P17 -[hidden]right-> P18
+P1 -[hidden]down-> P7
+P7 -[hidden]down-> P13
 API -[hidden]right-> JOB
 WEB --> APEX : HTTPS
 APEX --> PKG : PL/SQL
 API --> PKG : PL/SQL
-JOB --> P9
+JOB --> P18
 PKG --> DB : SQL
 M4 --> PAY : redirección\ndel pago
-PAY --> API : confirmación\nfirmada
-P8 --> CAN : correo y\nWhatsApp
-GW --> API : envía lecturas y estado;\nconsulta órdenes de corte\ny reactivación (HTTPS / REST)
+PAY --> API : confirmación con\ntoken (POST público)
+P7 --> CAN : correo y\nWhatsApp
+GW --> API : envía lecturas y estado;\nconsulta órdenes pendientes\n(HTTPS, OAuth2)
 @enduml
