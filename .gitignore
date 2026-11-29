@@ -1,3 +1,7 @@
+# zips
+*.tar.gz
+*.zip
+
 # Archivos auxiliares
 *.aux
 *.bbl

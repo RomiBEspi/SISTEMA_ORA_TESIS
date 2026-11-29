@@ -37,7 +37,6 @@ creados explicitamente, ademas de los que Oracle crea para claves primarias y UN
 | `13b_ords_rotar_cliente.sql` | AGUATERA | Genera un secreto nuevo para el cliente (si se expuso). El secreto anterior deja de servir. No forma parte de la instalacion |
 | `generar_puml.py` | cualquiera | Genera los diagramas ER (`der/*.puml`) leyendo `01_esquema.sql` |
 | `generar_auditoria.py` | cualquiera | Genera los triggers de auditoria leyendo `01_esquema.sql` (la lista de tablas auditadas esta dentro del programa) |
-| `der/` | - | 14 diagramas ER (`.puml` y `.png`): el general, un mapa de dependencias entre grupos y 12 grupos de 2 a 8 tablas; ademas `RELACIONES.md`, que lista las 118 claves foraneas y los diagramas donde aparece cada una |
 | `pasos_ejecutados/` | AGUATERA | Scripts de cada paso (11E-0 a 28A) con sus pruebas, tal como se ejecutaron sobre la base real |
 | `cobertura_requerimientos_bd.md` | - | Analisis de la tesis frente a la base: que cubre y que falta |
 | `analisis_ley1614_tasa_retributiva.md` | - | Analisis de la Ley 1614, el Decreto 18.880 y los reglamentos: tasa retributiva, plazos y otros hallazgos legales |
@@ -127,38 +126,15 @@ pruebas dieron correctas.**
    89 correctas y 0 con fallo.
 6. Borrar el esquema de prueba: `drop user aguatera_prueba cascade;`
 
-## Diagramas ER
 
-Los diagramas se generan leyendo `01_esquema.sql`, asi que no pueden quedar desactualizados: si
-cambia el esquema, se vuelve a ejecutar el programa.
-
-```
-python3 generar_puml.py
-sudo apt install plantuml graphviz
-plantuml -tpng der/*.puml
-```
-
-* `der_00_general`: las 57 tablas agrupadas en 12 paquetes, con las relaciones entre ellas.
-* `der_00_mapa_de_grupos`: de que grupo depende cada grupo y con cuantas relaciones. Sirve para leer el modelo de un vistazo.
-* `der_01` a `der_12`: un grupo por diagrama, con todas las columnas. Cada diagrama dibuja las relaciones
-  de sus tablas **en ambos sentidos** (las tablas de otros grupos aparecen en gris), de modo que ninguna
-  relacion se pierde al partir el modelo. El programa comprueba esto y se detiene si falla.
-* `EMPRESA` y `USUARIO` son el centro del modelo: casi todas las tablas llevan `ID_EMPRESA` e `ID_USUARIO`.
-  Esas relaciones no se dibujan como lineas (saturarian cada diagrama) y figuran como columnas FK; estan listadas
-  en `RELACIONES.md`.
-
-Una tabla nueva debe sumarse a un grupo en la lista `GRUPOS` del programa; si falta, el programa avisa y se detiene.
 
 ## Notas
 
-* La clave LoRa de `04_caso_pytyvora.sql` es de prueba. Las claves reales deben
-  protegerse (ver pendientes de seguridad).
-* La tarifa de Pytyvora queda `PENDIENTE_APROBACION` hasta contar con la resolucion
-  del ERSSAN. La base de 15 m3 y los 20.000 Gs son datos de la entrevista; los 20.000 Gs
+* La clave LoRa de `04_caso_pytyvora.sql` es de prueba.
+* a base de 15 m3 y los 20.000 Gs son datos de la entrevista; los 20.000 Gs
   no incluyen la tasa retributiva.
 * La tasa retributiva se carga al 2 % para prestadoras con mas de 200 conexiones activas
-  (Res. ERSSAN 3/2009). Pytyvora tiene menos, asi que hoy no la aplica. Hay que confirmar
-  con el ERSSAN la vigencia del 2 % y si la tasa rige tambien por debajo de 200 conexiones.
+  (Res. ERSSAN 3/2009). Pytyvora tiene menos, asi que hoy no la aplica.
 * Los limites de los plazos siguen la Ley 1614: gracia de 15 a 60 dias (art. 54),
   mora de 92 a 365 dias (art. 54) y vencimiento de 10 a 30 dias (art. 35 g).
 * Los triggers de auditoria (`TRG_AUDAPP_INMUTABLE`, `TRG_AUDDB_INMUTABLE`) solo se
@@ -168,17 +144,15 @@ Una tabla nueva debe sumarse a un grupo en la lista `GRUPOS` del programa; si fa
 * Este paquete no incluye los procedimientos PL/SQL (recepcion de lecturas, emision,
   mora, corte, pagos, notificaciones, el simulador y los adaptadores de pago online) ni los
   scripts de respaldo.
-* El estado que reporta el nodo (valvula, senal, bateria y firmware) es un conjunto minimo
-  supuesto: hay que confirmarlo con el firmware. Las ordenes de cierre y apertura llevan un
-  contador que asigna la base; el contador de los mensajes del nodo hacia la plataforma sigue
-  en `LECTURA.CONTADOR_MENSAJE`.
+* Las ordenes de cierre y apertura llevan un contador que asigna la base; el contador de los mensajes del 
+  nodo hacia la plataforma sigue en `LECTURA.CONTADOR_MENSAJE`.
 * El saldo a favor no es una tabla: se calcula con `FN_SALDO_A_FAVOR`. Aplicarlo al
   siguiente comprobante lo hara el procedimiento de emision (Paso 13).
 * Despues de un `ALTER TABLE` que agrega columnas, Oracle marca como invalidos los
   objetos que dependen de la tabla; se recompilan solos al usarse, o con
   `ALTER TRIGGER ... COMPILE` y `ALTER FUNCTION ... COMPILE`.
 * **Plazos en dias habiles:** el plazo de la intimacion previa al corte se cuenta de lunes a viernes,
-  sin los feriados de `FERIADO` (los sabados no cuentan). Si falta el calendario del ano de un plazo,
+  sin los feriados de `FERIADO` (los sabados no cuentan). Si falta el calendario del anio de un plazo,
   `FN_FECHA_LIMITE` da error `ORA-20062` en lugar de calcular un plazo equivocado. Los feriados
   movibles de 2027 estan marcados como no confirmados.
 * **Pago online:** cada prestadora elige su proveedor en `CONFIG_PAGO_EMPRESA`. La clave privada
