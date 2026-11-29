@@ -1030,7 +1030,7 @@ En vista que el \gls{der} del proyecto contempla 57 tablas y 118 claves, se plan
 				
 			\end{longtable}
 			\begin{flushleft}
-				\textit{Nota.} Las pruebas se describen en la tabla~\ref{tab:pruebas_previstas}.
+				\textit{Nota.} Las pruebas se describen en la tabla~\ref{tab:pruebas}.
 				\textit{Fuente.} Elaboración propia.
 			\end{flushleft}
 		}
@@ -1575,8 +1575,8 @@ La validación del sistema combina pruebas automáticas, que se ejecutan sobre l
 	\subsection{Resultados de las pruebas de la base de datos y de los procesos}
 	La tabla \ref{tab:pruebas_ejecutadas} agrupa las pruebas por área. Todas dieron resultado correcto, sin ningún fallo, tanto en la base real como en una instalación nueva hecha desde cero con los scripts.
 
-{\footnotesize
-	\begin{longtable}{
+	{\footnotesize
+		\begin{longtable}{
 			@{}
 			>{\RaggedRight\arraybackslash}p{0.26\textwidth}
 			>{\RaggedRight\arraybackslash}p{0.50\textwidth}
@@ -1611,11 +1611,60 @@ La validación del sistema combina pruebas automáticas, que se ejecutan sobre l
 		Pago en línea & Pedido, aprobación, rechazo, firma inválida, monto distinto, conciliación, expiración, reversión, consulta previa al proveedor, claves cifradas y servicio de confirmación & Correcto\\ \hline
 
 	\end{longtable}
-	\begin{flushleft}
-		\textit{Nota.} En total, más de 450 pruebas automáticas.
-		\textit{Fuente.} Elaboración propia.
-	\end{flushleft}
-}
+		\begin{flushleft}
+			\textit{Nota.} En total, más de 450 pruebas automáticas.
+			\textit{Fuente.} Elaboración propia.
+		\end{flushleft}
+	}
+
+	Para mostrar con detalle cómo se contrasta lo esperado con lo obtenido, la tabla~\ref{tab:casos_prueba} presenta doce casos representativos de las pruebas automáticas, clasificados en tres tipos. Las pruebas \textbf{unitarias} verifican una sola regla o un solo disparador de forma aislada; las de \textbf{integración} ejercitan un proceso completo que combina varios paquetes y tablas; y las de \textbf{humo} comprueban rápidamente que lo esencial de la instalación está en pie. Cada caso se reproduce con el script indicado y termina con \texttt{rollback}, de modo que no deja datos de prueba.
+
+	{\footnotesize	
+		\begin{longtable}{
+				@{}
+				>{\RaggedRight\arraybackslash}p{0.03\textwidth}
+				>{\RaggedRight\arraybackslash}p{0.08\textwidth}
+				>{\RaggedRight\arraybackslash}p{0.17\textwidth}
+				>{\RaggedRight\arraybackslash}p{0.18\textwidth}
+				>{\RaggedRight\arraybackslash}p{0.25\textwidth}
+				>{\RaggedRight\arraybackslash}p{0.17\textwidth}
+				@{}
+			}
+			\caption{Casos de prueba: resultado esperado frente a resultado obtenido}
+			\label{tab:casos_prueba} \\
+			
+			\hline
+			\textbf{ID} & \textbf{Tipo} & \textbf{Precondición y pasos} & \textbf{Resultado esperado} & \textbf{Resultado obtenido} & \textbf{Evidencia} \\ \hline
+			\endfirsthead
+			\multicolumn{6}{c}{
+				\tablename\ \thetable\ (continuación)
+			} \\[0.3em]
+			\hline
+			\textbf{ID} & \textbf{Tipo} & \textbf{Precondición y pasos} & \textbf{Resultado esperado} & \textbf{Resultado obtenido} & \textbf{Evidencia} \\ \hline
+			\endhead
+			\hline
+			\multicolumn{6}{r}{Continúa en la siguiente página}
+			\endfoot
+			
+			\hline
+			\endlastfoot
+			CP-01 & Unitaria & Cargar una segunda persona con la misma cédula en la misma prestadora & La operación se rechaza por regla de unicidad & Rechazada; prueba correcta & \texttt{08\_prueba\_humo} \\ \hline
+			CP-02 & Unitaria & Configurar la gracia de corte en menos de 15 días (Ley N.º 1614, art. 54) & El parámetro se rechaza por estar fuera del rango legal & Rechazado; prueba correcta & \texttt{08\_prueba\_humo} \\ \hline
+			CP-03 & Unitaria & Modificar el monto de un pago ya confirmado & La modificación se rechaza & Rechazada; prueba correcta & \texttt{08\_prueba\_humo} \\ \hline
+			CP-04 & Unitaria & Aplicar a un comprobante más dinero del que tiene el pago & La aplicación se rechaza & Rechazada; prueba correcta & \texttt{08\_prueba\_humo} \\ \hline
+			CP-05 & Integración & Nodo activo; enviar la lectura con contador 2 y luego otra lectura con el mismo contador y valores distintos & La segunda se descarta y se registra una alerta de repetición & Descartada con \texttt{CONTADOR\_REPETIDO\_DISTINTO} y alerta registrada & \texttt{13A\_pruebas\_nodo} (T4) \\ \hline
+			CP-06 & Integración & Conexión con 18 m\textsuperscript{3} de consumo; emitir el comprobante del periodo & Cargo fijo de 20.000 Gs. más 3 m\textsuperscript{3} a 1.500 Gs. (24.500 Gs.) y tasa del 1,5 \% (368 Gs.) & Total, tasa y vencimiento coinciden con lo esperado & \texttt{13B\_pruebas\_facturacion} (F1) \\ \hline
+			CP-07 & Integración & Pago de 40.000 Gs. aprobado, luego anulado con motivo & El pago queda anulado y la deuda de 40.000 Gs. vuelve a abrirse & Pago \texttt{ANULADO}; deuda restituida & \texttt{13C\_pruebas\_pagos} (P10b) \\ \hline
+			CP-08 & Integración & Conexión en mora con intimación notificada y plazo en días hábiles vencido; ejecutar la programación de cortes & Un corte automático con una orden de cerrar pendiente para el nodo & Corte \texttt{AUTOMATICO} y orden \texttt{CERRAR} pendiente & \texttt{13D\_pruebas\_corte} (C2) \\ \hline
+			CP-09 & Integración & Crear un plan de pago con entrega del 20~\% cuando el mínimo es 30~\% & El plan se rechaza & Rechazado con ORA-20048 & \texttt{13E\_pruebas\_plan\_pago} (E1) \\ \hline
+			CP-10 & Integración & Pedido de pago en línea; recibir la confirmación aprobada y repetirla & Un solo pago confirmado de 40.000 Gs., aplicado a la deuda; la repetición no cobra dos veces & Pago \texttt{PASARELA} confirmado; la repetición devuelve \texttt{YA\_PROCESADO} & \texttt{13G\_pruebas\_pago\_online} (G5, G6) \\ \hline
+			CP-11 & Humo & Instalar los scripts 01 a 14 en un esquema vacío y consultar el resumen & 57 tablas, 266 índices, 16 vistas, 43 permisos, 13 paquetes y 0 inválidos & Las seis cifras coinciden; 0 objetos inválidos & \texttt{instalar\_aguatera} \\ \hline
+			CP-12 & Humo & Ejecutar la prueba de humo y comprobar el trabajo programado & 89 pruebas correctas, 0 fallos, y \texttt{JOB\_PROCESO\_DIARIO} habilitado a las 2:00 & 89 correctas, 0 con fallo; trabajo \texttt{SCHEDULED}, próxima corrida a las 2:00 (hora de Asunción) & \texttt{08\_prueba\_humo}, \texttt{10\_job\_diario} \\ \hline
+		\end{longtable}
+		\begin{flushleft}
+			\textit{Fuente.} Elaboración propia, a partir de la salida de los scripts de prueba.
+		\end{flushleft}	
+	}
 
 	\subsection{Verificación de la instalación}\label{sec:pru_instalacion}
 	Para comprobar que los scripts reproducen la base real (prueba PB-02), se instaló un esquema de prueba desde cero con los scripts numerados, se ejecutaron en él las pruebas y se comparó con la base real mediante el script de comparación, que revisa objeto por objeto: conteo de objetos por tipo, objetos inválidos, columnas, restricciones, índices, disparadores, datos de referencia, funciones, vistas y el código de los paquetes línea por línea. Todas las consultas de diferencias devolvieron cero filas y los conteos coincidieron (57 tablas, 266 índices y 65 disparadores, sin objetos inválidos). Esto asegura que el entorno puede reconstruirse desde los scripts, con el mismo resultado, ante un fallo o una migración.

@@ -971,7 +971,7 @@ create table plantilla_notificacion (
   id_tipo_notificacion  number not null
                         constraint fk_plant_tipo references tipo_notificacion (id_tipo_notificacion),
   canal                 varchar2(10) not null
-                        constraint ck_plant_canal check (canal in ('CORREO','SMS','WHATSAPP')),
+                        constraint ck_plant_canal check (canal in ('CORREO','WHATSAPP')),
   asunto                varchar2(150),
   cuerpo                varchar2(2000) not null,
   estado                varchar2(10) default 'ACTIVA' not null
@@ -1012,7 +1012,7 @@ create table notificacion_envio (
   id_empresa       number not null,
   id_notificacion  number not null,
   canal            varchar2(10) not null
-                   constraint ck_envio_canal check (canal in ('CORREO','SMS','WHATSAPP')),
+                   constraint ck_envio_canal check (canal in ('CORREO','WHATSAPP')),
   destino          varchar2(150),
   mensaje          varchar2(2000) not null,
   estado           varchar2(10) default 'PENDIENTE' not null

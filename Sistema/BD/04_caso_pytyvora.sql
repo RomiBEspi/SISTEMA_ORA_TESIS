@@ -99,9 +99,7 @@ from empresa e, tipo_notificacion t,
      (select 'CORREO' as canal, 'Comprobante {{numero}} - {{periodo}}' as asunto,
              'Estimado/a {{nombre}}: se emitio su comprobante {{numero}} del periodo {{periodo}} por {{monto}} Gs. Vence el {{vencimiento}}. Puede consultarlo y pagarlo desde la plataforma. {{empresa}}.' as cuerpo from dual
       union all
-      select 'WHATSAPP', null, 'Hola {{nombre}}, {{empresa}} le informa que su comprobante {{numero}} ({{periodo}}) es de {{monto}} Gs. y vence el {{vencimiento}}.' from dual
-      union all
-      select 'SMS', null, '{{empresa}}: comprobante {{numero}} por {{monto}} Gs. Vence {{vencimiento}}.' from dual) v
+      select 'WHATSAPP', null, 'Hola {{nombre}}, {{empresa}} le informa que su comprobante {{numero}} ({{periodo}}) es de {{monto}} Gs. y vence el {{vencimiento}}.' from dual) v
 where e.nombre = 'Pytyvora' and t.codigo = 'COMPROBANTE_EMITIDO';
 
 insert into plantilla_notificacion (id_empresa, id_tipo_notificacion, canal, asunto, cuerpo)
@@ -110,9 +108,7 @@ from empresa e, tipo_notificacion t,
      (select 'CORREO' as canal, 'Pago recibido - comprobante {{numero}}' as asunto,
              'Estimado/a {{nombre}}: registramos su pago de {{monto}} Gs. para el comprobante {{numero}}. Saldo pendiente: {{saldo}} Gs. Gracias. {{empresa}}.' as cuerpo from dual
       union all
-      select 'WHATSAPP', null, 'Hola {{nombre}}, recibimos su pago de {{monto}} Gs. del comprobante {{numero}}. Saldo: {{saldo}} Gs. Gracias, {{empresa}}.' from dual
-      union all
-      select 'SMS', null, '{{empresa}}: pago de {{monto}} Gs. recibido (comp. {{numero}}). Saldo {{saldo}} Gs.' from dual) v
+      select 'WHATSAPP', null, 'Hola {{nombre}}, recibimos su pago de {{monto}} Gs. del comprobante {{numero}}. Saldo: {{saldo}} Gs. Gracias, {{empresa}}.' from dual) v
 where e.nombre = 'Pytyvora' and t.codigo = 'PAGO_RECIBIDO';
 
 insert into plantilla_notificacion (id_empresa, id_tipo_notificacion, canal, asunto, cuerpo)
@@ -121,9 +117,7 @@ from empresa e, tipo_notificacion t,
      (select 'CORREO' as canal, 'Aviso de deuda pendiente' as asunto,
              'Estimado/a {{nombre}}: su comprobante {{numero}} esta vencido desde el {{vencimiento}}. Deuda actual: {{saldo}} Gs. ({{dias_mora}} dias de mora). Le pedimos regularizar su situacion para evitar la suspension del servicio. Consultas: {{contacto}}.' as cuerpo from dual
       union all
-      select 'WHATSAPP', null, 'Hola {{nombre}}, tiene una deuda de {{saldo}} Gs. con {{empresa}} ({{dias_mora}} dias de mora). Por favor regularice su pago. Consultas: {{contacto}}.' from dual
-      union all
-      select 'SMS', null, '{{empresa}}: deuda de {{saldo}} Gs. con {{dias_mora}} dias de mora. Regularice su pago. {{contacto}}' from dual) v
+      select 'WHATSAPP', null, 'Hola {{nombre}}, tiene una deuda de {{saldo}} Gs. con {{empresa}} ({{dias_mora}} dias de mora). Por favor regularice su pago. Consultas: {{contacto}}.' from dual) v
 where e.nombre = 'Pytyvora' and t.codigo = 'DEUDA_ACUMULADA';
 
 insert into plantilla_notificacion (id_empresa, id_tipo_notificacion, canal, asunto, cuerpo)
@@ -132,9 +126,7 @@ from empresa e, tipo_notificacion t,
      (select 'CORREO' as canal, 'AVISO PREVIO DE CORTE DEL SERVICIO' as asunto,
              'Estimado/a {{nombre}}: su deuda con {{empresa}} es de {{saldo}} Gs. y supera los {{dias_mora}} dias de mora. Si no regulariza su pago, el servicio sera cortado a partir del {{fecha_corte}}. Puede pagar desde la plataforma o en la prestadora. Si ya pago, comuniquese con {{contacto}}.' as cuerpo from dual
       union all
-      select 'WHATSAPP', null, 'Aviso previo de corte: {{nombre}}, su deuda es de {{saldo}} Gs. ({{dias_mora}} dias de mora). El servicio sera cortado a partir del {{fecha_corte}} si no regulariza su pago. Si ya pago, contacte a {{contacto}}. {{empresa}}' from dual
-      union all
-      select 'SMS', null, '{{empresa}}: AVISO DE CORTE. Deuda {{saldo}} Gs. Corte desde {{fecha_corte}} si no paga. Consultas {{contacto}}' from dual) v
+      select 'WHATSAPP', null, 'Aviso previo de corte: {{nombre}}, su deuda es de {{saldo}} Gs. ({{dias_mora}} dias de mora). El servicio sera cortado a partir del {{fecha_corte}} si no regulariza su pago. Si ya pago, contacte a {{contacto}}. {{empresa}}' from dual) v
 where e.nombre = 'Pytyvora' and t.codigo = 'AVISO_CORTE';
 
 insert into plantilla_notificacion (id_empresa, id_tipo_notificacion, canal, asunto, cuerpo)
@@ -143,9 +135,7 @@ from empresa e, tipo_notificacion t,
      (select 'CORREO' as canal, 'Servicio cortado' as asunto,
              'Estimado/a {{nombre}}: por falta de pago, el servicio fue cortado el {{fecha_corte}}. Se reactivara cuando se registre el pago de su deuda ({{saldo}} Gs.). Consultas: {{contacto}}.' as cuerpo from dual
       union all
-      select 'WHATSAPP', null, '{{nombre}}, su servicio de {{empresa}} fue cortado por deuda ({{saldo}} Gs.). Se reactivara al registrarse el pago. Consultas: {{contacto}}.' from dual
-      union all
-      select 'SMS', null, '{{empresa}}: servicio cortado por deuda de {{saldo}} Gs. Se reactiva al pagar. {{contacto}}' from dual) v
+      select 'WHATSAPP', null, '{{nombre}}, su servicio de {{empresa}} fue cortado por deuda ({{saldo}} Gs.). Se reactivara al registrarse el pago. Consultas: {{contacto}}.' from dual) v
 where e.nombre = 'Pytyvora' and t.codigo = 'CORTE';
 
 insert into plantilla_notificacion (id_empresa, id_tipo_notificacion, canal, asunto, cuerpo)
@@ -154,9 +144,7 @@ from empresa e, tipo_notificacion t,
      (select 'CORREO' as canal, 'Servicio reactivado' as asunto,
              'Estimado/a {{nombre}}: registramos su pago y su servicio fue reactivado el {{fecha}}. Gracias. {{empresa}}.' as cuerpo from dual
       union all
-      select 'WHATSAPP', null, 'Hola {{nombre}}, su servicio de {{empresa}} fue reactivado. Gracias por regularizar su pago.' from dual
-      union all
-      select 'SMS', null, '{{empresa}}: su servicio fue reactivado. Gracias por su pago.' from dual) v
+      select 'WHATSAPP', null, 'Hola {{nombre}}, su servicio de {{empresa}} fue reactivado. Gracias por regularizar su pago.' from dual) v
 where e.nombre = 'Pytyvora' and t.codigo = 'REACTIVACION';
 
 insert into plantilla_notificacion (id_empresa, id_tipo_notificacion, canal, asunto, cuerpo)
@@ -165,9 +153,7 @@ from empresa e, tipo_notificacion t,
      (select 'CORREO' as canal, 'Cuenta aprobada' as asunto,
              'Estimado/a {{nombre}}: su cuenta en {{empresa}} fue aprobada. Ya puede ingresar con su usuario {{usuario}} y la contrasena que definio al registrarse.' as cuerpo from dual
       union all
-      select 'WHATSAPP', null, 'Hola {{nombre}}, su cuenta en {{empresa}} fue aprobada. Ya puede ingresar con su usuario {{usuario}}.' from dual
-      union all
-      select 'SMS', null, '{{empresa}}: su cuenta fue aprobada. Usuario: {{usuario}}.' from dual) v
+      select 'WHATSAPP', null, 'Hola {{nombre}}, su cuenta en {{empresa}} fue aprobada. Ya puede ingresar con su usuario {{usuario}}.' from dual) v
 where e.nombre = 'Pytyvora' and t.codigo = 'CUENTA_APROBADA';
 
 insert into plantilla_notificacion (id_empresa, id_tipo_notificacion, canal, asunto, cuerpo)
@@ -176,9 +162,7 @@ from empresa e, tipo_notificacion t,
      (select 'CORREO' as canal, 'Solicitud de cuenta no aprobada' as asunto,
              'Estimado/a {{nombre}}: su solicitud en {{empresa}} no fue aprobada. Motivo: {{motivo}}. Puede corregir su documentacion y volver a presentarla. Consultas: {{contacto}}.' as cuerpo from dual
       union all
-      select 'WHATSAPP', null, 'Hola {{nombre}}, su solicitud en {{empresa}} no fue aprobada. Motivo: {{motivo}}. Consultas: {{contacto}}.' from dual
-      union all
-      select 'SMS', null, '{{empresa}}: solicitud no aprobada. Motivo: {{motivo}}. Consultas {{contacto}}' from dual) v
+      select 'WHATSAPP', null, 'Hola {{nombre}}, su solicitud en {{empresa}} no fue aprobada. Motivo: {{motivo}}. Consultas: {{contacto}}.' from dual) v
 where e.nombre = 'Pytyvora' and t.codigo = 'CUENTA_RECHAZADA';
 
 -- Tasa retributiva del ERSSAN: 2 % para prestadoras con mas de 200 conexiones activas.
@@ -212,8 +196,7 @@ from (
   union all select date '2027-06-20', 'Jura de la Constitucion', 'Movible: confirmar con el calendario oficial', 'N' from dual
   union all select date '2027-06-21', 'Jura de la Constitucion (posible traslado)', 'Movible: confirmar con el calendario oficial', 'N' from dual
   union all select date '2027-09-27', 'Batalla de Boqueron (posible traslado)', 'Movible: confirmar con el calendario oficial', 'N' from dual
-  union all select date '2027-09-29', 'Batalla de Boqueron', 'Movible: confirmar con el calendario oficial', 'N' from dual
-) v
+  union all select date '2027-09-29', 'Batalla de Boqueron', 'Movible: confirmar con el calendario oficial', 'N' from dual) v
 cross join usuario u
 where u.nombre_usuario = 'proceso_sistema';
 

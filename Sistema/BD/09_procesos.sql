@@ -1894,7 +1894,7 @@ prompt === PKG_NOTIFICACION ===
 --   1) notificar_comprobante / notificar_pago / notificar_evento arman la notificacion de un hecho concreto.
 --      generar_pendientes recorre los hechos recientes que todavia no se notificaron (para el job diario).
 --   2) Por cada canal activo (CORREO, WHATSAPP) con plantilla se crea un envio PENDIENTE. Si la persona no tiene
---      correo o telefono, el envio queda OMITIDO. SMS no se envia (hay plantillas, pero ya no es canal del sistema).
+--      correo o telefono, el envio queda OMITIDO. SMS no es canal del sistema (ni en las plantillas ni en las restricciones).
 --   3) El proceso externo que envia (correo / WhatsApp) toma los PENDIENTE y reporta con marcar_envio.
 --      reintentar_fallidos vuelve a poner en cola los fallidos que no llegaron al maximo de intentos.
 -- En los envios por CORREO, la primera linea del mensaje es el asunto y el resto es el cuerpo.

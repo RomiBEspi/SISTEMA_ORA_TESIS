@@ -1223,6 +1223,51 @@ En la figura \ref{fig:cronograma03} se puede observar una línea vertical roja q
 		\end{flushleft}
 	}
 	
+	\subsection{Modalidad de entrega y forma de pago}
+	La plataforma se ofrece como un \textbf{servicio por suscripción}, no como un programa que se instala y se vende a cada prestadora. El sistema, la base de datos y los procesos automáticos residen en la infraestructura de la administradora (Oracle Autonomous Database y Oracle APEX, sección~\ref{sec:impl_scripts}), y las prestadoras lo usan desde el navegador, sin instalar ni mantener servidores propios. Todos los datos de una prestadora se identifican con su propio código de empresa y no se mezclan con los de otra, de modo que una sola plataforma atiende a varias prestadoras sin que una vea los datos de las demás. La única parte que se instala en el sitio de cada prestadora es la pasarela local, en el plan Estándar, y los nodos de los usuarios; el resto es servicio.
+	
+	La prestadora paga a la administradora una \textbf{suscripción mensual}, calculada como el precio del plan por el número de conexiones activas al cierre del mes. El precio propuesto es de 7.500 Gs. por conexión al mes (sección~\ref{sec:impl_scripts}), sujeto, como se explicó, a la aprobación del ERSSAN. Para la prestadora de estudio, con 100 conexiones, la suscripción máxima sería de 750.000 Gs. al mes; en el primer año del análisis, con 35 conexiones activas, sería de 262.500 Gs. al mes. Como propuesta de trabajo, y sujeta a validación con la prestadora, la administradora emite un comprobante de cobro el primer día hábil de cada mes sobre las conexiones activas del mes anterior (cobro vencido), con un plazo de pago de diez días, y la prestadora lo cancela por transferencia bancaria o por el mismo medio de pago en línea que usa la plataforma. La prestadora cubre esta suscripción con la parte del cargo fijo que corresponde al componente administrativo (sección~\ref{sec:impl_scripts}), por lo que no depende de que cada usuario pague el mismo mes.
+	
+	El contrato de servicio fija el precio, la forma de pago, el alcance del plan (Básico o Estándar) y las condiciones de baja, y establece que los datos de la prestadora le pertenecen y se le entregan al finalizar el servicio. La tabla~\ref{tab:fuente_ingresos} resume la fuente de ingresos.
+	
+	{\footnotesize
+		\begin{longtable}{
+				@{}
+				>{\RaggedRight\arraybackslash}p{0.25\textwidth}
+				>{\RaggedRight\arraybackslash}p{0.70\textwidth}
+				@{}
+			}
+			\caption{Fuente de ingresos de la administradora}
+			\label{tab:fuente_ingresos} \\
+			
+			\hline
+			\textbf{Elemento} & \textbf{Descripción} \\ \hline
+			\endfirsthead
+			\multicolumn{2}{c}{
+				\tablename\ \thetable\ (continuación)
+			} \\[0.3em]
+			\hline
+			\textbf{Elemento} & \textbf{Descripción} \\ \hline
+			\endhead
+			\hline
+			\multicolumn{2}{r}{Continúa en la siguiente página}
+			\endfoot
+			
+			\hline
+			\endlastfoot
+			Modalidad & Servicio por suscripción (software como servicio); la plataforma reside en la infraestructura de la administradora \\ \hline
+			Quién paga & La prestadora, mediante el precio fijo por conexión activa; los nodos los paga cada usuario, cobrados por la prestadora \\ \hline
+			Cuánto & 7.500 Gs. por conexión al mes, tope sujeto a la aprobación del ERSSAN \\ \hline
+			Periodicidad & Mensual, vencida: se factura el primer día hábil del mes sobre las conexiones activas del mes anterior \\ \hline
+			Medio de pago & Transferencia bancaria o pago en línea, con comprobante emitido por la administradora \\ \hline
+			Ingresos adicionales & Alta de una prestadora, instalación de nodos por expertos y plomeros disponibles para el corte, recuperados con el precio mensual \\ \hline
+			Qué incluye & Plataforma, base de datos, notificaciones, soporte y apoyo de expertos según el plan (sección~\ref{sec:impl_scripts}) \\ \hline
+		\end{longtable}
+		\begin{flushleft}
+			\textit{Nota.} El medio y el plazo de pago son una propuesta de trabajo, sin acuerdo previo con la prestadora. \textit{Fuente.} Elaboración propia.
+		\end{flushleft}
+	}
+	
 	\subsection{Estructura de costos de la administradora}
 	
 	{\footnotesize

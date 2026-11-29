@@ -47,7 +47,7 @@ comment on table evento_servicio       is 'Hechos del ciclo de mora de una conex
 comment on table parametro             is 'Catalogo de parametros configurables por prestadora, con valor por defecto y limites.';
 comment on table parametro_empresa     is 'Valor elegido por cada prestadora para un parametro. Cada cambio queda en la auditoria.';
 comment on table tipo_notificacion     is 'Catalogo de motivos de notificacion (CU-022).';
-comment on table plantilla_notificacion is 'Texto de cada notificacion por prestadora, tipo y canal (correo, SMS, WhatsApp).';
+comment on table plantilla_notificacion is 'Texto de cada notificacion por prestadora, tipo y canal (correo y WhatsApp).';
 comment on table notificacion          is 'Orden de notificar a una persona por un hecho. Se envia por los tres canales a la vez.';
 comment on table notificacion_envio    is 'Envio de una notificacion por un canal. Es la evidencia de que se aviso al abonado.';
 comment on table categoria_egreso      is 'Catalogo de categorias de egreso (energia electrica de la ANDE, mano de obra, insumos, tasa del ERSSAN, otros).';

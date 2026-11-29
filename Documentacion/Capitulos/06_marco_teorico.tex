@@ -244,7 +244,7 @@ A continuación, se presenta el sustento legal y normativo que regula la impleme
 					''\emph{el Grupo de Trabajo concluye que la banda 918 - 928 MHz puede ser destinada a la operación de equipos de identificación por radio frecuencia (RFID), dispositivos de radiocomunicaciones de corto alcance (SRD) y redes de área amplia de baja potencia (LPWAN); el uso de la banda 918 - 928 MHz será compartido y a título secundario, por lo cual no se podrá reclamar ni causar interferencias perjudiciales a otros sistemas que operen bajo las mismas condiciones...}'' \parencite{conatel_rd1269_2020}
 				
 			\end{itemize}
-		\subsubsection{Reglamentos/Decretos}
+		\subsubsection{Reglamentos/Decretos} \label{sec:marco_reglamento_calidad}
 		Para los cuales se tienen en cuenta los principales referentes para la prestación de servicio de agua potable en paraguay y sus definiciones pertinentes.
 		
 			''\emph{Art. 1º.- Apruébase el Reglamento de la Ley 1614 “GENERAL DEL MARCO REGULATORIO Y TARIFARIO DEL SERVICIO PUBLICO DE AGUA POTABLE Y ALCANTARILLADO SANITARIO PARA LA REPUBLICA DEL PARAGUAY, y que forma parte integrante del presente Decreto como ANEXO I. Art. 2º.- El presente Decreto será refrendado por el Señor Ministro del Interior. Art. 3º.- Comuníquese, publíquese y dése al Registro Oficial.}''\parencite[Art. 1 --3]{decreto18880}
@@ -279,14 +279,51 @@ A continuación, se presenta el sustento legal y normativo que regula la impleme
 		\end{itemize}
 		
 	\subsection{Bases Éticas}
-	Para la base ética se tiene en cuenta los aspectos de investigación y del sistema citados a continuación: 
-	\begin{itemize}
-		\item Consentimiento informado (Anexos \ref{fig:cons_infor_abg_juan_leiva} y \ref{fig:consentimiento_informado_encuesta_usuarios}).
-		\item Las políticas y avisos de privacidad.
-		\item Términos y condiciones de uso. 
-		\item Tratamiento de datos personales y sensibles.
-	\end{itemize}
-	Para cada ítem citado se tiene en cuenta su finalidad, tiempo de conservación, responsables del acceso y las medidas de protección aplicadas.
+	Las bases éticas del trabajo cubren dos planos: la investigación, que recogió información de personas mediante entrevistas y una encuesta, y el sistema, que trata datos personales de los usuarios del servicio de agua. Para ambos se tienen en cuenta los cuatro aspectos siguientes: el consentimiento informado (Anexos C, D y K), las políticas y avisos de privacidad, los términos y condiciones de uso, y el tratamiento de datos personales y sensibles. La tabla~\ref{tab:bases_eticas} resume, para cada uno, su finalidad, el tiempo de conservación, los responsables del acceso y las medidas de protección aplicadas.
+	
+	En la investigación, las personas entrevistadas (el representante del ERSSAN y la tesorera de la comisión vecinal) firmaron un consentimiento informado, y los usuarios encuestados lo aceptaron en la primera parte del formulario, antes de responder. En todos los casos se les informó la finalidad académica del trabajo, que su participación es voluntaria, que pueden retirarse en cualquier momento y que sus respuestas se usan solo para esta tesis. La encuesta no pidió datos que identifiquen a las personas, y sus resultados se presentan de forma agregada.
+	
+	En el sistema, el marco legal es el siguiente. La Ley N.º 7593/2025 de protección de datos personales reconoce a los titulares derechos de acceso, rectificación, supresión, oposición y retiro del consentimiento, y exige que el consentimiento sea claro e informado. Según el Ministerio de Tecnologías de la Información y Comunicación, su vigencia plena se prevé para fines de 2027, con implementación progresiva; por eso el sistema se diseñó desde ahora para cumplirla. La Ley N.º 6534/2020, de protección de datos personales crediticios, es relevante porque la deuda y la mora de cada usuario son información sobre su comportamiento de pago: el sistema las usa solo para la gestión de la cobranza y del corte, y no las comunica a terceros. La Ley N.º 4868/2013, de comercio electrónico, y la Ley N.º 1334/1998, de defensa del consumidor, orientan la información que se da al usuario al pagar en línea.
+	
+	El sistema no recolecta datos sensibles. Los datos personales que trata son los necesarios para prestar el servicio: nombre, cédula de identidad, dirección de la conexión, correo electrónico y teléfono, además del consumo, los comprobantes y los pagos. Los derechos de los titulares se atienden así: el usuario consulta sus propios comprobantes, pagos y consumo; la corrección de sus datos se tramita con el administrador de su prestadora; y los registros contables y de auditoría no se eliminan sino que se anulan con constancia, por ser de solo inserción, lo que protege la trazabilidad. Las políticas y los términos se muestran al usuario antes de registrarse y quedan disponibles en la aplicación; las capturas de esas pantallas figuran en el anexo correspondiente.
+	
+	{\footnotesize
+		\begin{longtable}{
+				@{}
+				>{\RaggedRight\arraybackslash}p{0.12\textwidth}
+				>{\RaggedRight\arraybackslash}p{0.21\textwidth}
+				>{\RaggedRight\arraybackslash}p{0.20\textwidth}
+				>{\RaggedRight\arraybackslash}p{0.15\textwidth}
+				>{\RaggedRight\arraybackslash}p{0.22\textwidth}
+				@{}
+			}
+			\caption{Bases éticas: finalidad, conservación, responsables y medidas}
+			\label{tab:bases_eticas} \\
+			
+			\hline
+			\textbf{Ítem} & \textbf{Finalidad} & \textbf{Conservación} & \textbf{Responsables del acceso} & \textbf{Medidas de protección} \\ \hline
+			\endfirsthead
+			\multicolumn{5}{c}{
+				\tablename\ \thetable\ (continuación)
+			} \\[0.3em]
+			\hline
+			\textbf{Ítem} & \textbf{Finalidad} & \textbf{Conservación} & \textbf{Responsables del acceso} & \textbf{Medidas de protección} \\ \hline
+			\endhead
+			\hline
+			\multicolumn{5}{r}{Continúa en la siguiente página}
+			\endfoot
+			
+			\hline
+			\endlastfoot
+			Consentimiento informado (Anexos C, D y K) & Autorizar la participación en las entrevistas y en la encuesta, y el uso de las respuestas solo para la tesis & Mientras dure la evaluación del trabajo y el resguardo que fije la universidad & La autora y el tribunal evaluador & Participación voluntaria, encuesta sin datos de identificación, resultados agregados, escaneos firmados bajo resguardo de la autora \\ \hline
+			Políticas y avisos de privacidad & Informar qué datos se tratan, para qué, con quién se comparten y cómo ejercer los derechos & Versión vigente publicada; las anteriores se archivan con su fecha & Administrador de la plataforma & Aviso visible antes del registro y en la aplicación; lenguaje claro \\ \hline
+			Términos y condiciones de uso & Fijar las reglas de uso del sistema: obligaciones del usuario, pago en línea, intimación y corte, canales de notificación & Versión vigente publicada; historial de cambios & Administrador de la plataforma y administrador de la prestadora & Aceptación expresa al registrarse; los cambios se comunican a los usuarios \\ \hline
+			Tratamiento de datos personales y sensibles & Prestar el servicio: facturar, cobrar, controlar la mora y el corte, notificar y reportar al ERSSAN; no se recogen datos sensibles & Pedidos y trazas de pago, al menos doce meses por la posibilidad de contracargos; el resto, sin plazo definido hasta su validación legal (mientras tanto no se borran datos) & Administrador de la prestadora, según su rol y permisos; la administradora solo para soporte & Datos separados por prestadora y por abonado, mínimo privilegio, claves solo como resumen criptográfico, bloqueo a los cinco intentos, auditoría de cada cambio y comunicación por HTTPS \\ \hline
+		\end{longtable}
+		\begin{flushleft}
+			\textit{Fuente.} Elaboración propia.
+		\end{flushleft}
+	}
 	
 \section{Análisis de factibilidad}
 La viabilidad general de la propuesta se evalúa a través de una matriz multidimensional de factibilidad, el procedimiento constituye una salvaguarda que valida si los procesos manuales de administración y la captura de datos de medidores de consumo de agua planteados es sostenible técnica, económica, operativa y legalmente antes de iniciar el ciclo formal de modelado y construcción de software y hardware.
@@ -567,6 +604,52 @@ Con los criterios definidos es posible establecer los principales riesgos que en
 
 De los trece riesgos identificados, ninguno alcanza el nivel crítico, ocho se ubican en nivel alto y cinco en nivel medio. Los más relevantes son el corte indebido del suministro (R01) y el acceso no autorizado (R05). El primero es especialmente sensible porque el servicio de agua potable debe prestarse bajo los principios de continuidad y regularidad establecidos en el reglamento de la Ley N° 1614/2000 (ver 2.4.1.3); por ello el sistema prioriza la notificación previa y la posibilidad de intervención manual antes de ejecutar cualquier corte. Los riesgos de nivel alto deberán mitigarse antes de la puesta en producción (Fase 5), y su efectividad se verificará en las pruebas y validación del capítulo 4.
 
+El mapa de calor de la tabla~\ref{tab:mapa_calor} ubica cada riesgo según su probabilidad y su impacto. Ninguno cae en la zona crítica; los dos más cercanos a ella son el corte indebido del suministro (R01) y el acceso no autorizado a la plataforma (R05), con 15 puntos cada uno. Los riesgos de nivel alto se concentran en impacto mayor o crítico, y son los que deben mitigarse antes de la puesta en producción.
+
+	\definecolor{rBajo}{HTML}{C6E0B4}
+	\definecolor{rMedio}{HTML}{FFE699}
+	\definecolor{rAlto}{HTML}{F4B183}
+	\definecolor{rCritico}{HTML}{E57373}
+	{\footnotesize
+		\begin{longtable}{
+				@{}
+				>{\RaggedRight\arraybackslash}p{0.14\textwidth}
+				>{\centering\arraybackslash}p{0.16\textwidth}
+				>{\centering\arraybackslash}p{0.14\textwidth}
+				>{\centering\arraybackslash}p{0.15\textwidth}
+				>{\centering\arraybackslash}p{0.14\textwidth}
+				>{\centering\arraybackslash}p{0.14\textwidth}
+				@{}
+			}
+			\caption{Mapa de calor de los riesgos}
+			\label{tab:mapa_calor} \\
+			
+			\hline
+			\textbf{Probabilidad} & \textbf{1 -- Irrelevante} & \textbf{2 -- Menor} & \textbf{3 -- Moderado} & \textbf{4 -- Mayor} & \textbf{5 -- Crítico} \\ \hline
+			\endfirsthead
+			\multicolumn{6}{c}{
+				\tablename\ \thetable\ (continuación)
+			} \\[0.3em]
+			\hline
+			\textbf{Probabilidad} & \textbf{1 -- Irrelevante} & \textbf{2 -- Menor} & \textbf{3 -- Moderado} & \textbf{4 -- Mayor} & \textbf{5 -- Crítico} \\ \hline
+			\endhead
+			\hline
+			\multicolumn{6}{r}{Continúa en la siguiente página}
+			\endfoot
+			
+			\hline
+			\endlastfoot
+			5 -- Muy alta & \cellcolor{rMedio}\begin{tabular}[c]{@{}c@{}}{\scriptsize 5}\end{tabular} & \cellcolor{rAlto}\begin{tabular}[c]{@{}c@{}}{\scriptsize 10}\end{tabular} & \cellcolor{rAlto}\begin{tabular}[c]{@{}c@{}}{\scriptsize 15}\end{tabular} & \cellcolor{rCritico}\begin{tabular}[c]{@{}c@{}}{\scriptsize 20}\end{tabular} & \cellcolor{rCritico}\begin{tabular}[c]{@{}c@{}}{\scriptsize 25}\end{tabular} \\ \hline
+			4 -- Alta & \cellcolor{rBajo}\begin{tabular}[c]{@{}c@{}}{\scriptsize 4}\end{tabular} & \cellcolor{rMedio}\begin{tabular}[c]{@{}c@{}}{\scriptsize 8}\end{tabular} & \cellcolor{rAlto}\begin{tabular}[c]{@{}c@{}}\textbf{\footnotesize R02}\\[-0.1em]{\scriptsize 12}\end{tabular} & \cellcolor{rAlto}\begin{tabular}[c]{@{}c@{}}{\scriptsize 16}\end{tabular} & \cellcolor{rCritico}\begin{tabular}[c]{@{}c@{}}{\scriptsize 20}\end{tabular} \\ \hline
+			3 -- Media & \cellcolor{rBajo}\begin{tabular}[c]{@{}c@{}}{\scriptsize 3}\end{tabular} & \cellcolor{rMedio}\begin{tabular}[c]{@{}c@{}}\textbf{\footnotesize R13}\\[-0.1em]{\scriptsize 6}\end{tabular} & \cellcolor{rMedio}\begin{tabular}[c]{@{}c@{}}\textbf{\footnotesize R03}\\[-0.1em]{\scriptsize 9}\end{tabular} & \cellcolor{rAlto}\begin{tabular}[c]{@{}c@{}}\textbf{\footnotesize R07--R09}\\[-0.1em]{\scriptsize 12}\end{tabular} & \cellcolor{rAlto}\begin{tabular}[c]{@{}c@{}}\textbf{\footnotesize R01, R05}\\[-0.1em]{\scriptsize 15}\end{tabular} \\ \hline
+			2 -- Baja & \cellcolor{rBajo}\begin{tabular}[c]{@{}c@{}}{\scriptsize 2}\end{tabular} & \cellcolor{rBajo}\begin{tabular}[c]{@{}c@{}}{\scriptsize 4}\end{tabular} & \cellcolor{rMedio}\begin{tabular}[c]{@{}c@{}}\textbf{\footnotesize R11}\\[-0.1em]{\scriptsize 6}\end{tabular} & \cellcolor{rMedio}\begin{tabular}[c]{@{}c@{}}\textbf{\footnotesize R04, R10}\\[-0.1em]{\scriptsize 8}\end{tabular} & \cellcolor{rAlto}\begin{tabular}[c]{@{}c@{}}\textbf{\footnotesize R06, R12}\\[-0.1em]{\scriptsize 10}\end{tabular} \\ \hline
+			1 -- Muy baja & \cellcolor{rBajo}\begin{tabular}[c]{@{}c@{}}{\scriptsize 1}\end{tabular} & \cellcolor{rBajo}\begin{tabular}[c]{@{}c@{}}{\scriptsize 2}\end{tabular} & \cellcolor{rBajo}\begin{tabular}[c]{@{}c@{}}{\scriptsize 3}\end{tabular} & \cellcolor{rBajo}\begin{tabular}[c]{@{}c@{}}{\scriptsize 4}\end{tabular} & \cellcolor{rMedio}\begin{tabular}[c]{@{}c@{}}{\scriptsize 5}\end{tabular} \\ \hline
+		\end{longtable}
+		\begin{flushleft}
+			\textit{Nota.} El número pequeño de cada celda es el puntaje (probabilidad por impacto). Verde: bajo (1--4); amarillo: medio (5--9); naranja: alto (10--16); rojo: crítico (17--25). Las celdas sin identificador no tienen riesgos. \textit{Fuente.} Elaboración propia, a partir de la tabla~\ref{tab:matriz_riesgos}.
+		\end{flushleft}
+	}
+
 \section{Modelo toma de decisiones}
 Las decisiones tecnológicas del proyecto se tomaron con una matriz de decisión ponderada, que permite comparar alternativas de forma objetiva. Cada alternativa se califica de 1 (muy desfavorable) a 5 (muy favorable) en cada criterio, y la puntuación final es la suma de cada calificación multiplicada por el peso del criterio. Los pesos suman 100\% y se definieron según los requerimientos y delimitaciones del proyecto (Capítulo I y sección 3.10).
 
@@ -693,16 +776,17 @@ Las decisiones tecnológicas del proyecto se tomaron con una matriz de decisión
 	Decisión: se selecciona la Raspberry Pi 5 como centro local.
 	
 	\subsection{Decisión operativa: regla para el corte del servicio}
-	Además de las decisiones tecnológicas, el sistema aplica una regla para decidir cuándo se suspende el suministro, alineada con los RF-21 a RF-24: 
-	\begin{itemize}
-		\item Se genera el comprobante mensual y se fija su fecha de vencimiento.
-		\item Si no hay pago al vencimiento, el usuario pasa a estado de mora y se le notifica la deuda (RF-24).
-		\item Si la mora supera 92 días, se envía un aviso previo de corte (RF-24).
-		\item Si transcurre un plazo de gracia de 15 días sin pago, el sistema ordena el cierre de la electroválvula.
-		\item Al registrarse el pago, el sistema ordena la reapertura y notifica al usuario (RF-23, RF-24).
-	\end{itemize}
+	Además de las decisiones tecnológicas, el sistema aplica una regla para decidir cuándo se suspende el suministro, alineada con los RF-21 a RF-24 y con la Ley N.º 1614/2000 (Congreso de la Nación Paraguaya, 2000, Art. 54). La regla exige que el corte sea siempre el último paso de una secuencia, nunca una consecuencia automática del atraso:
 	
-	El administrador puede anular manualmente cualquier corte antes de ejecutarse. Esto responde a los principios de continuidad y regularidad del servicio del reglamento de la Ley N° 1614/2000 (ver 2.4.1.3).
+	\begin{enumerate}
+		\item Se genera el comprobante mensual y se fija su fecha de vencimiento, que no puede ser menor a diez días desde la emisión.
+		\item Si no hay pago al vencimiento, la conexión pasa a estado de mora y se notifica la deuda al usuario por correo y WhatsApp (RF-24).
+		\item Cuando la mora alcanza los 92 días, el sistema registra el aviso previo de corte (RF-24) y la conexión pasa a ser susceptible de intimación. Antes de ese plazo, el sistema no permite intimar.
+		\item El administrador emite y registra la intimación escrita, por telegrama colacionado o nota, con la deuda, los recargos permitidos y los costos de desconexión y reconexión (CU-022). Su plazo mínimo es de 15 días hábiles contados desde la notificación al usuario, sin sábados, domingos ni feriados; si el plazo ingresado es menor, el sistema lo rechaza.
+		\item Si vence ese plazo sin que el usuario pague y sin un plan de pago vigente y al día (RF-20), el sistema programa el corte y avisa al ERSSAN (RF-22). Sin una intimación notificada y con su plazo vencido no se programa ningún corte.
+		\item El corte lo ejecuta el nodo, mediante una orden de cierre de la electroválvula (plan Estándar), o el administrador de forma manual (plan Básico). El administrador puede anular un corte pendiente con motivo antes de que se ejecute. Si el nodo no confirma la orden dentro del plazo, la orden vence, el corte queda como fallido y se genera una alerta.
+		\item Cuando se registra el pago de la deuda o se acuerda un plan de pago vigente y al día, el sistema cierra la intimación como regularizada, programa la reactivación, ordena la reapertura y notifica al usuario (RF-23, RF-24).
+	\end{enumerate}
 	
-	
+	De esta forma, el corte no depende solo del tiempo transcurrido, sino de una intimación formal y de un plazo cumplido, lo que responde a los principios de continuidad y regularidad del servicio del reglamento de la Ley N.º 1614/2000 (ver sección~\ref{sec:marco_reglamento_calidad}).
 	

@@ -10,6 +10,11 @@ Todo lo que se ejecuta **despues** de instalar el esquema (scripts 00 a 19). Nin
 | `15A_medicion_emision.sql` | Medicion de tiempos de la emision |
 | `13b_ords_rotar_cliente.sql` | Rota el secreto de un cliente REST (si se expuso) |
 
+## Migraciones sobre una base ya instalada
+| Archivo | Para que sirve |
+|---|---|
+| `M01_quitar_sms.sql` | Quita SMS como canal de notificacion (borra las 8 plantillas SMS y reemplaza los dos CHECK de canal). Probar primero en AGUATERA_PRUEBA y luego correr `13F_pruebas_notificacion`. Las instalaciones nuevas ya salen sin SMS |
+
 ## Datos de demostracion para probar la aplicacion (borrar al terminar)
 `17B_demo_pago_online.sql`, `19B_1_usuario_final_prueba.sql` (crea `PRUEBA_FINAL`; desactivarlo antes de produccion),
 `21B_1_solicitud_pendiente_prueba.sql` y `21B_3_limpiar_solicitud_prueba.sql`, `22B_3_limpiar_conexiones_prueba.sql`.
