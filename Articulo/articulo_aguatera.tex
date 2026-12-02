@@ -1,0 +1,467 @@
+\documentclass[11pt,a4paper]{article}
+
+% ============================================================
+% PAQUETES
+% ============================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\IfFileExists{spanish.ldf}{%
+  \usepackage[spanish,es-noindentfirst]{babel}
+}{}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[hidelinks,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{caption}
+
+% ============================================================
+% ENCABEZADOS
+% ============================================================
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\itshape Benítez Espínola, R. M.}
+\fancyhead[R]{\footnotesize\itshape Sistema IoT para aguaterías de Luque}
+\fancyfoot[C]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\titleformat{\section}{\normalfont\bfseries\large}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalfont\bfseries}{\thesubsection.}{0.6em}{}
+\titleformat{\subsubsection}{\normalfont\bfseries\itshape}{\thesubsubsection.}{0.6em}{}
+
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{0.3em}
+
+\begin{document}
+
+% ============================================================
+% PORTADA DEL ARTÍCULO
+% ============================================================
+\begin{center}
+{\LARGE\bfseries SISTEMA AUTOMATIZADO IoT PARA LA MEDICIÓN DE CONSUMO, EL CONTROL DE PAGOS Y EL CORTE DEL SERVICIO EN AGUATERÍAS: CASO DE ESTUDIO EN LUQUE, PARAGUAY}
+
+\vspace{0.4em}
+{\large\itshape Automated IoT system for consumption metering, payment control and service cut-off management in community water providers: a case study in Luque, Paraguay}
+
+\vspace{1.2em}
+{\bfseries Romina Magali Benítez Espínola}\footnote{Estudiante de Ingeniería en Sistemas, Facultad de Ingeniería, Universidad de la Integración de las Américas (UNIDA). Trabajo elaborado bajo la tutoría de la Lic. Laura Salinas, a partir de la tesis de grado \emph{"Diseño e implementación de un sistema automatizado de medición de consumo, control de pagos y corte del servicio automatizado para aguaterías en la ciudad de Luque, 2026"}. Correo: romina.benitez@unida.edu.py}
+
+\textit{Universidad de la Integración de las Américas (UNIDA), Facultad de Ingeniería, Ingeniería en Sistemas. Asunción -- Paraguay}
+\end{center}
+
+\vspace{0.6em}
+\noindent\rule{\textwidth}{0.4pt}
+
+\vspace{0.6em}
+\noindent{\bfseries Resumen.}
+
+La administración del agua potable por juntas de saneamiento y aguaterías de la ciudad de Luque depende, en gran parte, de planillas manuales para registrar el consumo, emitir comprobantes y controlar cobranzas y cortes. En la comisión vecinal Pytyvora, tomada como caso de estudio, esa forma de trabajo se refleja en una morosidad del 65\,\% y una cobranza del 46,4\,\%, sin trazabilidad de las correcciones ni informes listos para el ente regulador (ERSSAN). Este artículo analiza, modela, diseña e implementa un sistema automatizado de medición de consumo, control de pagos y gestión del suministro orientado a las aguaterías de Luque. Se levantaron 32 requerimientos funcionales y 17 no funcionales; se modelaron los procesos actuales y propuestos, 35 casos de uso y la arquitectura de cuatro capas; y se construyó la solución sobre Oracle Autonomous Database y Oracle APEX, con un nodo de medición IoT basado en LoRa. La base de datos cuenta con 57 tablas con sus reglas de negocio, auditoría por campo y cifrado de las claves del proveedor de pagos. Los procesos de lecturas, facturación, pagos, mora, planes de pago, cortes y reactivaciones se ejecutan en una corrida diaria automática que incluye el pago en línea con Bancard vPOS. El sistema se verificó con más de 450 pruebas automáticas correctas y se cargaron los 100 usuarios reales de la prestadora, reproduciendo la planilla de partida sin diferencias. El análisis económico muestra que el sistema es rentable con la base de datos gratuita de Oracle y una cobranza objetivo del 73\,\%, mientras que una base de pago solo se justifica si se comparte entre varias prestadoras. Quedan pendientes la integración del firmware del nodo de medición con la base de datos, la prueba de carga con 50 usuarios simultáneos, la certificación del proveedor de pagos y la validación en operación real. Los resultados muestran que la gestión integrada de lecturas, cobranzas y cortes es técnicamente viable para una aguatería de este tamaño.
+
+\noindent{\bfseries Palabras clave:} Internet de las Cosas, Automatización, Gestión del agua potable, Oracle APEX, Aguaterías.
+
+\vspace{0.6em}
+\noindent{\bfseries Abstract.}
+
+Drinking water in Luque is largely managed by community sanitation boards (\emph{juntas de saneamiento}) and local water providers (\emph{aguaterías}) that still rely on manual spreadsheets to record consumption, issue bills, and control collections and service cut-offs. In the case-study community, Pytyvora, this results in 65\,\% of users in arrears, a collection rate of 46.4\,\%, no traceability of corrections, and no reports ready for the regulator (ERSSAN). This paper analyzes, models, designs, and implements an automated system for consumption metering, payment control, and supply management aimed at the water providers of Luque. It gathered 32 functional and 17 non-functional requirements, modeled the current and proposed processes, 35 use cases, and a four-layer architecture, and built the solution on Oracle Autonomous Database and Oracle APEX, together with a LoRa-based IoT metering node. The database has 57 tables with their business rules, field-level auditing, and encryption of the payment provider's keys. Meter readings, billing, payments, arrears, payment plans, cut-offs, and reconnections run in an automatic daily job that includes online payment through Bancard vPOS. The system was verified with more than 450 passing automated tests, and the 100 real users of the provider were loaded, reproducing the original spreadsheet with no differences. The economic analysis shows the system is profitable with Oracle's free database tier and a 73\,\% target collection rate, while a paid database tier is only justified when shared among several providers. Still pending are the integration of the metering node firmware with the database, a load test with 50 concurrent users, payment-provider certification, and validation in real operation. The results show that integrated management of readings, collections, and cut-offs is technically feasible for a water provider of this size.
+
+\noindent{\bfseries Keywords:} Internet of Things, Automation, Drinking water management, Oracle APEX, Community water providers.
+
+\vspace{0.8em}
+\noindent\rule{\textwidth}{0.4pt}
+
+% ============================================================
+% INTRODUCCIÓN
+% ============================================================
+\section{Introducción}
+
+La transformación digital ha cambiado la gestión de los servicios públicos y comunitarios: las herramientas tecnológicas permiten optimizar procesos administrativos, mejorar la transparencia y apoyar la toma de decisiones. En ese contexto, los sistemas automatizados y las tecnologías basadas en el Internet de las Cosas (IoT) son una alternativa viable para modernizar la administración de recursos esenciales, sobre todo donde aún predominan los métodos tradicionales.
+
+En Paraguay, y particularmente en la ciudad de Luque, la provisión de agua potable por comunidades organizadas en juntas de saneamiento y aguaterías es un desafío relevante. Estas organizaciones cumplen un rol fundamental en el servicio; sin embargo, suelen controlar el consumo, los pagos y el seguimiento de los usuarios con planillas manuales o herramientas poco eficientes, lo que afecta la eficiencia operativa, la sostenibilidad financiera y la confianza de la comunidad.
+
+Este trabajo toma como caso de estudio a la comisión vecinal Pytyvora y tiene como finalidad analizar, modelar, diseñar e implementar un sistema automatizado de medición de consumo de agua, control de pagos y gestión de cortes y reconexiones del servicio, orientado a las aguaterías de Luque. La propuesta combina un nodo de medición con caudalímetro y válvula, una pasarela local y una plataforma central sobre Oracle Autonomous Database y Oracle APEX, con el objetivo de mejorar la eficiencia de los procesos, contar con información confiable y facilitar el cumplimiento de la normativa vigente.
+
+El alcance declarado es el siguiente: la plataforma central, la base de datos, los procesos de negocio, el pago en línea y la aplicación web se construyeron y verificaron en un entorno de pruebas; el nodo de medición y su integración con la base de datos se diseñaron y especificaron, y quedan como trabajo futuro, junto con la validación en operación real.
+
+El artículo se organiza de la siguiente manera. La sección 2 presenta el planteamiento del problema, los antecedentes y los objetivos de la investigación. La sección 3 resume el marco teórico y tecnológico. La sección 4 describe la metodología empleada, incluyendo el diseño de la investigación, la población, la muestra, los requerimientos y el análisis de viabilidad económica. La sección 5 expone los principales resultados obtenidos: la arquitectura del sistema, las pruebas realizadas y los indicadores de desempeño. La sección 6 discute los hallazgos, y las secciones 7 y 8 presentan las conclusiones y recomendaciones derivadas del trabajo.
+
+% ============================================================
+% PLANTEAMIENTO DEL PROBLEMA
+% ============================================================
+\section{Planteamiento del problema}
+
+\subsection{Antecedentes y contexto}
+
+El Sistema de Información del Agua Paraguay (SIA), administrado por el Instituto Nacional de Estadística (INE) en coordinación con instituciones del sector agua y el Sistema Estadístico Nacional, permite obtener datos estadísticos sobre la distribución del agua potable y su segmentación por ciudad y entidad prestadora. Según esta fuente, la ciudad de Luque mantiene un crecimiento anual promedio del 1,02\,\% en nuevas conexiones a la red de distribución desde 2015, lo que dimensiona la expansión de las comunidades y la consecuente necesidad de sistemas administrativos más robustos.
+
+La creciente demanda de agua potable en los barrios periféricos de Paraguay ha impulsado a diversas comunidades a conformar comisiones locales para la gestión del suministro. En respuesta, el Estado paraguayo creó el Ente Regulador de Servicios Sanitarios (ERSSAN), responsable de regular, controlar y supervisar los servicios de agua potable y alcantarillado sanitario a nivel nacional, en el marco de la Ley N.\textsuperscript{o} 1614 \emph{General del marco regulatorio y tarifario del servicio público de provisión de agua potable y alcantarillado sanitario para la República del Paraguay}. Actualmente el ERSSAN supervisa 666 sistemas de gestión de suministro de agua potable, que comprenden 679.307 conexiones distribuidas en el departamento Central y la capital del país; de ellas, el 10,06\,\% de los sistemas y el 8,42\,\% de las conexiones corresponden a la ciudad de Luque.
+
+Del total de prestadores identificados en Luque (67), el 31,34\,\% son comisiones vecinales, el 38,81\,\% aguaterías privadas y el 26,87\,\% juntas de saneamiento, lo que confirma que la gestión comunitaria -- heterogénea, informal en varios casos y con limitaciones técnicas y administrativas -- concentra una parte mayoritaria del servicio.
+
+Como antecedente nacional directo, Riveros Medina y Ortiz Díaz (2019) propusieron un prototipo para la medición del consumo de clientes de empresas suministradoras de agua y el manejo de apertura o cierre del suministro, destacando la importancia de automatizar procesos repetitivos y manuales. Sin embargo, esa investigación aborda el problema de forma conceptual, sin resolver aspectos prácticos como la conectividad de los actuadores con un sistema central o las interferencias por factores naturales, dejando brechas para su aplicación en comunidades reales del país. A nivel internacional, empresas como Kamstrup (Dinamarca) y ADD Group (Moldavia) ofrecen soluciones de medición ultrasónica con comunicación IoT (LoRaWAN, NB-IoT) y corte automatizado, pero ninguna cuenta con presencia directa ni oferta adaptada a prestadoras comunitarias pequeñas en Paraguay.
+
+\subsection{Situación actual de la prestadora de estudio}
+
+El caso de estudio es la comisión vecinal Pytyvora, ubicada en el barrio San Cayetano, cuarta compañía San Rafael, ciudad de Luque. Fundada en 2011 con el asentamiento de las primeras 100 familias en lotes gubernamentales destinados a personas de escasos recursos, la comisión administra el servicio de agua potable desde entonces. A lo largo de 15 años de funcionamiento, la gestión ha evidenciado deficiencias administrativas recurrentes: acumulación de deudas por impago de servicios como la Administración Nacional de Electricidad (ANDE) y endeudamiento derivado de la expansión progresiva de la red de distribución.
+
+El servicio funciona mediante un contrato privado en el que el usuario se compromete a respetar las normativas de uso, abonar cuotas mensuales fijas (no vinculadas al consumo individual) y realizar un pago inicial de conexión. El registro de pagos se realiza con planillas impresas actualizadas una sola vez al año por el tesorero o encargado de caja, lo que genera inconsistencias visibles al cierre de cada período: correcciones manuales, incorporación de nuevos usuarios sobre hojas existentes y registros ilegibles que dificultan la trazabilidad de la información.
+
+Esta situación administrativa ha derivado en una serie de consecuencias:
+
+\begin{itemize}[nosep]
+    \item Mora acumulada por parte de usuarios que han perdido confianza en la transparencia de la gestión.
+    \item Interrupciones en el suministro de agua potable debido a problemas operativos no controlados.
+    \item Deudas con la ANDE por incumplimiento en los pagos del servicio eléctrico.
+    \item Proliferación de conexiones clandestinas ante la ausencia de mecanismos de control efectivos.
+\end{itemize}
+
+Concretamente, de los 100 usuarios de Pytyvora, 35 están al día (35\,\%) y 65 registran mora (65\,\%). La cobranza de enero a octubre de 2026 fue del 46,4\,\% de los meses facturados, y la deuda acumulada, valorizada a la cuota vigente de 20.000 Gs. por mes, asciende a 19.780.000 Gs. Hay 56 usuarios con más de tres meses de mora (candidatos a corte), 34 con más de doce meses y 44 que no pagaron ningún mes en 2026. La Tabla~\ref{tab:mora_zona} desglosa esta situación por zona de conexión.
+
+\begin{table}[htbp]
+\centering
+\caption{Mora y cobranza de Pytyvora por zona de conexión}
+\label{tab:mora_zona}
+\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+\textbf{Zona} & \textbf{Usuarios} & \textbf{Al día} & \textbf{Mora 1-3m} & \textbf{Mora 4-12m} & \textbf{Mora >12m} & \textbf{\% en mora} & \textbf{Cobranza} \\
+\midrule
+Calle Principal & 61 & 27 & 5 & 13 & 16 & 55,7\,\% & 53,8\,\% \\
+Martillo         & 19 &  4 & 3 &  6 &  6 & 78,9\,\% & 39,5\,\% \\
+Yvyraty          & 20 &  4 & 1 &  3 & 12 & 80,0\,\% & 30,5\,\% \\
+\midrule
+\textbf{Total}   & \textbf{100} & \textbf{35} & \textbf{9} & \textbf{22} & \textbf{34} & \textbf{65,0\,\%} & \textbf{46,4\,\%} \\
+\bottomrule
+\end{tabular}
+\\[0.3em]
+\footnotesize\textit{Nota.} Mora medida en meses de deuda. Fuente: elaboración propia, con base en la planilla de deudores de la comisión vecinal de Pytyvora.
+\end{table}
+
+En un contexto de creciente expansión tecnológica, Paraguay registra avances concretos en la adopción de soluciones digitales para la gestión de servicios públicos (por ejemplo, el SIA del INE-SENASA-ERSSAN o la aplicación móvil de la Empresa de Servicios Sanitarios del Paraguay S.A., ESSAP). No obstante, persisten zonas y organizaciones que no han incorporado estas herramientas, lo que agrava las deficiencias operativas y limita la capacidad de respuesta ante las exigencias regulatorias y ciudadanas.
+
+\subsection{Pregunta de investigación}
+
+\textbf{Pregunta principal:} ¿Cómo puede la integración de tecnologías IoT y la plataforma Oracle APEX mejorar la gestión del consumo de agua, el control de pagos y la eficiencia operativa en las aguaterías de la ciudad de Luque en el año 2026?
+
+\textbf{Preguntas complementarias:}
+\begin{itemize}[nosep]
+    \item ¿Cuáles son las principales limitaciones de los métodos tradicionales para la medición del consumo y la gestión de pagos en los prestadores de servicio de agua potable?
+    \item ¿De qué manera los dispositivos IoT pueden contribuir a la medición automatizada y en tiempo real del consumo de agua?
+    \item ¿Cómo puede implementarse un sistema basado en Oracle APEX para centralizar la información de consumo, pagos y usuarios?
+    \item ¿Qué impacto tiene la automatización del control del consumo y pagos en la reducción de la morosidad y en la mejora de la sostenibilidad financiera del servicio?
+    \item ¿Cómo influye la disponibilidad de información en tiempo real en la toma de decisiones por parte de los prestadores de servicio?
+    \item ¿Qué beneficios y desafíos presenta la adopción de tecnologías emergentes en comunidades con gestión tradicional del servicio?
+\end{itemize}
+
+\subsection{Objetivos}
+
+\textbf{Objetivo general.} Analizar, modelar, diseñar e implementar un sistema automatizado de medición de consumo, control de pagos y gestión del suministro, orientado a optimizar los procesos administrativos y operativos de las aguaterías en la ciudad de Luque durante el año 2026.
+
+\textbf{Objetivos específicos.}
+\begin{enumerate}[nosep]
+    \item Levantar y analizar los requerimientos funcionales y no funcionales del sistema.
+    \item Modelar los procesos actuales (AS-IS) de control de consumo y gestión de pagos.
+    \item Diseñar el modelo optimizado (TO-BE) integrando medición automatizada y control administrativo.
+    \item Diseñar la arquitectura del sistema y el modelo de datos correspondiente.
+    \item Implementar el módulo de medición automatizada del consumo de agua potable.
+    \item Implementar el registro de consumo, incorporando el procesamiento y seguimiento de pagos reales por usuario, con generación automática de comprobantes y control de mora.
+    \item Integrar el módulo de control de suministro con la lógica de comprobantes, habilitando la gestión de cortes y reconexiones de forma automatizada.
+    \item Validar el sistema mediante pruebas funcionales y evaluación de desempeño en el entorno real.
+\end{enumerate}
+
+\subsection{Justificación y delimitación}
+
+El desarrollo del sistema se justifica ante la necesidad de modernizar los procesos de gestión administrativa y control operativo de las prestadoras de servicio de agua en Luque, sector que actualmente opera con procedimientos manuales que generan ineficiencias medibles en tiempo, precisión y trazabilidad de la información. Se estima que la integración de un sistema de medición automatizado con una plataforma centralizada de gestión administrativa reducirá significativamente el tiempo destinado al registro y procesamiento de datos operativos, minimizará los errores asociados a la carga manual y mejorará la trazabilidad de los registros de consumo.
+
+En el ámbito académico, el proyecto contribuye con el estudio y análisis de un entorno real, aportando un documento técnico de referencia para futuros estudiantes del área. En términos prácticos, los beneficiarios directos son las prestadoras de agua potable y sus administradores, que podrán gestionar el servicio con mayor eficiencia, acceder a reportes precisos y reducir los tiempos de generación de informes requeridos por el ERSSAN. De manera indirecta, los usuarios del servicio se benefician de una administración más transparente, con acceso oportuno a información sobre su consumo y estado de cuenta.
+
+El sistema \emph{no incluye} el desarrollo de una aplicación móvil nativa, infraestructura física, mantenimiento posterior a la entrega académica, implementación productiva a gran escala ni una pasarela de pagos propia. Por el contrario, \emph{sí incluye} el modelado de los procesos actuales y propuestos, el diseño de la base de datos relacional, la gestión de usuarios y roles, la generación de reportes básicos, la validación de datos, una interfaz web responsiva, pruebas funcionales, y la preparación del sistema para integrarse con un servicio de pago tercerizado. Se evalúa además la viabilidad económica del despliegue (planes Básico y Estándar, de 1 a 10 prestadoras, horizonte de 10 años), si bien la implementación productiva a gran escala queda fuera de alcance: el prototipo se valida únicamente en la comisión vecinal Pytyvora.
+
+En cuanto a los requerimientos no funcionales clave, se plantea un tiempo de respuesta de 3 a 5 segundos, una disponibilidad del 90\,\% del tiempo, soporte de al menos 50 usuarios concurrentes con un máximo de 3 segundos de espera y 5 transacciones por segundo, además de mecanismos de seguridad que incluyen autenticación mediante credenciales, cifrado de contraseñas mediante algoritmos de hash, validación de entradas contra inyección SQL, control de sesiones y protección de rutas de acceso.
+
+% ============================================================
+% MARCO TEÓRICO (RESUMEN)
+% ============================================================
+\section{Marco teórico y tecnológico}
+
+El marco conceptual del proyecto se apoya en dos ejes. Del lado del \textbf{hardware}, se emplea una Raspberry Pi 5 como pasarela local, un módulo Heltec WiFi LoRa 32 V3 (ESP32-S3 con radio SX1262) como nodo de medición, un caudalímetro de efecto Hall y una electroválvula para el corte del suministro. La comunicación entre el nodo y la pasarela se realiza mediante LoRa en la banda de 918-928\,MHz, cifrada y con contadores de mensaje y de orden para prevenir la repetición o suplantación de paquetes.
+
+Del lado del \textbf{software}, la plataforma central se construye sobre Oracle Autonomous Database (nivel gratuito \emph{Always Free}) y Oracle APEX, con servicios REST publicados mediante Oracle REST Data Services (ORDS) para la comunicación con la pasarela local y para la confirmación de pagos. Se adoptan además los conceptos de Internet de las Cosas (IoT) aplicados a la medición remota, y de arquitecturas de Supervisión, Control y Adquisición de Datos (SCADA) como referencia conceptual para el monitoreo de procesos a distancia.
+
+El marco legal y normativo del proyecto se funda en la Ley N.\textsuperscript{o} 1614/2000 \emph{General del marco regulatorio y tarifario del servicio público de provisión de agua potable y alcantarillado sanitario}, sus reglamentos de calidad y de tarifas para concesionarios y permisionarios (ERSSAN), y normativas complementarias de protección de datos personales y de servicios de confianza para transacciones electrónicas. A nivel de estándares internacionales se consideraron las normas ISO de medidores de agua, las recomendaciones de la Organización Internacional de Metrología Legal (OIML) y las directrices de calidad del agua de la Organización Mundial de la Salud (OMS).
+
+% ============================================================
+% METODOLOGÍA
+% ============================================================
+\section{Metodología}
+
+\subsection{Tipo, nivel y diseño de la investigación}
+
+La investigación combina un enfoque mixto: cualitativo para comprender el contexto administrativo (entrevistas) y cuantitativo para caracterizar comportamientos y porcentajes de adopción (encuestas). El nivel de conocimiento es \textbf{descriptivo y propositivo}: descriptivo porque caracteriza la situación actual, los procesos involucrados y las limitaciones existentes; propositivo porque, a partir del diagnóstico, plantea el diseño y desarrollo de una solución tecnológica.
+
+El diseño de la investigación es \textbf{no experimental, transversal, de campo y documental}, complementado con un enfoque de desarrollo tecnológico: no experimental porque no se manipulan variables, sino que se analiza la situación actual en su contexto natural; transversal porque la recolección de datos se realiza en un período específico; de campo porque se obtiene información directa de usuarios y administradores; documental porque se analizan fuentes bibliográficas, normativas y técnicas; y de desarrollo tecnológico porque incluye el diseño, construcción, implementación y validación de una solución informática.
+
+\subsection{Población y muestra}
+
+La población B2B está conformada por las prestadoras de servicio de agua potable de la ciudad de Luque (juntas de saneamiento, aguaterías privadas, otras prestadoras, ESSAP y comisiones vecinales), mientras que la población B2C comprende a los usuarios de dichas prestadoras. Del listado de 67 prestadoras activas en Luque, el 31,34\,\% son comisiones vecinales, el 38,81\,\% aguaterías privadas, el 26,87\,\% juntas de saneamiento, y el resto ESSAP y otros (Tabla~\ref{tab:prestadoras}).
+
+\begin{table}[htbp]
+\centering
+\caption{Porcentaje representativo de la cantidad de prestadores por tipo en la ciudad de Luque}
+\label{tab:prestadoras}
+\small
+\begin{tabular}{lrr}
+\toprule
+\textbf{Tipo de prestadora} & \textbf{Cantidad} & \textbf{\% representativo} \\
+\midrule
+Comisión vecinal        & 21 & 31,34\,\% \\
+Aguatería privada        & 26 & 38,81\,\% \\
+Junta de saneamiento     & 18 & 26,87\,\% \\
+ESSAP                    &  1 &  1,49\,\% \\
+Otros                    &  1 &  1,49\,\% \\
+\midrule
+\textbf{Totales}         & \textbf{67} & \textbf{100,00\,\%} \\
+\bottomrule
+\end{tabular}
+\\[0.3em]
+\footnotesize\textit{Nota.} Elaborado a partir del listado de prestadoras activas en Luque facilitado por el ERSSAN.
+\end{table}
+
+La muestra B2B es la comisión vecinal Pytyvora, con más de diez años de gestión tradicional y 100 usuarios activos a septiembre de 2026; la muestra B2C corresponde a esos mismos 100 usuarios. La técnica de muestreo es no probabilística, de tipo intencional o por conveniencia, en función de la relación directa de los participantes con el problema de investigación, su disponibilidad y su capacidad de aportar información relevante.
+
+\subsection{Técnicas e instrumentos de recolección de datos}
+
+Se emplearon la entrevista (para comprender el contexto administrativo real, con el Director de Gabinete del Comité de Administración del ERSSAN y con los administradores de la prestadora) y la encuesta (para la recolección cuantitativa de percepciones de los usuarios de Pytyvora sobre frecuencia de pago, dificultades y preferencias respecto de un sistema digital). Las herramientas aplicadas fueron el guion de entrevista, la grabadora y el cuaderno de campo. El procesamiento se realizó con LibreOffice, Hojas de cálculo y Formularios de Google.
+
+\subsection{Requerimientos del sistema}
+
+Se identificaron \textbf{32 requerimientos funcionales} (RF-01 a RF-32), agrupados en gestión de usuarios y personas, gestión de conexiones y nodos, monitoreo de consumo, comprobante digital, gestión de pagos, corte automático del servicio, notificaciones, gestión de empresas (prestadoras multi-tenant) y gestión de egresos y reportes; y \textbf{17 requerimientos no funcionales} (RNF-01 a RNF-17) de rendimiento, seguridad, usabilidad, disponibilidad, escalabilidad, mantenibilidad y compatibilidad. La Tabla~\ref{tab:rnf} resume los requerimientos no funcionales más relevantes.
+
+\begin{table}[htbp]
+\centering
+\caption{Síntesis de requerimientos no funcionales clave}
+\label{tab:rnf}
+\small
+\begin{tabular}{p{3.2cm}p{10.5cm}}
+\toprule
+\textbf{Dimensión} & \textbf{Requerimiento} \\
+\midrule
+Rendimiento & Respuesta en menos de 5 segundos; soporte de al menos 50 usuarios concurrentes; gestión de más de 100 usuarios registrados. \\
+Seguridad & Autenticación obligatoria; control de acceso basado en roles; aislamiento de datos de cada prestadora mediante identificador de empresa. \\
+Usabilidad & Accesible desde navegadores modernos; interfaz sin \emph{scroll} infinito mediante tarjetas, pestañas y ventanas modales. \\
+Disponibilidad & Al menos 90\,\% del tiempo; copias de seguridad periódicas de la base de datos. \\
+Escalabilidad & Incorporación de nuevas prestadoras sin afectar el rendimiento; soporte del crecimiento de usuarios y conexiones. \\
+Compatibilidad & Compatible con Oracle Database y desarrollado en Oracle APEX. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Entre los requerimientos funcionales más determinantes del diseño destacan: el registro y validación de usuarios vinculados a una persona (RF-01 a RF-05); el registro de nodos, dispositivos y pasarelas con historial de calibración (RF-08); la generación automática del comprobante mensual con cálculo de tasa retributiva (RF-13 a RF-15); la imputación de pagos al comprobante más antiguo con saldo a favor trasladable (RF-17); la conciliación de pagos sin comprobante asociado (RF-18); los planes de pago con entrega inicial y cuotas que impiden el corte mientras se cumplen (RF-20); el corte automático del servicio únicamente tras intimación notificada y vencido el plazo en días hábiles (RF-21 a RF-23); y las notificaciones por correo y WhatsApp (RF-24).
+
+\subsection{Análisis de viabilidad económica}
+
+Se evaluó si el despliegue del sistema recupera su costo en un horizonte de 10 años, comparando costos y beneficios en guaraníes constantes, sin descuento, mediante la fórmula:
+
+\begin{equation}
+\text{ROI} = \frac{\text{beneficio total} - \text{costo total}}{\text{costo total}}
+\end{equation}
+
+Se definieron dos planes de servicio: el plan \textbf{Básico}, que informatiza usuarios, conexiones, comprobantes, pagos, mora y notificaciones, con corte manual asistido por plomeros disponibles; y el plan \textbf{Estándar}, que agrega nodos de medición, lecturas, alertas y corte y reconexión automáticos (cada usuario paga su propio nodo, estimado en 395.000 Gs.). Se evaluaron cuatro escenarios cruzando el tipo de base de datos (Oracle \emph{Always Free} vs. Oracle de pago) con el plan de servicio (Tabla~\ref{tab:roi}).
+
+\begin{table}[htbp]
+\centering
+\caption{Resultados del ROI a 10 años según escenario, con una cobranza objetivo del 73\,\%}
+\label{tab:roi}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{Escenario} & \textbf{ROI} & \textbf{B/C} & \textbf{Recuperación} & \textbf{Cobranza de equilibrio} \\
+\midrule
+Always Free + Básico   & 67,9\,\% & 1,68 & año 6 & 62,2\,\% \\
+Always Free + Estándar & 72,7\,\% & 1,73 & año 6 & 54,3\,\% \\
+Oracle de pago + Básico   & $-$36,4\,\% & 0,64 & no recupera & 88,3\,\% \\
+Oracle de pago + Estándar & $-$14,2\,\% & 0,86 & no recupera & 80,3\,\% \\
+\bottomrule
+\end{tabular}
+\\[0.3em]
+\footnotesize\textit{Nota.} El presupuesto base del prototipo (año 0) es de 20.604.150 Gs. Fuente: elaboración propia.
+\end{table}
+
+El resultado depende sobre todo del costo fijo de la base de datos de pago (8.739.468 Gs. por año): cuando este costo se comparte entre 3 o más prestadoras que usan la misma plataforma, el ROI de ambos planes vuelve a ser positivo (8,5\,\% y 29,2\,\% con 3 prestadoras; 44,2\,\% y 56,8\,\% con 10). Se modeló también la perspectiva de una \textbf{administradora} que opera la plataforma como servicio por suscripción para varias prestadoras, a un precio propuesto de 7.500 Gs. por conexión activa al mes: con esa tarifa, la administradora alcanza el punto de equilibrio desde 3 prestadoras y resultados positivos (18,5\,\%--42,6\,\% de ROI) desde 5 y 10 prestadoras, respectivamente.
+
+% ============================================================
+% RESULTADOS
+% ============================================================
+\section{Resultados}
+
+\subsection{Arquitectura del sistema}
+
+El sistema se estructuró en cuatro capas lógicas (Tabla~\ref{tab:capas}): presentación (navegador web y aplicación Oracle APEX), aplicación (35 casos de uso, servicios REST y procesos programados), datos (Oracle Database, con reglas de negocio y auditoría) y campo e integración (nodo de medición, pasarela local, pasarela de pagos y canales de notificación).
+
+\begin{table}[htbp]
+\centering
+\caption{Capas de la arquitectura lógica del sistema}
+\label{tab:capas}
+\small
+\begin{tabular}{p{2.6cm}p{5cm}p{6cm}}
+\toprule
+\textbf{Capa} & \textbf{Componentes} & \textbf{Responsabilidad} \\
+\midrule
+1. Presentación & Navegador web y aplicación Oracle APEX & Mostrar pantallas responsivas y presentar resultados según el rol del usuario \\
+2. Aplicación & Módulos funcionales (35 casos de uso), servicios REST (ORDS), procesos programados, notificaciones, adaptador de pago & Ejecutar los casos de uso, recibir lecturas y confirmaciones de pago, enviar notificaciones \\
+3. Datos & Oracle Database: 57 tablas, reglas y cálculos, auditoría y vistas & Conservar los datos con integridad, validar reglas de negocio, calcular saldos y registrar auditoría \\
+4. Campo e integración & Nodo de medición, pasarela local, pasarela de pagos, canales de envío & Medir el consumo, transportar lecturas y órdenes, procesar pagos y entregar mensajes \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Físicamente, la solución distribuye los componentes en cinco zonas de red según su ubicación y nivel de confianza: la zona de campo (domicilio del usuario, con el nodo de medición), la zona local (punto de cobertura de la comunidad, con la pasarela Raspberry Pi 5), la zona de nube (Oracle Cloud, que aloja la base de datos y la aplicación), la zona de usuarios (navegador web) y la zona externa (pasarela de pagos contratada y canales de correo/WhatsApp). La comunicación entre el nodo y la pasarela local usa LoRa cifrado en la banda de 918-928\,MHz; el resto de los enlaces que atraviesan internet usa HTTPS, incluyendo la confirmación de pagos de Bancard vPOS mediante un servicio REST público.
+
+La base de datos cuenta con \textbf{57 tablas} organizadas en 12 grupos funcionales, 33 disparadores que validan reglas de negocio (por ejemplo, que no se corte una conexión sin intimación notificada y con el plazo vencido, o que no se reactive con comprobantes impagos), 16 funciones de cálculo (saldo de comprobante, saldo a favor, tasa retributiva, plazos en días hábiles e interés efectivo), 18 paquetes de procesos en PL/SQL, 7 vistas y los elementos de auditoría. La seguridad se diseñó en capas (defensa en profundidad): perímetro y transporte (HTTPS/TLS), identidad y sesión (contraseñas con hash SHA-512 y bloqueo tras cinco intentos fallidos), autorización y rutas (3 roles y 42 permisos derivados de los casos de uso), aplicación y entradas (variables de enlace, validación de formato), datos (aislamiento por prestadora mediante 118 claves foráneas compuestas, cifrado de las claves del proveedor de pagos) y auditoría y respuesta (registro de todo cambio por campo, alertas de nodo).
+
+\subsection{Verificación funcional y pruebas}
+
+El sistema se verificó con \textbf{más de 450 pruebas automáticas}, todas con resultado correcto, incluyendo casos diseñados para fallar a propósito (por ejemplo, anular un pago sin motivo, emitir dos veces el mismo período, cortar una conexión sin intimación, o confirmar un pago con firma inválida). Las pruebas se agruparon en cuatro áreas: base de datos (89 pruebas de disparadores, restricciones, índices y auditoría), procesos de negocio (193 pruebas de lecturas, facturación, pagos, mora, cortes, reactivación, planes de pago y notificaciones), seguridad y gestión (ingreso, bloqueo, roles, aislamiento entre prestadoras) y pago en línea (pedido, aprobación, rechazo, firma inválida, conciliación, expiración y reversión).
+
+Se cargaron los \textbf{100 usuarios reales} de la comisión vecinal Pytyvora, junto con 1.588 comprobantes y 599 pagos históricos, utilizando los mismos procesos que el sistema emplea en su operación. El resultado coincidió exactamente con la planilla original de la prestadora: 65 usuarios morosos, 989 meses adeudados y 19.780.000 Gs. de deuda acumulada (Tabla~\ref{tab:comparacion}).
+
+\begin{table}[htbp]
+\centering
+\caption{Comparación entre la planilla de deudores y el sistema tras la carga de datos reales}
+\label{tab:comparacion}
+\small
+\begin{tabular}{lrr}
+\toprule
+\textbf{Concepto} & \textbf{Planilla} & \textbf{Sistema} \\
+\midrule
+Usuarios                               & 100       & 100 \\
+Usuarios morosos (octubre 2026)        & 65        & 65 \\
+Meses adeudados                        & 989       & 989 \\
+Deuda acumulada (Gs.)                  & 19.780.000 & 19.780.000 \\
+Usuarios con más de tres meses de mora & 56        & 56 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+En cuanto al desempeño, la emisión mensual de las 100 conexiones tardó 0,29 segundos y la primera corrida diaria completa (lecturas, facturación, mora, cortes y notificaciones), 1,50 segundos, sin errores, y pudo repetirse el mismo día sin duplicar información. Las pruebas se realizaron sobre la base de datos \emph{Always Free} de Oracle Cloud, con una sola sesión; la prueba de carga planificada con 50 usuarios simultáneos no se llegó a ejecutar.
+
+\subsection{Indicadores de desempeño}
+
+La Tabla~\ref{tab:indicadores} resume los seis indicadores definidos para evaluar el sistema, con su línea base, su meta y su estado de medición al cierre de este trabajo.
+
+\begin{table}[htbp]
+\centering
+\caption{Indicadores de desempeño: línea base, meta y estado}
+\label{tab:indicadores}
+\small
+\begin{tabular}{p{3.5cm}p{3.2cm}p{3.2cm}p{4.2cm}}
+\toprule
+\textbf{Indicador} & \textbf{Línea base} & \textbf{Meta} & \textbf{Estado} \\
+\midrule
+Usuarios con consumo registrado automáticamente & 0\,\%: sin medición & Todas las conexiones con nodo, a razón de 25 por año & Medible con el sistema; crece con la instalación de nodos \\
+Disminución de usuarios morosos & 65\,\% en mora; cobranza del 46,4\,\% & Cobranza del 73\,\% & Medible con el sistema; valor final en operación \\
+Tiempo de generación de comprobantes & Planilla manual, actualizada una vez al año & Emisión mensual completa en una sola corrida automática & Cumplida: 100 comprobantes en menos de un segundo \\
+Reducción de errores frente a registros manuales & Planillas con correcciones manuales y sin trazabilidad & Sin saldos erróneos ni pagos duplicados & Cumplida en el entorno de pruebas \\
+Usuarios concurrentes soportados & No aplica & 50 usuarios, 5 transacciones por segundo & Pendiente de verificar en la puesta en marcha \\
+Cortes ejecutados automáticamente & 0\,\%: el corte lo hace un plomero & Todos los cortes de conexiones con nodo & Lógica verificada; pendiente de medición con nodos instalados \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Impacto esperado}
+
+La Tabla~\ref{tab:impacto} contrasta la situación actual con la situación esperada luego de la implementación del sistema, en seis dimensiones clave de la gestión.
+
+\begin{table}[htbp]
+\centering
+\caption{Impacto esperado del sistema}
+\label{tab:impacto}
+\small
+\begin{tabular}{p{2.6cm}p{5.6cm}p{5.6cm}}
+\toprule
+\textbf{Dimensión} & \textbf{Situación actual} & \textbf{Con el sistema} \\
+\midrule
+Cobro & Recorrido casa por casa y registro en una hoja auxiliar que se pasa a la planilla oficial & Comprobante digital, pagos en efectivo registrados en el momento y pago en línea desde el celular \\
+Información de la mora & Se conoce al cierre del año, al archivar las planillas & Mora actualizada todos los días y reportes mensuales \\
+Consumo & Cuota fija sin medición; no se detectan conexiones clandestinas & Consumo medido por conexión y alertas de nodos sin comunicación o con consumo anormal \\
+Corte del servicio & Un plomero corta manualmente, con casos de soborno y gastos que no logran el pago & Corte por orden a la electroválvula, solo con intimación notificada y plazo vencido \\
+Transparencia & El usuario no tiene un registro verificable de lo que pagó & El usuario consulta sus comprobantes, su consumo y sus pagos, y recibe avisos por correo y WhatsApp \\
+Cumplimiento regulatorio & Informes al ERSSAN armados a mano & Reportes generados automáticamente desde los datos del sistema \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================
+% DISCUSIÓN
+% ============================================================
+\section{Discusión}
+
+Los resultados evidencian que la integración de un nodo de medición IoT con una plataforma centralizada de gestión administrativa es técnicamente viable para una aguatería comunitaria del tamaño de Pytyvora, y que buena parte del valor del sistema no depende de la instalación de hardware de medición: la sola digitalización del comprobante, el pago y el control de mora (plan Básico) ya produce una mejora sustancial de trazabilidad y de potencial de cobranza, mientras que el corte y la lectura automatizados (plan Estándar) añaden eficiencia operativa adicional al eliminar la dependencia de un plomero para el corte manual.
+
+El principal factor limitante identificado es económico antes que técnico: el costo fijo de una base de datos de pago en Oracle Cloud no se justifica para una sola prestadora pequeña, pero se vuelve rentable cuando la plataforma se ofrece como servicio compartido (modelo de administradora) entre tres o más prestadoras. Esto sugiere que el camino de adopción más realista para comunidades similares a Pytyvora no es la instalación aislada del sistema en cada comisión vecinal, sino un esquema de prestación de servicio multi-tenant que distribuya los costos fijos de infraestructura entre varias organizaciones, similar al modelo de "software como servicio" ya empleado por proveedores privados locales (por ejemplo, los sistemas de facturación para juntas de saneamiento identificados en el relevamiento de antecedentes).
+
+Respecto de los antecedentes nacionales, este trabajo avanza sobre la propuesta conceptual de Riveros Medina y Ortiz Díaz (2019) al resolver de forma práctica aspectos que aquella investigación dejaba abiertos: la seguridad de las comunicaciones entre el actuador de corte y la plataforma central (cifrado LoRa con contadores de mensaje y de orden), la trazabilidad de cada cambio administrativo (auditoría automática por campo) y el cumplimiento explícito de las reglas legales de corte (intimación notificada y plazo en días hábiles vencido, conforme a la Ley N.\textsuperscript{o} 1614). Frente a soluciones internacionales como las de Kamstrup o ADD Group, el aporte diferencial radica en adaptar una arquitectura de bajo costo (hardware de código abierto, base de datos en el nivel gratuito de Oracle Cloud) a las restricciones presupuestarias reales de una prestadora comunitaria paraguaya, en lugar de requerir una inversión en medición ultrasónica de alta gama.
+
+Entre las limitaciones del estudio se destaca que los objetivos vinculados al hardware de campo (firmware del nodo, integración física con la base de datos, prueba de corte con electroválvula real) y a la validación en producción (prueba de carga con 50 usuarios simultáneos, certificación ante el proveedor de pagos, operación con la prestadora real) se cumplieron solo de manera parcial o quedaron como trabajo pendiente. Asimismo, la cobranza objetivo del 73\,\% utilizada en el análisis económico es un supuesto sin respaldo empírico, por lo que los resultados de rentabilidad deben interpretarse como una estimación inicial, sujeta a ajuste una vez que se disponga de datos de cobranza real posteriores a la implementación.
+
+% ============================================================
+% CONCLUSIONES
+% ============================================================
+\section{Conclusiones}
+
+El trabajo se propuso analizar, modelar, diseñar e implementar un sistema automatizado de medición de consumo, control de pagos y gestión del suministro para las aguaterías de Luque. Ese propósito se cumplió en lo que corresponde a la plataforma central: se diseñó y construyó un sistema que integra en una sola plataforma la emisión de comprobantes, el cobro, el control de la mora y el corte y la reactivación del servicio, y se verificó su funcionamiento en un entorno de pruebas con los datos reales de la prestadora de estudio.
+
+\begin{enumerate}[nosep]
+    \item Los objetivos de análisis y diseño se cumplieron por completo: se levantaron 32 requerimientos funcionales y 17 no funcionales con su trazabilidad hasta las pruebas; se modeló el proceso actual de la prestadora (línea base de 65\,\% de usuarios en mora y cobranza del 46,4\,\%) y se diseñó el proceso optimizado, apoyado en 35 casos de uso; y se definió la arquitectura lógica, física y de seguridad junto con un modelo de datos de 57 tablas reconstruible desde los \emph{scripts} de instalación.
+    \item El objetivo de implementar el módulo de medición automatizada se cumplió de forma parcial: está construido el lado de la plataforma (servicio REST que recibe las lecturas, su validación y protección contra mensajes repetidos o fuera de orden), pero el firmware del nodo y su comunicación con la pasarela local y la base de datos no se desarrollaron ni se probaron, por lo que ninguna lectura del trabajo proviene de un medidor real.
+    \item El objetivo de registrar el consumo y procesar los pagos con generación de comprobantes y control de mora se cumplió en el entorno de pruebas: los 100 usuarios, los 1.588 comprobantes y los 599 pagos cargados reprodujeron exactamente la planilla de deudores de la prestadora. El pago en línea con Bancard vPOS se verificó con respuestas simuladas del proveedor, no con su ambiente real.
+    \item El objetivo de integrar el control de suministro con los comprobantes se cumplió de manera parcial: la plataforma programa los cortes y las reconexiones según las reglas de la Ley N.\textsuperscript{o} 1614 y genera las órdenes al nodo, lo que se comprobó con nodos simulados; el corte y la reapertura con la electroválvula real no se probaron.
+    \item El objetivo de validar el sistema con pruebas funcionales y de desempeño se cumplió de forma parcial: más de 450 pruebas automáticas dieron el resultado esperado en todos los casos, y se midió la emisión de 100 comprobantes en menos de un segundo; sin embargo, no se realizó la prueba con 50 usuarios simultáneos ni la validación en operación real, por lo que los resultados respaldan que el sistema cumple los requerimientos dentro del alcance verificado, pero no demuestran su funcionamiento en operación real.
+    \item El sistema incorpora de origen las exigencias legales y regulatorias aplicables (corte solo con intimación notificada y plazo vencido, sin recargos por el pago electrónico, límites de entrega y cuotas en los planes de pago, generación de los anexos e informes requeridos por el ERSSAN) junto con mecanismos de seguridad en profundidad (claves guardadas solo como resumen criptográfico, permisos por rol, aislamiento entre prestadoras, auditoría de cada cambio y custodia cifrada de las claves del proveedor de pagos).
+    \item Desde lo económico, el sistema es rentable con la base de datos gratuita de Oracle y una cobranza objetivo del 73\,\%; una base de datos de pago solo se justifica si su costo se comparte entre varias prestadoras (punto de equilibrio a partir de 3 prestadoras bajo el modelo de administradora).
+\end{enumerate}
+
+En síntesis, la gestión integrada de lecturas, cobranzas y cortes mediante un sistema automatizado resulta técnicamente viable para una aguatería del tamaño de Pytyvora, y deja una base documentada -- con manuales técnico, de usuario y de operación, y \emph{scripts} de instalación reproducibles -- lista para su puesta en marcha, aunque condicionada a resolver los pendientes de hardware, de integración con el proveedor de pagos y de validación en operación real.
+
+% ============================================================
+% RECOMENDACIONES
+% ============================================================
+\section{Recomendaciones}
+
+Para la puesta en marcha se recomienda ejecutar un piloto con la prestadora de estudio, manteniendo la planilla manual en paralelo durante al menos un ciclo mensual completo hasta comprobar que no existen diferencias de caja. Conviene capacitar por separado al administrador, a la tesorera y a los usuarios finales con los manuales del sistema, tomar un respaldo de la base antes de cada cambio y mantener actualizados los datos de contacto de los usuarios, sin los cuales las notificaciones por correo y WhatsApp no pueden enviarse. También se recomienda resolver, antes de operar con datos reales, los puntos que no dependen del desarrollo: la resolución del ERSSAN que aprueba la tarifa, la vigencia de la tasa retributiva para prestadoras de menos de 200 conexiones, y la autorización escrita del proveedor de pagos para cobrar facturas, incluidas las vencidas y las cuotas de los planes de pago.
+
+En cuanto al \textbf{software}, si el servicio se ofrece a varias prestadoras conviene migrar a una base de datos de pago compartida, que además de mayor capacidad ofrece restauración a un punto en el tiempo (de la que el nivel gratuito carece); mientras tanto, el respaldo semanal con prueba de restauración es la única recuperación disponible. Se recomienda además rotar periódicamente las claves del proveedor de pagos, conservar durante al menos doce meses los pedidos y las trazas de pago por la posibilidad de contracargos, revisar con frecuencia la lista de pagos enviados a conciliación, y mantener el diccionario de datos y los manuales al día con cada cambio.
+
+En cuanto al \textbf{hardware}, se recomienda instalar los nodos de manera gradual (a razón de 25 por año), con un técnico y con una verificación de lectura y de comando de la electroválvula antes de dejarlos en servicio. Los nodos deben protegerse contra la humedad, el polvo y las variaciones de tensión, con una fuente de respaldo y una revisión periódica del estado de la batería, de la señal y de la versión de \emph{firmware}. La pasarela local, que concentra las comunicaciones con la base de datos, debe contar con alimentación ininterrumpida y con un segundo medio de conexión a internet, y se aconseja programar el mantenimiento preventivo y la calibración de los caudalímetros para que el consumo facturado sea confiable.
+
+Por último, se recomienda preparar la implementación de la \textbf{facturación electrónica}, obligatoria en Paraguay a partir de 2027 según el cronograma de la Dirección Nacional de Ingresos Tributarios (DNIT): los comprobantes del sistema deberán emitirse como documentos electrónicos con firma digital, enviarse al Sistema Integrado de Facturación Electrónica Nacional (SIFEN) para su aprobación, y entregarse al usuario con su representación gráfica y código de control. Dado que los comprobantes ya se emiten con numeración, detalle de conceptos y trazabilidad, esta adaptación puede realizarse sin rediseñar el modelo de datos, y conviene probarla en el ambiente de pruebas del SIFEN antes de la fecha de obligatoriedad.
+
+% ============================================================
+% REFERENCIAS BIBLIOGRÁFICAS
+% ============================================================
+\section*{Referencias bibliográficas}
+\begin{enumerate}[leftmargin=1.4em,itemsep=0.2em]
+\small
+\item ADD Grup. (2026). \emph{Portfolio}. Consultado el 2 de agosto de 2026, desde \url{https://addgrup.com/es/about-us/portfolio/}
+\item Benítez Espínola, R. M. (2026). \emph{Diseño e implementación de un sistema automatizado de medición de consumo, control de pagos y corte del servicio automatizado para aguaterías en la ciudad de Luque, 2026} [Tesis de grado]. Universidad de la Integración de las Américas.
+\item Congreso de la Nación Paraguaya. (2000, 2 de noviembre). \emph{Ley N.\textsuperscript{o} 1614. General del marco regulatorio y tarifario del servicio público de provisión de agua potable y alcantarillado sanitario para la República del Paraguay}. Consultado el 9 de agosto de 2026, desde \url{https://www.bacn.gov.py/leyes-paraguayas/1694/}
+\item Ente Regulador de Servicios Sanitarios. (2025). \emph{Composición de la cantidad de prestadores del servicio de agua potable y alcantarillado sanitario por departamento. Año 2025}. Consultado el 19 de julio de 2026, desde \url{https://erssan.gov.py/institucional/mapa-de-prestadores/}
+\item Ente Regulador de Servicios Sanitarios. (2026). \emph{Quienes somos}. Consultado el 19 de julio de 2026, desde \url{https://erssan.gov.py/institucional/quienes-somos/}
+\item Heltec Automation. (2026). \emph{WiFi LoRa 32(V3), ESP32S3 + SX1262 LoRa Node, Meshtastic and LoRaWAN Compatible}. Consultado el 6 de octubre de 2026, desde \url{https://heltec.org/project/wifi-lora-32-v3/}
+\item Instituto Nacional de Estadística. (2023). \emph{Sistema de Información del Agua Paraguay}. Consultado el 30 de septiembre de 2026, desde \url{https://siaparaguay.ine.gov.py/}
+\item Kamstrup. (2026). \emph{Obtenga una visión de conjunto de su red de agua}. Consultado el 2 de agosto de 2026, desde \url{https://www.kamstrup.com/es-es/soluciones-de-medicion-de-agua}
+\item Oracle Corporation. (2026). \emph{Oracle APEX} [Plataforma web]. Consultado el 17 de febrero de 2026, desde \url{https://www.oracle.com/apex/}
+\item Raspberry Pi Ltd. (2026). \emph{Raspberry Pi 5}. Consultado el 7 de octubre de 2026, desde \url{https://www.raspberrypi.com/products/raspberry-pi-5/}
+\item Riveros Medina, L. M., \& Ortiz Díaz, E. A. (2019). \emph{Sistema de Medición de Caudal de Agua (SMCA)} [Tesis de grado]. Universidad de la Integración de las Américas.
+\item RomiBEspi. (2026). \emph{SISTEMA ORA TESIS} (Código fuente; Ver. 1.0). Consultado el 29 de noviembre de 2026, desde \url{https://github.com/RomiBEspi/SISTEMA_ORA_TESIS}
+\item World Bank Group. (2012, 27 de diciembre). \emph{Small rural communities self manage their access to water in paraguay}. Consultado el 26 de julio de 2026, desde \url{https://www.worldbank.org/en/news/feature/2012/12/27/}
+\item World Health Organization. (2026). \emph{Guidelines for drinking-water quality: fourth edition incorporating the first, second and third addenda}. \url{https://www.who.int/publications/i/item/9789240121225}
+\end{enumerate}
+
+\end{document}
