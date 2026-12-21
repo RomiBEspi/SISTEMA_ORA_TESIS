@@ -126,6 +126,8 @@ create table usuario (
                       constraint ck_usuario_estado
                       check (estado in ('PENDIENTE','ACTIVO','DESACTIVADO')),
   intentos_fallidos   number default 0 not null,
+  debe_cambiar_clave  char(1) default 'N' not null
+                      constraint ck_usuario_cambiar_clave check (debe_cambiar_clave in ('S','N')),
   ultimo_acceso       date,
   fecha_creacion      date default sysdate not null,
   fecha_modificacion  date,

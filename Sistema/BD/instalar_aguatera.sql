@@ -43,5 +43,5 @@ select (select count(*) from user_tables)   as tablas,
        (select count(*) from permiso)                                         as permisos,
        (select count(*) from user_objects where status <> 'VALID')            as invalidos
   from dual;
-prompt Esperado: 57 tablas, 266 indices, 65 triggers, 13 paquetes, 13 cuerpos, 16 vistas, 43 permisos, 0 invalidos.
+prompt Esperado: 57 tablas, 266 indices, 65 triggers, 14 paquetes, 14 cuerpos, 17 vistas, 43 permisos, 0 invalidos.
 prompt Siguiente: instalar_bancard.sql (parte 2) y, en el esquema real, 12_ords_servicios y 13_ords_seguridad.

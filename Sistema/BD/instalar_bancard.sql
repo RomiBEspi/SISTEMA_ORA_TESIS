@@ -31,11 +31,25 @@ prompt ##### 19 servicio REST de confirmacion (AGUATERA)
 connect aguatera@oracloudatp_tp
 @@19_ords_confirmacion_bancard.sql
 
+prompt ##### Recompilar objetos que quedaron invalidos por los reemplazos de 17 y 18 (AGUATERA)
+begin
+  for r in (select object_type, object_name from user_objects where status <> 'VALID'
+             order by decode(object_type, 'PACKAGE', 1, 'PACKAGE BODY', 2, 3)) loop
+    begin
+      execute immediate 'alter ' || replace(r.object_type, ' BODY', '') || ' ' || r.object_name
+                        || ' compile' || case when r.object_type like '% BODY' then ' body' end;
+    exception when others then
+      dbms_output.put_line('FALLO al recompilar ' || r.object_name || ': ' || sqlerrm);
+    end;
+  end loop;
+end;
+/
+
 prompt
 prompt ===== Resumen de la parte 2 =====
 select (select count(*) from user_objects where object_type = 'PACKAGE')      as paquetes,
        (select count(*) from user_objects where object_type = 'PACKAGE BODY') as cuerpos,
        (select count(*) from user_objects where status <> 'VALID')            as invalidos
   from dual;
-prompt Esperado en AGUATERA tras la parte 2: 17 paquetes, 17 cuerpos, 16 vistas, 0 invalidos (PKG_SECRETO vive aparte en AGUA_SECRETOS: 18 en total).
+prompt Esperado en AGUATERA tras la parte 2: 18 paquetes, 18 cuerpos, 17 vistas, 0 invalidos (PKG_SECRETO vive aparte en AGUA_SECRETOS: 19 en total).
 prompt Despues: pruebas de despues_de_instalar/ (P14*, P17*, P18) y comparacion con 07_comparar_instalacion.sql.

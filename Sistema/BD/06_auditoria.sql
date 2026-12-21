@@ -131,7 +131,8 @@ begin
         'nombre_usuario=' || :new.nombre_usuario || '; ' ||
         'email=' || :new.email || '; ' ||
         'clave_hash=' || '***' || '; ' ||
-        'estado=' || :new.estado,
+        'estado=' || :new.estado || '; ' ||
+        'debe_cambiar_clave=' || :new.debe_cambiar_clave,
       null, :new.id_usuario);
   elsif deleting then
     pr_auditar(:old.id_empresa, 'USUARIO', fn_aud_num(:old.id_usuario), 'DELETE', 'Baja del registro',
@@ -141,7 +142,8 @@ begin
         'nombre_usuario=' || :old.nombre_usuario || '; ' ||
         'email=' || :old.email || '; ' ||
         'clave_hash=' || '***' || '; ' ||
-        'estado=' || :old.estado,
+        'estado=' || :old.estado || '; ' ||
+        'debe_cambiar_clave=' || :old.debe_cambiar_clave,
       null, null, :old.id_usuario);
   else
     if (:old.id_usuario <> :new.id_usuario or (:old.id_usuario is null and :new.id_usuario is not null) or (:old.id_usuario is not null and :new.id_usuario is null)) then
@@ -171,6 +173,10 @@ begin
     if (:old.estado <> :new.estado or (:old.estado is null and :new.estado is not null) or (:old.estado is not null and :new.estado is null)) then
       pr_auditar(:new.id_empresa, 'USUARIO', fn_aud_num(:new.id_usuario), 'UPDATE', 'estado',
         :old.estado, :new.estado, null, :new.id_usuario);
+    end if;
+    if (:old.debe_cambiar_clave <> :new.debe_cambiar_clave or (:old.debe_cambiar_clave is null and :new.debe_cambiar_clave is not null) or (:old.debe_cambiar_clave is not null and :new.debe_cambiar_clave is null)) then
+      pr_auditar(:new.id_empresa, 'USUARIO', fn_aud_num(:new.id_usuario), 'UPDATE', 'debe_cambiar_clave',
+        :old.debe_cambiar_clave, :new.debe_cambiar_clave, null, :new.id_usuario);
     end if;
   end if;
 end;

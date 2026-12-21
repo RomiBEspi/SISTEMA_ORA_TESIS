@@ -106,7 +106,7 @@ begin
   verificar('S1 la llave maestra existe y mide 32 bytes', v_n = 1, to_char(v_n));
   v_a := pkg_secreto.cifrar(c_texto);
   verificar('S2 cifrar cabe en RAW(512) y no deja el texto a la vista',
-            utl_raw.length(v_a) = 64 and utl_i18n.raw_to_char(v_a, 'AL32UTF8') not like '%AbCdEf%',
+            utl_raw.length(v_a) = 64 and rawtohex(v_a) not like '%'||rawtohex(utl_raw.cast_to_raw('AbCdEf'))||'%',
             utl_raw.length(v_a) || ' bytes');
   verificar('S3 descifrar devuelve el texto original', pkg_secreto.descifrar(v_a) = c_texto);
   v_b := pkg_secreto.cifrar(c_texto);
