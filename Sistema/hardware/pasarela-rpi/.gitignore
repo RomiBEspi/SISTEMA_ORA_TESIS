@@ -1,0 +1,7 @@
+# Secretos y datos de la pasarela: nunca al repositorio
+.env
+nodos.json
+cola.db*
+venv/
+__pycache__/
+*.pyc

@@ -2,6 +2,9 @@
 #include <SPI.h>
 #include <RadioLib.h>
 #include <U8g2lib.h>
+#include <Preferences.h>
+#include "paquete.h"
+#include "secrets.h"   // ID_LORA y CLAVE_LORA (no se sube a Git)
 
 // Pines del SX1262 en la Heltec WiFi LoRa 32 V3
 #define LORA_NSS   8
@@ -12,22 +15,22 @@
 #define LORA_BUSY  13
 #define LORA_DIO1  14
 
-// Pines de la pantalla OLED
+// Pantalla OLED
 #define OLED_SDA   17
 #define OLED_SCL   18
 #define OLED_RST   21
-#define VEXT_PIN   36   // LOW = enciende la alimentacion externa (pantalla)
+#define VEXT_PIN   36
+
+#define VERSION_FW 0x10   // 1.0
+#define INTERVALO_MS 5000
 
 SX1262 radio = new Module(LORA_NSS, LORA_DIO1, LORA_RST, LORA_BUSY);
-
-// Constructor: rotacion, SCL, SDA, RST
 U8G2_SSD1306_128X64_NONAME_F_SW_I2C display(U8G2_R0, OLED_SCL, OLED_SDA, OLED_RST);
+Preferences prefs;
 
-int contador = 0;
-int exitosos = 0;
-int fallidos = 0;
+uint32_t contador = 0;   // se guarda en memoria no volatil: sobrevive a reinicios
+uint32_t ml_acumulados = 0;
 
-// Dibuja una pantalla con titulo y hasta 3 lineas de detalle
 void mostrar(const char* l1, const char* l2 = "", const char* l3 = "", const char* l4 = "") {
   display.clearBuffer();
   display.setFont(u8g2_font_6x12_tf);
@@ -42,76 +45,68 @@ void mostrar(const char* l1, const char* l2 = "", const char* l3 = "", const cha
 void setup() {
   Serial.begin(115200);
   pinMode(LED_BUILTIN, OUTPUT);
-
-  // Encender la alimentacion de la pantalla
   pinMode(VEXT_PIN, OUTPUT);
   digitalWrite(VEXT_PIN, LOW);
   delay(100);
 
   display.begin();
-  mostrar("NODO TRANSMISOR", "Iniciando radio...");
-
+  mostrar("NODO v1 (simulado)", "Iniciando radio...");
   delay(2000);
-  Serial.println("Iniciando SX1262...");
+
+  prefs.begin("nodo", false);
+  contador = prefs.getUInt("cnt", 0);
+  ml_acumulados = prefs.getUInt("ml", 0);
+  Serial.printf("Estado guardado: contador=%lu, ml=%lu\n",
+                (unsigned long)contador, (unsigned long)ml_acumulados);
 
   SPI.begin(LORA_SCK, LORA_MISO, LORA_MOSI, LORA_NSS);
-
   int state = radio.begin(915.0, 125.0, 9, 7,
                           RADIOLIB_SX126X_SYNC_WORD_PRIVATE, 10, 8, 1.8);
-
   if (state != RADIOLIB_ERR_NONE) {
-    Serial.print("Error al iniciar SX1262, codigo: ");
-    Serial.println(state);
+    Serial.printf("Error al iniciar SX1262, codigo: %d\n", state);
     char err[24];
     snprintf(err, sizeof(err), "Codigo: %d", state);
-    mostrar("NODO TRANSMISOR", "ERROR de radio", err);
-    while (true) {
-      delay(1000);
-    }
+    mostrar("NODO v1", "ERROR de radio", err);
+    while (true) delay(1000);
   }
-
-  Serial.println("SX1262 OK: radio inicializada");
-  mostrar("NODO TRANSMISOR", "Radio OK", "Listo para enviar");
-  delay(1500);
+  Serial.println("SX1262 OK");
 }
 
 void loop() {
-  String mensaje = "Hola LoRa #" + String(contador);
+  // Caudal simulado: entre 100 y 499 mL por intervalo
+  ml_acumulados += 100 + (esp_random() % 400);
+  contador++;
+  prefs.putUInt("cnt", contador);   // guardar ANTES de transmitir: nunca se repite
+  prefs.putUInt("ml", ml_acumulados);
 
-  Serial.print("Enviando: ");
-  Serial.print(mensaje);
-  Serial.print(" ... ");
+  uint8_t pkt[PKT_LARGO_TOTAL];
+  bool ok = paquete_cifrar(CLAVE_LORA, ID_LORA, contador, ml_acumulados,
+                           1 /*valvula abierta*/, 3700 /*mV simulado*/,
+                           VERSION_FW, pkt);
 
-  // Pantalla: aviso antes de transmitir
-  char l2[32], l3[32], l4[32];
-  snprintf(l2, sizeof(l2), "%s", mensaje.c_str());
-  mostrar("NODO TRANSMISOR", l2, "Enviando...");
+  char l2[28], l3[28], l4[28];
+  snprintf(l2, sizeof(l2), "Cnt: %lu", (unsigned long)contador);
+  snprintf(l3, sizeof(l3), "Litros: %.3f", ml_acumulados / 1000.0);
+
+  if (!ok) {
+    Serial.println("ERROR al cifrar");
+    mostrar("NODO v1", l2, l3, "ERROR cifrado");
+    delay(INTERVALO_MS);
+    return;
+  }
 
   digitalWrite(LED_BUILTIN, HIGH);
-  int state = radio.transmit(mensaje);
+  int state = radio.transmit(pkt, PKT_LARGO_TOTAL);
   digitalWrite(LED_BUILTIN, LOW);
 
   if (state == RADIOLIB_ERR_NONE) {
-    exitosos++;
-    unsigned long ms = (unsigned long)(radio.getTimeOnAir(mensaje.length()) / 1000);
-
-    Serial.print("OK (tiempo en el aire: ");
-    Serial.print(ms);
-    Serial.println(" ms)");
-
-    snprintf(l3, sizeof(l3), "OK  aire: %lu ms", ms);
-    snprintf(l4, sizeof(l4), "Enviados: %d", exitosos);
-    mostrar("NODO TRANSMISOR", l2, l3, l4);
+    snprintf(l4, sizeof(l4), "TX OK (%d bytes)", PKT_LARGO_TOTAL);
+    Serial.printf("TX OK cnt=%lu ml=%lu\n",
+                  (unsigned long)contador, (unsigned long)ml_acumulados);
   } else {
-    fallidos++;
-    Serial.print("ERROR, codigo: ");
-    Serial.println(state);
-
-    snprintf(l3, sizeof(l3), "ERROR codigo: %d", state);
-    snprintf(l4, sizeof(l4), "Fallidos: %d", fallidos);
-    mostrar("NODO TRANSMISOR", l2, l3, l4);
+    snprintf(l4, sizeof(l4), "TX ERROR %d", state);
+    Serial.printf("TX ERROR %d\n", state);
   }
-
-  contador++;
-  delay(5000);
+  mostrar("NODO v1 (simulado)", l2, l3, l4);
+  delay(INTERVALO_MS);
 }

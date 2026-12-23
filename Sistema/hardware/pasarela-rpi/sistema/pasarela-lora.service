@@ -1,0 +1,18 @@
+[Unit]
+Description=Pasarela LoRa a Oracle (AGUATERA)
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=roma
+WorkingDirectory=/home/roma/lora-gateway
+ExecStart=/home/roma/lora-gateway/venv/bin/python -u pasarela.py /dev/lora-gateway
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
