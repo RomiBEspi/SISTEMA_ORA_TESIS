@@ -169,7 +169,7 @@ create or replace package body pkg_dispositivo as
     v_nuevo      varchar2(12) := upper(trim(p_estado));
   begin
     cargar_dispositivo(p_id_dispositivo, p_id_actor, v_id_empresa, v_estado, v_tipo);
-    if v_nuevo not in ('DISPONIBLE', 'AVERIADO', 'RETIRADO') then
+    if nvl(v_nuevo, '?') not in ('DISPONIBLE', 'AVERIADO', 'RETIRADO') then
       raise_application_error(-20235, 'Estado no permitido: use DISPONIBLE, AVERIADO o RETIRADO');
     end if;
     if v_estado = 'EN_USO' then

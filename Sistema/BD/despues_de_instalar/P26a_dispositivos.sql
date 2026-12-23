@@ -139,6 +139,8 @@ begin
   verificar('E2 AVERIADO -> DISPONIBLE', v_c = 0 and est(v_caud) = 'DISPONIBLE', 'codigo ' || v_c);
   v_c := estado(v_caud, 'DISPONIBLE', v_admin);
   verificar('E3 no se repite el mismo estado', v_c = -20235, 'codigo ' || v_c);
+  v_c := estado(v_caud, null, v_admin);
+  verificar('E4b un estado vacio se rechaza', v_c = -20235, 'codigo ' || v_c);
   v_c := estado(v_caud, 'EN_USO', v_admin);
   verificar('E4 EN_USO no se asigna a mano', v_c = -20235, 'codigo ' || v_c);
   update dispositivo set estado = 'EN_USO' where id_dispositivo = v_caud;   -- simula que esta instalado

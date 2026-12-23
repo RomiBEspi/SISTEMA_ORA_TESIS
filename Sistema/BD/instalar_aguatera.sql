@@ -29,6 +29,8 @@ prompt ##### 11 pruebas de procesos (193 pruebas; se ejecutan antes del 17, que 
 @@11_pruebas_procesos.sql
 prompt ##### 14 vistas y paquetes de la aplicacion
 @@14_app_gestion.sql
+prompt ##### 14b administracion de la aplicacion (consolida M02 a M14)
+@@14b_app_administracion.sql
 prompt ##### 10 job diario
 @@10_job_diario.sql
 
@@ -43,5 +45,5 @@ select (select count(*) from user_tables)   as tablas,
        (select count(*) from permiso)                                         as permisos,
        (select count(*) from user_objects where status <> 'VALID')            as invalidos
   from dual;
-prompt Esperado: 57 tablas, 266 indices, 65 triggers, 14 paquetes, 14 cuerpos, 17 vistas, 43 permisos, 0 invalidos.
+prompt Esperado: 57 tablas, 266 indices, 65 triggers, 43 permisos y 0 invalidos. Los paquetes y las vistas se verifican al terminar instalar_bancard.sql (el sistema completo tiene 25 vistas).
 prompt Siguiente: instalar_bancard.sql (parte 2) y, en el esquema real, 12_ords_servicios y 13_ords_seguridad.

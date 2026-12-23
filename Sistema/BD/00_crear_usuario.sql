@@ -10,7 +10,7 @@
 --      AGUATERA_PRUEBA en este archivo.
 -- =====================================================================
 
-create user aguatera_prueba identified by "CAMBIAR_POR_TU_CLAVE"
+create user aguatera_prueba identified by "Service_Aqu4"
   default tablespace data
   quota unlimited on data;
 
@@ -19,3 +19,6 @@ grant create session, create table, create view, create sequence,
       create synonym, create type to aguatera_prueba;
 
 grant dwrole to aguatera_prueba;
+
+-- Necesario para PKG_DISPOSITIVO (genera la clave LoRa con DBMS_CRYPTO.RANDOMBYTES). Si el esquema se llama AGUATERA, cambiar el nombre.
+grant execute on sys.dbms_crypto to aguatera_prueba;

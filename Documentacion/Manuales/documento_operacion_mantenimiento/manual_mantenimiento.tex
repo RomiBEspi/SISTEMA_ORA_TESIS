@@ -1,4 +1,18 @@
 % Manual de operacion y mantenimiento. Dirigido a quien administra el sistema en funcionamiento.
+% Las capturas estan en la carpeta img_mantenimiento/ de este manual: la primera ruta sirve al compilar main_mantenimiento.tex
+% y la segunda al compilar el libro (main.tex, que esta en la carpeta Documentacion).
+\graphicspath{{img_mantenimiento/}{Manuales/documento_operacion_mantenimiento/img_mantenimiento/}}
+\providecommand{\figman}[4]{%
+	\begin{figure}[!ht]
+		\centering
+		\caption{#3}
+		\includegraphics[width=#2\textwidth]{#1}
+		\begin{flushleft}
+			\footnotesize
+			\textit{Nota.} #4
+			\textit{Fuente.} Elaboración propia.
+		\end{flushleft}
+	\end{figure}}
 
 Este manual explica cómo operar AGUATERA día a día, qué revisar, cómo resolver los incidentes más comunes y qué tareas de mantenimiento corresponden en cada periodo. Se complementa con el manual técnico (instalación y programación) y el manual de usuario (uso de las pantallas). Las consultas se ejecutan con SQLcl o con SQL Developer Web, conectado como \texttt{AGUATERA}; las que requieren la cuenta \texttt{ADMIN} se indican expresamente. Los secretos (contraseñas, claves de proveedores y secretos de clientes REST) se ingresan en la terminal y nunca se escriben en un archivo, un correo ni una conversación.
 
@@ -7,7 +21,7 @@ Este manual explica cómo operar AGUATERA día a día, qué revisar, cómo resol
 \begin{tabular}{@{}p{0.33\linewidth}p{0.65\linewidth}@{}}
 \hline
 \textbf{Responsable} & \textbf{Qué hace} \\ \hline
-Administrador de la prestadora & Aprueba usuarios, concilia pagos, registra intimaciones y atiende las alertas de nodos \\ \hline
+Administrador de la prestadora & Aprueba usuarios, concilia pagos, registra intimaciones, atiende las alertas de nodos y registra las calibraciones de los caudalímetros \\ \hline
 Administrador de la plataforma & Mantiene los datos de referencia (tasa retributiva y feriados) y los proveedores de pago \\ \hline
 Responsable técnico & Vigila el trabajo diario, la base, los servicios REST y la integración con el proveedor de pagos \\ \hline
 \end{tabular}
@@ -29,8 +43,13 @@ Cada mañana, después de la corrida de las 2:00:
 	\end{lstlisting}
 	
 	Si el estado no es \texttt{SUCCEEDED}, el campo \texttt{additional\_info} contiene el error ORA-20140 con la lista de pasos fallidos (ver \ref{sec:mant_incidentes}).
-	\item \textbf{Revisar los nodos.} Los nodos con muchos minutos sin datos o alertas abiertas se ven en la vista de seguimiento o en la pantalla de nodos.
+	\item \textbf{Revisar los nodos y las alertas.} En la pantalla \emph{Alertas de nodos} se ven las alertas abiertas: cada una se atiende con ``Reconocer'' (se está revisando) o ``Resolver'' (indicando qué se hizo, al menos 10 caracteres). Una alerta abierta que se repite suma ocurrencias en lugar de crear otra. En \emph{Lecturas de nodos} se comprueba que cada nodo siga enviando datos: la última fila debe tener una fecha reciente (según el intervalo de envío configurado). Los nodos con muchos minutos sin datos también se ven con las consultas siguientes.
+
+	\figman{alertas.png}{0.95}{Pantalla Alertas de nodos.}{Una alerta abierta y una reconocida; el formulario superior registra la atención.}
+
+	\figman{lecturas.png}{0.95}{Pantalla Lecturas de nodos.}{Se elige el nodo y se ven las últimas lecturas, con el consumo medido y el calibrado.}
 	
+
 	\begin{lstlisting}[language=SQL]
 	select codigo, estado_nodo, ultima_recepcion, minutos_sin_datos
 	  from v_nodo_seguimiento order by minutos_sin_datos desc;
@@ -119,6 +138,9 @@ select nombre_usuario, estado, intentos_fallidos, ultimo_acceso
 			Respuesta 401 o 403 de un servicio REST & Token vencido (dura una hora), cliente erróneo o prestadora distinta & Pedir un token nuevo; verificar que el cliente corresponda a la prestadora del mensaje \\ \hline
 			Respuesta 422 a una lectura & Nodo desconocido, contador repetido o dato inválido & La pasarela no debe reintentar; revisar la alerta del nodo \\ \hline
 			El nodo no confirma una orden & Sin comunicación o válvula atascada & La orden vence y genera una alerta; revisar el nodo en campo y reprogramar \\ \hline
+Alerta de paquete inválido o repetido & Formato fuera de rango, contador repetido (posible retransmisión o ataque) & Revisar el detalle de la alerta; si fue una retransmisión del equipo, reconocer y resolver con la observación; si se repite, rotar la clave LoRa del dispositivo \\ \hline
+El abonado reclama que el consumo es incorrecto & Medidor descalibrado o dato mal cargado & Registrar una calibración con el patrón; si es no conforme, reparar o reemplazar la pieza; el reclamo por facturación se atiende en 15 días \\ \hline
+``No se puede registrar la calibración'' con un factor fuera de rango & Volúmenes invertidos o en otra unidad & Cargar ambos en litros; el factor debe quedar entre 0,5 y 2 \\ \hline
 		\end{longtable}
 		\begin{flushleft}
 			\textit{Fuente.} Elaboración propia.
@@ -126,13 +148,36 @@ select nombre_usuario, estado, intentos_fallidos, ultimo_acceso
 	}
 
 \subsubsection{Códigos de error de la base de datos}
-Los mensajes de las reglas de negocio se devuelven en español y se muestran a la persona tal cual. Los rangos son: 20001 a 20068 (reglas y validaciones), 20070 a 20145 (facturación, pagos, mora, corte, planes, notificaciones, pago en línea y proceso diario), 20150 a 20152 (secretos), 20170 a 20180 (usuarios), 20200 a 20210 (conexiones) y 20220 a 20225 (anulaciones). La lista completa figura en el diccionario de datos.
+Los mensajes de las reglas de negocio se devuelven en español y se muestran a la persona tal cual. Los rangos son: 20001 a 20068 (reglas y validaciones), 20070 a 20145 (facturación, pagos, mora, corte, planes, notificaciones, pago en línea y proceso diario), 20150 a 20166 y 20170 a 20199 (secretos, usuarios y personas), 20200 a 20210 (conexiones), 20220 a 20225 (anulaciones), 20230 a 20239 (dispositivos), 20240 a 20249 (pasarelas), 20250 a 20259 (administración de nodos), 20260 a 20269 (calibración) y 20270 a 20279 (alertas de nodos). La lista completa figura en el diccionario de datos.
 
 \subsection{Tareas de mantenimiento}
+\subsubsection{Calibración del caudalímetro}
+El Reglamento de Calidad del ERSSAN considera correcto un medidor cuyo error no supera el 5 \% (art. 33 para permisionarios) y prevé que la prestadora lo controle por contraste con un patrón (art. 34), también a pedido del usuario (art. 35). El sistema registra ese control así:
+\begin{enumerate}
+	\item Hacer pasar por el caudalímetro un volumen conocido, medido con un recipiente patrón (por ejemplo, 10 litros), y anotar lo que midió el equipo.
+	\item En la pantalla \emph{Nodos}, abrir el nodo y, en ``Registrar calibración'', cargar el volumen del patrón y el medido, en litros.
+	\item Revisar el resultado en la tabla ``Calibración del caudalímetro'': el sistema calcula el factor (patrón sobre medido) y el error, y marca la calibración como \emph{conforme} (error de hasta 5 \%) o \emph{no conforme}.
+\end{enumerate}
+Una calibración \emph{no conforme} indica que el equipo debe revisarse o reemplazarse; si se repara o reemplaza, se registra una calibración nueva. La calibración nueva reemplaza a la vigente, pero las anteriores quedan en el historial. Las lecturas se guardan siempre con el dato original del medidor y la calibración vigente al momento de recibirlas; el consumo que ven el abonado y el administrador aplica el factor vigente en pantalla. Se recomienda repetir el control periódicamente y siempre que cambie la pieza.
+
+\figman{calibracion.png}{0.9}{Historial de calibraciones de un caudalímetro.}{La primera calibración es no conforme (error de 8 \%) y quedó reemplazada por la segunda.}
+
+\textbf{Limitación conocida:} la facturación usa por ahora el consumo original del medidor. Si la prestadora decide facturar el consumo calibrado, debe incorporarse ese cambio antes de la puesta en marcha.
+
+\subsubsection{Datos de demostración de los nodos}
+Mientras no haya nodos reales, los scripts \texttt{SIM01\_simular\_lecturas.sql} y \texttt{SIM02\_simular\_incidentes.sql} (carpeta \texttt{despues\_de\_instalar}) generan lecturas e incidentes de un nodo activo de prueba para demostrar las pantallas. Se ejecutan como \texttt{AGUATERA}, piden el nodo y la cantidad por teclado, usan la misma recepción que la pasarela real (\texttt{PKG\_NODO.RECIBIR\_LECTURA}) y marcan las lecturas con la versión de firmware \texttt{SIM-1.0}. El segundo script provoca a propósito dos alertas (un paquete inválido y una repetición). Antes de la puesta en marcha, esos datos se eliminan:
+
+\begin{lstlisting}[language=SQL]
+select count(*) from lectura where version_firmware = 'SIM-1.0';
+delete from lectura where version_firmware = 'SIM-1.0';
+commit;
+\end{lstlisting}
+
 \subsubsection{Usuarios y accesos}
 \begin{itemize}
 	\item \textbf{Altas y bajas:} las cuentas se aprueban con los documentos revisados y se desactivan sin borrar sus datos. No se puede desactivar al último administrador activo.
-	\item \textbf{Usuarios de prueba:} deben desactivarse antes de la puesta en producción (por ejemplo, \texttt{prueba\_final}).
+	\item \textbf{Roles:} los abonados reciben el rol de usuario final al aprobarse su solicitud; las cuentas creadas desde ``Nuevo usuario'' son administrativas. El rol de administrador se otorga y se quita desde ``Gestionar usuario''. Un abonado dado de alta por el camino equivocado tendría el menú de un administrador: debe corregirse de inmediato.
+	\item \textbf{Usuarios y datos de prueba:} deben desactivarse o eliminarse antes de la puesta en producción: las cuentas \texttt{prueba\_final}, \texttt{prueba\_final2}, \texttt{prueba\_empleado}, \texttt{prueba\_empleado2} y \texttt{prueba\_abonado}; la persona de cédula 12345 y su conexión \texttt{PRUEBA-NODO-01}; los nodos, dispositivos y la pasarela de prueba, y las lecturas simuladas.
 	\item \textbf{Cuenta del sistema:} \texttt{proceso\_sistema} no inicia sesión y no debe habilitarse.
 	\item Revisar periódicamente quiénes tienen el rol de administrador.
 \end{itemize}

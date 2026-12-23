@@ -32,7 +32,7 @@ El sistema tiene cuatro capas. Las reglas y los procesos residen en la base de d
 		\endlastfoot
 		Presentación & Aplicación Oracle APEX (aplicación 100, \texttt{AGUATERA}), con navegador web responsivo por HTTPS \\ \hline
 		Aplicación & Paquetes PL/SQL, trabajo programado \texttt{JOB\_PROCESO\_DIARIO} y servicios REST con Oracle REST Data Services (ORDS) \\ \hline
-		Datos & Oracle Autonomous Database (ATP, nivel Always Free): esquema \texttt{AGUATERA} con 57 tablas, 16 vistas, 17 paquetes, 16 funciones, 2 procedimientos y 65 disparadores; esquema separado \texttt{AGUA\_SECRETOS} con su paquete \texttt{PKG\_SECRETO} para las claves cifradas \\ \hline
+		Datos & Oracle Autonomous Database (ATP, nivel Always Free): esquema \texttt{AGUATERA} con 57 tablas, 25 vistas, 23 paquetes, 16 funciones, 2 procedimientos y 65 disparadores; esquema separado \texttt{AGUA\_SECRETOS} con su paquete \texttt{PKG\_SECRETO} para las claves cifradas \\ \hline
 		Campo e integración & Nodo de medición (placa LoRa32 V3, caudalímetro y electroválvula), pasarela local (Raspberry Pi 5) y proveedor de pagos Bancard vPOS \\ \hline
 	\end{longtable}
 	\begin{flushleft}
@@ -156,6 +156,7 @@ Todo el código de la base de datos, los generadores de diagramas y la documenta
 			11 & pruebas\_procesos & Suites de pruebas de los procesos \\ \hline
 			12--13 & ords\_servicios, ords\_seguridad & Servicios REST y su seguridad OAuth2 \\ \hline
 			14 & app\_gestion & Permiso de gestión de conexiones, vistas de la aplicación, \texttt{PKG\_SEGURIDAD}, \texttt{PKG\_USUARIOS}, \texttt{PKG\_CONEXION} y \texttt{PKG\_ANULACION} \\ \hline
+			14b & app\_administracion & Consolida los cambios \texttt{M02} a \texttt{M14} de \texttt{despues\_de\_instalar/}: registro público, clave temporal y administración de usuarios, \texttt{PKG\_PERSONAS}, \texttt{PKG\_DISPOSITIVO}, \texttt{PKG\_PASARELA}, \texttt{PKG\_NODO\_ADMIN}, \texttt{PKG\_CALIBRACION}, \texttt{PKG\_ALERTA\_NODO} y sus vistas \\ \hline
 			15 & secretos\_y\_red\_admin & Esquema \texttt{AGUA\_SECRETOS} y permiso de red de salida (\texttt{ADMIN}) \\ \hline
 			16 & secretos\_paquete & Llave maestra y \texttt{PKG\_SECRETO} (\texttt{AGUA\_SECRETOS}) \\ \hline
 			17 & pago\_online\_bancard & \texttt{PKG\_PAGO\_ONLINE}, \texttt{PKG\_VPOS\_TOKEN}, \texttt{PKG\_VPOS\_MENSAJES}, \texttt{PKG\_VPOS\_HTTP}, \texttt{PKG\_VPOS\_ADAPTADOR} y proceso diario con Bancard \\ \hline
@@ -183,13 +184,14 @@ Todo el código de la base de datos, los generadores de diagramas y la documenta
 	@09_procesos.sql
 	@11_pruebas_procesos.sql
 	@14_app_gestion.sql
+	@14b_app_administracion.sql
 	@10_job_diario.sql
 	\end{lstlisting}
 	
-	La instalación completa está dividida en dos archivos que se ejecutan con \texttt{@}: \texttt{instalar\_aguatera.sql} (scripts 01 a 14, como \texttt{AGUATERA}) e \texttt{instalar\_bancard.sql} (scripts 15 a 19, que cambia de usuario entre \texttt{ADMIN}, \texttt{AGUA\_SECRETOS} y \texttt{AGUATERA}; cada \texttt{connect} pide la clave en la terminal). Los servicios REST (12 y 13) se instalan aparte en el esquema real.
+	La instalación completa está dividida en dos archivos que se ejecutan con \texttt{@}: \texttt{instalar\_aguatera.sql} (scripts 01 a 14b, como \texttt{AGUATERA}) e \texttt{instalar\_bancard.sql} (scripts 15 a 19, que cambia de usuario entre \texttt{ADMIN}, \texttt{AGUA\_SECRETOS} y \texttt{AGUATERA}; cada \texttt{connect} pide la clave en la terminal). Los servicios REST (12 y 13) se instalan aparte en el esquema real.
 	
 	\subsubsection{Después de instalar}
-	La carpeta \texttt{despues\_de\_instalar/} reúne lo que se ejecuta luego de la instalación y no forma parte de ella: la puesta en marcha (administrador inicial, carga de datos reales, rotación de secretos), los datos de demostración y las pruebas de los scripts 14 a 19 (\texttt{P14*}, \texttt{P17*} y \texttt{P18}). Todas las pruebas terminan con \texttt{rollback}. Las suites 13G y 13I de \texttt{pruebas\_procesos/} corresponden a la versión anterior de los paquetes de pago y de proceso diario; por eso el script 11 se ejecuta antes del 17, y después de este valen \texttt{P17g} y \texttt{P17h}. El historial de los pasos con que se construyó la base está en \texttt{pasos\_ejecutados/}.
+	La carpeta \texttt{despues\_de\_instalar/} reúne lo que se ejecuta luego de la instalación y no forma parte de ella: la puesta en marcha (administrador inicial, carga de datos reales, rotación de secretos), los datos de demostración y las pruebas de los scripts 14 a 19 (\texttt{P14*}, \texttt{P17*} y \texttt{P18}) y de los cambios \texttt{M} (\texttt{P20a} a \texttt{P30a}), además de los simuladores de nodo (\texttt{SIM01} y \texttt{SIM02}). Los \texttt{M02} a \texttt{M14} se consolidan en el script \texttt{14b}; se conservan allí porque son repetibles y sirven para actualizar una base ya instalada. Todas las pruebas terminan con \texttt{rollback}. Las suites 13G y 13I de \texttt{pruebas\_procesos/} corresponden a la versión anterior de los paquetes de pago y de proceso diario; por eso el script 11 se ejecuta antes del 17, y después de este valen \texttt{P17g} y \texttt{P17h}. El historial de los pasos con que se construyó la base está en \texttt{pasos\_ejecutados/}.
 	
 	Después de instalar hay que comprobar que ningún objeto quedó inválido y que las pruebas pasan:
 	
@@ -200,7 +202,7 @@ Todo el código de la base de datos, los generadores de diagramas y la documenta
 	
 	El script 07 compara un esquema recién instalado con el de referencia; todas sus consultas de diferencias deben devolver cero filas.
 	
-	Al terminar \texttt{instalar\_aguatera.sql}, el resumen de la parte 1 debe mostrar exactamente estas cifras (se comprobaron en un esquema de prueba instalado desde cero):
+	El esquema real (\texttt{AGUATERA}) muestra estas cifras con el sistema completo; son las que debe reproducir una instalación nueva al terminar \texttt{instalar\_aguatera.sql} e \texttt{instalar\_bancard.sql} (la comprobación de la instalación desde cero con el script 14b está pendiente, ver el script 07):
 	
 	\begin{lstlisting}[language=SQL]
 	select (select count(*) from user_tables)  tablas,
@@ -210,23 +212,65 @@ Todo el código de la base de datos, los generadores de diagramas y la documenta
 		      (select count(*) from user_objects where object_type = 'PACKAGE') paquetes,
 		      (select count(*) from user_objects where status <> 'VALID')       invalidos
 	  from dual;
-	-- Parte 1: 57 tablas, 266 indices, 16 vistas, 43 permisos, 13 paquetes, 0 invalidos
-	-- Despues de instalar_bancard.sql: 17 paquetes en AGUATERA (PKG_SECRETO vive en AGUA_SECRETOS)
+	-- Sistema completo: 57 tablas, 266 indices, 25 vistas, 43 permisos, 23 paquetes, 0 invalidos
+	-- (PKG_SECRETO vive en AGUA_SECRETOS y no se cuenta). En el esquema donde se desarrolla la aplicacion
+	-- puede aparecer una tabla mas, HTMLDB_PLAN_TABLE, que crea APEX y no pertenece al sistema.
 	\end{lstlisting}
 	
-	Las 16 vistas son 7 de la base y de reportes (\texttt{V\_NOTIFICACION\_RESUMEN}, \texttt{V\_NODO\_SEGUIMIENTO}, \texttt{V\_AUDITORIA}, \texttt{V\_MES\_EMPRESA}, \texttt{V\_ERSSAN\_ANEXO\_XVI}, \texttt{V\_ERSSAN\_ANEXO\_XVII} y \texttt{V\_TASA\_RETRIBUTIVA}) y 9 de la aplicación (\texttt{V\_APP\_COMPROBANTE}, \texttt{V\_APP\_MI\_COMPROBANTE}, \texttt{V\_APP\_MOROSO}, \texttt{V\_APP\_PAGO}, \texttt{V\_APP\_PLAN\_PAGO}, \texttt{V\_APP\_CONEXION}, \texttt{V\_APP\_USUARIO}, \texttt{V\_APP\_DOCUMENTO\_USUARIO} y \texttt{V\_APP\_EVENTO\_SERVICIO}). Estas últimas alimentan las pantallas de APEX y filtran por prestadora.
+	Las 25 vistas son 7 de la base y de reportes (\texttt{V\_NOTIFICACION\_RESUMEN}, \texttt{V\_NODO\_SEGUIMIENTO}, \texttt{V\_AUDITORIA}, \texttt{V\_MES\_EMPRESA}, \texttt{V\_ERSSAN\_ANEXO\_XVI}, \texttt{V\_ERSSAN\_ANEXO\_XVII} y \texttt{V\_TASA\_RETRIBUTIVA}) y 18 de la aplicación (\texttt{V\_APP\_COMPROBANTE}, \texttt{V\_APP\_MI\_COMPROBANTE}, \texttt{V\_APP\_MOROSO}, \texttt{V\_APP\_PAGO}, \texttt{V\_APP\_PLAN\_PAGO}, \texttt{V\_APP\_CONEXION}, \texttt{V\_APP\_USUARIO}, \texttt{V\_APP\_DOCUMENTO\_USUARIO}, \texttt{V\_APP\_EVENTO\_SERVICIO}, \texttt{V\_APP\_PERSONA}, \texttt{V\_APP\_DISPOSITIVO}, \texttt{V\_APP\_PASARELA}, \texttt{V\_APP\_PASARELA\_DISPOSITIVO}, \texttt{V\_APP\_NODO}, \texttt{V\_APP\_NODO\_DISPOSITIVO}, \texttt{V\_APP\_CALIBRACION}, \texttt{V\_APP\_LECTURA} y \texttt{V\_APP\_ALERTA\_NODO}). Estas últimas alimentan las pantallas de APEX y filtran por prestadora.
 
 \subsection{Modelo de datos}
 Las 57 tablas se agrupan en 12 grupos funcionales: prestadoras y planes, personas y usuarios, conexiones, nodos y dispositivos, lecturas y alertas, tarifas, comprobantes y pagos, pago en línea, mora y planes de pago, notificaciones, egresos y auditoría. El diccionario de datos del capítulo 4 describe cada tabla, y la carpeta \texttt{der/} contiene los diagramas generados por \texttt{generar\_puml.py} a partir de \texttt{01\_esquema.sql}. Los datos que no deben perderse (auditoría, eventos de pago) son de solo inserción y no admiten \texttt{UPDATE} ni \texttt{DELETE}.
 
 \subsection{Paquetes de procesos}
-La firma completa de cada subprograma está en el diccionario de datos. Los 18 paquetes (17 en \texttt{AGUATERA} y \texttt{PKG\_SECRETO} en \texttt{AGUA\_SECRETOS}) se agrupan así:
+La firma completa de cada subprograma está en el diccionario de datos. Los 24 paquetes (23 en \texttt{AGUATERA} y \texttt{PKG\_SECRETO} en \texttt{AGUA\_SECRETOS}) se agrupan así:
 	\begin{itemize}
 		\item \textbf{Operación:} \texttt{PKG\_NODO}, \texttt{PKG\_FACTURACION}, \texttt{PKG\_PAGOS}, \texttt{PKG\_MORA}, \texttt{PKG\_CORTE}, \texttt{PKG\_PLAN\_PAGO}, \texttt{PKG\_NOTIFICACION} y \texttt{PKG\_PROCESO\_DIARIO}.
-		\item \textbf{Gestión y seguridad:} \texttt{PKG\_SEGURIDAD}, \texttt{PKG\_USUARIOS}, \texttt{PKG\_CONEXION} y \texttt{PKG\_ANULACION}.
+		\item \textbf{Gestión y seguridad:} \texttt{PKG\_SEGURIDAD}, \texttt{PKG\_USUARIOS}, \texttt{PKG\_PERSONAS}, \texttt{PKG\_CONEXION} y \texttt{PKG\_ANULACION}.
+		\item \textbf{Inventario y medición:} \texttt{PKG\_DISPOSITIVO} (piezas y claves LoRa), \texttt{PKG\_PASARELA}, \texttt{PKG\_NODO\_ADMIN} (altas, piezas y estados del nodo), \texttt{PKG\_CALIBRACION} y \texttt{PKG\_ALERTA\_NODO} (atención de alertas).
 		\item \textbf{Pago en línea:} \texttt{PKG\_PAGO\_ONLINE} (estados del pedido, independiente del proveedor), \texttt{PKG\_VPOS\_TOKEN}, \texttt{PKG\_VPOS\_MENSAJES}, \texttt{PKG\_VPOS\_HTTP}, \texttt{PKG\_VPOS\_ADAPTADOR} y \texttt{PKG\_SECRETO} (esquema \texttt{AGUA\_SECRETOS}).
 	\end{itemize}
-	Los errores propios usan rangos fijos: pago en línea 20130--20135; firmas y mensajes de Bancard 20140--20141; transporte HTTP 20142--20143; adaptador 20144--20145; secretos 20150--20152; usuarios 20170--20180; conexiones 20200--20210; anulaciones 20220--20225. Para agregar un paquete, se elige un rango libre y se documenta en el diccionario.
+	Los errores propios usan rangos fijos: pago en línea 20130--20135; firmas y mensajes de Bancard 20140--20141; transporte HTTP 20142--20143; adaptador 20144--20145; secretos, clave temporal y roles 20150--20166; usuarios y registro 20170--20190; personas 20191--20198; conexiones 20200--20210; anulaciones 20220--20225; dispositivos 20230--20239; pasarelas 20240--20249; nodos 20250--20259; calibración 20260--20269; alertas de nodos 20270--20279. Para agregar un paquete, se elige un rango libre y se documenta en el diccionario.
+
+\subsection{Calibración de los caudalímetros}
+La lectura se guarda siempre con el dato original del medidor (\texttt{litros\_acumulados} y \texttt{consumo\_intervalo\_l}) y con la calibración vigente al recibirla (\texttt{id\_calibracion}). El factor es el volumen del patrón dividido por el medido, se limita al rango de 0,5 a 2 y una calibración nueva reemplaza a la vigente. Las vistas \texttt{V\_APP\_LECTURA} y la pantalla Mi consumo aplican el factor al mostrar (\texttt{consumo\_calibrado\_l = round(consumo × factor, 3)}); si no hay calibración el factor es 1. La vista \texttt{V\_APP\_CALIBRACION} calcula el error y marca como conforme el que no supera el 5 \%, límite del Reglamento de Calidad del ERSSAN. Por ahora la facturación usa el consumo original; si se decide facturar el calibrado, el cambio debe hacerse en \texttt{PKG\_FACTURACION}.
+
+\subsection{Aplicación de Oracle APEX}
+La aplicación 100 (alias \texttt{aguatera}) tiene 35 páginas, además de la página global. Las públicas son el ingreso (9999), la solicitud de cuenta (9000) y la información de la prestadora (9001). Las páginas de gestión exigen un esquema de autorización que llama a \texttt{PKG\_SEGURIDAD.TIENE\_PERMISO} con el permiso correspondiente (por ejemplo, \texttt{USUARIO\_GESTIONAR}, \texttt{CONEXION\_GESTIONAR}, \texttt{NODO\_GESTIONAR} o \texttt{ALERTA\_GESTIONAR}); cada entrada del menú tiene además su propio esquema, de modo que cada rol ve solo sus opciones. Las páginas consultan vistas \texttt{V\_APP\_*} y modifican datos únicamente llamando a paquetes. Los códigos de error de los paquetes se capturan en el proceso de la página y se muestran como mensaje en la misma pantalla. La tabla~\ref{tab:tec_paginas} agrupa las páginas.
+
+	{\footnotesize
+		\begin{longtable}{
+				@{}
+				>{\RaggedRight\arraybackslash}p{0.30\textwidth}
+				>{\RaggedRight\arraybackslash}p{0.62\textwidth}
+				@{}
+			}
+			\caption{Páginas de la aplicación}
+			\label{tab:tec_paginas} \\
+			\hline
+			\textbf{Grupo} & \textbf{Páginas} \\ \hline
+			\endfirsthead
+			\multicolumn{2}{c}{\tablename\ \thetable\ (continuación)} \\[0.3em]
+			\hline
+			\textbf{Grupo} & \textbf{Páginas} \\ \hline
+			\endhead
+			\hline
+			\endfoot
+			\hline
+			\endlastfoot
+			Inicio y acceso & 1 Home, 130 Cambiar clave, 9000 Crear cuenta nueva, 9001 Información del servicio, 9999 Ingreso \\ \hline
+			Cobranza & 10 Comprobantes, 20 Morosos, 30 Registrar pago en efectivo, 60 Mora y Corte, 70 y 71 Planes de pago \\ \hline
+			Abonado & 40 Mis comprobantes, 45 Mi consumo, 50 Pago online \\ \hline
+			Usuarios y personas & 80 a 82 Usuarios, 90 y 91 Usuarios pendientes y revisión, 120 a 122 Personas \\ \hline
+			Conexiones & 110 y 111 \\ \hline
+			Inventario y nodos & 140 a 142 Dispositivos, 150 a 152 Pasarelas, 160 a 162 Nodos (con la calibración), 163 Lecturas de nodos, 164 Alertas de nodos \\ \hline
+		\end{longtable}
+		\begin{flushleft}
+			\textit{Fuente.} Elaboración propia.
+		\end{flushleft}
+	}
+
+El export de la aplicación (\texttt{f100.sql}) se vuelve a generar después de cada cambio, y la aplicación debe quedar con estado \emph{Available} para ocultar la barra de desarrollador.
 
 \subsection{Servicios REST}
 Los servicios son delgados: traducen el mensaje JSON a una llamada de paquete y devuelven el resultado. Están publicados bajo \texttt{/ords/aguatera/}.
@@ -325,7 +369,8 @@ Los servicios son delgados: traducen el mensaje JSON a una llamada de paquete y 
 
 \subsection{Seguridad}
 	\begin{itemize}
-		\item \textbf{Contraseñas:} resumen SHA-512 con sal propia y 2.000 vueltas; bloqueo a los cinco intentos; el usuario \texttt{proceso\_sistema} no puede iniciar sesión.
+		\item \textbf{Contraseñas:} resumen SHA-512 con sal propia y 2.000 vueltas; bloqueo a los cinco intentos; el usuario \texttt{proceso\_sistema} no puede iniciar sesión. Una clave temporal (usuario nuevo o restablecimiento) activa \texttt{USUARIO.DEBE\_CAMBIAR\_CLAVE} y obliga a cambiarla antes de usar el resto de la aplicación.
+		\item \textbf{Roles:} los abonados reciben \texttt{USUARIO\_FINAL} solo al aprobarse su solicitud; \texttt{PKG\_USUARIOS} asigna únicamente roles administrativos.
 		\item \textbf{Autorización:} tres roles disjuntos y 43 permisos; cada página de APEX exige un permiso mediante \texttt{PKG\_SEGURIDAD.TIENE\_PERMISO}.
 		\item \textbf{Mínimo privilegio:} el esquema \texttt{AGUATERA} no tiene privilegios de administración; la cuenta \texttt{ADMIN} se reserva para crear el esquema, la red y comparar instalaciones.
 		\item \textbf{Entradas:} todas las consultas usan variables de enlace; los servicios REST aceptan solo el contenido esperado y devuelven mensajes genéricos.
@@ -342,9 +387,12 @@ Cada suite es un script que arma sus propios datos en la prestadora de estudio, 
 	@despues_de_instalar/P14a_seguridad.sql        -- P14a a P14e: seguridad, planes, usuarios, conexiones, anulaciones
 	@despues_de_instalar/P17g_pago_online.sql      -- P17a a P17h: Bancard, pago en linea y proceso diario
 	@despues_de_instalar/P18_secretos_acceso.sql   -- DESCIFRAR solo desde el adaptador
+	-- pruebas de la administracion de la aplicacion (14b):
+	@despues_de_instalar/P26a_dispositivos.sql     -- P20a a P30a: registro, personas, clave temporal, usuarios,
+	                                               -- dispositivos, pasarelas, nodos, calibracion y alertas
 	\end{lstlisting}
 	
-	En total son más de 450 pruebas automáticas. Las suites 13G y 13I del script 11 corresponden a la versión anterior de los paquetes de pago y de proceso diario: después del script 17 se reemplazan por \texttt{P17g} y \texttt{P17h}.
+	En total son más de 450 pruebas automáticas. Los scripts \texttt{SIM01\_simular\_lecturas.sql} y \texttt{SIM02\_simular\_incidentes.sql} no son pruebas: generan lecturas y dos incidentes en un nodo de prueba, con la versión de firmware \texttt{SIM-1.0}, usando la misma recepción que la pasarela real, para demostrar las pantallas mientras no haya nodos reales. Las suites 13G y 13I del script 11 corresponden a la versión anterior de los paquetes de pago y de proceso diario: después del script 17 se reemplazan por \texttt{P17g} y \texttt{P17h}.
 	Una suite pasa solo si cada caso termina con el resultado o el código de error esperado. El proveedor de pagos se prueba con respuestas simuladas (\texttt{PKG\_VPOS\_HTTP.SIMULAR\_RESPUESTA}), válidas solo en la sesión actual.
 
 \subsection{Nodo de medición y pasarela local}
